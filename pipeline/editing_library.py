@@ -61,7 +61,81 @@ def index_unique(rows: list[dict], field: str) -> dict:
     return result
 
 
-def build_library(episode: Path) -> dict:
+DEFAULT_TARGETS = {
+    "unique_ready_assets": 30,
+    "unique_ready_videos": 10,
+    "unique_ready_opening_videos": 4,
+    "planned_coverage_percent": 70,
+    "documentary_ready_cues": 1,
+}
+
+
+def interval_seconds(intervals: list[tuple[float, float]]) -> float:
+    """Measure the union so overlapping cues never inflate coverage."""
+    blocks: list[tuple[float, float]] = []
+    for start, end in sorted(intervals):
+        if blocks and start <= blocks[-1][1]:
+            left, right = blocks[-1]
+            blocks[-1] = left, max(right, end)
+        else:
+            blocks.append((start, end))
+    return round(sum(end - start for start, end in blocks), 2)
+
+
+def cue_seconds(cues: list[dict]) -> float:
+    return interval_seconds([(c["start_seconds"], c["end_seconds"]) for c in cues])
+
+
+def coverage_report(cues: list[dict], targets: dict[str, int] | None = None) -> dict:
+    settings = {**DEFAULT_TARGETS, **(targets or {})}
+    if (set(settings) != set(DEFAULT_TARGETS) or any(type(x) is not int or x < 0 for x in settings.values())
+            or settings["planned_coverage_percent"] > 100):
+        raise ValueError("invalid coverage targets")
+    ready = [c for c in cues if c["status"] == "READY_FOR_LOCAL_EDIT"]
+    by_hash = {c["details"]["sha256"]: c for c in ready}
+    kinds = Counter(c["details"]["kind"] for c in by_hash.values())
+    opening_videos = [c for c in ready if c["details"]["kind"] == "video" and c["start_seconds"] < 20]
+    documentary = [c for c in ready if c["asset_class"] == "documentary_candidate"]
+    evidence = [c for c in cues if c["evidence_ids"] or c["visual_role"] == "evidence"]
+    documentary_evidence = {c["cue_id"] for c in documentary if c["evidence_ids"] or c["visual_role"] == "evidence"}
+    planned_seconds, ready_seconds = cue_seconds(cues), cue_seconds(ready)
+    sections = defaultdict(list)
+    for c in cues:
+        sections[c["section"] or "sin sección"].append(c)
+    observed = {
+        "unique_ready_assets": len(by_hash),
+        "unique_ready_videos": kinds["video"],
+        "unique_ready_opening_videos": len({c["details"]["sha256"] for c in opening_videos}),
+        "planned_coverage_percent": round(100 * ready_seconds / planned_seconds, 2) if planned_seconds else 0,
+        "documentary_ready_cues": len(documentary),
+    }
+    groups = []
+    for section, items in sections.items():
+        selected = [c for c in items if c["status"] == "READY_FOR_LOCAL_EDIT"]
+        groups.append({
+            "section": section, "planned_cues": len(items), "ready_cues": len(selected),
+            "planned_seconds": cue_seconds(items), "ready_seconds": cue_seconds(selected),
+            "open_cue_ids": [c["cue_id"] for c in items if c["status"] != "READY_FOR_LOCAL_EDIT"],
+        })
+    return {
+        "meaning": "editorial planning only; targets do not change episode, asset or publication status",
+        "unique_ready_by_type": dict(sorted(kinds.items())),
+        "ready_by_role": dict(sorted(Counter(c["visual_role"] or "sin rol" for c in ready).items())),
+        "planned_cue_seconds": planned_seconds, "ready_cue_seconds": ready_seconds,
+        "ready_opening_video_seconds": interval_seconds(
+            [(c["start_seconds"], min(20, c["end_seconds"])) for c in opening_videos]
+        ),
+        "evidence_cues": len(evidence), "documentary_ready_evidence_cues": len(documentary_evidence),
+        "evidence_cues_without_ready_documentary": [
+            c["cue_id"] for c in evidence if c["cue_id"] not in documentary_evidence
+        ],
+        "sections": groups,
+        "targets": {k: {"observed": seen, "target": settings[k], "gap": round(max(0, settings[k] - seen), 2)}
+                    for k, seen in observed.items()},
+    }
+
+
+def build_library(episode: Path, targets: dict[str, int] | None = None) -> dict:
     edit = read_json(episode / "edit_manifest.json")
     entries = read_json(episode / "manifest.json")
     credits_root = read_json(episode / "credits.json")
@@ -168,6 +242,7 @@ def build_library(episode: Path) -> dict:
                     "unassigned_manifest_files": sorted(set(manifest) - used_files),
                     "reused_physical_media": [{"sha256": k, "cue_ids": v} for k, v in sorted(by_digest.items()) if len(v) > 1],
                     "problems": dict(sorted(Counter(p for x in cues for p in x["problems"]).items()))},
+        "coverage": coverage_report(cues, targets),
         "cues": cues,
     }
 
@@ -177,7 +252,30 @@ def render_html(data: dict) -> str:
     bins = defaultdict(list)
     for cue in data["cues"]:
         bins[cue["status"]].append(cue)
-    body = []
+    coverage = data["coverage"]
+    labels = {
+        "unique_ready_assets": "Archivos únicos listos",
+        "unique_ready_videos": "Clips únicos listos",
+        "unique_ready_opening_videos": "Clips únicos listos en 0–20 s",
+        "planned_coverage_percent": "Cobertura de segundos planeados (%)",
+        "documentary_ready_cues": "Cues con candidato documental listo",
+    }
+    body = [
+        "<h2>Cobertura y variedad</h2><p>Metas orientativas para buscar material; no son un gate de producción.</p>",
+        "<ul>",
+    ]
+    for key, metric in coverage["targets"].items():
+        body.append(f'<li>{e(labels[key])}: {metric["observed"]:g} / {metric["target"]:g}; faltan {metric["gap"]:g}</li>')
+    body.append("</ul>")
+    body.append(f'<p>Material listo: {coverage["ready_cue_seconds"]:g} s de '
+                f'{coverage["planned_cue_seconds"]:g} s planeados; '
+                f'{coverage["documentary_ready_evidence_cues"]} de {coverage["evidence_cues"]} '
+                "cues ligados a evidencia tienen candidato documental listo.</p>")
+    body.append("<h3>Por sección</h3><ul>")
+    for row in coverage["sections"]:
+        body.append(f'<li>{e(row["section"])}: {row["ready_cues"]}/{row["planned_cues"]} cues, '
+                    f'{row["ready_seconds"]:g}/{row["planned_seconds"]:g} s</li>')
+    body.append("</ul>")
     for key, title in (("READY_FOR_LOCAL_EDIT", "Para considerar en edición local"), ("REVIEW", "Revisión editorial o de derechos"), ("MISSING_OR_BROKEN", "Falta un archivo utilizable")):
         body.append(f"<h2>{title} ({len(bins[key])})</h2>")
         for c in bins[key]:
@@ -194,8 +292,8 @@ def render_html(data: dict) -> str:
             'un estado listo no autoriza publicación, redistribución ni uso de audio de origen.</p>' + "".join(body) + '</html>')
 
 
-def export(episode: Path, out: Path) -> dict:
-    bundle = build_library(episode)
+def export(episode: Path, out: Path, targets: dict[str, int] | None = None) -> dict:
+    bundle = build_library(episode, targets)
     if out.resolve().is_relative_to(episode.resolve()):
         raise ValueError("use an output directory outside the canonical episode")
     if out.exists():
@@ -223,9 +321,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--episode-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    for key, default in DEFAULT_TARGETS.items():
+        parser.add_argument("--target-" + key.replace("_", "-"), type=int, default=default)
     args = parser.parse_args()
-    result = export(args.episode_dir, args.output_dir)
-    print(json.dumps(result["summary"], indent=2, ensure_ascii=False))
+    targets = {key: getattr(args, f"target_{key}") for key in DEFAULT_TARGETS}
+    try:
+        result = export(args.episode_dir, args.output_dir, targets)
+    except ValueError as exc:
+        parser.error(str(exc))
+    print(json.dumps({**result["summary"], "coverage": result["coverage"]}, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -88,3 +88,24 @@ class EditingLibraryTests(unittest.TestCase):
             export(self.episode, out)
         with self.assertRaises(ValueError):
             export(self.episode, self.episode / "not-canonical")
+
+    def test_coverage_deduplicates_bytes_and_overlapping_seconds_without_moving_status(self):
+        self.add("slot_001", name="a.png")
+        self.add("slot_002", name="b.png")
+        self.add("slot_003", name="c.png", role="evidence")
+        self.timeline[0]["start_seconds"], self.timeline[0]["end_seconds"] = 0, 4
+        self.timeline[1]["start_seconds"], self.timeline[1]["end_seconds"] = 2, 6
+        self.timeline[2]["start_seconds"], self.timeline[2]["end_seconds"] = 6, 10
+        self.inputs()
+        bundle = build_library(self.episode, {"unique_ready_assets": 5})
+        report = bundle["coverage"]
+        self.assertEqual(bundle["summary"]["status"], {"READY_FOR_LOCAL_EDIT": 2, "REVIEW": 1})
+        self.assertEqual(report["unique_ready_by_type"], {"image": 1})
+        self.assertEqual(report["ready_cue_seconds"], 6)
+        self.assertEqual(report["planned_cue_seconds"], 10)
+        self.assertEqual(report["targets"]["planned_coverage_percent"]["observed"], 60)
+        self.assertEqual(report["targets"]["unique_ready_assets"], {"observed": 1, "target": 5, "gap": 4})
+        self.assertEqual(report["evidence_cues_without_ready_documentary"], ["slot_003"])
+        self.assertEqual(report["sections"][0]["open_cue_ids"], ["slot_003"])
+        with self.assertRaisesRegex(ValueError, "invalid coverage targets"):
+            build_library(self.episode, {"planned_coverage_percent": 101})

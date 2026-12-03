@@ -34,6 +34,27 @@ documental usa el vínculo exacto registrado por el pool, cuando existe. El
 reporte también señala archivos sin cue y repetición binaria; permite decidir
 qué adquirir, sustituir o producir sin rebajar ningún gate.
 
+## Cobertura y variedad
+
+El reporte separa archivos únicos (por SHA-256), clips de video, clips en
+los primeros 20 segundos y segundos planeados cubiertos por material listo.
+Dos cues con el mismo segmento temporal no inflan el porcentaje. Además,
+enumera qué secciones y cues ligados a evidencia se beneficiarían de una
+búsqueda documental u otra producción original. Los objetivos orientativos
+por defecto son 30 archivos únicos, 10 videos, 4 videos de apertura, 70% de
+los segundos planeados cubiertos y 1 cue con candidato documental listo.
+
+El argumento para cambiar cada objetivo es opcional. Por ejemplo:
+
+```bash
+python -m pipeline.editing_library --episode-dir multimedia/2026-09-25 \
+  --output-dir /tmp/ai-news-2026-09-25-variedad \
+  --target-unique-ready-assets 35 --target-planned-coverage-percent 75
+```
+
+Las brechas nunca cambian una clasificación, una aprobación ni un workflow;
+no son una orden de rellenar con stock para cumplir la cuota.
+
 ## Reproducción del 25 de septiembre de 2026
 
 El guion aprobado pregunta quién responde cuando un agente actúa sin una
@@ -43,7 +64,10 @@ sin asignar. En 26 cues ligados a evidencia no se verificó material documental
 (la mayoría son imágenes de laboratorio genéricas) y siete archivos son
 placeholders; los dos motivos se pueden solapar. No se detectaron archivos
 binarios repetidos. Esto permite distinguir cantidad de descargas de cobertura
-editorial sin modificar la producción ni redistribuir stock.
+editorial sin modificar la producción ni redistribuir stock. Los 24 archivos listos
+son 9 videos y 15 imágenes; 5 videos cubren 16.5 s de la apertura. En todo
+el ensayo, 99.9 de 233.1 segundos de cues planeados están cubiertos
+(42.86%); la meta orientativa de 70% no se alcanzó.
 
 ```bash
 python -m unittest discover -s tests -p test_editing_library.py -v
