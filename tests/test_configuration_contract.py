@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import unittest
 from pathlib import Path
 
@@ -77,8 +78,15 @@ class ConfigurationContractTests(unittest.TestCase):
         self.assertIn("github.run_attempt", workflow)
         self.assertIn("actions/runs/$GITHUB_RUN_ID", workflow)
         self.assertIn("ORIGINAL_CREATED_AT", workflow)
-        self.assertIn("scheduled_run_created_at", workflow)
-        self.assertIn('date -d "$ORIGINAL_CREATED_AT" +%F', workflow)
+        from pipeline.scheduled_video_date import SCHEDULES
+
+        self.assertEqual(set(re.findall(r'cron: "([^"]+)"', workflow)), set(SCHEDULES))
+        self.assertIn("github.event.schedule", workflow)
+        self.assertIn("pipeline.scheduled_video_date", workflow)
+        self.assertIn("steps.script_date.outputs.resolution == 'ready'", workflow)
+        self.assertIn("video-kit-date-diagnostic-", workflow)
+        self.assertIn("schedule_date_unresolved", workflow)
+        self.assertIn("git ls-tree HEAD", workflow)
 
     def test_python_floor_matches_ci_runtime(self) -> None:
         pyproject = Path("pyproject.toml").read_text(encoding="utf-8")
