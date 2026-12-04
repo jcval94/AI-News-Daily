@@ -620,12 +620,14 @@ jobs:
         run: |
           # Re-check after pulling the branch. Even approved output must not replace
           # work that arrived while this scheduled run was building.
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] &&
-             [ -n "$(git ls-tree HEAD -- "scripts/$TARGET_DATE" "multimedia/$TARGET_DATE")" ]; then
-            echo "::notice::Canonical episode appeared during this run; nothing was promoted."
-            echo "promoted=false" >> "$GITHUB_OUTPUT"
-            echo "A canonical episode for $TARGET_DATE already exists; these outputs are kept only as an artifact." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            CANONICAL_PATHS="$(git ls-tree HEAD -- "scripts/$TARGET_DATE" "multimedia/$TARGET_DATE")"
+            if [ -n "$CANONICAL_PATHS" ]; then
+              echo "::notice::Canonical episode appeared during this run; nothing was promoted."
+              echo "promoted=false" >> "$GITHUB_OUTPUT"
+              echo "A canonical episode for $TARGET_DATE already exists; these outputs are kept only as an artifact." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
           fi
           rm -rf "scripts/$TARGET_DATE" "multimedia/$TARGET_DATE"
           cp -R "$RUN_ROOT/scripts/$TARGET_DATE" "scripts/$TARGET_DATE"
