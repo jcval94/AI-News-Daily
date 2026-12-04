@@ -81,29 +81,33 @@ jobs:
         id: script_date
         env:
           MANUAL_TARGET_DATE: ${{ inputs.target_date }}
+          MANUAL_SOURCE_MODE: ${{ inputs.source_mode }}
           EVENT_NAME: ${{ github.event_name }}
+          EVENT_CRON: ${{ github.event.schedule }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [ -n "$MANUAL_TARGET_DATE" ]; then
-            TARGET_DATE="$MANUAL_TARGET_DATE"
-            DATE_ORIGIN="manual_input"
-          elif [ "$EVENT_NAME" = "schedule" ] && [ "${RUN_ATTEMPT:-1}" -gt 1 ]; then
-            ORIGINAL_CREATED_AT="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.created_at')"
-            test -n "$ORIGINAL_CREATED_AT"
-            TARGET_DATE="$(TZ=America/Mexico_City date -d "$ORIGINAL_CREATED_AT" +%F)"
-            DATE_ORIGIN="scheduled_run_created_at"
-          else
-            TARGET_DATE="$(TZ=America/Mexico_City date +%F)"
-            DATE_ORIGIN="current_local_date"
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            if ! ORIGINAL_CREATED_AT="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.created_at')"; then
+              ORIGINAL_CREATED_AT=""
+            fi
+            export ORIGINAL_CREATED_AT
           fi
-          echo "target_date=$TARGET_DATE" >> "$GITHUB_OUTPUT"
-          echo "date_origin=$DATE_ORIGIN" >> "$GITHUB_OUTPUT"
-          echo "Script target date: $TARGET_DATE ($DATE_ORIGIN)"
+          python -m pipeline.scheduled_video_date --diagnostic ".pipeline-runs/diagnostics/$GITHUB_RUN_ID/$RUN_ATTEMPT/target-date.json"
+
+      - name: Preserve skipped or invalid target diagnostic
+        if: always() && (steps.script_date.outputs.resolution == 'invalid' || steps.script_date.outputs.resolution == 'skipped')
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-kit-date-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.script_date.outputs.diagnostic_path }}
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Resolve runtime options
         id: runtime_options
+        if: steps.script_date.outputs.resolution == 'ready'
         env:
           EVENT_NAME: ${{ github.event_name }}
           MANUAL_SOURCE_MODE: ${{ inputs.source_mode }}
@@ -140,17 +144,20 @@ jobs:
 
       - name: Prepare isolated run workspace
         id: workspace
+        if: steps.script_date.outputs.resolution == 'ready'
         env:
           TARGET_DATE: ${{ steps.script_date.outputs.target_date }}
         run: |
           RUN_ROOT=".pipeline-runs/$TARGET_DATE/$GITHUB_RUN_ID"
           rm -rf "$RUN_ROOT"
           mkdir -p "$RUN_ROOT/scripts/$TARGET_DATE" "$RUN_ROOT/multimedia"
+          cp "${{ steps.script_date.outputs.diagnostic_path }}" "$RUN_ROOT/target-date.json"
           echo "run_root=$RUN_ROOT" >> "$GITHUB_OUTPUT"
           echo "Isolated run workspace: $RUN_ROOT"
 
       - name: Validate source coverage before model calls
         id: source_coverage
+        if: steps.workspace.outcome == 'success'
         env:
           TARGET_DATE: ${{ steps.script_date.outputs.target_date }}
           RUN_ROOT: ${{ steps.workspace.outputs.run_root }}
@@ -250,9 +257,23 @@ jobs:
           SECRET_OUTCOME: ${{ steps.secret_check.outcome }}
           MODEL_PREFLIGHT_OUTCOME: ${{ steps.model_preflight.outcome }}
           BUILD_STEP_OUTCOME: ${{ steps.build.outcome }}
+          DATE_RESOLUTION: ${{ steps.script_date.outputs.resolution }}
+          DATE_REASON: ${{ steps.script_date.outputs.reason }}
         run: |
           STATE_FILE="$RUN_ROOT/scripts/$TARGET_DATE/run_state.json"
-          if [ "$COVERAGE_SUFFICIENT" = "false" ] && [ -f "$STATE_FILE" ]; then
+          if [ "$DATE_RESOLUTION" = "invalid" ] || [ "$DATE_RESOLUTION" = "skipped" ]; then
+            if [ "$DATE_RESOLUTION" = "invalid" ]; then
+              STATUS="schedule_date_unresolved"
+            else
+              STATUS="scheduled_episode_already_present"
+            fi
+            {
+              echo "### Video Kit target resolution"
+              echo "- Status: $STATUS"
+              echo "- Reason: $DATE_REASON"
+              echo "- Model and publication stages skipped."
+            } >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$COVERAGE_SUFFICIENT" = "false" ] && [ -f "$STATE_FILE" ]; then
             STATUS="$(python -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["status"])' "$STATE_FILE")"
           elif [ "$COVERAGE_SUFFICIENT" = "true" ] && [ "$SECRET_OUTCOME" != "success" ]; then
             STATUS="missing_openai_secret"
@@ -597,6 +618,15 @@ jobs:
           TARGET_DATE: ${{ steps.script_date.outputs.target_date }}
           RUN_ROOT: ${{ steps.workspace.outputs.run_root }}
         run: |
+          # Re-check after pulling the branch. Even approved output must not replace
+          # work that arrived while this scheduled run was building.
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] &&
+             [ -n "$(git ls-tree HEAD -- "scripts/$TARGET_DATE" "multimedia/$TARGET_DATE")" ]; then
+            echo "::notice::Canonical episode appeared during this run; nothing was promoted."
+            echo "promoted=false" >> "$GITHUB_OUTPUT"
+            echo "A canonical episode for $TARGET_DATE already exists; these outputs are kept only as an artifact." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           rm -rf "scripts/$TARGET_DATE" "multimedia/$TARGET_DATE"
           cp -R "$RUN_ROOT/scripts/$TARGET_DATE" "scripts/$TARGET_DATE"
           if [ -d "$RUN_ROOT/multimedia/$TARGET_DATE" ]; then
@@ -660,6 +690,7 @@ jobs:
 
       - name: Propagate production failure
         if: >-
+          steps.episode_outcome.outputs.status == 'schedule_date_unresolved' ||
           steps.episode_outcome.outputs.status == 'missing_openai_secret' ||
           steps.episode_outcome.outputs.status == 'failure' ||
           steps.dense_media.outcome == 'failure' ||
