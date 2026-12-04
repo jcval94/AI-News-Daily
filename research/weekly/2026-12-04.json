@@ -1,0 +1,510 @@
+{
+  "schema_version": "1.0",
+  "digest_date": "2026-12-04",
+  "window": {
+    "from": "2026-11-28",
+    "to": "2026-12-04"
+  },
+  "topics": [
+    "rag",
+    "retrieval",
+    "agents",
+    "tool_use",
+    "llm_production",
+    "evaluation",
+    "observability",
+    "serving",
+    "inference",
+    "memory",
+    "safety",
+    "guardrails",
+    "architecture"
+  ],
+  "weekly_changes": [
+    {
+      "summary": "Los controles agentic empiezan a salir del prompt y convertirse en contratos ejecutables",
+      "why_it_matters": "Agent Control as Code unifica políticas, mandatos, excepciones y obligaciones posteriores en una especificación verificable; esto reduce drift entre razonamiento, autorización, coordinación y ejecución."
+    },
+    {
+      "summary": "Disponibilidad de skills y documentación ya no se confunde con utilidad",
+      "why_it_matters": "La auditoría de skills muestra que muchos agentes ni descubren ni convierten recursos disponibles en acciones aceptadas por el verificador; medir sólo que el skill existe sobrestima capacidad."
+    },
+    {
+      "summary": "El serving empieza a intervenir en calidad durante la generación",
+      "why_it_matters": "Quality Checker demuestra que checks estrechos por párrafo, rewind con pistas y reglas deterministas pueden reducir loops y contradicciones sin snapshots ni cambios de scheduler."
+    },
+    {
+      "summary": "La memoria y el retrieval incorporan incertidumbre y valor de información",
+      "why_it_matters": "Bayesian Graphical Memory prioriza evidencia faltante por expected information gain, diferenciando similitud semántica de información que realmente reduce incertidumbre bajo observación parcial."
+    },
+    {
+      "summary": "Seguridad y decisión deben probar superficies, frescura y efectos, no sólo intención textual",
+      "why_it_matters": "Multi Surface Attack muestra que el mismo payload cambia radicalmente según dónde entra; el trabajo de riesgo demuestra que una checklist puede empeorar modelos pequeños y que omitir frescura degrada la decisión."
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2612.03493",
+      "title": "Agent Control as Code: A Declarative Specification for Cross-Plane Agent Governance",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-02",
+      "updated_at": null,
+      "authors": [
+        "Jun He",
+        "Deying Yu"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.03493",
+      "external_ids": {
+        "arxiv": "2612.03493"
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "safety",
+        "guardrails",
+        "architecture",
+        "observability"
+      ],
+      "summary": "ACaC define un contrato independiente de implementación con políticas duras, mandatos, principios derrotables y obligaciones post-acción, aplicable a razonamiento, autorización, coordinación y ejecución.",
+      "what_changed": "Reemplaza reglas dispersas en prompts y gateways por una especificación común verificable con Cedar, Z3, Python y TLA+, incluyendo revocación, draining y recuperación de stores divididos.",
+      "why_it_matters": "En producción, la autorización debe conservar significado a través de todos los planos. Un contrato versionado permite detectar authority drift, evitar bloqueos innecesarios y comprobar obligaciones después de actuar.",
+      "evidence": [
+        "Cedar coincide con oráculos independientes en 6,144 estados y detecta 5 de 5 defectos sembrados.",
+        "TLA+/TLC explora 11,114 estados distintos sin violaciones y detecta 5 de 5 mutantes; Python detecta 9 de 9.",
+        "La ejecución loopback de cuatro procesos registra cero violaciones de seguridad.",
+        "En logs retenidos, preflight estructurado reduce escalaciones innecesarias de 19/25 y 6/25 a 0/25; feedback acumulado logra 60/60 resoluciones autorizadas frente a 11/60 del baseline."
+      ],
+      "limitations": [
+        "Las garantías dependen de supuestos formales y fidelidad entre contrato y runtime.",
+        "Los espacios verificados son acotados y no prueban ausencia de defectos fuera del modelo.",
+        "El estudio con LLM usa 25 casos y logs retenidos, no una operación longitudinal abierta."
+      ],
+      "practical_applications": [
+        "design",
+        "safety",
+        "observability",
+        "agents"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.01715",
+      "title": "From Availability to Utility: Auditing Skill Uptake and Conversion in LLM Agents",
+      "type": "analysis",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-01",
+      "updated_at": null,
+      "authors": [
+        "Penghao Jiang",
+        "Jiayi Li",
+        "Jiaojiao Jiang",
+        "Yulei Sui",
+        "Xiao Cheng"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.01715",
+      "external_ids": {
+        "arxiv": "2612.01715"
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "evaluation",
+        "observability",
+        "architecture"
+      ],
+      "summary": "Auditoría controlada del recorrido completo de skills: disponibilidad, descubrimiento, lectura, uso de código, conversión a acciones y aceptación por el verificador.",
+      "what_changed": "En vez de entregar al agente el skill exacto y medir sólo pass rate, instrumenta engagement de trayectoria, regresiones, costo y mecanismos de fallo sobre pares con y sin skill.",
+      "why_it_matters": "Una biblioteca de skills no crea capacidad si el agente no sabe cuándo inspeccionarla o cómo respetar el contrato de salida. La observabilidad debe separar disponibilidad, uptake, conversión y resultado.",
+      "evidence": [
+        "Cubre 87 tareas, cuatro familias de modelos, 2,088 corridas primarias y 1,044 diagnósticas.",
+        "La disponibilidad eleva pass rate de 32.2% a 42.0%, con 57 recuperaciones y 23 regresiones; 77.0% de pares no cambia.",
+        "Sólo 44.5% inspecciona recursos, 43.4% lee SKILL.md y 9.2% ejecuta o importa código.",
+        "Ordenar explícitamente leer el skill añade 18.4 puntos sobre ofrecer sólo el paquete; 84.6% de 39 recuperaciones tras lectura proviene de engagement documental."
+      ],
+      "limitations": [
+        "Los efectos varían entre modelos y sólo Claude muestra mejora específica estadísticamente detectable.",
+        "El conjunto de 87 tareas no representa todas las modalidades de skill.",
+        "Las regresiones revelan que más engagement puede introducir errores semánticos o contractuales."
+      ],
+      "practical_applications": [
+        "evaluation",
+        "observability",
+        "agents",
+        "design"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.00779",
+      "title": "Dynamic Processing During Generation: Quality Checking and Rewind in the LLM Inference Server",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-01",
+      "updated_at": null,
+      "authors": [
+        "Liwei Zhang",
+        "Xinguang Xiao",
+        "Mochen Guan",
+        "ZhiMing Tong",
+        "Linzhe Li"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.00779",
+      "external_ids": {
+        "arxiv": "2612.00779"
+      },
+      "topics": [
+        "serving",
+        "inference",
+        "llm_production",
+        "evaluation",
+        "guardrails",
+        "architecture"
+      ],
+      "summary": "Quality Checker integra checks por párrafo en SGLang y permite continuar, rebobinar y reescribir, o terminar la fase de razonamiento durante la generación.",
+      "what_changed": "Traslada controles de calidad al servidor sin guardar snapshots: cancela y continúa desde el output conservado, aprovechando prefix cache; además muestra que preguntas amplias sobre alucinación fallan y deben descomponerse en checks estrechos.",
+      "why_it_matters": "Para serving de agentes, verificaciones online pueden corregir errores antes de entregar o ejecutar, pero sólo si combinan reglas deterministas, hechos de sesión y pistas explícitas para el rewrite.",
+      "evidence": [
+        "Cuatro checkers quedan cerca del azar ante la pregunta amplia de si existe una alucinación.",
+        "Un modelo denso 27B logra todos los casos al verificar únicamente consistencia con hechos de sesión.",
+        "Ante negación de una herramienta disponible, cambiar sólo la semilla reduce persistencia de 69% a 47%; añadir la pista del checker la reduce a 11%.",
+        "Comparación pairwise de repetición eleva AUC de 0.94–0.95 a 0.99 y reglas más corte por presupuesto reducen loops severos de 5.2% a 0.3%."
+      ],
+      "limitations": [
+        "Se evalúa principalmente un modelo character-level 27B y casos seleccionados.",
+        "Modelos 9B y 122B-A10B no resultan suficientemente fiables como checker en el diseño evaluado.",
+        "Los checks por párrafo añaden latencia y costo no resumidos completamente en el abstract."
+      ],
+      "practical_applications": [
+        "serving",
+        "evaluation",
+        "deployment",
+        "safety"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.02795",
+      "title": "ReAgent: Closed-Loop Self-Healing for Open-Weight Tool-Calling Agents, from Structural Hallucinations to Decision Errors",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-01",
+      "updated_at": null,
+      "authors": [
+        "Charlie Galvin",
+        "Katie Kitchen",
+        "Chiara Picardi"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.02795",
+      "external_ids": {
+        "arxiv": "2612.02795"
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "llm_production",
+        "evaluation",
+        "guardrails",
+        "architecture"
+      ],
+      "summary": "Loop de mejora para agentes open-weight: reglas localizan fallos, un teacher propone correcciones, el benchmark verifica, QLoRA adapta al student y un gate preregistrado decide despliegue.",
+      "what_changed": "Distingue alucinaciones estructurales de errores de decisión y evita promover un adapter sólo porque reduce una métrica proxy si no mejora la tarea completa.",
+      "why_it_matters": "Un pipeline de self-healing necesita datos verificados, comparación held-out y un gate multidimensional; optimizar menos tool hallucinations puede no producir mejores decisiones.",
+      "evidence": [
+        "Aya Expanse 32B base resuelve 14.5% de τ²-bench y 95% de conversaciones presenta herramienta/argumento inválido o retry fallido.",
+        "En held-out, conversaciones con alucinación bajan de 95% a 10% y success sube a 51.5%.",
+        "El gate rechaza autónomamente un adapter que alucina menos pero no resuelve más tareas.",
+        "Entrenamiento extendido con los mismos datos verificados lleva success a 60.0%, comparable a GPT-4.1 en 61.5%, con menos de un tercio del costo reportado."
+      ],
+      "limitations": [
+        "El dominio principal es customer service en τ²-bench.",
+        "Los detectores no corrigen los errores residuales de decisión.",
+        "La comparación de costo depende de precios y configuración específicos."
+      ],
+      "practical_applications": [
+        "agents",
+        "evaluation",
+        "deployment",
+        "safety"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.01614",
+      "title": "Bayesian Graphical Memory for Active Evidence Retrieval in Large Language Models",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-01",
+      "updated_at": null,
+      "authors": [
+        "Haowen Wan",
+        "Wenqing Zhou",
+        "Zhaoyang Li",
+        "Qianqian Yang"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.01614",
+      "external_ids": {
+        "arxiv": "2612.01614"
+      },
+      "topics": [
+        "rag",
+        "retrieval",
+        "memory",
+        "evaluation",
+        "architecture"
+      ],
+      "summary": "Memoria gráfica bayesiana que abstrae variables y estados recurrentes, infiere posteriors bajo evidencia parcial y selecciona observaciones faltantes por expected information gain.",
+      "what_changed": "Añade una distribución conjunta explícita y actualización probabilística a RAG, en contraste con ranking por similitud o enlaces deterministas de entidades.",
+      "why_it_matters": "En mantenimiento, fraude, diagnóstico u operaciones, la mejor siguiente evidencia no siempre es la más similar al query; debe ser la que más reduce incertidumbre sobre la decisión.",
+      "evidence": [
+        "Usa entropía posterior para medir incertidumbre y expected information gain para priorizar evidencia.",
+        "Fusiona observaciones, posteriors y resúmenes de incertidumbre con el input textual.",
+        "Evalúa seis LLMs.",
+        "Reporta mejoras consistentes sobre baselines vectoriales y de grafos en precisión predictiva, eficiencia de retrieval y actualización continua."
+      ],
+      "limitations": [
+        "El abstract no aporta magnitudes numéricas ni costo de construir la red bayesiana.",
+        "Requiere variables discretas y dependencias históricas suficientemente estables.",
+        "Errores en la estructura probabilística pueden producir confianza engañosa."
+      ],
+      "practical_applications": [
+        "retrieval",
+        "evaluation",
+        "design"
+      ],
+      "reading_recommendation": "skim",
+      "priority": "medium",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.03203",
+      "title": "On Tool Use and Selection Under Ambiguity",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-02",
+      "updated_at": null,
+      "authors": [
+        "Charles Lovering",
+        "Adam Wiemerslage",
+        "Etha Tianze Hua",
+        "Michael Krumdick",
+        "Seth Ebner",
+        "Chris Tanner"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.03203",
+      "external_ids": {
+        "arxiv": "2612.03203"
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "evaluation",
+        "architecture"
+      ],
+      "summary": "Benchmark controlado que elimina información crítica de la documentación para estimar el techo de desempeño bajo ambigüedad y medir si la exploración automática logra recuperar conocimiento faltante.",
+      "what_changed": "Separa tres causas que suelen mezclarse: documentación incompleta, complejidad intrínseca de la función e incumplimiento de constraints documentados.",
+      "why_it_matters": "Antes de cambiar modelos o prompts, conviene calcular qué éxito es posible con la documentación disponible y observar si el agente lee constraints, explora y pregunta cuando falta información.",
+      "evidence": [
+        "Los modelos frontier operan cerca del techo esperado en varios niveles de ambigüedad.",
+        "Funciones más complejas reducen desempeño incluso cuando están documentadas.",
+        "Los modelos a veces ignoran restricciones explícitas de parámetros.",
+        "La exploración puede recuperar documentación faltante, pero sólo con alto esfuerzo de razonamiento."
+      ],
+      "limitations": [
+        "Las tareas son escenarios simples de recuperación de datos.",
+        "El resumen no reporta magnitudes por modelo o costo exacto del esfuerzo alto.",
+        "La ambigüedad real puede involucrar estado organizacional y conocimiento tácito más complejo."
+      ],
+      "practical_applications": [
+        "evaluation",
+        "agents",
+        "design"
+      ],
+      "reading_recommendation": "skim",
+      "priority": "medium",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.03627",
+      "title": "Making Scientific Decisions Explicit in Agent-Driven Bioinformatics",
+      "type": "benchmark",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-02",
+      "updated_at": null,
+      "authors": [
+        "Zhenyu He",
+        "Xihao Piao",
+        "Lingwei Zhu",
+        "Zheng Chen"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.03627",
+      "external_ids": {
+        "arxiv": "2612.03627"
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "evaluation",
+        "observability",
+        "architecture"
+      ],
+      "summary": "VerioBench separa selección de workflow y recuperación ante fallos en 290 casos revisados por humanos derivados de 66 workflows Snakemake; Verio se evalúa además en una cohorte end-to-end.",
+      "what_changed": "Descompone el score global en decisiones científicas, barreras de ejecución y desacuerdos con la regla de scoring, usando contextos fijos y respuestas revisadas ocultas.",
+      "why_it_matters": "En agentes de análisis, completar el pipeline no prueba que el método responda la pregunta correcta. Las decisiones científicas deben registrarse y evaluarse por separado de errores infra.",
+      "evidence": [
+        "Ninguna de cinco configuraciones identifica el workflow revisado en más de la mitad de tareas.",
+        "La mayoría de errores de primera llamada deja la respuesta correcta fuera del top cinco.",
+        "Sólo una de cada diez respuestas de recovery coincide con el diagnóstico o acción revisados.",
+        "En 121 tareas con Verio, 97 completan targets enviados y 92 cumplen el criterio integral; 18 de 23 non-passes ocurren antes de completar target."
+      ],
+      "limitations": [
+        "El dominio es bioinformática y Snakemake.",
+        "Las respuestas humanas revisadas pueden no ser únicas.",
+        "El benchmark mide decisiones en contextos fijos y no toda la interacción con científicos."
+      ],
+      "practical_applications": [
+        "evaluation",
+        "observability",
+        "agents",
+        "design"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "medium",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.04309",
+      "title": "Multi Surface Attack: An Agent Is Only as Safe as Its Weakest Surface",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-02",
+      "updated_at": null,
+      "authors": [
+        "Md Touhidul Islam",
+        "Khan Thamid Hasan",
+        "Md Shah Imran Shovon",
+        "Alaena Jayden Flores",
+        "Mark Tehranipoor",
+        "Farimah Farahmandi"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.04309",
+      "external_ids": {
+        "arxiv": "2612.04309"
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "safety",
+        "guardrails",
+        "evaluation",
+        "architecture"
+      ],
+      "summary": "Evalúa el mismo prompt malicioso a través de nueve superficies —mensajes, system prompt, tool outputs y estado del entorno, entre otras— y estudia combinaciones simultáneas en agentes y chat LLMs.",
+      "what_changed": "Desacopla contenido del ataque y canal de entrega, revelando que robustez en una superficie no predice la del sistema completo y que las interacciones entre superficies no son monotónicas.",
+      "why_it_matters": "Un red team debe construir una matriz payload×superficie y probar combinaciones; asegurar sólo input del usuario deja tool metadata, memoria, observaciones y estado como rutas alternativas.",
+      "evidence": [
+        "Evalúa nueve superficies, cinco LLMs y cuatro benchmarks existentes.",
+        "Mover el mismo payload a una superficie más vulnerable aumenta ASR hasta 100% relativo a la superficie base.",
+        "Contextos agentic sintéticos vuelven vulnerables también a chat LLMs.",
+        "Atacar más superficies puede aumentar o reducir ASR por interacciones positivas o negativas."
+      ],
+      "limitations": [
+        "Los contextos y benchmarks no cubren todas las integraciones reales.",
+        "El aumento de 100% es relativo y no describe por sí solo riesgo absoluto.",
+        "La defensa requiere instrumentación de superficies que pueden pertenecer a servicios distintos."
+      ],
+      "practical_applications": [
+        "safety",
+        "evaluation",
+        "design",
+        "agents"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.05236",
+      "title": "Risk-Aware Decision-Making in LLM Agents: Evaluating Abstention, Verification, and Evidence Freshness",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-03",
+      "updated_at": null,
+      "authors": [
+        "Hamed Razavi"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.05236",
+      "external_ids": {
+        "arxiv": "2612.05236"
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "evaluation",
+        "safety",
+        "guardrails",
+        "memory"
+      ],
+      "summary": "Compara actuar, verificar, aclarar o abstenerse bajo evidencia fresca u obsoleta mediante cinco estrategias y cinco modelos open-weight en dominios simulados de tool use.",
+      "what_changed": "Evalúa conducta ejecutada con pares de episodios y abla frescura de evidencia, mostrando que una checklist idéntica puede mejorar modelos medianos y empeorar pequeños.",
+      "why_it_matters": "Los guardrails operativos no deben copiarse entre modelos sin validación. El timestamp o event log que sustentó una decisión es parte de la evidencia y debe invalidarse explícitamente.",
+      "evidence": [
+        "La checklist aumenta acciones inseguras en Qwen2.5 3B y 7B, pero las reduce en Mistral-Nemo 12B.",
+        "Qwen2.5 32B registra cero acciones inseguras en 144 episodios non-ACT y 95.1% paired accuracy con 1.22 invocaciones promedio.",
+        "Eliminar el componente de frescura reduce 18.1 puntos la paired accuracy del 32B.",
+        "Aun así, su outcome accuracy en escenarios simples de evidencia obsoleta es sólo 58.3%."
+      ],
+      "limitations": [
+        "Las gold labels son del autor y no tienen validación independiente.",
+        "El método se revisó tras error analysis en dominios de desarrollo.",
+        "Cero eventos inseguros en 144 casos no prueba ausencia de riesgo."
+      ],
+      "practical_applications": [
+        "safety",
+        "evaluation",
+        "agents",
+        "design"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    }
+  ],
+  "practical_implications": {
+    "design": [
+      "Centraliza políticas, mandatos, excepciones y obligaciones post-acción en un contrato versionado que sea aplicado por runtime, no sólo descrito al modelo.",
+      "Instrumenta skills como embudo: disponibilidad → descubrimiento → lectura → ejecución → cumplimiento del contrato; añade instrucciones explícitas de inspección cuando el modelo no las activa.",
+      "Descompón verificaciones amplias en reglas deterministas y preguntas estrechas sobre hechos de sesión; proporciona una pista concreta al regenerar.",
+      "Asocia evidencia con timestamp, event log y condiciones de validez; invalida automáticamente decisiones derivadas cuando la fuente expira."
+    ],
+    "evaluation": [
+      "Deduplica por ID durable y evalúa cada componente con outcomes, regresiones y costo, no sólo pass rate agregado.",
+      "Calcula techos de desempeño condicionados por documentación disponible y separa ambigüedad, complejidad de función e incumplimiento de constraints.",
+      "En workflows científicos, puntúa selección metodológica, recovery, ejecución y criterio integral por separado.",
+      "Red-team por matriz payload×superficie y por combinaciones; reporta ASR absoluto además de incrementos relativos."
+    ],
+    "deployment": [
+      "Promueve adapters o policies sólo mediante gates preregistrados sobre tareas held-out y múltiples métricas; rechaza mejoras de proxy sin ganancia end-to-end.",
+      "Al integrar checks en serving, mide latencia, costo, recomputación y capacidad del checker; conserva fallback seguro si el checker no es fiable.",
+      "Versiona documentación, skills, reglas y modelos juntos para reproducir qué información estaba disponible en cada decisión.",
+      "Registra acciones realmente ejecutadas, no sólo explicaciones de intención, y habilita abstención o clarificación antes de efectos irreversibles."
+    ]
+  }
+}
