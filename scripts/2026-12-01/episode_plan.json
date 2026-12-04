@@ -1,0 +1,178 @@
+{
+  "topic_signature": "La fiabilidad de la IA depende menos de habilidades aisladas que de cómo preserva estado, intención y autoridad en cada relevo",
+  "narrative_lens": "coordinación, diseño de sistemas y confianza cotidiana",
+  "novelty_angle": "A diferencia de los episodios recientes sobre responsabilidad al delegar, dependencia cognitiva o comprensión humana, este ensayo no pregunta quién conserva la decisión final ni qué habilidades debemos retener. Examina un problema anterior: qué se pierde cuando una tarea, una preferencia o un permiso cruzan una frontera entre pasos, herramientas o personas. La tesis no es que los agentes necesiten",
+  "historical_mirror": "El cambio de diseño de las pasarelas del Hyatt muestra que una modificación que conserva la apariencia de una pieza puede cambiar radicalmente qué carga recibe la conexión intermedia. El paralelo permite reinterpretar los fallos de los agentes: no basta con que cada módulo sea competente; hay que revisar qué obligación nueva hereda cada interfaz.",
+  "narrative_parallels": [
+    {
+      "memory_id": "hyatt-walkway-hanger-change-doubled-load",
+      "role": "historical_mirror",
+      "placement": "narrative_turn",
+      "purpose": "Revelar que el problema de los relevos no es un detalle administrativo. Un cambio local puede conservar la apariencia de que todo sigue conectado, mientras duplica la carga que debe soportar una conexión intermedia. Trasladado con cautela a IA, el estado, la intención y los permisos son cargas que deben transferirse explícitamente, no supuestos que cada componente reconstruirá por su cuenta.",
+      "limits": "Las cargas de una estructura son físicas y medibles; el contexto y los permisos de un agente son probabilísticos, sociales y cambiantes. Además, el colapso no se explica sólo por el cambio de varillas: la conexión original ya era insuficiente."
+    }
+  ],
+  "primary_memory_id": "hyatt-walkway-hanger-change-doubled-load",
+  "opening_memory_id": null,
+  "evidence_strategy": "Usar dos casos con el mismo mecanismo y consecuencias distintas. El estudio sobre composición de habilidades es el ancla técnica: muestra que módulos muy capaces pueden colapsar al encadenarse y que un resultado intermedio explícito cambia drásticamente el desempeño en las configuraciones evaluadas. El benchmark de voz multiusuario es la consecuencia social: allí lo que debe sobrevivir entre turnos no es sólo información, sino autoridad, privacidad y objetivos de personas distintas. Juntos prue}",
+  "central_question": "¿Por qué una IA puede parecer competente en cada paso y, aun así, volverse poco fiable justo cuando debe conservar una intención a través de varios pasos, herramientas o personas?",
+  "thesis": "El obstáculo central para agentes útiles no es acumular más habilidades, sino diseñar relevos explícitos: qué hecho, intención, permiso y límite debe viajar al siguiente paso, quién puede modificarlo y cómo se detecta que se perdió. La fiabilidad sistémica nace menos de una respuesta brillante que de un traspaso verificable.",
+  "hook": "Imagina que le dices a un asistente: “organiza la cena”. Después alguien añade: “yo no comparto mi ubicación”, otra persona menciona una alergia y una tercera dice: “que no sea caro”. El sistema puede entender cada frase por separado. Lo difícil empieza cuando tiene que decidir qué información debe llevar consigo, a quién pertenece y qué no tiene derecho a mezclar. La pregunta no es si oyó bien. Es si supo pasar la estafeta.",
+  "target_duration_minutes": 11.0,
+  "narrative_arc": {
+    "opening_belief": "Si un agente entiende bien cada instrucción y cada herramienta funciona, conectar más capacidades debería hacerlo más útil.",
+    "central_mystery": "¿Por qué los sistemas pierden fiabilidad precisamente al pasar de resolver partes de una tarea a conservar una tarea completa?",
+    "concrete_scene": "Escena hipotética y cotidiana: varias personas hablan con un asistente compartido para organizar una cena. Entre preferencias, una alergia, un límite de gasto y un dato privado de ubicación, el asistente debe actuar sin convertir una frase dicha por una persona en autorización para otra.",
+    "first_reveal": "La primera evidencia sugiere que la capacidad local no se suma de forma automática: habilidades que superan el 90% por separado pueden caer de manera extrema al sustituirse dentro de tareas compuestas.",
+    "complication": "Hacer visible un estado intermedio puede mejorar mucho el desempeño en un laboratorio, pero no responde quién define el estado correcto cuando contiene deseos, límites de privacidad y permisos en conflicto.",
+    "narrative_turn": "La historia del Hyatt cambia el marco: no se trata de que una pieza sea mala, sino de que una conexión aparentemente menor puede recibir una carga distinta tras un cambio local. En agentes, cada relevo puede heredar una obligación que ningún componente aislado fue evaluado para soportar.",
+    "second_reveal": "En sistemas compartidos, lo que viaja entre pasos no es sólo contexto técnico. También viajan —o se pierden— relaciones de autoridad: quién pidió qué, quién puede aprobarlo y quién no debe enterarse.",
+    "evolved_thesis": "La próxima capa decisiva de los agentes no será una memoria más larga entendida como acumulación de texto. Será una disciplina de interfaces: estados legibles, límites de acceso, contratos de relevo y mecanismos para pedir aclaración cuando el sistema no puede transportar una intención sin deformarla.",
+    "recurring_motif": "“¿Qué viaja al siguiente paso?”",
+    "emotional_peak": "Una acción aparentemente servicial en un espacio compartido puede revelar una preferencia, ignorar un límite médico o efectuar una compra que nadie estaba autorizado a aprobar. El error ya no es sólo una respuesta incorrecta: es una relación mal interpretada.",
+    "final_payoff": "La cena del inicio deja de ser una prueba de conversación fluida. Se vuelve una prueba de custodia: el agente no debía recordar todo indiscriminadamente, sino conservar exactamente lo necesario, con la persona correcta y bajo el permiso correcto."
+  },
+  "evidence": [
+    {
+      "evidence_id": "skill-composition-explicit-state",
+      "selected_news_index": 1,
+      "role": "anchor",
+      "argument_role": "evidence",
+      "narrative_function": "Hace visible la brecha entre competencia local y éxito de extremo a extremo, y ofrece el hallazgo de que una salida intermedia explícita mejoró los resultados reportados en las configuraciones del estudio.",
+      "analogy_goal": "Explicar el estado intermedio como una estafeta escrita: no basta con que dos corredores sean rápidos si el segundo no recibe con claridad qué lleva, qué no debe perder y dónde debe entregarlo.",
+      "skepticism_angle": "El resultado pertenece a un preprint y a tareas de laboratorio; no demuestra que dos llamadas o un resumen textual resuelvan por sí solos la composición de cualquier agente real.",
+      "human_stakes": "Un flujo automatizado puede entregar resultados plausibles pero estructuralmente equivocados, especialmente cuando el usuario ya no ve cada transición entre herramientas."
+    },
+    {
+      "evidence_id": "multiuser-voice-permission-confi",
+      "selected_news_index": 6,
+      "role": "support",
+      "argument_role": "consequence",
+      "narrative_function": "Traslada el problema de preservar estado desde una cadena técnica hacia una conversación compartida, donde completar una tarea exige coordinar objetivos, privacidad y estados terminales sin confundir la autoridad de varias personas.",
+      "analogy_goal": "Mostrar que una conversación grupal no es una sola instrucción larga: se parece más a una mesa donde cada persona trae información distinta y no todas tienen la misma llave para decidir.",
+      "skepticism_angle": "μ-Bench usa participantes simulados y no mide directamente hogares reales; sus resultados no establecen cómo se comportarán todos los asistentes de voz en uso cotidiano.",
+      "human_stakes": "Un error de atribución puede divulgar información, hacer una compra no autorizada o permitir que el objetivo del grupo borre el límite de una persona."
+    }
+  ],
+  "claim_ledger": [
+    {
+      "evidence_id": "skill-composition-explicit-state",
+      "selected_news_index": 1,
+      "supported_facts": [
+        "El preprint evalúa bloques de habilidades que individualmente superan el 90% en las configuraciones descritas.",
+        "Al sustituir componentes dentro de tareas compuestas, los autores reportan caídas de medianas desde 98.0 y 95.3 hasta 12.7 y 0.5 en los casos señalados.",
+        "En una sola llamada, la composición alcanzó como máximo una media de 7.6% en las pruebas reportadas.",
+        "Dividir el trabajo en dos llamadas con una salida intermedia explícita elevó los resultados reportados a un rango de 88.2% a 100%."
+      ],
+      "allowed_interpretations": [
+        "El estudio es consistente con la idea de que las fronteras entre pasos pueden ser más frágiles que las habilidades aisladas.",
+        "Una representación intermedia explícita puede funcionar como contrato de relevo entre etapas, al menos en tareas similares a las evaluadas.",
+        "Evaluar herramientas por separado puede ocultar fallos de un sistema completo."
+      ],
+      "hypotheses": [
+        "En agentes de larga duración, memorias externas estructuradas y verificaciones automáticas podrían importar más que mejoras pequeñas en cada habilidad local.",
+        "Los fallos de composición podrían deberse a pérdidas de intención, formato, restricciones o estado en las transiciones; el resumen no identifica cuál domina en cada caso."
+      ],
+      "uncertainties": [
+        "No se establece que el mismo patrón ocurra en todo tipo de agente, modelo, herramienta o tarea real.",
+        "No se determina qué información concreta se pierde en cada frontera ni qué forma de estado intermedio —texto, estructura o verificador— es superior.",
+        "No se demuestra que el desempeño mejorado se mantenga en tareas más largas, abiertas o adversariales."
+      ],
+      "prohibited_claims": [
+        "Afirmar que las habilidades de IA siempre colapsan al combinarse.",
+        "Afirmar que dos llamadas con una salida explícita garantizan entre 88.2% y 100% de éxito en producción.",
+        "Presentar los resultados como una comparación universal entre memoria externa y mejoras de modelo.",
+        "Decir que el estudio prueba la causa exacta de los fallos de composición."
+      ],
+      "source_limitations": [
+        "La evidencia procede de un preprint y configuraciones de laboratorio.",
+        "Las cifras son resultados comunicados por los autores para las tareas y sustituciones evaluadas.",
+        "No hay evidencia aportada aquí de revisión por pares ni de replicación independiente."
+      ]
+    },
+    {
+      "evidence_id": "multiuser-voice-permission-confi",
+      "selected_news_index": 6,
+      "supported_facts": [
+        "μ-Bench introduce 100 escenarios en 20 dominios que generan 800 casos de interacción de voz multiusuario.",
+        "Los participantes son simulados y reaccionan a lo dicho y a los resultados de herramientas.",
+        "El éxito exige cumplir conjuntamente objetivos, límites de privacidad y estados terminales.",
+        "Entre 13 agentes evaluados, los sistemas propietarios alcanzaron como máximo 62.24% sin herramientas y 65.44% con herramientas.",
+        "Los modelos de pesos abiertos evaluados quedaron por debajo de 20%.",
+        "El benchmark es una evaluación simulada, no una medición directa de hogares reales."
+      ],
+      "allowed_interpretations": [
+        "La interacción de voz compartida puede requerir gobernar permisos y relaciones, no sólo reconocer palabras o completar una petición colectiva.",
+        "Añadir herramientas no eliminó la dificultad de coordinar simultáneamente objetivos y límites de privacidad en este benchmark.",
+        "Una métrica de éxito útil para asistentes compartidos debe considerar qué información y autorización se conserva a través de la conversación."
+      ],
+      "hypotheses": [
+        "Los asistentes de voz en espacios compartidos podrían necesitar modelos explícitos de autoridad, consentimiento y recuperación después de una atribución errónea.",
+        "En entornos reales, la dificultad podría aumentar con acentos, interrupciones, menores, visitantes y relaciones de poder desiguales."
+      ],
+      "uncertainties": [
+        "No se establece el desempeño de los agentes en hogares, oficinas o familias reales.",
+        "No se sabe si los escenarios simulados representan la frecuencia, gravedad o distribución de conflictos cotidianos.",
+        "No se determina qué mecanismo técnico explica las diferencias entre sistemas propietarios y modelos abiertos.",
+        "No se demuestra qué diseño de permisos reduce de manera fiable los daños en uso prolongado."
+      ],
+      "prohibited_claims": [
+        "Afirmar que todos los asistentes de voz revelan datos o realizan compras sin autorización.",
+        "Presentar 65.44% como la fiabilidad general de asistentes comerciales en hogares reales.",
+        "Atribuir las puntuaciones bajas exclusivamente a una incapacidad de razonamiento social.",
+        "Afirmar que añadir herramientas empeora o mejora universalmente la privacidad."
+      ],
+      "source_limitations": [
+        "La fuente es un preprint basado en escenarios y participantes simulados.",
+        "Las puntuaciones dependen de los 100 escenarios, 20 dominios, agentes y configuración de herramientas evaluados.",
+        "No se aporta aquí una validación independiente ni estudios longitudinales con usuarios reales."
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "the-handoff-hidden-inside-a-help",
+      "kind": "scene",
+      "purpose": "Abrir con la cena compartida para volver visible que una petición aparentemente sencilla contiene información, autoridad y límites que no pertenecen todos a la misma persona. Formular el misterio sin nombres técnicos.",
+      "estimated_minutes": 1.7,
+      "evidence_ids": []
+    },
+    {
+      "beat_id": "competence-is-not-continuity",
+      "kind": "reveal",
+      "purpose": "Desarmar la intuición de que conectar capacidades confiables produce un sistema confiable. Introducir el estudio de composición sólo después de que el espectador entienda la idea de la estafeta.",
+      "estimated_minutes": 2.3,
+      "evidence_ids": [
+        "skill-composition-explicit-state"
+      ]
+    },
+    {
+      "beat_id": "the-state-we-do-not-see",
+      "kind": "complication",
+      "purpose": "Explicar por qué una salida intermedia explícita puede ayudar y por qué no equivale simplemente a “más memoria”. Diferenciar recordar datos de conservar compromisos, excepciones y condiciones de autorización.",
+      "estimated_minutes": 1.9,
+      "evidence_ids": [
+        "skill-composition-explicit-state"
+      ]
+    },
+    {
+      "beat_id": "where-the-load-actually-moves",
+      "kind": "turn",
+      "purpose": "Usar el Hyatt como giro estructural compacto: una conexión puede parecer intacta mientras recibe una carga nueva. Reencuadrar los relevos de IA como puntos de transferencia que deben rediseñarse y probarse de extremo a extremo.",
+      "estimated_minutes": 2.3,
+      "evidence_ids": []
+    },
+    {
+      "beat_id": "when-context-is-also-a-person",
+      "kind": "human_stakes",
+      "purpose": "Reinterpretar la conversación multiusuario a la luz del giro: el estado transferido incluye privacidad y autoridad. Cerrar con una propuesta de criterio humano: el buen asistente no es el que actúa con más fluidez, sino el que sabe qué debe transportar, qué no puede inferir y cuándo debe preguntar.",
+      "estimated_minutes": 2.8,
+      "evidence_ids": [
+        "multiuser-voice-permission-confi",
+        "skill-composition-explicit-state"
+      ]
+    }
+  ],
+  "final_synthesis": "La promesa de los agentes suele imaginarse como una suma de habilidades: buscar, recordar, hablar, reservar, programar. Pero una suma no basta. En cada relevo alguien —o algún sistema— decide qué versión de la situación continúa: qué dato sigue vigente, qué excepción pesa más, quién autorizó qué y qué límite no debe cruzarse. Diseñar esas transferencias como contratos visibles puede ser menos espectacular que lanzar otra habilidad, pero probablemente sea la diferencia entre una automatización impresionante y una delegación digna de confianza.",
+  "closing_question": "Cuando un asistente pase de una acción a otra sin que lo veamos, ¿qué cosas debería estar obligado a llevar consigo… y cuáles debería estar obligado a dejar fuera?"
+}

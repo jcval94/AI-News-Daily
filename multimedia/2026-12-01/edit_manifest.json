@@ -1,0 +1,3844 @@
+{
+  "schema_version": 1,
+  "episode_date": "2026-12-01",
+  "status": "pre_recording",
+  "timing": {
+    "basis": "estimated_script_words",
+    "words_per_second": 2.5,
+    "duration_seconds": 909.2,
+    "requires_recording_retime": true,
+    "warning": "Timeline positions are editorial estimates until real A-roll is ingested and aligned. Do not treat these timestamps as frame-accurate."
+  },
+  "sources": {
+    "script": "scripts/2026-12-01/script.txt",
+    "script_sections": "scripts/2026-12-01/script_sections.json",
+    "media_plan": "multimedia/2026-12-01/plan.json",
+    "media_manifest": "multimedia/2026-12-01/manifest.json",
+    "script_sha256": "656bfdfad7255652d629c5bd7cdf86694941dc97535b93d5cfb5ad0d354f4581"
+  },
+  "editing_defaults": {
+    "base_visual": "presenter",
+    "director_signal_authority": "suggestion",
+    "tracks": {
+      "presenter": "V1",
+      "b_roll": "V2",
+      "graphics": "V3",
+      "titles": "V4"
+    },
+    "principle": "Presenter is visual continuity. Cut away only when media adds evidence, explanation, context, emotional grounding, analogy, contrast, or intentional rhythm."
+  },
+  "editing_style": {
+    "applied": true,
+    "schema_version": 1,
+    "style_id": "jc_reflective_essay_v1",
+    "name": "JC Reflective Video Essay",
+    "authority": "deterministic_policy",
+    "source_path": "config/editing_style.yaml",
+    "sha256": "c132963ee7749ca3ab252116b349e5b90275ea9280392ad662650cdfd6e58f5f"
+  },
+  "style_warnings": [
+    {
+      "code": "continuous_media_too_long",
+      "severity": "warning",
+      "message": "Continuous media run 21.0s exceeds 18.0s style limit.",
+      "segment_ids": [
+        "seg_002",
+        "seg_003",
+        "seg_004",
+        "seg_005",
+        "seg_006",
+        "seg_007"
+      ]
+    },
+    {
+      "code": "presenter_run_too_long",
+      "severity": "info",
+      "message": "Uninterrupted presenter run 89.1s exceeds 45.0s attention-reset target.",
+      "segment_ids": [
+        "seg_084"
+      ]
+    },
+    {
+      "code": "media_segment_short",
+      "severity": "info",
+      "message": "slot_053 (explanation) is 0.4s, below preferred style floor 4.0s.",
+      "segment_ids": [
+        "seg_049"
+      ]
+    },
+    {
+      "code": "media_segment_short",
+      "severity": "info",
+      "message": "slot_069 (explanation) is 3.2s, below preferred style floor 4.0s.",
+      "segment_ids": [
+        "seg_062"
+      ]
+    },
+    {
+      "code": "media_segment_short",
+      "severity": "info",
+      "message": "slot_070 (emotional_grounding) is 4.5s, below preferred style floor 5.0s.",
+      "segment_ids": [
+        "seg_063"
+      ]
+    },
+    {
+      "code": "media_segment_short",
+      "severity": "info",
+      "message": "slot_073 (emotional_grounding) is 4.5s, below preferred style floor 5.0s.",
+      "segment_ids": [
+        "seg_065"
+      ]
+    },
+    {
+      "code": "media_segment_short",
+      "severity": "info",
+      "message": "slot_075 (emotional_grounding) is 4.5s, below preferred style floor 5.0s.",
+      "segment_ids": [
+        "seg_067"
+      ]
+    },
+    {
+      "code": "media_segment_short",
+      "severity": "info",
+      "message": "slot_078 (emotional_grounding) is 4.5s, below preferred style floor 5.0s.",
+      "segment_ids": [
+        "seg_069"
+      ]
+    },
+    {
+      "code": "media_segment_short",
+      "severity": "info",
+      "message": "slot_080 (emotional_grounding) is 4.5s, below preferred style floor 5.0s.",
+      "segment_ids": [
+        "seg_071"
+      ]
+    },
+    {
+      "code": "media_segment_short",
+      "severity": "info",
+      "message": "slot_083 (emotional_grounding) is 4.5s, below preferred style floor 5.0s.",
+      "segment_ids": [
+        "seg_073"
+      ]
+    },
+    {
+      "code": "media_segment_short",
+      "severity": "info",
+      "message": "slot_085 (emotional_grounding) is 4.5s, below preferred style floor 5.0s.",
+      "segment_ids": [
+        "seg_075"
+      ]
+    },
+    {
+      "code": "media_segment_short",
+      "severity": "info",
+      "message": "slot_086 (emotional_grounding) is 4.5s, below preferred style floor 5.0s.",
+      "segment_ids": [
+        "seg_077"
+      ]
+    },
+    {
+      "code": "media_segment_short",
+      "severity": "info",
+      "message": "slot_087 (emotional_grounding) is 4.5s, below preferred style floor 5.0s.",
+      "segment_ids": [
+        "seg_079"
+      ]
+    },
+    {
+      "code": "media_segment_short",
+      "severity": "info",
+      "message": "slot_088 (emotional_grounding) is 4.5s, below preferred style floor 5.0s.",
+      "segment_ids": [
+        "seg_081"
+      ]
+    },
+    {
+      "code": "media_segment_short",
+      "severity": "info",
+      "message": "slot_089 (emotional_grounding) is 4.5s, below preferred style floor 5.0s.",
+      "segment_ids": [
+        "seg_083"
+      ]
+    }
+  ],
+  "readiness": {
+    "pre_recording_contract_valid": true,
+    "ready_for_recording": true,
+    "asset_resolution_complete": true,
+    "ready_for_automated_timeline_import": false,
+    "blockers": [
+      "recording_retime_required"
+    ]
+  },
+  "summary": {
+    "segment_count": 84,
+    "media_segment_count": 45,
+    "presenter_segment_count": 39,
+    "media_cue_count": 45,
+    "manifest_asset_record_count": 45,
+    "resolved_media_cue_count": 45,
+    "blocked_media_cue_count": 0
+  },
+  "validation_warnings": [],
+  "timeline": [
+    {
+      "segment_id": "seg_001",
+      "mode": "presenter",
+      "start_seconds": 0.0,
+      "end_seconds": 3.5,
+      "duration_seconds": 3.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "opening",
+        "kind": "opening",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "Imagina esta escena. Le dices a un asistente compartido: “organiza la cena”. Una persona añade que no quiere compartir su ubicación. Otra menciona una alergia. Alguien más dice: …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "none",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_002",
+      "mode": "media",
+      "start_seconds": 3.5,
+      "end_seconds": 7.0,
+      "duration_seconds": 3.5,
+      "cue_id": "slot_002",
+      "section": {
+        "section_key": "opening",
+        "kind": "opening",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "Imagina esta escena. Le dices a un asistente compartido: “organiza la cena”. Una persona añade que no quiere compartir su ubicación. Otra menciona una alergia. Alguien más dice: …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "high",
+        "intent": "Deterministic dense cold open: motion-first visual",
+        "visual_role": "rhythm",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "fast",
+        "return_to_presenter": false,
+        "note": "Cold open: use a short, concrete moving shot. Prefer specificity over generic AI imagery; let adjacent opening cues form one visual sequence before returning to camera."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B00_opening__E_none/S002__0004-0007s__cinematic-close-up-hands-highlighting-research-n.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/a-person-using-pink-highlighter-7710602/",
+        "creator": "kaboompics",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "cinematic close-up hands highlighting research notes documentary b-roll",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_003",
+      "mode": "media",
+      "start_seconds": 7.0,
+      "end_seconds": 10.5,
+      "duration_seconds": 3.5,
+      "cue_id": "slot_003",
+      "section": {
+        "section_key": "opening",
+        "kind": "opening",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… compartido: “organiza la cena”. Una persona añade que no quiere compartir su ubicación. Otra menciona una alergia. Alguien más dice: “por favor, que no sea caro”. Cada frase …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "high",
+        "intent": "Deterministic dense cold open: motion-first visual",
+        "visual_role": "rhythm",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "fast",
+        "return_to_presenter": false,
+        "note": "Cold open: use a short, concrete moving shot. Prefer specificity over generic AI imagery; let adjacent opening cues form one visual sequence before returning to camera."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B00_opening__E_none/S003__0007-0010s__moving-archival-documents-handwritten-notes-desk.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/a-person-writing-in-a-paper-while-working-8124023/",
+        "creator": "RDNE Stock project",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "moving archival documents handwritten notes desk documentary footage",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_004",
+      "mode": "media",
+      "start_seconds": 10.5,
+      "end_seconds": 14.0,
+      "duration_seconds": 3.5,
+      "cue_id": "slot_004",
+      "section": {
+        "section_key": "opening",
+        "kind": "opening",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… no quiere compartir su ubicación. Otra menciona una alergia. Alguien más dice: “por favor, que no sea caro”. Cada frase parece sencilla. El asistente puede reconocerlas. Puede buscar …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "high",
+        "intent": "Deterministic dense cold open: motion-first visual",
+        "visual_role": "rhythm",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "fast",
+        "return_to_presenter": false,
+        "note": "Cold open: use a short, concrete moving shot. Prefer specificity over generic AI imagery; let adjacent opening cues form one visual sequence before returning to camera."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B00_opening__E_none/S004__0010-0014s__investigative-evidence-wall-notes-connecting-lin.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/men-discussing-pictures-on-a-board-8369881/",
+        "creator": "cottonbro studio",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "investigative evidence wall notes connecting lines cinematic b-roll",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_005",
+      "mode": "media",
+      "start_seconds": 14.0,
+      "end_seconds": 17.5,
+      "duration_seconds": 3.5,
+      "cue_id": "slot_005",
+      "section": {
+        "section_key": "opening",
+        "kind": "opening",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… Alguien más dice: “por favor, que no sea caro”. Cada frase parece sencilla. El asistente puede reconocerlas. Puede buscar restaurantes, comparar precios, calcular rutas, mandar mensajes. Tal vez …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "high",
+        "intent": "Deterministic dense cold open: motion-first visual",
+        "visual_role": "rhythm",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "fast",
+        "return_to_presenter": false,
+        "note": "Cold open: use a short, concrete moving shot. Prefer specificity over generic AI imagery; let adjacent opening cues form one visual sequence before returning to camera."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B00_opening__E_none/S005__0014-0018s__abstract-flowing-data-traces-light-paths-cinemat.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/dynamic-abstract-yellow-light-waves-animation-39537789/",
+        "creator": "Nicola Narracci",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "abstract flowing data traces light paths cinematic technology footage",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_006",
+      "mode": "media",
+      "start_seconds": 17.5,
+      "end_seconds": 20.0,
+      "duration_seconds": 2.5,
+      "cue_id": "slot_006",
+      "section": {
+        "section_key": "opening",
+        "kind": "opening",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… caro”. Cada frase parece sencilla. El asistente puede reconocerlas. Puede buscar restaurantes, comparar precios, calcular rutas, mandar mensajes. Tal vez incluso suene sorprendentemente atento. Pero, a ver, ¿qué …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "high",
+        "intent": "Deterministic dense cold open: motion-first visual",
+        "visual_role": "rhythm",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "fast",
+        "return_to_presenter": false,
+        "note": "Cold open: use a short, concrete moving shot. Prefer specificity over generic AI imagery; let adjacent opening cues form one visual sequence before returning to camera."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B00_opening__E_none/S006__0018-0020s__person-carefully-reviewing-papers-computer-scree.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/man-working-on-office-using-computer-7581160/",
+        "creator": "RDNE Stock project",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "person carefully reviewing papers computer screen documentary footage",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_007",
+      "mode": "media",
+      "start_seconds": 20.0,
+      "end_seconds": 24.5,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_007",
+      "section": {
+        "section_key": "opening",
+        "kind": "opening",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… reconocerlas. Puede buscar restaurantes, comparar precios, calcular rutas, mandar mensajes. Tal vez incluso suene sorprendentemente atento. Pero, a ver, ¿qué debería pasar después? ¿La ubicación de quien pidió …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Deterministic beat/evidence visual",
+        "visual_role": "context",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Use only if the visual materially clarifies the spoken idea; otherwise stay on the presenter."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B00_opening__E_none/S007__0020-0024s__researcher-notes.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/a-person-writing-on-a-notebook-8085267/",
+        "creator": "Ron Lach",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "researcher notes",
+        "on_screen_text": "",
+        "relevance_score": 0.86,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_008",
+      "mode": "presenter",
+      "start_seconds": 24.5,
+      "end_seconds": 30.0,
+      "duration_seconds": 5.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "opening",
+        "kind": "opening",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… suene sorprendentemente atento. Pero, a ver, ¿qué debería pasar después? ¿La ubicación de quien pidió privacidad puede influir en la reserva? ¿La alergia es una sugerencia o una …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_009",
+      "mode": "media",
+      "start_seconds": 30.0,
+      "end_seconds": 34.5,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_008",
+      "section": {
+        "section_key": "opening",
+        "kind": "opening",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… de quien pidió privacidad puede influir en la reserva? ¿La alergia es una sugerencia o una condición que no se puede negociar? ¿La persona que pidió algo barato …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "context",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B00_opening__E_none/S008__0030-0034s__researcher-notes-and-computer-close-up-documenta.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/close-up-of-a-scientist-typing-on-a-keyboard-8539654/",
+        "creator": "kaboompics",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "researcher notes and computer, close-up documentary b-roll",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_010",
+      "mode": "presenter",
+      "start_seconds": 34.5,
+      "end_seconds": 50.0,
+      "duration_seconds": 15.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "opening",
+        "kind": "opening",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… pidió algo barato puede decidir por todos? Y si el sistema encuentra una opción conveniente, ¿tiene permiso de reservar o debe preguntar antes? La parte difícil no es …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_011",
+      "mode": "media",
+      "start_seconds": 50.0,
+      "end_seconds": 54.5,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_010",
+      "section": {
+        "section_key": "opening",
+        "kind": "opening",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… difícil no es escuchar las palabras. Es pasar la estafeta de una acción a otra sin perder lo importante, sin mezclar lo que pertenece a personas distintas y …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "context",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B00_opening__E_none/S010__0050-0054s__researcher-notes-and-computer-wide-documentary-s.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "generated_fallback",
+        "source_url": "",
+        "creator": "AI-News-Daily",
+        "license": "Generated locally",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "researcher notes and computer, wide documentary shot",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_012",
+      "mode": "presenter",
+      "start_seconds": 54.5,
+      "end_seconds": 80.0,
+      "duration_seconds": 25.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "opening",
+        "kind": "opening",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… imaginar que un agente de IA se vuelve más útil simplemente al sumar capacidades. Si entiende instrucciones, recuerda cosas, usa herramientas y responde bien, conectarlo todo debería hacerlo …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_013",
+      "mode": "media",
+      "start_seconds": 80.0,
+      "end_seconds": 84.5,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_013",
+      "section": {
+        "section_key": "opening",
+        "kind": "opening",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… qué una IA puede parecer competente en cada paso y volverse poco fiable justo cuando debe conservar una intención completa a través de varios pasos, herramientas o personas?"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "context",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B00_opening__E_none/S013__0080-0084s__researcher-notes-and-computer-hands-working-deta.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "generated_fallback",
+        "source_url": "",
+        "creator": "AI-News-Daily",
+        "license": "Generated locally",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "researcher notes and computer, hands working detail",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": [
+          "download: HTTPError: 429 Client Error: Too Many Requests (015d12c) for url: https://upload.wikimedia.org/wikipedia/commons/3/38/Bell_telephone_magazine_%281922%29_%2814776243463%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        ]
+      }
+    },
+    {
+      "segment_id": "seg_014",
+      "mode": "presenter",
+      "start_seconds": 84.5,
+      "end_seconds": 87.6,
+      "duration_seconds": 3.1,
+      "cue_id": null,
+      "section": {
+        "section_key": "opening",
+        "kind": "opening",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… qué una IA puede parecer competente en cada paso y volverse poco fiable justo cuando debe conservar una intención completa a través de varios pasos, herramientas o personas?"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_015",
+      "mode": "media",
+      "start_seconds": 87.6,
+      "end_seconds": 92.1,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_014",
+      "section": {
+        "section_key": "beat:the-handoff-hidden-inside-a-help",
+        "kind": "development",
+        "beat_id": "the-handoff-hidden-inside-a-help",
+        "beat_kind": "scene",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "La cena sirve porque hace visible algo que casi siempre queda escondido detrás de la palabra “ayudar”. Ayudar no es sólo completar una tarea. Es conservar una versión …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Deterministic beat/evidence visual",
+        "visual_role": "context",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Ground the narrated scene in a concrete place/object/action rather than an abstract technology metaphor."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B01_the-handoff-hidden-inside-a-help__E_none/S014__0088-0092s__abrir-con-la-cena-compartida-para-volver-visible.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/a-girl-writing-on-a-notebook-6549600/",
+        "creator": "Tima Miroshnichenko",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "person research notes",
+        "on_screen_text": "Abrir con la cena compartida para volver visible que una petición aparentemente ",
+        "relevance_score": 0.5794,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_016",
+      "mode": "presenter",
+      "start_seconds": 92.1,
+      "end_seconds": 107.6,
+      "duration_seconds": 15.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:the-handoff-hidden-inside-a-help",
+        "kind": "development",
+        "beat_id": "the-handoff-hidden-inside-a-help",
+        "beat_kind": "scene",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… Ayudar no es sólo completar una tarea. Es conservar una versión correcta de la situación mientras la tarea cambia. Supongamos que el asistente primero escucha preferencias. Luego consulta …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_017",
+      "mode": "media",
+      "start_seconds": 107.6,
+      "end_seconds": 112.1,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_016",
+      "section": {
+        "section_key": "beat:the-handoff-hidden-inside-a-help",
+        "kind": "development",
+        "beat_id": "the-handoff-hidden-inside-a-help",
+        "beat_kind": "scene",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… escucha preferencias. Luego consulta un servicio de restaurantes. Después calcula quién puede llegar. Luego propone una reserva. En cada relevo, algo tiene que viajar al siguiente paso. No …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "context",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B01_the-handoff-hidden-inside-a-help__E_none/S016__0108-0112s__researcher-working-with-notes-computer-screen-an.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/a-person-looking-at-the-monitor-8091892/",
+        "creator": "Radek Černý",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "researcher working with notes, computer screen analysis",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_018",
+      "mode": "presenter",
+      "start_seconds": 112.1,
+      "end_seconds": 137.6,
+      "duration_seconds": 25.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:the-handoff-hidden-inside-a-help",
+        "kind": "development",
+        "beat_id": "the-handoff-hidden-inside-a-help",
+        "beat_kind": "scene",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… prioridad, quién lo dijo y si sigue vigente. “No comparto mi ubicación” no significa necesariamente “no uses ninguna información de distancia”. “Tengo alergia” no equivale a “prefiero este …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_019",
+      "mode": "media",
+      "start_seconds": 137.6,
+      "end_seconds": 142.1,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_019",
+      "section": {
+        "section_key": "beat:the-handoff-hidden-inside-a-help",
+        "kind": "development",
+        "beat_id": "the-handoff-hidden-inside-a-help",
+        "beat_kind": "scene",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… una autorización automática para elegir un sitio sin preguntarle a los demás. Y ahí aparece una diferencia que me parece fundamental. Recordar no es lo mismo que custodiar. …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "context",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B01_the-handoff-hidden-inside-a-help__E_none/S019__0138-0142s__researcher-working-with-notes-team-research-disc.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/png",
+        "provider": "wikimedia_commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Global_sea_level_rise_projections_2000-2100.png",
+        "creator": "Enescot",
+        "license": "CC0",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "researcher working with notes, team research discussion",
+        "on_screen_text": "",
+        "relevance_score": 0.8229,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_020",
+      "mode": "presenter",
+      "start_seconds": 142.1,
+      "end_seconds": 157.6,
+      "duration_seconds": 15.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:the-handoff-hidden-inside-a-help",
+        "kind": "development",
+        "beat_id": "the-handoff-hidden-inside-a-help",
+        "beat_kind": "scene",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… mismo que custodiar. Un sistema puede guardar una frase y aun así usarla mal. Puede retener toda la conversación y no entender qué compromiso adquirió. Puede saber que …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_021",
+      "mode": "media",
+      "start_seconds": 157.6,
+      "end_seconds": 162.1,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_021",
+      "section": {
+        "section_key": "beat:the-handoff-hidden-inside-a-help",
+        "kind": "development",
+        "beat_id": "the-handoff-hidden-inside-a-help",
+        "beat_kind": "scene",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… Puede saber que alguien habló, pero no saber si esa persona tenía autoridad para decidir. Puede completar la reserva con mucha fluidez y, precisamente por eso, ocultar que …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "context",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B01_the-handoff-hidden-inside-a-help__E_none/S021__0158-0162s__researcher-working-with-notes-equipment-and-work.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/scientists-reading-documentation-8533141/",
+        "creator": "Artem Podrez",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "researcher working with notes, equipment and workspace detail",
+        "on_screen_text": "",
+        "relevance_score": 0.301,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_022",
+      "mode": "presenter",
+      "start_seconds": 162.1,
+      "end_seconds": 187.6,
+      "duration_seconds": 25.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:the-handoff-hidden-inside-a-help",
+        "kind": "development",
+        "beat_id": "the-handoff-hidden-inside-a-help",
+        "beat_kind": "scene",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… demostración de un agente, normalmente observamos el principio y el final: recibe una petición, realiza algo, entrega un resultado. Lo que no vemos son los traspasos. Esos segundos …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_023",
+      "mode": "media",
+      "start_seconds": 187.6,
+      "end_seconds": 192.1,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_024",
+      "section": {
+        "section_key": "beat:the-handoff-hidden-inside-a-help",
+        "kind": "development",
+        "beat_id": "the-handoff-hidden-inside-a-help",
+        "beat_kind": "scene",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… descarta y qué transforma. La pregunta “¿qué viaja al siguiente paso?” parece técnica. En realidad, es una pregunta sobre confianza. Porque delegar no significa entregarle a una máquina …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "context",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B01_the-handoff-hidden-inside-a-help__E_none/S024__0188-0192s__researcher-working-with-notes-over-the-shoulder.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/a-person-reading-and-editing-a-script-9080636/",
+        "creator": "cottonbro studio",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "researcher working with notes, over-the-shoulder workstation shot",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_024",
+      "mode": "presenter",
+      "start_seconds": 192.1,
+      "end_seconds": 203.2,
+      "duration_seconds": 11.1,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:the-handoff-hidden-inside-a-help",
+        "kind": "development",
+        "beat_id": "the-handoff-hidden-inside-a-help",
+        "beat_kind": "scene",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… confianza. Porque delegar no significa entregarle a una máquina una lista de tareas. Significa confiar en que no deformará las condiciones bajo las cuales aceptamos que haga esas …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_025",
+      "mode": "media",
+      "start_seconds": 203.2,
+      "end_seconds": 207.7,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_026",
+      "section": {
+        "section_key": "beat:competence-is-not-continuity",
+        "kind": "development",
+        "beat_id": "competence-is-not-continuity",
+        "beat_kind": "reveal",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "Hay evidencia reciente que vuelve esto bastante concreto. Un grupo de investigadores probó bloques de habilidades de IA que, por separado, superaban el 90% de éxito en las …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Deterministic beat/evidence visual",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Use the visual to make the reveal legible, then return to the presenter before the next inference."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B02_competence-is-not-continuity__E_skill-composition-explicit-state/S026__0203-0208s__desarmar-la-intuicion-de-que-conectar-capacidade.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/a-man-and-a-woman-wearing-personal-protective-equipment-holding-clipboards-8533025/",
+        "creator": "Artem Podrez",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist research",
+        "on_screen_text": "Desarmar la intuición de que conectar capacidades confiables produce un sistema ",
+        "relevance_score": 0.865,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_026",
+      "mode": "presenter",
+      "start_seconds": 207.7,
+      "end_seconds": 213.2,
+      "duration_seconds": 5.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:competence-is-not-continuity",
+        "kind": "development",
+        "beat_id": "competence-is-not-continuity",
+        "beat_kind": "reveal",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… vuelve esto bastante concreto. Un grupo de investigadores probó bloques de habilidades de IA que, por separado, superaban el 90% de éxito en las configuraciones que evaluaron. Es …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_027",
+      "mode": "media",
+      "start_seconds": 213.2,
+      "end_seconds": 217.7,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_027",
+      "section": {
+        "section_key": "beat:competence-is-not-continuity",
+        "kind": "development",
+        "beat_id": "competence-is-not-continuity",
+        "beat_kind": "reveal",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… IA que, por separado, superaban el 90% de éxito en las configuraciones que evaluaron. Es decir: cada pieza parecía funcionar muy bien. Luego las pusieron dentro de tareas …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B02_competence-is-not-continuity__E_skill-composition-explicit-state/S027__0213-0218s__scientist-reviewing-evidence-and-research-data-s.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/a-man-looking-a-evidence-8382289/",
+        "creator": "cottonbro studio",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, side-profile desk documentary shot",
+        "on_screen_text": "",
+        "relevance_score": 0.1865,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_028",
+      "mode": "presenter",
+      "start_seconds": 217.7,
+      "end_seconds": 243.2,
+      "duration_seconds": 25.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:competence-is-not-continuity",
+        "kind": "development",
+        "beat_id": "competence-is-not-continuity",
+        "beat_kind": "reveal",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… la siguiente. Y los resultados reportados cayeron de forma brutal en algunos casos: medianas que estaban en 98.0 y 95.3 descendieron a 12.7 y hasta 0.5. Ojo: es …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_029",
+      "mode": "media",
+      "start_seconds": 243.2,
+      "end_seconds": 247.7,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_030",
+      "section": {
+        "section_key": "beat:competence-is-not-continuity",
+        "kind": "development",
+        "beat_id": "competence-is-not-continuity",
+        "beat_kind": "reveal",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… y son pruebas de laboratorio. No demuestra que todos los agentes fallen así ni que cualquier tarea real vaya a colapsar. Pero sí golpea una intuición muy extendida: …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B02_competence-is-not-continuity__E_skill-composition-explicit-state/S030__0243-0248s__scientist-reviewing-evidence-and-research-data-t.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/woman-in-white-scrub-suit-wearing-protective-goggles-8442264/",
+        "creator": "Pavel Danilyuk",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, top-down documents and notes",
+        "on_screen_text": "",
+        "relevance_score": 0.4198,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_030",
+      "mode": "presenter",
+      "start_seconds": 247.7,
+      "end_seconds": 263.2,
+      "duration_seconds": 15.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:competence-is-not-continuity",
+        "kind": "development",
+        "beat_id": "competence-is-not-continuity",
+        "beat_kind": "reveal",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… intuición muy extendida: que la competencia se suma. No necesariamente. Dos personas pueden ser excelentes en su parte de un trabajo y aun así fracasar como equipo si …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_031",
+      "mode": "media",
+      "start_seconds": 263.2,
+      "end_seconds": 267.7,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_032",
+      "section": {
+        "section_key": "beat:competence-is-not-continuity",
+        "kind": "development",
+        "beat_id": "competence-is-not-continuity",
+        "beat_kind": "reveal",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… como equipo si la entrega entre ambas es confusa. Una persona prepara un informe impecable; la siguiente toma una versión vieja, ignora una excepción escrita al margen y …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B02_competence-is-not-continuity__E_skill-composition-explicit-state/S032__0263-0268s__scientist-reviewing-evidence-and-research-data-m.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/a-woman-records-in-her-computer-the-findings-acquired-through-the-use-of-a-microscope-3209070/",
+        "creator": "Pressmaster",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, monitor reflections and focused researcher",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_032",
+      "mode": "presenter",
+      "start_seconds": 267.7,
+      "end_seconds": 293.2,
+      "duration_seconds": 25.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:competence-is-not-continuity",
+        "kind": "development",
+        "beat_id": "competence-is-not-continuity",
+        "beat_kind": "reveal",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… problema estuvo en el relevo. En el estudio, cuando la composición se intentaba en una sola llamada, el mejor promedio reportado llegaba apenas a 7.6%. Pero al dividir …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_033",
+      "mode": "media",
+      "start_seconds": 293.2,
+      "end_seconds": 297.7,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_035",
+      "section": {
+        "section_key": "beat:competence-is-not-continuity",
+        "kind": "development",
+        "beat_id": "competence-is-not-continuity",
+        "beat_kind": "reveal",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… una salida intermedia explícita, los resultados subieron, en esas configuraciones, a un rango entre 88.2% y 100%. La imagen útil aquí es una estafeta escrita. No basta con …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B02_competence-is-not-continuity__E_skill-composition-explicit-state/S035__0293-0298s__scientist-reviewing-evidence-and-research-data-n.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/a-scientist-taking-notes-8279470/",
+        "creator": "RDNE Stock project",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, notebook annotations close-up",
+        "on_screen_text": "",
+        "relevance_score": 0.2307,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_034",
+      "mode": "presenter",
+      "start_seconds": 297.7,
+      "end_seconds": 313.2,
+      "duration_seconds": 15.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:competence-is-not-continuity",
+        "kind": "development",
+        "beat_id": "competence-is-not-continuity",
+        "beat_kind": "reveal",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… No basta con que dos corredores sean rápidos. El segundo necesita recibir algo claro: qué lleva, qué no debe perder, cuál es la condición de entrega. Mi lectura …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_035",
+      "mode": "media",
+      "start_seconds": 313.2,
+      "end_seconds": 317.7,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_037",
+      "section": {
+        "section_key": "beat:competence-is-not-continuity",
+        "kind": "development",
+        "beat_id": "competence-is-not-continuity",
+        "beat_kind": "reveal",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… entrega. Mi lectura no es que hayamos descubierto una fórmula mágica de “dos llamadas y listo”. Sería humo decir eso. El estudio no prueba cuál información se perdió …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B02_competence-is-not-continuity__E_skill-composition-explicit-state/S037__0313-0318s__scientist-reviewing-evidence-and-research-data-l.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/scientist-looking-at-a-screen-9574565/",
+        "creator": "Tima Miroshnichenko",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, laboratory bench detail",
+        "on_screen_text": "",
+        "relevance_score": 0.3461,
+        "errors": [
+          "search_wikimedia: HTTPError: 429 Client Error: Too Many Requests for url: https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=scientist+reviewing+evidence+and+research+data%2C+laboratory+bench+detail+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1600&format=json&formatversion=2"
+        ]
+      }
+    },
+    {
+      "segment_id": "seg_036",
+      "mode": "presenter",
+      "start_seconds": 317.7,
+      "end_seconds": 342.8,
+      "duration_seconds": 25.1,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:competence-is-not-continuity",
+        "kind": "development",
+        "beat_id": "competence-is-not-continuity",
+        "beat_kind": "reveal",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… funcione en tareas largas, abiertas o adversariales. Lo que sí sugiere es más interesante: quizá el límite de estos sistemas no está sólo en lo que saben hacer. …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_037",
+      "mode": "media",
+      "start_seconds": 342.8,
+      "end_seconds": 347.3,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_040",
+      "section": {
+        "section_key": "beat:the-state-we-do-not-see",
+        "kind": "development",
+        "beat_id": "the-state-we-do-not-see",
+        "beat_kind": "complication",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "Y aquí conviene frenar un poco, porque la solución fácil sería decir: entonces démosle más memoria. Más contexto. Una conversación más larga. Un archivo gigantesco con todo lo …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Deterministic beat/evidence visual",
+        "visual_role": "contrast",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Use contrast only if it sharpens the complication; otherwise prefer staying on camera."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B03_the-state-we-do-not-see__E_skill-composition-explicit-state/S040__0343-0347s__explicar-por-que-una-salida-intermedia-explicita.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/close-up-shot-of-a-man-wearing-safety-glasses-and-medical-gloves-8863040/",
+        "creator": "Mikhail Nilov",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist research",
+        "on_screen_text": "Explicar por qué una salida intermedia explícita puede ayudar y por qué no equiv",
+        "relevance_score": 0.865,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_038",
+      "mode": "presenter",
+      "start_seconds": 347.3,
+      "end_seconds": 352.8,
+      "duration_seconds": 5.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:the-state-we-do-not-see",
+        "kind": "development",
+        "beat_id": "the-state-we-do-not-see",
+        "beat_kind": "complication",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… un poco, porque la solución fácil sería decir: entonces démosle más memoria. Más contexto. Una conversación más larga. Un archivo gigantesco con todo lo que se ha dicho. …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_039",
+      "mode": "media",
+      "start_seconds": 352.8,
+      "end_seconds": 357.3,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_041",
+      "section": {
+        "section_key": "beat:the-state-we-do-not-see",
+        "kind": "development",
+        "beat_id": "the-state-we-do-not-see",
+        "beat_kind": "complication",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… contexto. Una conversación más larga. Un archivo gigantesco con todo lo que se ha dicho. Pero una memoria más larga puede ser sólo una bodega más grande. Piensa …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B03_the-state-we-do-not-see__E_skill-composition-explicit-state/S041__0353-0357s__scientist-reviewing-evidence-and-research-data-w.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/a-female-scientist-writing-with-a-marker-8852460/",
+        "creator": "Mikhail Nilov",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, whiteboard planning session",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_040",
+      "mode": "presenter",
+      "start_seconds": 357.3,
+      "end_seconds": 372.8,
+      "duration_seconds": 15.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:the-state-we-do-not-see",
+        "kind": "development",
+        "beat_id": "the-state-we-do-not-see",
+        "beat_kind": "complication",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… bodega más grande. Piensa en la diferencia entre guardar todos los papeles de una reunión y redactar un acuerdo claro: quién hará qué, qué excepción existe, quién puede …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_041",
+      "mode": "media",
+      "start_seconds": 372.8,
+      "end_seconds": 377.3,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_043",
+      "section": {
+        "section_key": "beat:the-state-we-do-not-see",
+        "kind": "development",
+        "beat_id": "the-state-we-do-not-see",
+        "beat_kind": "complication",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… existe, quién puede aprobar cambios y qué todavía está pendiente. Lo primero conserva información. Lo segundo conserva compromisos. Eso es lo que una salida intermedia explícita puede aportar …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B03_the-state-we-do-not-see__E_skill-composition-explicit-state/S043__0373-0377s__scientist-reviewing-evidence-and-research-data-d.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/scientists-checking-data-3912469/",
+        "creator": "ThisIsEngineering",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, data visualization display",
+        "on_screen_text": "",
+        "relevance_score": 0.2555,
+        "errors": [
+          "search_wikimedia: HTTPError: 429 Client Error: Too Many Requests for url: https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=scientist+reviewing+evidence+and+research+data%2C+data+visualization+display+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1600&format=json&formatversion=2"
+        ]
+      }
+    },
+    {
+      "segment_id": "seg_042",
+      "mode": "presenter",
+      "start_seconds": 377.3,
+      "end_seconds": 402.8,
+      "duration_seconds": 25.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:the-state-we-do-not-see",
+        "kind": "development",
+        "beat_id": "the-state-we-do-not-see",
+        "beat_kind": "complication",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… oportunidad para hacer visible el estado de la tarea. Una especie de recibo de entrega: “la cena debe respetar esta alergia; el presupuesto es una preferencia compartida, no …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_043",
+      "mode": "media",
+      "start_seconds": 402.8,
+      "end_seconds": 407.3,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_046",
+      "section": {
+        "section_key": "beat:the-state-we-do-not-see",
+        "kind": "development",
+        "beat_id": "the-state-we-do-not-see",
+        "beat_kind": "complication",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… ubicación; no reservar sin confirmación”. Claro, escribir ese recibo no resuelve todo. Alguien tiene que decidir qué entra en él. Y esa decisión puede ser la parte más …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B03_the-state-we-do-not-see__E_skill-composition-explicit-state/S046__0403-0407s__scientist-reviewing-evidence-and-research-data-w.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/woman-working-in-laboratory-3861457/",
+        "creator": "ThisIsEngineering",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, walking through research workspace",
+        "on_screen_text": "",
+        "relevance_score": 0.2307,
+        "errors": [
+          "search_wikimedia: HTTPError: 429 Client Error: Too Many Requests for url: https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=scientist+reviewing+evidence+and+research+data%2C+walking+through+research+workspace+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1600&format=json&formatversion=2"
+        ]
+      }
+    },
+    {
+      "segment_id": "seg_044",
+      "mode": "presenter",
+      "start_seconds": 407.3,
+      "end_seconds": 422.8,
+      "duration_seconds": 15.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:the-state-we-do-not-see",
+        "kind": "development",
+        "beat_id": "the-state-we-do-not-see",
+        "beat_kind": "complication",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… la parte más delicada. Si el sistema resume mal una excepción, ahora el error queda ordenado, legible y listo para propagarse. Si trata un límite médico como una …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_045",
+      "mode": "media",
+      "start_seconds": 422.8,
+      "end_seconds": 427.3,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_048",
+      "section": {
+        "section_key": "beat:the-state-we-do-not-see",
+        "kind": "development",
+        "beat_id": "the-state-we-do-not-see",
+        "beat_kind": "complication",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… médico como una preferencia, o una preferencia como una autorización, el problema no desaparece porque esté en formato bonito. A veces los sistemas nos tranquilizan porque producen trazas, …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B03_the-state-we-do-not-see__E_skill-composition-explicit-state/S048__0423-0427s__scientist-reviewing-evidence-and-research-data-a.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/male-reading-a-book-6549987/",
+        "creator": "Tima Miroshnichenko",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, archive shelf browsing",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_046",
+      "mode": "presenter",
+      "start_seconds": 427.3,
+      "end_seconds": 452.8,
+      "duration_seconds": 25.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:the-state-we-do-not-see",
+        "kind": "development",
+        "beat_id": "the-state-we-do-not-see",
+        "beat_kind": "complication",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… mala interpretación sigue siendo una mala interpretación. Por eso no deberíamos confundir memoria con criterio. Y tampoco confundir una interfaz explícita con una interfaz justa. La pregunta se …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_047",
+      "mode": "media",
+      "start_seconds": 452.8,
+      "end_seconds": 457.3,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_051",
+      "section": {
+        "section_key": "beat:the-state-we-do-not-see",
+        "kind": "development",
+        "beat_id": "the-state-we-do-not-see",
+        "beat_kind": "complication",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… ¿Quién puede modificarlas? ¿Qué ocurre si una nueva instrucción contradice una anterior? ¿Y cuándo debería el agente detenerse, admitir que no puede transportar una intención sin deformarla y …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B03_the-state-we-do-not-see__E_skill-composition-explicit-state/S051__0453-0457s__scientist-reviewing-evidence-and-research-data-i.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/close-up-shot-of-a-woman-wearing-face-mask-and-safety-glasses-4033154/",
+        "creator": "Edward Jenner",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, instrument close-up",
+        "on_screen_text": "",
+        "relevance_score": 0.2643,
+        "errors": [
+          "search_wikimedia: HTTPError: 429 Client Error: Too Many Requests for url: https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=scientist+reviewing+evidence+and+research+data%2C+instrument+close-up+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1600&format=json&formatversion=2"
+        ]
+      }
+    },
+    {
+      "segment_id": "seg_048",
+      "mode": "presenter",
+      "start_seconds": 457.3,
+      "end_seconds": 472.8,
+      "duration_seconds": 15.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:the-state-we-do-not-see",
+        "kind": "development",
+        "beat_id": "the-state-we-do-not-see",
+        "beat_kind": "complication",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… sin deformarla y simplemente preguntar? Parece un detalle de diseño. No lo es. Porque en cuanto una IA opera entre varias herramientas o entre varias personas, esos pequeños …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_049",
+      "mode": "media",
+      "start_seconds": 472.8,
+      "end_seconds": 473.2,
+      "duration_seconds": 0.4,
+      "cue_id": "slot_053",
+      "section": {
+        "section_key": "beat:the-state-we-do-not-see",
+        "kind": "development",
+        "beat_id": "the-state-we-do-not-see",
+        "beat_kind": "complication",
+        "evidence_ids": [
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… detalle de diseño. No lo es. Porque en cuanto una IA opera entre varias herramientas o entre varias personas, esos pequeños relevos empiezan a decidir el resultado real."
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B03_the-state-we-do-not-see__E_skill-composition-explicit-state/S053__0473-0473s__scientist-reviewing-evidence-and-research-data-k.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/medical-professional-using-computer-9574502/",
+        "creator": "Tima Miroshnichenko",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, keyboard and mouse interaction",
+        "on_screen_text": "",
+        "relevance_score": 0.2275,
+        "errors": [
+          "search_wikimedia: HTTPError: 429 Client Error: Too Many Requests for url: https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=scientist+reviewing+evidence+and+research+data%2C+keyboard+and+mouse+interaction+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1600&format=json&formatversion=2"
+        ]
+      }
+    },
+    {
+      "segment_id": "seg_050",
+      "mode": "media",
+      "start_seconds": 473.2,
+      "end_seconds": 477.7,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_054",
+      "section": {
+        "section_key": "beat:where-the-load-actually-moves",
+        "kind": "development",
+        "beat_id": "where-the-load-actually-moves",
+        "beat_kind": "turn",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "En las pasarelas del Hyatt Regency de Kansas City ocurrió algo que ayuda a ver este problema de otra manera. La investigación del National Bureau of Standards documentó …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Deterministic beat/evidence visual",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Support the conceptual turn with one clarifying visual; avoid adding a second idea through the image."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B04_where-the-load-actually-moves__E_none/S054__0473-0478s__usar-el-hyatt-como-giro-estructural-compacto-una.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/scientists-inside-a-laboratory-8442555/",
+        "creator": "Pavel Danilyuk",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist data",
+        "on_screen_text": "Usar el Hyatt como giro estructural compacto: una conexión puede parecer intacta",
+        "relevance_score": 0.865,
+        "errors": [
+          "search_wikimedia: HTTPError: 429 Client Error: Too Many Requests for url: https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=scientist+data+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1600&format=json&formatversion=2"
+        ]
+      }
+    },
+    {
+      "segment_id": "seg_051",
+      "mode": "presenter",
+      "start_seconds": 477.7,
+      "end_seconds": 503.2,
+      "duration_seconds": 25.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:where-the-load-actually-moves",
+        "kind": "development",
+        "beat_id": "where-the-load-actually-moves",
+        "beat_kind": "turn",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… los planos contractuales mostraban varillas continuas que bajaban desde la cubierta hasta las pasarelas de los niveles cuarto y segundo. Durante la construcción, la configuración pasó a usar …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_052",
+      "mode": "media",
+      "start_seconds": 503.2,
+      "end_seconds": 507.7,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_057",
+      "section": {
+        "section_key": "beat:where-the-load-actually-moves",
+        "kind": "development",
+        "beat_id": "where-the-load-actually-moves",
+        "beat_kind": "turn",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… quedó suspendida de la del cuarto. Ese cambio elevó aproximadamente de 20.3 a 40.7 kips la carga de diseño que debía transferir cada conexión relevante del cuarto nivel. …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B04_where-the-load-actually-moves__E_none/S057__0503-0508s__scientist-analyzing-data-screen-phone-beside-res.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/marking-checklist-on-tablet-screen-notes-after-project-meeting-office-equipment-26762541/",
+        "creator": "Jakub Zerdzicki",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist analyzing data screen, phone beside research notes",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_053",
+      "mode": "presenter",
+      "start_seconds": 507.7,
+      "end_seconds": 523.2,
+      "duration_seconds": 15.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:where-the-load-actually-moves",
+        "kind": "development",
+        "beat_id": "where-the-load-actually-moves",
+        "beat_kind": "turn",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… del cuarto nivel. Un kip es una unidad de carga equivalente a mil libras-fuerza. Dicho sin la unidad: el cambio aproximadamente duplicó la carga que llegaba a esa …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_054",
+      "mode": "media",
+      "start_seconds": 523.2,
+      "end_seconds": 527.7,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_059",
+      "section": {
+        "section_key": "beat:where-the-load-actually-moves",
+        "kind": "development",
+        "beat_id": "where-the-load-actually-moves",
+        "beat_kind": "turn",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… llegaba a esa conexión. La investigación concluyó también que la conexión tenía capacidad insuficiente incluso en el diseño original. El cambio no fue la única deficiencia. Pero agravó …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B04_where-the-load-actually-moves__E_none/S059__0523-0528s__scientist-analyzing-data-screen-printed-report-m.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/a-woman-wearing-a-blazer-working-8171184/",
+        "creator": "Kampus Production",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist analyzing data screen, printed report markup",
+        "on_screen_text": "",
+        "relevance_score": 0.3964,
+        "errors": [
+          "search_wikimedia: HTTPError: 429 Client Error: Too Many Requests for url: https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=scientist+analyzing+data+screen%2C+printed+report+markup+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1600&format=json&formatversion=2"
+        ]
+      }
+    },
+    {
+      "segment_id": "seg_055",
+      "mode": "presenter",
+      "start_seconds": 527.7,
+      "end_seconds": 553.2,
+      "duration_seconds": 25.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:where-the-load-actually-moves",
+        "kind": "development",
+        "beat_id": "where-the-load-actually-moves",
+        "beat_kind": "turn",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… situó el inicio más probable de la falla en una conexión entre una viga-caja y una varilla del cuarto nivel. ¿Por qué traer una tragedia de ingeniería a …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_056",
+      "mode": "media",
+      "start_seconds": 553.2,
+      "end_seconds": 557.7,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_062",
+      "section": {
+        "section_key": "beat:where-the-load-actually-moves",
+        "kind": "development",
+        "beat_id": "where-the-load-actually-moves",
+        "beat_kind": "turn",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… conversación pueda compararse moral o físicamente con una estructura. Las cargas de una pasarela se pueden calcular; las intenciones humanas, los permisos y el contexto son cambiantes, sociales …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B04_where-the-load-actually-moves__E_none/S062__0553-0558s__scientist-analyzing-data-screen-candid-interview.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/team-of-scientists-working-together-8851457/",
+        "creator": "Mikhail Nilov",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist analyzing data screen, candid interview-style working shot",
+        "on_screen_text": "",
+        "relevance_score": 0.2047,
+        "errors": [
+          "search_wikimedia: HTTPError: 429 Client Error: Too Many Requests for url: https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=scientist+analyzing+data+screen%2C+candid+interview-style+working+shot+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1600&format=json&formatversion=2"
+        ]
+      }
+    },
+    {
+      "segment_id": "seg_057",
+      "mode": "presenter",
+      "start_seconds": 557.7,
+      "end_seconds": 573.2,
+      "duration_seconds": 15.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:where-the-load-actually-moves",
+        "kind": "development",
+        "beat_id": "where-the-load-actually-moves",
+        "beat_kind": "turn",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… son cambiantes, sociales y muchas veces ambiguos. El paralelo sirve para una sola cosa, pero una cosa importante: una modificación local puede conservar la apariencia de que todo …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_058",
+      "mode": "media",
+      "start_seconds": 573.2,
+      "end_seconds": 577.7,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_064",
+      "section": {
+        "section_key": "beat:where-the-load-actually-moves",
+        "kind": "development",
+        "beat_id": "where-the-load-actually-moves",
+        "beat_kind": "turn",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… de que todo sigue conectado mientras cambia por completo la carga que recibe una conexión intermedia. Hasta aquí podríamos haber pensado que el problema de los agentes era …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B04_where-the-load-actually-moves__E_none/S064__0573-0578s__scientist-analyzing-data-screen-workspace-corrid.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/scientists-working-in-a-laboratory-9573753/",
+        "creator": "Tima Miroshnichenko",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist analyzing data screen, workspace corridor transition shot",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_059",
+      "mode": "presenter",
+      "start_seconds": 577.7,
+      "end_seconds": 603.2,
+      "duration_seconds": 25.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:where-the-load-actually-moves",
+        "kind": "development",
+        "beat_id": "where-the-load-actually-moves",
+        "beat_kind": "turn",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… el Hyatt sugiere otra pregunta. ¿Qué obligación nueva está heredando una interfaz después de un cambio que parece pequeño? En un agente, una herramienta puede recibir no sólo …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_060",
+      "mode": "media",
+      "start_seconds": 603.2,
+      "end_seconds": 607.7,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_067",
+      "section": {
+        "section_key": "beat:where-the-load-actually-moves",
+        "kind": "development",
+        "beat_id": "where-the-load-actually-moves",
+        "beat_kind": "turn",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… decisión pendiente, una restricción de gasto. Y la siguiente herramienta quizá no fue diseñada ni evaluada para soportar esa carga. No basta con revisar si cada componente funciona. …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B04_where-the-load-actually-moves__E_none/S067__0603-0608s__scientist-analyzing-data-screen-server-and-equip.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/a-person-standing-inside-the-laboratory-while-looking-at-the-screen-9574410/",
+        "creator": "Tima Miroshnichenko",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist analyzing data screen, server and equipment room wide shot",
+        "on_screen_text": "",
+        "relevance_score": 0.4198,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_061",
+      "mode": "presenter",
+      "start_seconds": 607.7,
+      "end_seconds": 623.2,
+      "duration_seconds": 15.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:where-the-load-actually-moves",
+        "kind": "development",
+        "beat_id": "where-the-load-actually-moves",
+        "beat_kind": "turn",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… cada componente funciona. Hay que volver a mirar el camino completo: de dónde viene la información, qué significa al cruzar una frontera y qué sucede cuando una pieza …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_062",
+      "mode": "media",
+      "start_seconds": 623.2,
+      "end_seconds": 626.4,
+      "duration_seconds": 3.2,
+      "cue_id": "slot_069",
+      "section": {
+        "section_key": "beat:where-the-load-actually-moves",
+        "kind": "development",
+        "beat_id": "where-the-load-actually-moves",
+        "beat_kind": "turn",
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… la información, qué significa al cruzar una frontera y qué sucede cuando una pieza cambia. Es menos espectacular que agregar otra habilidad. También es, probablemente, mucho más importante."
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "explanation",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B04_where-the-load-actually-moves__E_none/S069__0623-0626s__scientist-analyzing-data-screen-desk-rack-focus.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/man-in-black-sitting-behind-a-desk-using-cellphone-8353777/",
+        "creator": "Kampus Production",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist analyzing data screen, desk rack-focus detail",
+        "on_screen_text": "",
+        "relevance_score": 0.2275,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_063",
+      "mode": "media",
+      "start_seconds": 626.4,
+      "end_seconds": 630.9,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_070",
+      "section": {
+        "section_key": "beat:when-context-is-also-a-person",
+        "kind": "development",
+        "beat_id": "when-context-is-also-a-person",
+        "beat_kind": "human_stakes",
+        "evidence_ids": [
+          "multiuser-voice-permission-confi",
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "Cuando el contexto incluye a varias personas, esa carga ya no es sólo técnica. Es una relación. Un equipo creó una prueba comparativa para medir asistentes de voz …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Deterministic beat/evidence visual",
+        "visual_role": "emotional_grounding",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "calm",
+        "return_to_presenter": true,
+        "note": "Prefer a human-scale, restrained visual. Avoid melodrama or generic emotional stock."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B05_when-context-is-also-a-person__E_multiuser-voice-permission-confi+skill-composition-explicit-state/S070__0626-0631s__reinterpretar-la-conversacion-multiusuario-a-la.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "generated_fallback",
+        "source_url": "",
+        "creator": "AI-News-Daily",
+        "license": "Generated locally",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist research",
+        "on_screen_text": "Reinterpretar la conversación multiusuario a la luz del giro: el estado transfer",
+        "relevance_score": null,
+        "errors": [
+          "download: HTTPError: 429 Client Error: Too Many Requests (015d12c) for url: https://upload.wikimedia.org/wikipedia/commons/2/22/NIAID_scientist_researching_COVID-19_vaccine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        ]
+      }
+    },
+    {
+      "segment_id": "seg_064",
+      "mode": "presenter",
+      "start_seconds": 630.9,
+      "end_seconds": 656.4,
+      "duration_seconds": 25.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:when-context-is-also-a-person",
+        "kind": "development",
+        "beat_id": "when-context-is-also-a-person",
+        "beat_kind": "human_stakes",
+        "evidence_ids": [
+          "multiuser-voice-permission-confi",
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… conversaciones compartidas. Incluye 100 escenarios de 20 dominios y genera 800 casos con participantes simulados que reaccionan tanto a lo que se dice como a los resultados de …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_065",
+      "mode": "media",
+      "start_seconds": 656.4,
+      "end_seconds": 660.9,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_073",
+      "section": {
+        "section_key": "beat:when-context-is-also-a-person",
+        "kind": "development",
+        "beat_id": "when-context-is-also-a-person",
+        "beat_kind": "human_stakes",
+        "evidence_ids": [
+          "multiuser-voice-permission-confi",
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… únicamente completar una tarea: tenía que respetar al mismo tiempo objetivos, límites de privacidad y el estado final correcto. Entre 13 agentes evaluados, los sistemas propietarios llegaron como …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "emotional_grounding",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B05_when-context-is-also-a-person__E_multiuser-voice-permission-confi+skill-composition-explicit-state/S073__0656-0661s__scientist-reviewing-evidence-and-research-data-w.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/medical-worker-walking-in-the-hallway-while-checking-the-documents-8381609/",
+        "creator": "Pavel Danilyuk",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, window-light researcher silhouette",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_066",
+      "mode": "presenter",
+      "start_seconds": 660.9,
+      "end_seconds": 676.4,
+      "duration_seconds": 15.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:when-context-is-also-a-person",
+        "kind": "development",
+        "beat_id": "when-context-is-also-a-person",
+        "beat_kind": "human_stakes",
+        "evidence_ids": [
+          "multiuser-voice-permission-confi",
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… propietarios llegaron como máximo a 62.24% sin herramientas y 65.44% con herramientas. Los modelos de pesos abiertos que probaron quedaron por debajo de 20%. No convirtamos estas cifras …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_067",
+      "mode": "media",
+      "start_seconds": 676.4,
+      "end_seconds": 680.9,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_075",
+      "section": {
+        "section_key": "beat:when-context-is-also-a-person",
+        "kind": "development",
+        "beat_id": "when-context-is-also-a-person",
+        "beat_kind": "human_stakes",
+        "evidence_ids": [
+          "multiuser-voice-permission-confi",
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… convirtamos estas cifras en una sentencia sobre todos los asistentes de voz. Es un preprint con escenarios simulados, no una medición de hogares reales. No sabemos si esos …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "emotional_grounding",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "slow_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B05_when-context-is-also-a-person__E_multiuser-voice-permission-confi+skill-composition-explicit-state/S075__0676-0681s__scientist-reviewing-evidence-and-research-data-s.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/woman-working-on-computer-at-laboratory-8851447/",
+        "creator": "Mikhail Nilov",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, slow push-in on workstation",
+        "on_screen_text": "",
+        "relevance_score": 0.2262,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_068",
+      "mode": "presenter",
+      "start_seconds": 680.9,
+      "end_seconds": 706.4,
+      "duration_seconds": 25.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:when-context-is-also-a-person",
+        "kind": "development",
+        "beat_id": "when-context-is-also-a-person",
+        "beat_kind": "human_stakes",
+        "evidence_ids": [
+          "multiuser-voice-permission-confi",
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… cotidianos. Tampoco sabemos qué mecanismo exacto explica las diferencias entre sistemas. Pero el diseño de la prueba ve algo que vale la pena tomar en serio: una conversación …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_069",
+      "mode": "media",
+      "start_seconds": 706.4,
+      "end_seconds": 710.9,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_078",
+      "section": {
+        "section_key": "beat:when-context-is-also-a-person",
+        "kind": "development",
+        "beat_id": "when-context-is-also-a-person",
+        "beat_kind": "human_stakes",
+        "evidence_ids": [
+          "multiuser-voice-permission-confi",
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… con personas distintas, información distinta y autoridades distintas para aprobar, revelar o ejecutar una acción. Agregar herramientas no eliminó la dificultad en esa evaluación. Y tiene sentido. Una …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "emotional_grounding",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "slow_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B05_when-context-is-also-a-person__E_multiuser-voice-permission-confi+skill-composition-explicit-state/S078__0706-0711s__scientist-reviewing-evidence-and-research-data-h.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "generated_fallback",
+        "source_url": "",
+        "creator": "AI-News-Daily",
+        "license": "Generated locally",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, high-angle workspace composition",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_070",
+      "mode": "presenter",
+      "start_seconds": 710.9,
+      "end_seconds": 726.4,
+      "duration_seconds": 15.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:when-context-is-also-a-person",
+        "kind": "development",
+        "beat_id": "when-context-is-also-a-person",
+        "beat_kind": "human_stakes",
+        "evidence_ids": [
+          "multiuser-voice-permission-confi",
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… tiene sentido. Una herramienta puede ayudar a buscar un restaurante, consultar un calendario o hacer una reserva. No puede decidir por sí sola si la información que recibió …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_071",
+      "mode": "media",
+      "start_seconds": 726.4,
+      "end_seconds": 730.9,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_080",
+      "section": {
+        "section_key": "beat:when-context-is-also-a-person",
+        "kind": "development",
+        "beat_id": "when-context-is-also-a-person",
+        "beat_kind": "human_stakes",
+        "evidence_ids": [
+          "multiuser-voice-permission-confi",
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… información que recibió sigue perteneciendo a quien la dijo, si puede ser revelada al grupo, o si alguien tiene autoridad para autorizar una compra. Aquí está el momento …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "emotional_grounding",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "natural_motion",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B05_when-context-is-also-a-person__E_multiuser-voice-permission-confi+skill-composition-explicit-state/S080__0726-0731s__scientist-reviewing-evidence-and-research-data-l.mp4",
+        "asset_type": "video",
+        "preferred_asset_type": "video",
+        "mime_type": "video/mp4",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/video/a-man-and-woman-having-conversation-at-the-lab-8534608/",
+        "creator": "Artem Podrez",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, low-angle equipment composition",
+        "on_screen_text": "",
+        "relevance_score": null,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_072",
+      "mode": "presenter",
+      "start_seconds": 730.9,
+      "end_seconds": 756.4,
+      "duration_seconds": 25.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:when-context-is-also-a-person",
+        "kind": "development",
+        "beat_id": "when-context-is-also-a-person",
+        "beat_kind": "human_stakes",
+        "evidence_ids": [
+          "multiuser-voice-permission-confi",
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… servicial mientras hace algo profundamente equivocado: revelar una preferencia privada, ignorar una alergia porque el grupo quiere avanzar, o completar una compra porque confundió una sugerencia con consentimiento. …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_073",
+      "mode": "media",
+      "start_seconds": 756.4,
+      "end_seconds": 760.9,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_083",
+      "section": {
+        "section_key": "beat:when-context-is-also-a-person",
+        "kind": "development",
+        "beat_id": "when-context-is-also-a-person",
+        "beat_kind": "human_stakes",
+        "evidence_ids": [
+          "multiuser-voice-permission-confi",
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… pantalla. Es una relación mal interpretada. Así que quizá la medida más humana de un asistente no sea cuánto puede hacer sin detenerse. Tal vez sea si sabe …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "emotional_grounding",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "slow_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B05_when-context-is-also-a-person__E_multiuser-voice-permission-confi+skill-composition-explicit-state/S083__0756-0761s__scientist-reviewing-evidence-and-research-data-t.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "wikimedia_commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Printing_the_past-_3-D_archaeology_and_the_first_Americans_(32581837604).jpg",
+        "creator": "BLM Oregon & Washington",
+        "license": "Public domain",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, two-person evidence review",
+        "on_screen_text": "",
+        "relevance_score": 0.5138,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_074",
+      "mode": "presenter",
+      "start_seconds": 760.9,
+      "end_seconds": 776.4,
+      "duration_seconds": 15.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:when-context-is-also-a-person",
+        "kind": "development",
+        "beat_id": "when-context-is-also-a-person",
+        "beat_kind": "human_stakes",
+        "evidence_ids": [
+          "multiuser-voice-permission-confi",
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… sea si sabe qué transportar con cuidado, qué no tiene derecho a inferir y cuándo la respuesta responsable es una pregunta. “Entiendo que quieren cenar, pero antes de …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_075",
+      "mode": "media",
+      "start_seconds": 776.4,
+      "end_seconds": 780.9,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_085",
+      "section": {
+        "section_key": "beat:when-context-is-also-a-person",
+        "kind": "development",
+        "beat_id": "when-context-is-also-a-person",
+        "beat_kind": "human_stakes",
+        "evidence_ids": [
+          "multiuser-voice-permission-confi",
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… pero antes de reservar necesito confirmar quién puede decidir y qué información puedo usar.” Eso puede sentirse menos mágico. Francamente, me parece mejor. La fluidez no es lo …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "normal",
+        "intent": "Dense storyboard cadence: visual support distributed across the full essay",
+        "visual_role": "emotional_grounding",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "slow_push_in",
+        "pacing": "normal",
+        "return_to_presenter": true,
+        "note": "Dense storyboard cadence: visual support distributed across the full essay"
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B05_when-context-is-also-a-person__E_multiuser-voice-permission-confi+skill-composition-explicit-state/S085__0776-0781s__scientist-reviewing-evidence-and-research-data-e.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/a-person-in-a-suit-looking-at-pictures-8382072/",
+        "creator": "cottonbro studio",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "scientist reviewing evidence and research data, evidence sorting on table",
+        "on_screen_text": "",
+        "relevance_score": 0.262,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_076",
+      "mode": "presenter",
+      "start_seconds": 780.9,
+      "end_seconds": 785.6,
+      "duration_seconds": 4.7,
+      "cue_id": null,
+      "section": {
+        "section_key": "beat:when-context-is-also-a-person",
+        "kind": "development",
+        "beat_id": "when-context-is-also-a-person",
+        "beat_kind": "human_stakes",
+        "evidence_ids": [
+          "multiuser-voice-permission-confi",
+          "skill-composition-explicit-state"
+        ]
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… necesito confirmar quién puede decidir y qué información puedo usar.” Eso puede sentirse menos mágico. Francamente, me parece mejor. La fluidez no es lo mismo que la confianza."
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_077",
+      "mode": "media",
+      "start_seconds": 785.6,
+      "end_seconds": 790.1,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_086",
+      "section": {
+        "section_key": "synthesis",
+        "kind": "synthesis",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "Volvamos a la cena. Al principio parecía una prueba de conversación: entender varias frases, buscar opciones, organizar una reserva. Ahora se ve distinta. Es una prueba de custodia. …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "high",
+        "intent": "Deterministic synthesis visual payoff",
+        "visual_role": "emotional_grounding",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "calm",
+        "return_to_presenter": true,
+        "note": "Use this as a quiet visual payoff, not decoration. Hold long enough for the closing idea to land, then return to the presenter."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B99_synthesis__E_none/S086__0786-0790s__que-cuenta-como-conocimiento-verificable.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/man-in-blue-denim-jacket-with-sticky-notes-7550305/",
+        "creator": "MART  PRODUCTION",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "person thinking notes",
+        "on_screen_text": "¿Qué cuenta como conocimiento verificable?",
+        "relevance_score": 0.874,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_078",
+      "mode": "presenter",
+      "start_seconds": 790.1,
+      "end_seconds": 795.6,
+      "duration_seconds": 5.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "synthesis",
+        "kind": "synthesis",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… Al principio parecía una prueba de conversación: entender varias frases, buscar opciones, organizar una reserva. Ahora se ve distinta. Es una prueba de custodia. El asistente no necesitaba …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_079",
+      "mode": "media",
+      "start_seconds": 795.6,
+      "end_seconds": 800.1,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_087",
+      "section": {
+        "section_key": "synthesis",
+        "kind": "synthesis",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… una reserva. Ahora se ve distinta. Es una prueba de custodia. El asistente no necesitaba recordar todo indiscriminadamente. Necesitaba conservar exactamente lo necesario, bajo el permiso correcto y …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "high",
+        "intent": "Deterministic synthesis visual payoff",
+        "visual_role": "emotional_grounding",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "calm",
+        "return_to_presenter": true,
+        "note": "Use this as a quiet visual payoff, not decoration. Hold long enough for the closing idea to land, then return to the presenter."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B99_synthesis__E_none/S087__0796-0800s__que-cuenta-como-conocimiento-verificable.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/person-s-face-with-sticky-notes-7550392/",
+        "creator": "MART  PRODUCTION",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "person thinking notes",
+        "on_screen_text": "¿Qué cuenta como conocimiento verificable?",
+        "relevance_score": 0.5827,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_080",
+      "mode": "presenter",
+      "start_seconds": 800.1,
+      "end_seconds": 805.6,
+      "duration_seconds": 5.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "synthesis",
+        "kind": "synthesis",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… asistente no necesitaba recordar todo indiscriminadamente. Necesitaba conservar exactamente lo necesario, bajo el permiso correcto y con la persona correcta. Tenía que tratar una alergia como una restricción, …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_081",
+      "mode": "media",
+      "start_seconds": 805.6,
+      "end_seconds": 810.1,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_088",
+      "section": {
+        "section_key": "synthesis",
+        "kind": "synthesis",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… el permiso correcto y con la persona correcta. Tenía que tratar una alergia como una restricción, una ubicación como información potencialmente privada y un comentario sobre el precio …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "high",
+        "intent": "Deterministic synthesis visual payoff",
+        "visual_role": "emotional_grounding",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "calm",
+        "return_to_presenter": true,
+        "note": "Use this as a quiet visual payoff, not decoration. Hold long enough for the closing idea to land, then return to the presenter."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B99_synthesis__E_none/S088__0806-0810s__que-cuenta-como-conocimiento-verificable.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "pexels",
+        "source_url": "https://www.pexels.com/photo/a-person-writing-on-sticky-note-8640080/",
+        "creator": "Pavel Danilyuk",
+        "license": "Pexels License",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "person thinking notes",
+        "on_screen_text": "¿Qué cuenta como conocimiento verificable?",
+        "relevance_score": 0.5794,
+        "errors": []
+      }
+    },
+    {
+      "segment_id": "seg_082",
+      "mode": "presenter",
+      "start_seconds": 810.1,
+      "end_seconds": 815.6,
+      "duration_seconds": 5.5,
+      "cue_id": null,
+      "section": {
+        "section_key": "synthesis",
+        "kind": "synthesis",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… como una restricción, una ubicación como información potencialmente privada y un comentario sobre el precio como algo que no necesariamente autoriza una decisión final. La lección de los …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    },
+    {
+      "segment_id": "seg_083",
+      "mode": "media",
+      "start_seconds": 815.6,
+      "end_seconds": 820.1,
+      "duration_seconds": 4.5,
+      "cue_id": "slot_089",
+      "section": {
+        "section_key": "synthesis",
+        "kind": "synthesis",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… sobre el precio como algo que no necesariamente autoriza una decisión final. La lección de los estudios no es que los agentes sean inútiles. Al contrario: muestran que …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "high",
+        "intent": "Deterministic synthesis visual payoff",
+        "visual_role": "emotional_grounding",
+        "transition_in": "hard_cut",
+        "transition_out": "hard_cut",
+        "treatment": "subtle_push_in",
+        "pacing": "calm",
+        "return_to_presenter": true,
+        "note": "Use this as a quiet visual payoff, not decoration. Hold long enough for the closing idea to land, then return to the presenter."
+      },
+      "media": {
+        "available": true,
+        "usable_for_edit": true,
+        "file_exists": true,
+        "blockers": [],
+        "file": "B99_synthesis__E_none/S089__0816-0820s__que-cuenta-como-conocimiento-verificable.jpg",
+        "asset_type": "image",
+        "preferred_asset_type": "image_or_video",
+        "mime_type": "image/jpeg",
+        "provider": "generated_fallback",
+        "source_url": "",
+        "creator": "AI-News-Daily",
+        "license": "Generated locally",
+        "license_valid": true,
+        "requires_attribution": false,
+        "visual_query": "person thinking notes",
+        "on_screen_text": "¿Qué cuenta como conocimiento verificable?",
+        "relevance_score": null,
+        "errors": [
+          "download: HTTPError: 429 Client Error: Too Many Requests (015d12c) for url: https://upload.wikimedia.org/wikipedia/commons/1/13/Ecology_of_Yearning_-visual_notes-_%40gardnercampbell_keynote_-opened12_%288094652826%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        ]
+      }
+    },
+    {
+      "segment_id": "seg_084",
+      "mode": "presenter",
+      "start_seconds": 820.1,
+      "end_seconds": 909.2,
+      "duration_seconds": 89.1,
+      "cue_id": null,
+      "section": {
+        "section_key": "synthesis",
+        "kind": "synthesis",
+        "beat_id": null,
+        "beat_kind": null,
+        "evidence_ids": []
+      },
+      "script_anchor": {
+        "mode": "estimated_word_timing",
+        "excerpt": "… estados legibles, límites de acceso, permisos claros, formas de detectar que una condición se perdió y la humildad operativa de pedir aclaración cuando corresponde. Los estudios aquí no …"
+      },
+      "director": {
+        "authority": "suggestion",
+        "priority": "baseline",
+        "intent": "Keep the narrator as the visual continuity and let the face carry the argument.",
+        "visual_role": "presenter",
+        "transition_in": "hard_cut",
+        "transition_out": "none",
+        "treatment": "clean_a_roll",
+        "pacing": "normal",
+        "return_to_presenter": false,
+        "note": "Stay on camera by default; cover only when another cue materially adds evidence, explanation, context, or rhythm."
+      },
+      "media": null
+    }
+  ]
+}

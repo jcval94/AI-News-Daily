@@ -1,0 +1,687 @@
+{
+  "schema_version": 11,
+  "episode_date": "2026-12-01",
+  "run_id": "47279849129",
+  "git_sha": "c8b34655ed3812e4dbf0a7982cca565b701e2dc3",
+  "generated_at_utc": "2026-12-04T06:26:08.618540+00:00",
+  "status": "approved",
+  "build_outcome": "approved",
+  "state": {
+    "schema_version": 1,
+    "episode_date": "2026-12-01",
+    "status": "approved",
+    "publishable": true,
+    "reason": "All deterministic, factual, narrative, voice, novelty, and quality gates passed",
+    "started_at_utc": "2026-12-04T06:16:25.641001+00:00",
+    "finished_at_utc": "2026-12-04T06:23:01.675398+00:00",
+    "refinement_iterations": 4,
+    "validation_warnings": []
+  },
+  "source_window": {
+    "expected_dates": [
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30"
+    ],
+    "available_files": [
+      {
+        "name": "2026-11-27-08-34-16.txt",
+        "sha256": "598b59b7f6a524627e11f0ab17471c4f74f4cd274633b85e48c0c586c1302ccc",
+        "bytes": 13473,
+        "item_count": 7
+      },
+      {
+        "name": "2026-11-28-08-35-20.txt",
+        "sha256": "e970994d500c3afd1dd9fa312e157a1386df8f22951b2dacddb0524067244dcf",
+        "bytes": 13707,
+        "item_count": 7
+      },
+      {
+        "name": "2026-11-29-10-30-51.txt",
+        "sha256": "35cd92b3d6539d84f2d4fbc6ea4d28873ff53dee57edbbd12e3d4884048a91b3",
+        "bytes": 13175,
+        "item_count": 7
+      },
+      {
+        "name": "2026-11-30-08-37-45.txt",
+        "sha256": "e45a412843759d0acffda487eac7edf43f109bdc3e9c7ae1b25a26168b1c7464",
+        "bytes": 12363,
+        "item_count": 7
+      }
+    ],
+    "missing_dates": []
+  },
+  "configuration": {
+    "openai_model": "gpt-5.4-nano",
+    "words_per_second": 2.5,
+    "target_min_seconds": 420,
+    "target_max_seconds": 1200,
+    "script_quality_threshold": 8.7,
+    "judge_threshold": 8.5,
+    "voice_threshold": 8.7,
+    "max_refinement_iterations": 5,
+    "max_selected_news": 8,
+    "max_media_downloads": 12,
+    "selection_history_days": 30,
+    "essay_history_days": 120,
+    "max_recent_essays": 12,
+    "essay_duplicate_threshold": 0.42,
+    "max_novelty_replans": 2,
+    "agent_max_attempts": 3,
+    "agent_retry_base_seconds": 2.0,
+    "media_http_max_attempts": 3,
+    "media_http_retry_base_seconds": 1.0,
+    "media_min_relevance_score": 0.18,
+    "first_15_slot_seconds": 3,
+    "normal_slot_seconds": 4,
+    "news_source_mode": "scheduled_window",
+    "news_lookback_days": 4
+  },
+  "selection": {
+    "selected_count": 8,
+    "provenance": {
+      "article_urls": 8,
+      "generic_urls": 0,
+      "missing_urls": 0,
+      "source_locators": [
+        "2026-11-30-08-37-45.txt#item-2",
+        "2026-11-27-08-34-16.txt#item-3",
+        "2026-11-30-08-37-45.txt#item-3",
+        "2026-11-30-08-37-45.txt#item-7",
+        "2026-11-27-08-34-16.txt#item-5",
+        "2026-11-27-08-34-16.txt#item-6",
+        "2026-11-30-08-37-45.txt#item-5",
+        "2026-11-27-08-34-16.txt#item-2"
+      ]
+    },
+    "selected_titles": [
+      "Habilidades que funcionan por separado colapsan al encadenarse sin un estado intermedio explícito",
+      "Un benchmark revela que los agentes pierden fiabilidad cuando la intención del usuario cambia desde su entorno físico",
+      "Recompensar afirmaciones verificables mejora un agente de soporte incluso con referencias humanas imperfectas",
+      "DeltaScience mide agentes científicos con tareas privadas y expone una brecha entre éxito ocasional y confiabilidad",
+      "Transferir memoria latente entre modelos puede desactivar defensas contra inyección y jailbreaks",
+      "Los agentes de voz fallan al coordinar objetivos, permisos y privacidad entre varias personas",
+      "Más esfuerzo de inferencia reduce errores de un revisor de código, pero no lo convierte en una compuerta segura",
+      "Agentes de código aprenden políticas para manos robóticas sin demostraciones humanas"
+    ],
+    "discarded_duplicates_count": 0,
+    "discarded_duplicates": []
+  },
+  "editorial_direction": {
+    "topic_signature": "La fiabilidad de la IA depende menos de habilidades aisladas que de cómo preserva estado, intención y autoridad en cada relevo",
+    "narrative_lens": "coordinación, diseño de sistemas y confianza cotidiana",
+    "novelty_angle": "A diferencia de los episodios recientes sobre responsabilidad al delegar, dependencia cognitiva o comprensión humana, este ensayo no pregunta quién conserva la decisión final ni qué habilidades debemos retener. Examina un problema anterior: qué se pierde cuando una tarea, una preferencia o un permiso cruzan una frontera entre pasos, herramientas o personas. La tesis no es que los agentes necesiten",
+    "historical_mirror": "El cambio de diseño de las pasarelas del Hyatt muestra que una modificación que conserva la apariencia de una pieza puede cambiar radicalmente qué carga recibe la conexión intermedia. El paralelo permite reinterpretar los fallos de los agentes: no basta con que cada módulo sea competente; hay que revisar qué obligación nueva hereda cada interfaz.",
+    "evidence_strategy": "Usar dos casos con el mismo mecanismo y consecuencias distintas. El estudio sobre composición de habilidades es el ancla técnica: muestra que módulos muy capaces pueden colapsar al encadenarse y que un resultado intermedio explícito cambia drásticamente el desempeño en las configuraciones evaluadas. El benchmark de voz multiusuario es la consecuencia social: allí lo que debe sobrevivir entre turnos no es sólo información, sino autoridad, privacidad y objetivos de personas distintas. Juntos prue}",
+    "central_question": "¿Por qué una IA puede parecer competente en cada paso y, aun así, volverse poco fiable justo cuando debe conservar una intención a través de varios pasos, herramientas o personas?",
+    "thesis": "El obstáculo central para agentes útiles no es acumular más habilidades, sino diseñar relevos explícitos: qué hecho, intención, permiso y límite debe viajar al siguiente paso, quién puede modificarlo y cómo se detecta que se perdió. La fiabilidad sistémica nace menos de una respuesta brillante que de un traspaso verificable.",
+    "hook": "Imagina que le dices a un asistente: “organiza la cena”. Después alguien añade: “yo no comparto mi ubicación”, otra persona menciona una alergia y una tercera dice: “que no sea caro”. El sistema puede entender cada frase por separado. Lo difícil empieza cuando tiene que decidir qué información debe llevar consigo, a quién pertenece y qué no tiene derecho a mezclar. La pregunta no es si oyó bien. Es si supo pasar la estafeta.",
+    "target_duration_minutes": 11.0,
+    "planned_evidence_count": 2,
+    "planned_beat_count": 5,
+    "closing_question": "Cuando un asistente pase de una acción a otra sin que lo veamos, ¿qué cosas debería estar obligado a llevar consigo… y cuáles debería estar obligado a dejar fuera?"
+  },
+  "novelty": {
+    "history_days": 120,
+    "previous_essay_count": 3,
+    "threshold": 0.42,
+    "planning_attempts": 1,
+    "final_similarity": 0.4799,
+    "duplicate": false,
+    "nearest_previous_essay": {
+      "episode_date": "2026-09-04",
+      "topic_signature": "La diferencia entre usar una IA para rendir mejor y conservar la capacidad humana de saber cuándo confiar, intervenir o actuar sin ella",
+      "central_question": "Cuando una herramienta puede hacer cada vez más trabajo mental por nosotros, ¿qué debemos seguir siendo capaces de hacer sin ella para que nuestra confianza no se convierta en dependencia ciega?",
+      "thesis": "La habilidad humana más importante junto a la IA quizá no sea ejecutar cada tarea manualmente, sino conservar suficiente comprensión para reconocer los límites de la herramienta, verificar sus resultados y recuperar criterio cuando la asistencia desaparece.",
+      "narrative_lens": "cognición, aprendizaje y responsabilidad",
+      "primary_memory_id": "",
+      "similarity": 0.4799,
+      "retrieval_similarity": 0.4799,
+      "matched_concepts": [
+        "agency",
+        "tools",
+        "trust",
+        "verification"
+      ],
+      "dimensions": {
+        "question": 0.1926,
+        "thesis": 0.1937,
+        "mechanism": 0.5325,
+        "lens": 0.0306,
+        "evidence_overlap": 0.0,
+        "same_primary_memory": false
+      },
+      "decision_reasons": [],
+      "duplicate_strength": 0.1937,
+      "duplicate": false
+    }
+  },
+  "script": {
+    "exists": true,
+    "best_candidate": {
+      "iteration": 4,
+      "script_sha256": "d5ec7364dd45763dd94aaa543e806580845ebecc200c717f6f24f78d32284ebf",
+      "judged_unique_script_count": 4
+    },
+    "word_count": 2273,
+    "estimated_duration_seconds": 910,
+    "within_target_duration": true,
+    "approved_for_multimedia": true,
+    "gate": {
+      "approved": true,
+      "duration_seconds": 910,
+      "checks": {
+        "script_present": true,
+        "duration_ok": true,
+        "editorial_approved": true,
+        "editorial_score_ok": true,
+        "factuality_low": true,
+        "seo_approved": true,
+        "seo_score_ok": true,
+        "attention_approved": true,
+        "attention_score_ok": true,
+        "voice_approved": true,
+        "voice_score_ok": true,
+        "ai_smell_low": true
+      },
+      "voice_dimension_observations": {
+        "voice_fidelity": 9.1,
+        "intellectual_depth": 9.4,
+        "human_relevance": 9.2,
+        "analogy_quality": 9.0,
+        "enforced": false,
+        "reason": "Human calibration baseline is not yet balanced enough for deterministic dimension floors"
+      }
+    }
+  },
+  "judges": {
+    "editorial": {
+      "approved": true,
+      "score": 9.1,
+      "problems": [
+        "La sección del Hyatt es factual y editorialmente pertinente, pero es bastante densa en detalles de ingeniería —varillas continuas, dos juegos de varillas, niveles, kips, conexión viga-caja— para una audiencia no técnica. Aunque cada detalle cumple una función, el pasaje puede exigir una atención alta en medio del arco.",
+        "Hay cierta repetición semántica alrededor de “qué viaja”, “relevo”, “estado”, “memoria”, “permiso” y “custodia”. El motivo recurrente funciona, pero algunos párrafos consecutivos vuelven a formular casi la misma distinción antes de avanzar la argumentación.",
+        "La formulación “la próxima capa decisiva quizá no sea una memoria más larga” está adecuadamente presentada como propuesta del narrador, pero puede sonar algo más general de lo que permiten dos preprints. El texto la matiza después, aunque sería aún más robusto vincularla inmediatamente a los flujos y evaluaciones específicas examinados.",
+        "La frase “el informe situó el inicio más probable de la falla” es razonable dentro del contexto histórico proporcionado, pero el guion no identifica el informe o la investigación más allá de ‘National Bureau of Standards’. No es un problema de veracidad según el material disponible, pero reduce ligeramente la trazabilidad narrativa de esa sección.",
+        "La duración parece estar dentro del rango previsto, pero el texto está cerca del extremo alto para una sola tesis sostenida por dos estudios. Su calidad depende de una locución pausada y de apoyos visuales que den respiración a los bloques más abstractos."
+      ],
+      "improvements": [
+        "Mantener el caso del Hyatt, pero hacer que la visualización cargue parte de la explicación: un esquema simple del antes y después permitiría conservar la precisión sin obligar a que toda la mecánica pase por la narración verbal.",
+        "Recortar una o dos reiteraciones de la oposición entre memoria y custodia, y usar ese espacio para una breve concreción operativa: por ejemplo, aclarar que un estado explícito no sólo enumera datos, sino que puede separar restricción, preferencia, autorización y decisión pendiente.",
+        "Al presentar la propuesta de ‘disciplina de interfaces’, reforzar que es una hipótesis de diseño motivada por estos estudios, no una conclusión experimental demostrada. El guion ya lo hace al final; adelantar ese encuadre haría la progresión todavía más precisa.",
+        "Considerar nombrar brevemente los benchmarks o estudios una vez —sin convertir el video en una lista de papers— para facilitar que un espectador interesado pueda identificar la evidencia mencionada.",
+        "En la edición, dejar pausas visibles entre los cuatro elementos de la cena: alergia, ubicación, presupuesto y autorización. Es la escena que mejor condensa toda la tesis y merece volver con máxima claridad en el cierre."
+      ],
+      "factuality_risk": "low"
+    },
+    "seo_master": {
+      "approved": true,
+      "score": 9.1,
+      "problems": [
+        "Los estudios se describen con suficiente precisión metodológica, pero sus títulos formales —por ejemplo, “When Skills Fail to Compose” y “μ-Bench”— no aparecen en el cuerpo. Esto puede limitar la encontrabilidad exacta para quien busque las fuentes específicas, aunque no perjudica la comprensión.",
+        "La tesis usa varios términos cercanos —memoria, contexto, estado, relevo, interfaz, contrato— de forma rica y deliberada, pero una persona que llegue buscando “gestión de permisos en agentes de IA” podría tardar en reconocer que ese es uno de los asuntos centrales.",
+        "No se proporciona un título, subtítulo, descripción o metadatos externos. El ensayo es descubrible internamente por su contenido, pero la evaluación de descubrimiento en buscadores dependería también de esas capas de publicación, que aquí no están disponibles."
+      ],
+      "improvements": [
+        "En los elementos editoriales externos —título, subtítulo, descripción y texto de enlace— convendría nombrar con claridad la intersección central: agentes de IA, relevos de estado, permisos y privacidad compartida. No hace falta alterar la apertura ni convertir el ensayo en una recapitulación de estudios.",
+        "Al presentar cada fuente por primera vez, podría conservarse el tono actual e incluir de forma discreta el nombre del benchmark o preprint, especialmente “μ-Bench” y “When Skills Fail to Compose”, para facilitar verificación y descubrimiento de fuentes primarias.",
+        "Si se publican notas o referencias, enlazar los dos preprints y la investigación del NBS sobre Hyatt reforzaría la trazabilidad sin añadir palabras clave artificiales al guion.",
+        "Mantener la actual cautela: no añadir afirmaciones como que los asistentes “siempre” pierden permisos o que las salidas intermedias “resuelven” la fiabilidad. Esa precisión es parte de la confianza y también evita una discoverability engañosa."
+      ]
+    },
+    "youtube_attention_master": {
+      "approved": true,
+      "score": 9.1,
+      "problems": [
+        "El tramo del Hyatt es sólido conceptualmente, pero contiene una densidad considerable de detalle técnico —varillas, niveles, cargas y kips— para un giro que debe conservar impulso. Puede exigir atención sostenida justo a mitad del ensayo y producir una breve caída de ritmo para espectadores menos interesados en ingeniería.",
+        "Hay varias formulaciones cercanas sobre la diferencia entre memoria, información, estado, compromisos y criterio. Son buenas distinciones, pero el conjunto podría sentirse ligeramente reiterativo si la narración, visuales y montaje no asignan una función claramente distinta a cada reiteración.",
+        "La tesis de diseño aparece bastante explícita antes del cierre. Aunque el ensayo la enriquece después con autoridad y privacidad, algunos espectadores atentos pueden anticipar pronto que la conclusión será ‘interfaces explícitas y permisos claros’. El valor restante está más en profundizar que en sorprender.",
+        "La apertura es muy buena, pero acumula cuatro preguntas consecutivas. Su energía depende de que la interpretación o edición las diferencie; de otro modo, pueden sonar como una lista de casos límite antes de que la idea central se formule por completo.",
+        "No hay un CTA explícito, pero esto no es un defecto narrativo dado que la instrucción indica que la capa de producción determinista gestiona suscripciones y comentarios. La pregunta final es un cierre reflexivo adecuado y no debería ser interrumpida por un CTA invasivo."
+      ],
+      "improvements": [
+        "En producción, proteger el ritmo del espejo del Hyatt con una visualización extremadamente simple de ‘una varilla / dos juegos de varillas / carga duplicada’ y volver pronto a la implicación para los agentes. La precisión histórica debe permanecer, pero no necesariamente recibir el mismo peso temporal que el giro conceptual.",
+        "Diferenciar visual y vocalmente los tres niveles del argumento: memoria como archivo, estado como recibo de entrega y autoridad como derecho a modificar o revelar. Esto reducirá la sensación de repetición sin eliminar la necesaria precisión conceptual.",
+        "Mantener la revelación de diseño parcialmente abierta hasta el segundo estudio: primero plantear que el estado explícito ayuda en tareas compuestas; sólo después mostrar que, entre personas, ese estado requiere además reglas de pertenencia, visibilidad y aprobación.",
+        "Usar pausas o ejemplos visuales breves en la apertura para que alergia, ubicación, presupuesto y reserva no se perciban como cuatro variantes del mismo dilema, sino como cuatro clases distintas de información: restricción, privacidad, preferencia y autorización.",
+        "Conservar el cierre sin CTA hablado. Si se añade uno en la capa de producción, ubicarlo después de una pausa o tarjeta final, no entre la conclusión de ‘custodia’ y la pregunta final, para no debilitar el payoff reflexivo."
+      ]
+    },
+    "voice_humanity": {
+      "approved": true,
+      "score": 9.0,
+      "problems": [
+        "El texto es muy sólido, pero a ratos suena demasiado perfectamente construido. La recurrencia de estructuras como “No sólo X. También Y”, “No basta con…”, “La pregunta se vuelve…” y “Pero…” puede dar una ligera sensación de prosa diseñada para ensayo, más que de pensamiento que avanza con respiración natural.",
+        "Algunas ideas se reiteran con variaciones cercanas: memoria frente a custodia, información frente a compromisos, y fluidez frente a confianza. La repetición ayuda al motivo central, pero podría comprimirse sin perder profundidad.",
+        "La cantidad de salvedades metodológicas es rigurosa y necesaria, aunque en dos pasajes consecutivos el ritmo se vuelve un poco académico. No llega a ser burocrático, pero puede enfriar la tensión narrativa si la locución no maneja bien las pausas.",
+        "La formulación “mi propuesta de diseño sería otra: una disciplina de interfaces” es interesante, pero se acerca por un momento a un cierre programático. El guion la matiza correctamente después, aunque conviene cuidar que no suene como una solución completa derivada de dos preprints.",
+        "El nivel de densidad conceptual es alto para una duración objetivo de 11 minutos. No hay jerga innecesaria importante, pero el espectador necesita procesar estado, permisos, autoridad, relevos, memoria y contratos de interfaz en un periodo relativamente corto."
+      ],
+      "improvements": [
+        "Reducir algunas repeticiones retóricas y dejar que una o dos escenas concretas hagan más trabajo por sí mismas. No hace falta explicar tantas veces que memoria no equivale a criterio una vez que la cena y el “recibo de entrega” ya lo volvieron visible.",
+        "Variar ligeramente las transiciones para evitar que el ensayo acumule negaciones y contrastes con la misma cadencia. Mantener la claridad, pero permitir frases más directas y silencios donde la audiencia pueda completar la implicación.",
+        "Aligerar una de las dos rondas de cautelas sobre los preprints, conservando la incertidumbre sustantiva. La honestidad metodológica ya está establecida y no requiere reiniciarse desde cero en cada evidencia.",
+        "Si la duración final importa de verdad, revisar el ritmo de locución y la extensión: el material parece más cercano a un ensayo pausado de más de 11 minutos que a un guion de 11 exactos. Esto no afecta su identidad editorial, pero sí puede afectar su claridad oral.",
+        "Conservar el cierre abierto, pero evitar añadir un CTA inmediatamente después de la pregunta final: la pregunta ya funciona como una salida limpia y humana."
+      ],
+      "voice_fidelity": 9.1,
+      "intellectual_depth": 9.4,
+      "human_relevance": 9.2,
+      "analogy_quality": 9.0,
+      "ai_smell_risk": "low"
+    }
+  },
+  "observability": {
+    "agent_attempts": 23,
+    "successful_agent_calls": 22,
+    "retry_attempts": 0,
+    "failed_attempts": 0,
+    "token_usage": {
+      "prompt_tokens": 447680,
+      "output_tokens": 34207,
+      "reasoning_tokens": 3981,
+      "total_tokens": 481887
+    },
+    "refinement_iterations": [
+      {
+        "iteration": 1,
+        "script_sha256": "396f20c16029285d728b5d183327971f7da9587cec381fba42c1e97b532cd424",
+        "selected_as_best_so_far": true,
+        "duration_seconds": 872,
+        "approved": false,
+        "checks": {
+          "script_present": true,
+          "duration_ok": true,
+          "editorial_approved": false,
+          "editorial_score_ok": false,
+          "factuality_low": false,
+          "seo_approved": true,
+          "seo_score_ok": true,
+          "attention_approved": true,
+          "attention_score_ok": true,
+          "voice_approved": true,
+          "voice_score_ok": true,
+          "ai_smell_low": true
+        },
+        "editorial_score": 8.5,
+        "seo_score": 9.1,
+        "attention_score": 9.1,
+        "voice_score": 9.1,
+        "voice_fidelity": 9.0,
+        "intellectual_depth": 9.4,
+        "human_relevance": 9.5,
+        "analogy_quality": 9.2,
+        "ai_smell_risk": "low",
+        "factuality_risk": "medium",
+        "next_refinement_phase": "factual"
+      },
+      {
+        "iteration": 2,
+        "script_sha256": "4caa1bce71ef1fff2ba3f82cdc511598b555384da01291828d3476f377b06e8c",
+        "selected_as_best_so_far": false,
+        "duration_seconds": 876,
+        "approved": false,
+        "checks": {
+          "script_present": true,
+          "duration_ok": true,
+          "editorial_approved": false,
+          "editorial_score_ok": false,
+          "factuality_low": false,
+          "seo_approved": true,
+          "seo_score_ok": true,
+          "attention_approved": true,
+          "attention_score_ok": true,
+          "voice_approved": true,
+          "voice_score_ok": true,
+          "ai_smell_low": true
+        },
+        "editorial_score": 8.5,
+        "seo_score": 9.1,
+        "attention_score": 9.1,
+        "voice_score": 9.1,
+        "voice_fidelity": 9.0,
+        "intellectual_depth": 9.4,
+        "human_relevance": 9.3,
+        "analogy_quality": 9.2,
+        "ai_smell_risk": "low",
+        "factuality_risk": "medium",
+        "next_refinement_phase": "factual"
+      },
+      {
+        "iteration": 3,
+        "script_sha256": "b98369326312c8dcc9ebb4d7396c894779691610bc8eff00bfc670b3407102f6",
+        "selected_as_best_so_far": false,
+        "duration_seconds": 893,
+        "approved": false,
+        "checks": {
+          "script_present": true,
+          "duration_ok": true,
+          "editorial_approved": false,
+          "editorial_score_ok": false,
+          "factuality_low": false,
+          "seo_approved": true,
+          "seo_score_ok": true,
+          "attention_approved": true,
+          "attention_score_ok": true,
+          "voice_approved": false,
+          "voice_score_ok": false,
+          "ai_smell_low": false
+        },
+        "editorial_score": 8.4,
+        "seo_score": 8.8,
+        "attention_score": 9.1,
+        "voice_score": 8.5,
+        "voice_fidelity": 8.5,
+        "intellectual_depth": 9.2,
+        "human_relevance": 9.1,
+        "analogy_quality": 9.2,
+        "ai_smell_risk": "medium",
+        "factuality_risk": "medium",
+        "next_refinement_phase": "factual"
+      },
+      {
+        "iteration": 4,
+        "script_sha256": "d5ec7364dd45763dd94aaa543e806580845ebecc200c717f6f24f78d32284ebf",
+        "selected_as_best_so_far": true,
+        "duration_seconds": 910,
+        "approved": true,
+        "checks": {
+          "script_present": true,
+          "duration_ok": true,
+          "editorial_approved": true,
+          "editorial_score_ok": true,
+          "factuality_low": true,
+          "seo_approved": true,
+          "seo_score_ok": true,
+          "attention_approved": true,
+          "attention_score_ok": true,
+          "voice_approved": true,
+          "voice_score_ok": true,
+          "ai_smell_low": true
+        },
+        "editorial_score": 9.1,
+        "seo_score": 9.1,
+        "attention_score": 9.1,
+        "voice_score": 9.0,
+        "voice_fidelity": 9.1,
+        "intellectual_depth": 9.4,
+        "human_relevance": 9.2,
+        "analogy_quality": 9.0,
+        "ai_smell_risk": "low",
+        "factuality_risk": "low",
+        "next_refinement_phase": null
+      }
+    ],
+    "validation_warnings": []
+  },
+  "multimedia": {
+    "plan_exists": true,
+    "total_slots": 54,
+    "media_slots": 45,
+    "presenter_slots": 9,
+    "downloaded_assets": 45,
+    "fallback_assets": 5,
+    "credits_generated": true,
+    "all_assets_license_valid": true,
+    "attribution_required_count": 0,
+    "real_footage_discovery": {
+      "status": null,
+      "stories_checked": 0,
+      "stories_with_candidates": 0,
+      "manual_rights_review_required": false,
+      "ephemeral_artifact": null,
+      "retention_days": null,
+      "canonical_persistence": false
+    },
+    "provider_errors": 11
+  },
+  "artifacts": {
+    "run_state": {
+      "path": "scripts/2026-12-01/run_state.json",
+      "exists": true,
+      "sha256": "5926a7431a849a6414de88c39552df3d22becd959d03cf4d452b257f736e56b2",
+      "bytes": 372
+    },
+    "execution_trace": {
+      "path": "scripts/2026-12-01/execution_trace.json",
+      "exists": true,
+      "sha256": "813ed358e9423f72e152624d91b29bee9501786df9e1dcb2a1dbe3a8cb2b1eb4",
+      "bytes": 11711
+    },
+    "selected_news": {
+      "path": "scripts/2026-12-01/selected_news.json",
+      "exists": true,
+      "sha256": "1a95e1c60ec292a44ee458f224b98dea5117ffb9c143f553ea7ee655cabb5f15",
+      "bytes": 35381
+    },
+    "episode_plan": {
+      "path": "scripts/2026-12-01/episode_plan.json",
+      "exists": true,
+      "sha256": "343e06d33400d637cfd0133bc3276cfc40a5dfe2b59fc43197b4914c4e52a427",
+      "bytes": 16925
+    },
+    "novelty_check": {
+      "path": "scripts/2026-12-01/novelty_check.json",
+      "exists": true,
+      "sha256": "fd536dc7651bec49a9ecaed0a4ff92345f8b2b3af3d650ab38a008bf863d02b7",
+      "bytes": 2525
+    },
+    "reviews": {
+      "path": "scripts/2026-12-01/reviews.json",
+      "exists": true,
+      "sha256": "4c03cbd404f14d5954841417d5b3e2224900c71e6cd2dc8c0c9115385ed44ce1",
+      "bytes": 24867
+    },
+    "script": {
+      "path": "scripts/2026-12-01/script.txt",
+      "exists": true,
+      "sha256": "d8904c288560284a0f5fb221c44cbf607add12e0ac77c9315c280b0159681b3f",
+      "bytes": 14652
+    },
+    "script_sections": {
+      "path": "scripts/2026-12-01/script_sections.json",
+      "exists": true,
+      "sha256": "88fd93a824da072a26a74511dfda3e835ffaf4c4a39eab00745b2c630c344f85",
+      "bytes": 16945
+    },
+    "production_script_md": {
+      "path": "scripts/2026-12-01/production_script.md",
+      "exists": true,
+      "sha256": "56f5254a456b313dc7329c1974a50660468912701477d891deb94254baf5502a",
+      "bytes": 30736
+    },
+    "production_script_json": {
+      "path": "scripts/2026-12-01/production_script.json",
+      "exists": true,
+      "sha256": "17396db395ca228d0bd24f653ff7f27442ad639712e3db3756d15fa979081a0d",
+      "bytes": 39001
+    },
+    "recording_pack": {
+      "path": "scripts/2026-12-01/recording_pack.json",
+      "exists": true,
+      "sha256": "a59c5d8804ce8ae3670e336a54a4f480d6c9a56b6906f6f437fc546017185da6",
+      "bytes": 70254
+    },
+    "recording_ingest_contract": {
+      "path": "scripts/2026-12-01/recording_ingest_contract.json",
+      "exists": true,
+      "sha256": "7aab566c5209c561ece6c2be4da5e66e9040ee167a5c5a155f2f24e02611d9da",
+      "bytes": 17649
+    },
+    "recording_ingest_instructions": {
+      "path": "scripts/2026-12-01/recording_ingest_instructions.md",
+      "exists": true,
+      "sha256": "29216d0a835650afae0b906cf14903845af6d042ee5d8d8f633e584197711ff2",
+      "bytes": 1626
+    },
+    "recording_ingest_manifest": {
+      "path": "scripts/2026-12-01/recording_ingest_manifest.json",
+      "exists": false,
+      "sha256": null,
+      "bytes": null
+    },
+    "recording_alignment_contract": {
+      "path": "scripts/2026-12-01/recording_alignment_contract.json",
+      "exists": true,
+      "sha256": "335085c6c12cb718c099df56d72860da294597a85cd01e71db495ddc5cd02114",
+      "bytes": 23256
+    },
+    "recording_alignment": {
+      "path": "scripts/2026-12-01/recording_alignment.json",
+      "exists": false,
+      "sha256": null,
+      "bytes": null
+    },
+    "resolve_alignment_plan": {
+      "path": "scripts/2026-12-01/resolve_alignment_plan.json",
+      "exists": false,
+      "sha256": null,
+      "bytes": null
+    },
+    "resolve_alignment_execution": {
+      "path": "scripts/2026-12-01/resolve_alignment_execution.json",
+      "exists": false,
+      "sha256": null,
+      "bytes": null
+    },
+    "camera_script": {
+      "path": "scripts/2026-12-01/camera_script.md",
+      "exists": true,
+      "sha256": "82025ebf7bf834d9d7473985d97a397a9fc3a0780996631ce51a2de632a8abe0",
+      "bytes": 29380
+    },
+    "teleprompter": {
+      "path": "scripts/2026-12-01/teleprompter.html",
+      "exists": true,
+      "sha256": "5c31d5fa4551907e13ae95898e2a1b9d5bca1bf1b0bf1b2f3123e239c2a29f84",
+      "bytes": 68078
+    },
+    "virtual_timeline": {
+      "path": "scripts/2026-12-01/virtual_timeline.json",
+      "exists": true,
+      "sha256": "59fc4cf86ce66c5747c89a5131a0d43cece65c011366f7dfa9a5b480d86ac240",
+      "bytes": 175041
+    },
+    "timeline_preview": {
+      "path": "scripts/2026-12-01/timeline_preview.html",
+      "exists": true,
+      "sha256": "51c9ec9611c11d121538d904d75154dbc1fcb5b8229cb649fc952c07bab3a81f",
+      "bytes": 140398
+    },
+    "timeline_otio": {
+      "path": "scripts/2026-12-01/timeline.otio",
+      "exists": true,
+      "sha256": "260b3c935ffb6dadd1307ce5112bbfde89217a37981a9ffad7f9fe091c37d241",
+      "bytes": 576059
+    },
+    "timeline_otio_validation": {
+      "path": "scripts/2026-12-01/timeline_otio_validation.json",
+      "exists": true,
+      "sha256": "e7374b12150aa8b59874ade83b8168dc4ed03b6c07e2dab0469e297f65ca3213",
+      "bytes": 470
+    },
+    "placeholder_manifest": {
+      "path": "scripts/2026-12-01/placeholder_media/placeholder_manifest.json",
+      "exists": true,
+      "sha256": "98e0ffe0b14d355c1a3344afaa77cf10f8e427d8814cf0627dd240113abf0f44",
+      "bytes": 17339
+    },
+    "resolve_bridge_plan": {
+      "path": "scripts/2026-12-01/resolve_bridge_plan.json",
+      "exists": true,
+      "sha256": "d047f19e0caada3b5d1386c96d6fd89745033b8a6a56052e1ab47aaf4a005814",
+      "bytes": 80017
+    },
+    "resolve_bridge_execution": {
+      "path": "scripts/2026-12-01/resolve_bridge_execution.json",
+      "exists": false,
+      "sha256": null,
+      "bytes": null
+    },
+    "resolve_timeline_otio": {
+      "path": "scripts/2026-12-01/resolve_timeline.otio",
+      "exists": true,
+      "sha256": "d4c171175eabd544b503ce3371537390fb1a5296e909cf3ac44bfc8801a05a76",
+      "bytes": 520779
+    },
+    "resolve_otio_validation": {
+      "path": "scripts/2026-12-01/resolve_otio_validation.json",
+      "exists": true,
+      "sha256": "6b2036ddbd0fbe1f381cb6496b07ef08a5ba5b43be55758e8f4f4a5bb88bb1b2",
+      "bytes": 460
+    },
+    "pre_recording_preview_plan": {
+      "path": "scripts/2026-12-01/pre_recording_preview_plan.json",
+      "exists": true,
+      "sha256": "c420f34fc62abac75648a59ce495056a0ecc0d69d4da2c28ea8d3c2f832d7827",
+      "bytes": 53197
+    },
+    "pre_recording_preview_validation": {
+      "path": "scripts/2026-12-01/pre_recording_preview_validation.json",
+      "exists": true,
+      "sha256": "0c0b3b4f70862adeebcaad040321d75c94bd2bf9e6848c3ab56f3eeda0056223",
+      "bytes": 523
+    },
+    "asset_readiness": {
+      "path": "scripts/2026-12-01/asset_readiness.json",
+      "exists": true,
+      "sha256": "9aa79aca4b807619507e744213b162448a57984ca6cef69c3da950d22e3e0eec",
+      "bytes": 31876
+    },
+    "asset_readiness_html": {
+      "path": "scripts/2026-12-01/asset_readiness.html",
+      "exists": true,
+      "sha256": "f4cf660d88e7e6aa7a9586df8bd0d3f2f3c7469ac7e22e60f9ac4f1abe9ce4e2",
+      "bytes": 5927
+    },
+    "multimedia_plan": {
+      "path": "multimedia/2026-12-01/plan.json",
+      "exists": true,
+      "sha256": "e77c5a0924d7b9ad0505ca56c888236c2b40f8b33846273cf4910eb2ff5d0933",
+      "bytes": 59013
+    },
+    "edit_manifest": {
+      "path": "multimedia/2026-12-01/edit_manifest.json",
+      "exists": true,
+      "sha256": "564878aefda12a1efd30948cd6074f93784814dcae4501d66f5ceb1066e318e5",
+      "bytes": 152195
+    },
+    "media_pool_summary": {
+      "path": "multimedia/2026-12-01/media_pool_summary.json",
+      "exists": false,
+      "sha256": null,
+      "bytes": null
+    },
+    "multimedia_manifest": {
+      "path": "multimedia/2026-12-01/manifest.json",
+      "exists": true,
+      "sha256": "866d7862f213cda7f4c6b8f12c837b814161f86358e947c07125546d99a13c5c",
+      "bytes": 88595
+    },
+    "multimedia_credits_json": {
+      "path": "multimedia/2026-12-01/credits.json",
+      "exists": true,
+      "sha256": "8ed0551ab1622d93e0d1b457fa5bd65866c1be5693e12e68b395092af179ad70",
+      "bytes": 20465
+    },
+    "multimedia_credits_md": {
+      "path": "multimedia/2026-12-01/credits.md",
+      "exists": true,
+      "sha256": "3739161672bec69026125d7e605cb8e1b52a5b405ea9476dd202a916392e6288",
+      "bytes": 11491
+    },
+    "voice_profile": {
+      "path": "editorial/voice_profile.md",
+      "exists": true,
+      "sha256": "5b93b162228d1dd9f0b7d1886cabfcb183dc7c0ea9895b98b485237458bea521",
+      "bytes": 7237
+    },
+    "discourse_profile": {
+      "path": "editorial/discourse_profile.md",
+      "exists": true,
+      "sha256": "0f7b2743207365c4f648dbf70de24a133cf51be2ed9e569516b307f1ed380375",
+      "bytes": 18394
+    }
+  }
+}

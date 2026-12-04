@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "candidate_count": 6,
+  "issues": [],
+  "items": [
+    {
+      "id": "hyatt-walkway-hanger-change-doubled-load",
+      "title": "Una varilla dividida duplicó la carga en las pasarelas del Hyatt",
+      "one_liner": "Un cambio aparentemente fabricable sustituyó una varilla continua por dos tramos y duplicó la carga que debía transferir una conexión ya insuficiente.",
+      "summary": "Las pasarelas suspendidas del Hyatt Regency de Kansas City se diseñaron con varillas continuas desde la cubierta hasta los niveles cuarto y segundo. Durante la construcción, el detalle se cambió a dos juegos de varillas: uno entre cubierta y cuarto nivel y otro entre cuarto y segundo. La modificación obligó a las conexiones del cuarto nivel a sostener también la pasarela inferior y elevó su carga de diseño de aproximadamente 20.3 a 40.7 kips. La investigación del National Bureau of Standards concluyó que la capacidad de las conexiones era insuficiente incluso en el diseño original y que el cambio agravó decisivamente esa debilidad. El caso muestra cómo una modificación local puede conservar la apariencia de los componentes pero alterar por completo el camino de carga del sistema.",
+      "verified_claims": [
+        "Los planos contractuales mostraban varillas continuas desde la cubierta hasta las pasarelas de los niveles cuarto y segundo.",
+        "La configuración construida utilizó dos juegos de varillas, con la pasarela del segundo nivel suspendida de la del cuarto.",
+        "El cambio elevó de aproximadamente 20.3 a 40.7 kips la carga de diseño transferida por cada conexión relevante del cuarto nivel.",
+        "La investigación del NBS situó el inicio más probable de la falla en una conexión viga-caja–varilla del cuarto nivel.",
+        "El diseño original también tenía una capacidad de conexión muy inferior a la exigida; la modificación no fue la única deficiencia."
+      ],
+      "uncertainties": [
+        "La investigación reconstruyó cargas, secuencia y modos de falla a partir de evidencia posterior al colapso; no observó directamente el inicio.",
+        "La responsabilidad profesional y la aprobación del cambio incluyen controversias jurídicas que no son necesarias para el mecanismo narrativo."
+      ],
+      "sources": [
+        "https://www.nist.gov/publications/investigation-kansas-city-hyatt-regency-walkways-collapse-nbs-bss-143",
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/BSS/nbsbuildingscience143.pdf",
+        "https://www.nist.gov/el/walkway-collapse-kansas-city-missouri-1981"
+      ],
+      "period": "1977–1981",
+      "location": "Kansas City, Missouri, Estados Unidos",
+      "domains": [
+        "ingeniería estructural",
+        "construcción",
+        "seguridad",
+        "gestión de cambios"
+      ],
+      "mechanisms": [
+        "local_change_alters_load_path",
+        "interface_redesign_doubles_load",
+        "review_gap_between_drawings",
+        "weak_connection_controls_system"
+      ],
+      "useful_for": [
+        "cambios aparentemente menores en arquitecturas de IA",
+        "revisión de interfaces entre equipos",
+        "configuración que altera cargas aguas arriba",
+        "validación end-to-end después de cambios locales"
+      ],
+      "analogy_mapping": "La varilla continua equivale a una arquitectura cuyo reparto de carga está implícito en las interfaces. Dividirla representa un cambio local de implementación que parece conservar la función, pero transfiere una obligación adicional a un componente intermedio. La lección para sistemas de IA es recalcular cargas, dependencias y modos de falla de extremo a extremo después de cualquier cambio de interfaz.",
+      "analogy_limits": "Una carga estructural es física y cuantificable; las dependencias de modelos, agentes y datos pueden ser probabilísticas y cambiar con el uso. El colapso tampoco debe reducirse al cambio de varillas: la conexión original ya era deficiente.",
+      "surprise_score": 9.1,
+      "explanatory_score": 9.6,
+      "analogy_potential": 9.6,
+      "visual_score": 9.7,
+      "sourceability_score": 9.8,
+      "source_quality_score": 9.9,
+      "confidence": 9.7,
+      "semantic_duplicate_risk": "low",
+      "source_kind": "scheduled_research",
+      "created_at": "2026-11-07",
+      "status": "approved",
+      "retrieval": {
+        "score": 0.3076,
+        "lexical_relevance": 0.1242,
+        "quality": 0.958,
+        "times_used": 0,
+        "last_used_at": null,
+        "cooldown_days": 90,
+        "cooldown_active": false,
+        "cooldown_remaining_days": 0
+      }
+    },
+    {
+      "id": "ligo-big-dog-blind-injection",
+      "title": "LIGO llevó una señal falsa hasta el borde de publicarla",
+      "one_liner": "Un pequeño grupo inyectó una onda gravitacional simulada y dejó que cientos de científicos recorrieran casi todo el proceso de descubrimiento sin conocer la respuesta.",
+      "summary": "LIGO y Virgo acordaron que unas pocas personas podían insertar en secreto señales simuladas para probar el sistema completo. El 16 de septiembre de 2010 apareció una señal fuerte, apodada Big Dog, y los equipos actuaron como si fuera real: analizaron instrumentos y ruido, coordinaron observaciones con telescopios, redactaron artículos y sometieron el caso a un comité independiente. Tras una votación unánime favorable al anuncio, el sobre de inyección se abrió el 14 de marzo de 2011 y reveló el ejercicio. La prueba además expuso dos errores en el propio software de inyección. Es un paralelo potente para evaluaciones de IA: una prueba realista debe recorrer personas, herramientas y decisiones, y el dispositivo de prueba también necesita validación.",
+      "verified_claims": [
+        "LIGO y Virgo acordaron que un grupo pequeño pudiera inyectar señales simuladas sin informar a los analistas.",
+        "Una señal fuerte fue observada el 16 de septiembre de 2010 y los equipos procedieron bajo el supuesto operativo de que podía ser real.",
+        "La colaboración preparó documentación científica y un comité independiente recomendó por unanimidad que la evidencia era suficiente para anunciar una detección.",
+        "Al abrir el sobre el 14 de marzo de 2011 se confirmó la inyección y posteriormente se identificaron dos errores en su software: un modelo antiguo y un signo incorrecto en un detector."
+      ],
+      "uncertainties": [
+        "Los analistas sabían que podía existir una inyección ciega, aunque desconocían si había una y cuál era.",
+        "El ejercicio probó una clase concreta de señal y flujo científico; no cubrió todas las fuentes, fallas ni comportamientos posibles."
+      ],
+      "sources": [
+        "https://ligo.org/blind-injection/",
+        "https://arxiv.org/abs/1612.07864",
+        "https://arxiv.org/pdf/1111.7314"
+      ],
+      "period": "2010–2011",
+      "location": "Colaboraciones LIGO y Virgo, Estados Unidos y Europa",
+      "domains": [
+        "astronomía",
+        "diseño experimental",
+        "validación",
+        "organizaciones científicas"
+      ],
+      "mechanisms": [
+        "blind_end_to_end_test",
+        "organizational_separation",
+        "test_artifact_can_fail",
+        "evaluation_under_real_workflow"
+      ],
+      "useful_for": [
+        "evaluaciones de agentes",
+        "simulacros de incidentes",
+        "red teaming",
+        "gates de lanzamiento",
+        "fuga de respuestas",
+        "validación de evaluadores"
+      ],
+      "analogy_mapping": "La señal secreta corresponde a un caso de prueba oculto; los detectores, análisis, comités y borradores representan el sistema sociotécnico completo; abrir el sobre equivale a revelar la etiqueta sólo después de cerrar el juicio. Los bugs de la inyección muestran que incluso el evaluador puede introducir errores que distorsionen la conclusión.",
+      "analogy_limits": "La señal simulada obedecía modelos físicos y no era un adversario adaptativo. La colaboración conocía la posibilidad de una prueba ciega, y aprobar un borrador interno no equivale a publicar una afirmación falsa. El caso no garantiza que el mismo diseño evite gaming en IA.",
+      "surprise_score": 10.0,
+      "explanatory_score": 10.0,
+      "analogy_potential": 10.0,
+      "visual_score": 9.0,
+      "sourceability_score": 10.0,
+      "source_quality_score": 10.0,
+      "confidence": 10.0,
+      "semantic_duplicate_risk": "low",
+      "source_kind": "scheduled_research",
+      "created_at": "2026-10-15",
+      "status": "approved",
+      "retrieval": {
+        "score": 0.307,
+        "lexical_relevance": 0.1115,
+        "quality": 1.0,
+        "times_used": 0,
+        "last_used_at": null,
+        "cooldown_days": 90,
+        "cooldown_active": false,
+        "cooldown_remaining_days": 0
+      }
+    },
+    {
+      "id": "surtsey-protected-observation-island",
+      "title": "La isla que sólo podía enseñar si casi nadie la tocaba",
+      "one_liner": "Surtsey se volvió un laboratorio natural precisamente porque el acceso, los residuos y hasta la introducción de una semilla quedaron restringidos.",
+      "summary": "Surtsey emergió frente a Islandia durante erupciones ocurridas entre 1963 y 1967. Desde su nacimiento fue protegida para observar cómo plantas, animales y microorganismos colonizan una tierra nueva. La reserva exige permiso para desembarcar, prohíbe alterar el terreno e impide introducir organismos, minerales, suelo o residuos. Esa disciplina de acceso ha sostenido uno de los pocos registros prolongados de sucesión primaria. El valor narrativo está en una paradoja operacional: para obtener más información de un sistema, a veces hay que limitar quién puede tocarlo. En IA, el paralelo ilumina por qué un benchmark, una muestra de control o un entorno de evaluación pierden poder explicativo cuando el propio proceso de observación los contamina.",
+      "verified_claims": [
+        "Surtsey se formó mediante erupciones volcánicas ocurridas entre 1963 y 1967, aproximadamente 32 kilómetros al sur de Islandia.",
+        "La isla fue declarada reserva natural en 1965 para mantener su desarrollo con la menor interferencia humana posible.",
+        "El acceso requiere permiso y las reglas prohíben introducir animales, plantas, semillas, minerales o suelo, además de dejar residuos.",
+        "UNESCO describe a Surtsey como uno de los pocos estudios prolongados de sucesión primaria y colonización de tierra nueva."
+      ],
+      "uncertainties": [
+        "La protección minimiza la interferencia humana, pero no elimina procesos naturales, contaminación regional ni todas las perturbaciones accidentales.",
+        "Los inventarios de especies cambian con nuevas observaciones, erosión y revisiones taxonómicas; no son necesarios para sostener el mecanismo."
+      ],
+      "sources": [
+        "https://whc.unesco.org/en/list/1267/",
+        "https://english.surtsey.is/fridun-surtseyjar/",
+        "https://whc.unesco.org/document/152217"
+      ],
+      "period": "1963–presente",
+      "location": "Surtsey, Islandia",
+      "domains": [
+        "ecología",
+        "conservación",
+        "diseño experimental",
+        "observación longitudinal"
+      ],
+      "mechanisms": [
+        "protected_observation_environment",
+        "access_restriction_preserves_signal",
+        "longitudinal_observability",
+        "benchmark_contamination"
+      ],
+      "useful_for": [
+        "contaminación de benchmarks",
+        "gobernanza de evaluaciones",
+        "proveniencia de datos",
+        "entornos aislados",
+        "medición longitudinal"
+      ],
+      "analogy_mapping": "La isla protegida corresponde a un conjunto de evaluación o entorno de prueba; los organismos que llegan sin intervención representan la señal que se quiere observar; los visitantes y materiales introducidos equivalen a fuga de datos o intervención del evaluador. Las restricciones de acceso preservan la capacidad de atribuir lo observado al proceso estudiado.",
+      "analogy_limits": "Un ecosistema abierto no es un benchmark digital y nunca está perfectamente aislado. Restringir acceso tampoco garantiza una medición válida: siguen importando el diseño de muestreo, los cambios ambientales y la calidad de los instrumentos.",
+      "surprise_score": 9.0,
+      "explanatory_score": 9.0,
+      "analogy_potential": 9.0,
+      "visual_score": 10.0,
+      "sourceability_score": 10.0,
+      "source_quality_score": 10.0,
+      "confidence": 9.0,
+      "semantic_duplicate_risk": "low",
+      "source_kind": "scheduled_research",
+      "created_at": "2026-10-15",
+      "status": "approved",
+      "retrieval": {
+        "score": 0.3033,
+        "lexical_relevance": 0.1293,
+        "quality": 0.92,
+        "times_used": 0,
+        "last_used_at": null,
+        "cooldown_days": 90,
+        "cooldown_active": false,
+        "cooldown_remaining_days": 0
+      }
+    },
+    {
+      "id": "y2k-prevention-success-erases-counterfactual",
+      "title": "Y2K pareció una falsa alarma después de que miles de sistemas fueran reparados",
+      "one_liner": "La ausencia de una catástrofe en 2000 no fue evidencia de que el riesgo era imaginario: fue también el resultado de inventariar interfaces, corregir sistemas y preparar contingencias antes de una fecha imposible de mover.",
+      "summary": "El problema Y2K surgió porque numerosos sistemas representaban el año con dos dígitos y podían interpretar 00 de forma incorrecta al cambiar de siglo. Estados Unidos lo trató como un riesgo transversal: inventarios, remediación, pruebas de extremo a extremo, planes de continuidad, reportes públicos y coordinación entre agencias y sectores. En las 24 principales agencias federales, el cumplimiento declarado pasó de 21% en mayo de 1997 a 99.9% en diciembre de 1999; el cambio de fecha produjo interrupciones limitadas. El éxito creó una paradoja narrativa: al evitarse los escenarios graves, el gasto preventivo pudo parecer retrospectivamente exagerado. El caso sirve para explicar por qué una defensa eficaz reduce la evidencia visible del riesgo que justificó construirla.",
+      "verified_claims": [
+        "Muchos sistemas heredados representaban los años con dos dígitos y requerían corrección para procesar correctamente fechas del siglo XXI.",
+        "GAO designó el problema Y2K como área federal de alto riesgo en febrero de 1997.",
+        "Las 24 principales agencias federales estadounidenses elevaron el cumplimiento declarado de sus sistemas de 21% en mayo de 1997 a 99.9% en diciembre de 1999.",
+        "La respuesta federal combinó liderazgo central, reportes de avance, remediación, pruebas, coordinación con socios e infraestructura de contingencia.",
+        "GAO informó que el cambio de siglo produjo interrupciones limitadas y atribuyó el resultado a liderazgo y asociaciones de preparación.",
+        "El FMI señaló que los problemas económicos o financieros sistémicos no se materializaron en parte por la planificación y remediación de empresas, gobiernos e instituciones internacionales."
+      ],
+      "uncertainties": [
+        "No puede observarse directamente el contrafactual de qué habría ocurrido sin remediación, y no todos los fallos previstos tenían la misma probabilidad o gravedad.",
+        "El 99.9% fue una cifra reportada de cumplimiento de sistemas federales críticos; no describe todo el software mundial ni garantiza que cada corrección fuera necesaria.",
+        "Hubo errores durante el cambio de fecha, aunque no una disrupción sistémica comparable con los escenarios más graves.",
+        "El caso no permite concluir que cualquier campaña preventiva costosa esté justificada sólo porque el daño no ocurrió."
+      ],
+      "sources": [
+        "https://files.gao.gov/reports/105184/index.html",
+        "https://www.gao.gov/products/t-aimd-00-70",
+        "https://www.gao.gov/assets/aimd-00-290.pdf",
+        "https://www.elibrary.imf.org/display/book/9781557758439/ch01.xml"
+      ],
+      "period": "1996–2001",
+      "location": "Estados Unidos y coordinación internacional",
+      "domains": [
+        "software heredado",
+        "gestión de riesgos",
+        "infraestructura crítica",
+        "coordinación institucional",
+        "continuidad operativa"
+      ],
+      "mechanisms": [
+        "deadline_aligns_distributed_remediation",
+        "prevention_success_erases_counterfactual",
+        "interface_inventory_precedes_repair",
+        "contingency_plans_outlive_one_time_crisis"
+      ],
+      "useful_for": [
+        "seguridad preventiva de IA",
+        "deuda técnica",
+        "migraciones incompatibles",
+        "gestión de dependencias",
+        "preparación de incidentes",
+        "evaluación de inversiones preventivas"
+      ],
+      "analogy_mapping": "Mapea a riesgos con una fecha o condición de activación común donde cada organización controla sólo parte de una red de dependencias. Inventariar interfaces, corregir componentes, probar extremo a extremo y conservar contingencias puede reducir tanto el daño que después sea difícil distinguir prevención exitosa de alarma excesiva.",
+      "analogy_limits": "Y2K tenía una fecha conocida y un defecto de representación relativamente concreto; muchos riesgos de IA son adaptativos, probabilísticos y no comparten un único plazo. La historia tampoco prueba el tamaño exacto del daño evitado ni valida campañas basadas en escenarios no falsables.",
+      "surprise_score": 9.1,
+      "explanatory_score": 9.7,
+      "analogy_potential": 9.7,
+      "visual_score": 8.7,
+      "sourceability_score": 9.8,
+      "source_quality_score": 9.9,
+      "confidence": 9.7,
+      "semantic_duplicate_risk": "low",
+      "source_kind": "scheduled_research",
+      "created_at": "2026-11-20",
+      "status": "approved",
+      "retrieval": {
+        "score": 0.3023,
+        "lexical_relevance": 0.1163,
+        "quality": 0.962,
+        "times_used": 0,
+        "last_used_at": null,
+        "cooldown_days": 90,
+        "cooldown_active": false,
+        "cooldown_remaining_days": 0
+      }
+    },
+    {
+      "id": "project-pigeon-redundant-biological-guidance",
+      "title": "Tres palomas podían votar para guiar un misil, pero la organización no confió en ellas",
+      "one_liner": "B. F. Skinner convirtió picotazos sobre una imagen proyectada en señales de control y añadió tres aves como redundancia, pero una demostración funcional no volvió institucionalmente legible el sistema.",
+      "summary": "Durante la Segunda Guerra Mundial, B. F. Skinner propuso usar palomas entrenadas como controlador de un arma guiada. Una lente proyectaba la imagen del terreno o del objetivo sobre una pantalla conductora; los picotazos desplazados del centro generaban señales para corregir el rumbo. Para responder a dudas de fiabilidad, el diseño llegó a usar tres palomas y requería acuerdo entre aves. Las pruebas con imágenes de combate mostraron un desempeño estable, y el proyecto recibió apoyo del Office of Scientific Research and Development en 1943, pero no se desplegó. La Marina retomó después la idea como Project Orcon y la abandonó cuando maduró la guía electrónica. El valor narrativo no es que las palomas fueran superiores, sino que rendimiento empírico, confianza institucional e integración con un paradigma técnico son criterios distintos.",
+      "verified_claims": [
+        "Skinner entrenó palomas para picotear imágenes de objetivos y mantener el picoteo mientras la imagen se desplazaba.",
+        "El diseño proyectaba una imagen frente al ave y convertía la posición de los picotazos en señales eléctricas para el servomecanismo de dirección.",
+        "Una versión utilizó tres palomas y exigía acuerdo de al menos dos aves para producir una corrección de rumbo.",
+        "El Office of Scientific Research and Development otorgó apoyo contractual al proyecto en junio de 1943.",
+        "El sistema fue demostrado con material visual de combate, pero no se utilizó operacionalmente durante la Segunda Guerra Mundial.",
+        "La Marina reanudó el trabajo como Project Orcon después de la guerra y lo canceló en 1953 cuando la guía electrónica se volvió suficientemente fiable."
+      ],
+      "uncertainties": [
+        "Las fuentes describen configuraciones distintas del prototipo: algunas resumen mayoría de dos aves y otras el acuerdo de las tres; el registro limita la afirmación precisa a la versión documentada por NIST.",
+        "Las pruebas no equivalieron a validación en combate ni demostraron confiabilidad durante una misión completa.",
+        "La cancelación no puede atribuirse sólo a prejuicio institucional: también influyeron la urgencia bélica, la integración pendiente y el avance de alternativas electrónicas.",
+        "El uso de animales en armas plantea límites éticos que una analogía tecnológica no debe ocultar."
+      ],
+      "sources": [
+        "https://www.nist.gov/blogs/taking-measure/saga-bird-brained-bombers",
+        "https://americanhistory.si.edu/collections/object/nmah_690069",
+        "https://www.army.mil/article/111511/its_a_bird_its_a_plane",
+        "https://www.appstate.edu/~steelekm/classes/psy3214/Documents/Skinner1960.pdf"
+      ],
+      "period": "1940–1953",
+      "location": "Estados Unidos",
+      "domains": [
+        "psicología experimental",
+        "ingeniería de control",
+        "historia militar",
+        "factores institucionales",
+        "redundancia"
+      ],
+      "mechanisms": [
+        "unconventional_component_blocked_by_legitimacy",
+        "redundancy_converts_behavior_into_control_signal",
+        "evaluation_language_mismatch",
+        "biological_controller_competes_with_electronics"
+      ],
+      "useful_for": [
+        "adopción institucional de IA",
+        "componentes no convencionales",
+        "humanos y modelos en control",
+        "redundancia de agentes",
+        "evaluación más allá del benchmark",
+        "integración sociotécnica"
+      ],
+      "analogy_mapping": "Sirve para separar tres preguntas que suelen confundirse: si un componente funciona en una prueba, si puede integrarse de forma segura en el sistema completo y si la organización dispone de un lenguaje de evidencia que lo haga confiable. La redundancia entre controladores también muestra cómo una señal conductual puede convertirse en una decisión por acuerdo.",
+      "analogy_limits": "Una paloma condicionada no es un modelo de IA y el sistema nunca fue validado en combate. La historia no demuestra que las organizaciones deban adoptar toda solución excéntrica ni que la resistencia institucional fuera irracional; la integración, la ética y las alternativas importaban.",
+      "surprise_score": 9.8,
+      "explanatory_score": 9.2,
+      "analogy_potential": 9.3,
+      "visual_score": 10.0,
+      "sourceability_score": 9.6,
+      "source_quality_score": 9.4,
+      "confidence": 9.2,
+      "semantic_duplicate_risk": "low",
+      "source_kind": "scheduled_research",
+      "created_at": "2026-11-20",
+      "status": "approved",
+      "retrieval": {
+        "score": 0.3014,
+        "lexical_relevance": 0.1219,
+        "quality": 0.938,
+        "times_used": 0,
+        "last_used_at": null,
+        "cooldown_days": 90,
+        "cooldown_active": false,
+        "cooldown_remaining_days": 0
+      }
+    },
+    {
+      "id": "flight-1549-simulation-recognition-delay",
+      "title": "El regreso al aeropuerto funcionaba en el simulador sólo si el piloto decidía instantáneamente",
+      "one_liner": "Las primeras simulaciones del vuelo 1549 permitían girar en el instante del impacto con aves; al añadir 35 segundos para reconocer y decidir, el regreso dejó de ser exitoso.",
+      "summary": "Tras la pérdida casi total de empuje en ambos motores del vuelo US Airways 1549 el 15 de enero de 2009, el A320 amerizó en el río Hudson. Durante la investigación, pilotos informados de antemano reprodujeron intentos de regreso a LaGuardia o Teterboro. Ocho de quince corridas válidas con giro inmediato terminaron en aterrizaje, pero esas pruebas eliminaban el tiempo humano para diagnosticar una situación inédita y elegir una acción. La NTSB realizó una corrida adicional con 35 segundos de demora para incorporar reconocimiento y decisión; no llegó con éxito. El informe concluyó que los retornos exitosos requerían un giro inmediato que no representaba consideraciones del mundo real, y que el amerizaje ofrecía la mayor probabilidad de supervivencia. La diferencia no estaba en la aerodinámica simulada sino en dónde comenzaba el reloj de la evaluación.",
+      "verified_claims": [
+        "El vuelo US Airways 1549 perdió casi todo el empuje de ambos motores tras encontrar una bandada de aves el 15 de enero de 2009.",
+        "La tripulación amerizó el Airbus A320 en el río Hudson.",
+        "La NTSB realizó simulaciones para evaluar retornos a LaGuardia o Teterboro después de la pérdida de empuje.",
+        "Los pilotos de simulador estaban informados previamente sobre la maniobra que intentarían.",
+        "Quince corridas válidas evaluaron regresos iniciados inmediatamente después de la pérdida de empuje.",
+        "Ocho de esas quince corridas inmediatas terminaron en aterrizaje exitoso.",
+        "Una corrida adicional intentó regresar después de una demora de 35 segundos y no tuvo éxito.",
+        "La NTSB concluyó que el giro inmediato no reflejaba el tiempo real necesario para reconocer la pérdida de empuje y decidir.",
+        "La NTSB concluyó que la decisión de amerizar proporcionó la mayor probabilidad de supervivencia."
+      ],
+      "uncertainties": [
+        "La demora de 35 segundos fue una aproximación para incorporar factores reales, no una medición universal de cuánto tarda toda tripulación.",
+        "Una sola corrida demorada no estima una tasa estadística completa de éxito.",
+        "Los simuladores no reproducen perfectamente estrés, incertidumbre, atención ni todas las condiciones físicas.",
+        "El caso no demuestra que un aeropuerto fuera físicamente inalcanzable bajo cualquier trayectoria concebible; evalúa decisiones realistas disponibles a esa tripulación."
+      ],
+      "sources": [
+        "https://www.ntsb.gov/investigations/Pages/DCA09MA026.aspx",
+        "https://www-s.ntsb.gov/investigations/AccidentReports/Reports/AAR1003.pdf",
+        "https://data.ntsb.gov/Docket?NTSBNumber=DCA09MA026"
+      ],
+      "period": "2009-2010",
+      "location": "Nueva York y río Hudson, Estados Unidos",
+      "domains": [
+        "aviación",
+        "simulación",
+        "factores humanos",
+        "evaluación de decisiones",
+        "investigación de accidentes"
+      ],
+      "mechanisms": [
+        "evaluation_starts_after_hard_part_is_removed",
+        "foreknowledge_compresses_decision_latency",
+        "realistic_delay_reverses_apparent_feasibility",
+        "simulation_boundary_changes_conclusion"
+      ],
+      "useful_for": [
+        "evaluaciones de agentes",
+        "benchmarks con pistas implícitas",
+        "tiempo de deliberación",
+        "simulaciones human-in-the-loop",
+        "pruebas de recuperación",
+        "comparación entre experto y modelo"
+      ],
+      "analogy_mapping": "El impacto con aves es un evento inesperado; reconocer la doble pérdida es detección; elegir río o pista es planificación; iniciar el simulador con la maniobra conocida elimina esas dos tareas; los 35 segundos restauran parcialmente el costo cognitivo. En IA, evaluar sólo la ejecución después de entregar diagnóstico y objetivo puede sobreestimar la capacidad autónoma completa.",
+      "analogy_limits": "Una cabina en emergencia y un agente de IA tienen latencias, información y consecuencias distintas. Añadir una demora fija no reproduce toda la incertidumbre humana, y el caso no implica que toda simulación informada sea inválida.",
+      "surprise_score": 9.2,
+      "explanatory_score": 9.7,
+      "analogy_potential": 9.8,
+      "visual_score": 9.2,
+      "sourceability_score": 9.8,
+      "source_quality_score": 9.9,
+      "confidence": 9.7,
+      "semantic_duplicate_risk": "low",
+      "source_kind": "scheduled_research",
+      "created_at": "2026-11-06",
+      "status": "approved",
+      "retrieval": {
+        "score": 0.3012,
+        "lexical_relevance": 0.1138,
+        "quality": 0.966,
+        "times_used": 0,
+        "last_used_at": null,
+        "cooldown_days": 90,
+        "cooldown_active": false,
+        "cooldown_remaining_days": 0
+      }
+    }
+  ]
+}
