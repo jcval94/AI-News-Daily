@@ -8,6 +8,8 @@ from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
+from e2e_fixtures import write_editorial
+
 from pipeline import run as pipeline_run
 from pipeline.news import stable_news_id
 
@@ -185,8 +187,10 @@ class OrchestrationE2ETests(unittest.IsolatedAsyncioTestCase):
             scripts = root / "scripts"
             media = root / "multimedia"
             history = root / "history"
+            editorial = root / "editorial"
             news.mkdir()
             history.mkdir()
+            write_editorial(editorial)
             (news / "2026-08-20.txt").write_text(
                 "# Noticias\n\n## 1. Noticia importante\nFecha: 2026-08-20\nFuente: Fuente primaria\nEnlace: https://example.com/story\nCategoría: educacion\nResumen: Resumen verificable\nPor qué importa: Impacto claro\n",
                 encoding="utf-8",
@@ -201,6 +205,7 @@ class OrchestrationE2ETests(unittest.IsolatedAsyncioTestCase):
                     scripts_root=scripts,
                     multimedia_root=media,
                     history_scripts_root=history,
+                    editorial_dir=editorial,
                     max_media_downloads=0,
                     download_multimedia=False,
                 )
@@ -219,6 +224,8 @@ class OrchestrationE2ETests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(reviews["voice_humanity"]["ai_smell_risk"], "low")
             self.assertTrue(episode_plan["central_question"])
             self.assertTrue(episode_plan["topic_signature"])
+            retrieved = json.loads((result / "narrative_memory_candidates.json").read_text(encoding="utf-8"))
+            self.assertIn(episode_plan["primary_memory_id"], {item["id"] for item in retrieved["items"]})
             self.assertEqual(episode_plan["primary_memory_id"], "electrification-organizational-redesign")
             self.assertIsNone(episode_plan["opening_memory_id"])
             self.assertEqual(episode_plan["narrative_parallels"][0]["memory_id"], "electrification-organizational-redesign")
