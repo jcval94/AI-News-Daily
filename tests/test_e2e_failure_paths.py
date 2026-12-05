@@ -9,6 +9,8 @@ from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
+from e2e_fixtures import write_editorial
+
 from pipeline import run as pipeline_run
 from pipeline.news import stable_news_id
 
@@ -91,21 +93,6 @@ def write_news(news: Path) -> None:
     (news / "2026-08-20.txt").write_text(
         "# Noticias\n\n## 1. Caso\nFecha: 2026-08-20\nFuente: Primaria\nEnlace: https://example.com/case\nCategoría: agentes\nResumen: Caso verificable\nPor qué importa: Impacto\n",
         encoding="utf-8",
-    )
-
-
-def write_editorial(editorial: Path) -> None:
-    """Keep failure-path retrieval independent of the growing production library."""
-    editorial.mkdir()
-    editorial.joinpath("voice_profile.md").write_text(
-        "Explain verified facts, uncertainty and human consequences clearly.", encoding="utf-8"
-    )
-    editorial.joinpath("discourse_profile.md").write_text(
-        "Use evidence to develop one question and acknowledge analogy limits.", encoding="utf-8"
-    )
-    fixture = Path(__file__).parent / "fixtures" / "e2e_narrative_memory.jsonl"
-    editorial.joinpath("narrative_memory.jsonl").write_text(
-        fixture.read_text(encoding="utf-8"), encoding="utf-8"
     )
 
 
