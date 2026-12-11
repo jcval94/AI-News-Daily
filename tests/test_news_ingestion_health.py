@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
-from pipeline.news_ingestion_health import evaluate_daily_ingestion
+from pipeline.news_ingestion_health import defer_missing_alert, evaluate_daily_ingestion
 
 
 ITEM = """Título: Noticia {n}
@@ -24,6 +24,16 @@ class NewsIngestionHealthTests(unittest.TestCase):
         for n in range(1, count + 1):
             parts.append(ITEM.format(n=n))
         (root / "2026-09-28-08-00-00.txt").write_text("\n".join(parts), encoding="utf-8")
+
+    def test_delayed_cron_does_not_alert_before_producer_grace(self) -> None:
+        missing = {"status": "missing"}
+        for hour, minute, expected in [(8, 8, True), (10, 5, True), (16, 29, True), (16, 30, False), (20, 0, False)]:
+            with self.subTest(hour=hour, minute=minute):
+                now = datetime(2026, 12, 11, hour, minute, tzinfo=timezone.utc)
+                self.assertEqual(defer_missing_alert(missing, now=now, explicit_date=False), expected)
+                self.assertFalse(defer_missing_alert(missing, now=now, explicit_date=True))
+                self.assertFalse(defer_missing_alert({"status": "ok"}, now=now, explicit_date=False))
+                self.assertFalse(defer_missing_alert({"status": "invalid"}, now=now, explicit_date=False))
 
     def test_missing_day_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

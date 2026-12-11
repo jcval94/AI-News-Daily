@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time, timezone
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -12,6 +12,13 @@ from pipeline.news import parse_news_file
 from pipeline.source_naming import files_for_date
 
 TZ = ZoneInfo("America/Mexico_City")
+PRODUCER_GRACE_END = time(10, 30)
+
+
+def defer_missing_alert(report: dict[str, Any], *, now: datetime, explicit_date: bool) -> bool:
+    """Delayed cron/push runs must not open tomorrow\'s incident before the producer window."""
+    return (not explicit_date and report["status"] == "missing"
+            and now.astimezone(TZ).time() < PRODUCER_GRACE_END)
 
 
 def evaluate_daily_ingestion(
@@ -86,18 +93,24 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--date", default="")
     parser.add_argument("--news-dir", default="news")
     parser.add_argument("--minimum-items", type=int, default=5)
+    parser.add_argument("--respect-producer-window", action="store_true")
     parser.add_argument("--output", required=True)
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
-    day = date.fromisoformat(args.date) if args.date else datetime.now(TZ).date()
+    now = datetime.now(TZ)
+    day = date.fromisoformat(args.date) if args.date else now.date()
     report = evaluate_daily_ingestion(
         day=day,
         news_dir=Path(args.news_dir),
         minimum_items=args.minimum_items,
     )
+    deferred = args.respect_producer_window and defer_missing_alert(report, now=now, explicit_date=bool(args.date))
+    if deferred:
+        report["status"] = "deferred"
+        report["reason"] = "Missing digest before 10:30 America/Mexico_City; producer grace window is open."
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -106,7 +119,7 @@ def main() -> None:
     _write_output("status", str(report["status"]))
     _write_output("healthy", "true" if report["healthy"] else "false")
     _write_output("selected_file", str(report["selected_file"] or ""))
-    if not report["healthy"]:
+    if not report["healthy"] and not deferred:
         raise SystemExit(2)
 
 
