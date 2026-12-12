@@ -100,7 +100,7 @@ jobs:
         continue-on-error: true
         env:
           DIGEST_DATE: ${{ inputs.date }}
-        run: python -m pipeline.news_ingestion_health --date "$DIGEST_DATE" --output news-ingestion-health.json
+        run: python -m pipeline.news_ingestion_health --date "$DIGEST_DATE" --respect-producer-window --output news-ingestion-health.json
       - name: Publish watchdog summary
         if: always()
         run: |
@@ -154,7 +154,7 @@ jobs:
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file /tmp/news-ingestion-body.md
           fi
       - name: Close recovered ingestion incident
-        if: steps.health.outcome == 'success'
+        if: steps.health.outcome == 'success' && steps.health.outputs.healthy == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           DIGEST_DATE: ${{ steps.health.outputs.date }}

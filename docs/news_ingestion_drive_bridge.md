@@ -44,6 +44,15 @@ The canonical GitHub workflow is:
 
 The filename is historical; despite the old `probe` name, this workflow is the production consumer.
 
+After a verified move to `processed/`, the consumer re-inspects the daily inbox and may
+wake one exact next handoff, using the existing reconciliation cooldown and attempt budget.
+It records `daily-post-ack.json` (queue depth, oldest age, dispatch decision); dispatch is not
+publication. Each consumer still processes at most one file and must independently pass all
+validation and readback gates. This drains backlogs without waiting for a second scheduled
+poll when GitHub Actions can start the newly queued run. It does not guarantee cron punctuality.
+A failed optional wake is visible in its step/artifact without undoing the verified acknowledgement;
+the independent watchdog can reconcile the remaining queue.
+
 ## Responsibility boundary
 
 ### ChatGPT scheduled task owns
@@ -276,7 +285,10 @@ Healthy states include:
 
 It runs twice daily for early detection and same-day recovery verification. A missing or invalid daily digest opens/updates a diagnostic issue pointing operators to the external **AI News Daily** task and **Google Drive AI News Bridge**.
 
-The watchdog does not generate content.
+An implicit-date check that finds no digest before 10:30 America/Mexico_City records
+`deferred` (not healthy) and neither opens nor closes an incident. Explicit-date checks
+and existing invalid digests remain strict. This protects against cron runs delayed into
+the next local morning. The watchdog does not generate content.
 
 ## Troubleshooting
 
