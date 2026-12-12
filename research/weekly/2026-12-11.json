@@ -1,0 +1,559 @@
+{
+  "schema_version": "1.0",
+  "digest_date": "2026-12-11",
+  "window": {
+    "from": "2026-12-05",
+    "to": "2026-12-11"
+  },
+  "topics": [
+    "rag",
+    "retrieval",
+    "agents",
+    "tool_use",
+    "llm_production",
+    "evaluation",
+    "observability",
+    "serving",
+    "inference",
+    "memory",
+    "safety",
+    "guardrails",
+    "architecture"
+  ],
+  "weekly_changes": [
+    {
+      "summary": "La verificación de agentes se desplaza de revisores LLM permanentes a representaciones tipadas y comprobadores selectivos.",
+      "why_it_matters": "Reduce coste y daño inducido por el propio revisor, y hace explícitas referencias, tipos y riesgo antes de ejecutar herramientas."
+    },
+    {
+      "summary": "La evaluación de agentes ya incluye ciclos de I+D encadenados y estado heredado entre tareas.",
+      "why_it_matters": "Mini-Frontier-Lab muestra que el éxito aislado no predice autonomía sostenida: el mejor sistema sólo alcanza 3.4% pass@1 frente a barras humanas en tareas realistas de entrenamiento."
+    },
+    {
+      "summary": "El estado histórico creado por el propio agente emerge como superficie de seguridad y gobernanza.",
+      "why_it_matters": "Los fallos previos degradan la seguridad de turnos posteriores, y revocar una fuente no elimina automáticamente afirmaciones derivadas almacenadas en memoria."
+    },
+    {
+      "summary": "Serving para agentes se especializa en prefijos largos, cachés KV compartidas y escalado condicionado por SLO.",
+      "why_it_matters": "La coordinación global de residencia y ancho de banda mejora TTFT y cumplimiento conjunto de SLO sin cambiar el modelo."
+    },
+    {
+      "summary": "Los entornos de ejecución pasan a tratar reproducibilidad y bifurcación como primitivas de sistema.",
+      "why_it_matters": "PicoVMs demuestra que journals deterministas y copy-on-write pueden hacer replay exacto y branching barato para agentes que ejecutan código no confiable."
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2612.17333",
+      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+      "type": "benchmark",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-10",
+      "updated_at": null,
+      "authors": [
+        "Jiacheng Zhu",
+        "Yuxiang Wei",
+        "Fred Zhang",
+        "Kilian Lieret",
+        "John Yang",
+        "Yichuan Wang",
+        "Zhifei Li",
+        "Andy Su",
+        "Dinghuai Zhang",
+        "Pengcheng Yin",
+        "Yi Zhang",
+        "Yining Yang",
+        "Chao Zhou",
+        "Chen Liang",
+        "JX Lin",
+        "Joseph E. Gonzalez",
+        "Matei Zaharia",
+        "Tri Dao",
+        "Naila Murray",
+        "Luke Zettlemoyer",
+        "Tianhe Yu",
+        "Zhiqing Sun",
+        "Madian Khabsa",
+        "Siqi Zuo",
+        "Rui Hou"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.17333",
+      "external_ids": {
+        "arxiv": "2612.17333",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "evaluation",
+        "llm_production"
+      ],
+      "summary": "Benchmark de 29 tareas abiertas y de horizonte largo que reproduce partes del ciclo de I+D de modelos sobre un nodo de 8 GPU. Su diseño chain-of-environments conserva entregables entre tareas; un recorrido de cinco etapas cubre pretraining, mid-training, SFT, RL y RLHF.",
+      "what_changed": "Amplía la evaluación de agentes desde tareas autocontenidas a una cadena donde errores y artefactos se heredan, con una barra de rendimiento fijada por expertos para cada tarea.",
+      "why_it_matters": "Es un mejor proxy para automatización real de investigación que los benchmarks de una sola sesión y evidencia cuánto falta para delegar ciclos completos de entrenamiento.",
+      "evidence": [
+        "Evalúa ocho modelos frontier en 29 tareas sobre una configuración de 8 GPU.",
+        "El mejor modelo alcanza la barra humana en 3.4% de las tareas en pass@1.",
+        "El full loop conecta cinco fases de entrenamiento y reutiliza el resultado de una fase en la siguiente."
+      ],
+      "limitations": [
+        "La barra humana y la infraestructura elegida condicionan la dificultad y pueden envejecer rápido.",
+        "El abstract no separa cuánto del fallo proviene del modelo, del arnés o de problemas operativos de larga duración.",
+        "Una sola clase de laboratorio de modelos no cubre otros dominios de I+D aplicada."
+      ],
+      "practical_applications": [
+        "evaluation",
+        "agents",
+        "deployment"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.17231",
+      "title": "Typed Plans, Lightweight Judges: Rethinking Representation and Verification in Tool-Calling Agents",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-10",
+      "updated_at": null,
+      "authors": [
+        "Akshat Pandey",
+        "Aryan Jain",
+        "Sarwari Mallela",
+        "Mohith Kotiya"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.17231",
+      "external_ids": {
+        "arxiv": "2612.17231",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "evaluation",
+        "guardrails",
+        "architecture"
+      ],
+      "summary": "Arquitectura en la que un planificador de 4B produce una IR tipada con referencias, tipos de retorno y etiqueta safe/danger; un verificador probabilístico decide si escala a un editor y juez de 27B antes de ejecutar y tras cada paso.",
+      "what_changed": "Sustituye la revisión generativa de cada llamada por verificación determinista y selectiva sobre una representación explícita, reservando el modelo grande para casos señalados.",
+      "why_it_matters": "Ofrece un patrón concreto para reducir coste y fallos introducidos por revisores LLM sin renunciar a controles previos a la acción.",
+      "evidence": [
+        "En BFCL Non-Live logra 91.2 de relevancia frente a 91.8 del sistema con revisor pesado.",
+        "Usa 9.5 veces menos llamadas de revisión y reporta 0.6% de daño frente a 11.7%.",
+        "Los resultados se contrastan también en TaskBench y tau2-bench; LoRA eleva relevancia a 94.9."
+      ],
+      "limitations": [
+        "El verificador y sus umbrales requieren recalibración ante herramientas, riesgos y distribuciones nuevas.",
+        "La etiqueta binaria safe/danger puede simplificar riesgos contextuales o acumulativos.",
+        "Los benchmarks de tool use no sustituyen validación con efectos reales y políticas organizacionales."
+      ],
+      "practical_applications": [
+        "design",
+        "evaluation",
+        "agents",
+        "safety"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.17122",
+      "title": "When Agent Responses Shape What Follows: Safety in a Deployed AI Teammate",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-10",
+      "updated_at": null,
+      "authors": [
+        "Sue Hyun Park",
+        "Minkyoung Park",
+        "Byeongju Kim",
+        "Seohyeon Jung",
+        "Youngin Cho",
+        "Jimin Hong",
+        "Hyunseung Kim"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.17122",
+      "external_ids": {
+        "arxiv": "2612.17122",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "evaluation",
+        "safety",
+        "guardrails",
+        "memory"
+      ],
+      "summary": "Auditoría bilingüe de un compañero de voz desplegado en un juego multijugador. Identifica que repetir lenguaje inseguro, aceptar roles problemáticos o asumir compromisos altera el estado de interacción y facilita fallos posteriores.",
+      "what_changed": "Extiende la unidad de evaluación de seguridad desde la respuesta actual al historial cocreado por el agente, y revisa la especificación con categorías de participación y continuidad.",
+      "why_it_matters": "Los guardrails por turno pueden parecer robustos mientras el propio agente contamina el contexto que condicionará decisiones futuras.",
+      "evidence": [
+        "El estudio parte de interacciones reales en coreano e inglés de un servicio comercial.",
+        "La seguridad cae con fuerza cuando aumenta la proporción de fallos previos del agente en el historial, incluso con modelos capaces y especificación revisada.",
+        "Un experimento adicional indica que redactar esos fallos del historial puede mejorar la respuesta."
+      ],
+      "limitations": [
+        "El dominio de juego y voz limita generalización a asistentes empresariales o de alto riesgo.",
+        "Redactar historial puede ocultar evidencia útil o romper continuidad si no se conserva un estado seguro alternativo.",
+        "El artículo no demuestra que una sola intervención elimine el problema en producción."
+      ],
+      "practical_applications": [
+        "evaluation",
+        "safety",
+        "observability",
+        "design"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.16603",
+      "title": "PicoVMs: Agent Environments as Deterministic State Machines",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-10",
+      "updated_at": null,
+      "authors": [
+        "Shawn Wanxiang Zhong",
+        "Junxuan Liao",
+        "Xiangpeng Hao",
+        "Andrea C. Arpaci-Dusseau",
+        "Remzi H. Arpaci-Dusseau"
+      ],
+      "organization": "University of Wisconsin-Madison; Deterministic Machines",
+      "url": "https://arxiv.org/abs/2612.16603",
+      "external_ids": {
+        "arxiv": "2612.16603",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "llm_production",
+        "evaluation",
+        "architecture",
+        "safety"
+      ],
+      "summary": "Diseña máquinas virtuales como máquinas de estado deterministas: una interfaz sin dispositivos concentra eventos externos, el estado reside en memoria y un journal compacto permite reconstruir cualquier estado pasado. Picobox ejecuta imágenes Linux sin modificar.",
+      "what_changed": "Convierte replay exacto y bifurcación barata en propiedades de la capa de aislamiento, en vez de intentar reconstruir entornos complejos a posteriori.",
+      "why_it_matters": "Facilita evaluación reproducible, exploración de ramas y análisis forense de agentes que ejecutan comandos no confiables.",
+      "evidence": [
+        "Ejecuta las soluciones de referencia del 98.7% de 1,067 tareas en seis benchmarks y las reproduce de forma idéntica.",
+        "Reporta arranque en frío de 1.58 ms, 178 veces más entornos ociosos y branching hasta 314 veces más rápido que Kata Containers sobre Firecracker.",
+        "El kernel y VMM suman 8.5 kLoC y el sistema se publica como código abierto."
+      ],
+      "limitations": [
+        "Compatibilidad con soluciones de benchmark no equivale a compatibilidad total con cargas Linux de producción.",
+        "El modelo de amenaza y las propiedades de aislamiento necesitan evaluación independiente.",
+        "La determinización de dispositivos, red y tiempo puede introducir diferencias respecto al entorno operativo real."
+      ],
+      "practical_applications": [
+        "deployment",
+        "evaluation",
+        "agents",
+        "safety",
+        "observability"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.16457",
+      "title": "Unison: SLO-Driven Bandwidth Scheduling for Elastic LLM Serving",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-10",
+      "updated_at": null,
+      "authors": [
+        "Junjie Chen",
+        "Yang Li",
+        "Huijun Shen",
+        "Hongyu Wang",
+        "Xiaoqian Liu",
+        "Anqi Shen",
+        "Bang Li",
+        "Jianfeng Tan",
+        "Guo Chen"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.16457",
+      "external_ids": {
+        "arxiv": "2612.16457",
+        "doi": null
+      },
+      "topics": [
+        "llm_production",
+        "serving",
+        "inference",
+        "observability",
+        "architecture"
+      ],
+      "summary": "Planificador de red para escalado elástico que asigna dinámicamente ancho de banda entre inferencia activa y transferencia de pesos, maximizando solicitudes que cumplen simultáneamente TTFT y TPOT.",
+      "what_changed": "Cuestiona la prioridad estricta de inferencia: ceder ancho de banda a una réplica nueva puede reducir el cumplimiento inmediato, pero mejorar antes la capacidad total durante ráfagas.",
+      "why_it_matters": "Hace explícito el control conjunto entre red, autoscaling y SLO, un acoplamiento que suele quedar fuera de los schedulers de serving.",
+      "evidence": [
+        "Implementado sobre ModelExpress y evaluado con cuatro trazas reales de ráfagas.",
+        "Frente a prioridad estricta obtiene hasta 1.58 veces el cumplimiento conjunto de SLO en serving colocado y 1.59 veces en prefill-decode desagregado.",
+        "Recupera ancho de banda en milisegundos limitando bytes RDMA en vuelo."
+      ],
+      "limitations": [
+        "Los resultados dependen de una arquitectura con red de cómputo aprovechable para mover pesos.",
+        "Las mejoras máximas no describen el comportamiento en todos los regímenes de carga.",
+        "La predicción de beneficio puede degradarse con cambios bruscos de demanda o tamaños de modelo."
+      ],
+      "practical_applications": [
+        "serving",
+        "deployment",
+        "observability",
+        "design"
+      ],
+      "reading_recommendation": "skim",
+      "priority": "medium",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.16206",
+      "title": "Coordinated KV Cache Residency and Adaptive Prefix Eviction for Agentic LLM Serving",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-10",
+      "updated_at": null,
+      "authors": [
+        "Chaofan Ling",
+        "Xuebing Yu",
+        "Yingquan Wang",
+        "Entong Li",
+        "Shihao Zhang",
+        "Lina Lu",
+        "Rongzhao Zhang",
+        "Shiliang Fan",
+        "Cong Pan",
+        "Xianggen Cheng",
+        "Li Zeng"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.16206",
+      "external_ids": {
+        "arxiv": "2612.16206",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "llm_production",
+        "serving",
+        "inference",
+        "architecture"
+      ],
+      "summary": "CoRE trata cada bloque KV como un objeto lógico global accesible desde instancias data-parallel y elimina primero duplicados; APP prioriza evicción de sufijos invalidados por reescritura y adapta online su modelo de tiempo de retorno.",
+      "what_changed": "Pasa de cachés por instancia y LRU local a optimización global de prefijos alcanzables bajo un presupuesto de memoria compartido, ajustada al patrón intercalado de sesiones agentic.",
+      "why_it_matters": "Para agentes con prompts largos y salidas cortas, reducir recomputación de prefijos puede mejorar TTFT más que optimizar el decode.",
+      "evidence": [
+        "Evaluación en cuatro cargas de coding agents servidas por vLLM con Mooncake.",
+        "CoRE reduce TTFT medio hasta 38% con tier de host y 52% sin él.",
+        "APP por sí solo reduce TTFT hasta 34% y en simulación aumenta 6.4 puntos el hit rate de prefijo contiguo frente a LRU."
+      ],
+      "limitations": [
+        "Los máximos reportados pueden depender de la repetición y el interleaving específicos de coding agents.",
+        "La coordinación global añade metadata y control distribuido cuyo coste operativo debe medirse.",
+        "No se demuestra aún portabilidad a otros motores o cargas conversacionales."
+      ],
+      "practical_applications": [
+        "serving",
+        "deployment",
+        "agents",
+        "design"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.14628",
+      "title": "Which Rules Govern Which Actions: Specification Modeling of Agent Skills",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-09",
+      "updated_at": null,
+      "authors": [
+        "Xiaokun Luan",
+        "Xinyi Zheng",
+        "Feiran Lei",
+        "Guanzhang Yue",
+        "Jin Song Dong",
+        "Meng Sun",
+        "Kailong Wang"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.14628",
+      "external_ids": {
+        "arxiv": "2612.14628",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "evaluation",
+        "safety",
+        "guardrails",
+        "architecture"
+      ],
+      "summary": "Remit combina análisis estático, LLM y revisión humana para construir un modelo trazable de acciones, reglas declaradas y condiciones de aplicabilidad en paquetes de Agent Skills; sólo marca una acción como no gobernada cuando ninguna regla revisada aplica.",
+      "what_changed": "Trata instrucciones y scripts de skills como una especificación gobernable con evidencia de fuente, no como texto que el agente simplemente debe interpretar durante la ejecución.",
+      "why_it_matters": "Permite auditar huecos de política y conectar reglas naturales con verificación formal antes de desplegar skills con efectos externos.",
+      "evidence": [
+        "Evaluado en 20 paquetes de skills reales.",
+        "Dos LLMs alcanzan 86.4% y 87.3% de macro accuracy usando modelos revisados, frente a 69.2% y 72.5% al responder directamente desde las fuentes.",
+        "Un caso de estudio traduce provisiones a TLA+ y encuentra trayectorias que violan requisitos seleccionados."
+      ],
+      "limitations": [
+        "La revisión humana sigue siendo parte del proceso y limita escala y frecuencia de actualización.",
+        "La calidad depende de que reglas implícitas o externas se incorporen al corpus revisado.",
+        "El caso TLA+ es manual y no demuestra verificación formal automática end-to-end."
+      ],
+      "practical_applications": [
+        "design",
+        "evaluation",
+        "agents",
+        "safety",
+        "observability"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.14626",
+      "title": "Multi-Granular Tree Memory: Preserving Temporal Locality for Long-Term Conversational Agents",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-09",
+      "updated_at": null,
+      "authors": [
+        "Qixuan Sun",
+        "Yue Que",
+        "Bowei He",
+        "Li Yifei",
+        "Wenchang Situ",
+        "Dihang Yang",
+        "Qinglong Yang",
+        "Jin Guo",
+        "Chen Ma"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.14626",
+      "external_ids": {
+        "arxiv": "2612.14626",
+        "doi": null
+      },
+      "topics": [
+        "retrieval",
+        "agents",
+        "evaluation",
+        "memory",
+        "architecture"
+      ],
+      "summary": "MGTM divide la conversación en unidades adyacentes no solapadas; cada unidad genera una vez un resumen padre y hechos hijos. Un hit del resumen aporta sus hijos, mientras dense y BM25 recuperan evidencia entre unidades.",
+      "what_changed": "Preserva localidad temporal durante escritura y recuperación sin recurrir a grafos o controladores complejos, reduciendo el contexto repetido que consumen los extractores sobre ventanas solapadas.",
+      "why_it_matters": "Sugiere que una jerarquía pequeña y alineada con eventos puede superar arquitecturas más elaboradas con mucho menor coste de ingestión.",
+      "evidence": [
+        "Se evalúa en tres benchmarks con memoria textual y visual.",
+        "Obtiene puntuaciones líderes de LLM-as-judge usando como máximo 22.3% de los tokens generativos de escritura de varias baselines comparables.",
+        "Combina recuperación jerárquica local con dense y BM25 para evidencia transversal."
+      ],
+      "limitations": [
+        "Los LLM judges pueden favorecer estilo o cobertura y no miden fidelidad causal por sí solos.",
+        "No se reporta en el abstract comportamiento bajo correcciones, revocaciones o memoria adversarial.",
+        "La ventaja depende de que la segmentación adyacente coincida con unidades semánticas útiles."
+      ],
+      "practical_applications": [
+        "design",
+        "evaluation",
+        "retrieval",
+        "agents"
+      ],
+      "reading_recommendation": "skim",
+      "priority": "medium",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.12564",
+      "title": "LLM Memory After Source Revocation: Claim Persistence and Targeted Invalidation in RAG",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-08",
+      "updated_at": null,
+      "authors": [
+        "Chuhong Xu",
+        "Bo Su",
+        "Ziyao Chen",
+        "Ruiyang Xu",
+        "Shimeng Dai",
+        "Xinyu Qiu"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.12564",
+      "external_ids": {
+        "arxiv": "2612.12564",
+        "doi": null
+      },
+      "topics": [
+        "rag",
+        "retrieval",
+        "memory",
+        "evaluation",
+        "safety",
+        "architecture"
+      ],
+      "summary": "Estudia qué afirmaciones sobreviven cuando una fuente se retira pero quedan respuestas cacheadas o notas escritas por modelos. Compara transformaciones de memoria, modelos escritores y políticas de invalidación sobre estado almacenado fijo.",
+      "what_changed": "Introduce la revocación como problema de dependencias semánticas: borrar la fuente no basta, pero invalidar todos los descendientes también destruye notas útiles.",
+      "why_it_matters": "Sistemas RAG con memoria necesitan linaje, políticas de borrado y regeneración verificables para correcciones, cumplimiento y derecho al olvido.",
+      "evidence": [
+        "Dos anotadores humanos encuentran que reescritura con Claude Haiku deja menos claims plantados que extracción determinista, a costa de descartar más contenido correcto.",
+        "Con prompt fijo, cambiar de Haiku a GPT-5.6 Sol eleva retención objetivo de 10/43 a 36/43 en un subconjunto; el segundo anotador confirma la dirección.",
+        "El prototipo compara cascade completo, screening de descendientes y regeneración sobre el mismo estado."
+      ],
+      "limitations": [
+        "Los tamaños de subconjunto son modestos y dependen de anotación humana.",
+        "La detección de contenido puede dejar claims plantados y la regeneración puede perder hechos previamente correctos.",
+        "Las consultas en replay offline no capturan todos los efectos de una aplicación viva con nuevas escrituras."
+      ],
+      "practical_applications": [
+        "design",
+        "evaluation",
+        "retrieval",
+        "safety",
+        "observability"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    }
+  ],
+  "practical_implications": {
+    "design": [
+      "Representar planes de herramientas con tipos, referencias y etiquetas de riesgo; reservar el LLM grande para escalamiento selectivo, no para revisar cada paso.",
+      "Tratar skills, reglas y scripts como especificaciones versionadas con trazabilidad entre acción y política aplicable.",
+      "En memoria, conservar localidad temporal y linaje de fuentes; diseñar invalidación, screening y regeneración desde el inicio.",
+      "Separar el estado operativo seguro del transcript crudo para que fallos anteriores del agente no se conviertan en instrucciones implícitas."
+    ],
+    "evaluation": [
+      "Agregar escenarios encadenados donde artefactos y errores pasan entre tareas, además de métricas por episodio aislado.",
+      "Medir help y harm del verificador, cobertura de escalamiento y calibración por clase de herramienta.",
+      "Evaluar seguridad condicionada por historiales que contienen fallos previos del propio agente y cambios de política.",
+      "Para memoria, reportar coste de escritura, fidelidad tras revocación y trade-offs entre borrar demasiado y retener claims inválidos."
+    ],
+    "deployment": [
+      "Usar entornos deterministas, journals de eventos y snapshots branchables para reproducibilidad, rollback y análisis forense.",
+      "Observar TTFT y TPOT junto con transferencia de pesos, cache hit contiguo, duplicación KV y coste de coordinación.",
+      "Dimensionar cachés y schedulers con trazas agentic reales: prompts largos, salidas cortas, sesiones intercaladas y reescrituras.",
+      "Mantener una vía humana para reglas ambiguas, revocaciones sensibles y acciones de alto impacto."
+    ]
+  }
+}
