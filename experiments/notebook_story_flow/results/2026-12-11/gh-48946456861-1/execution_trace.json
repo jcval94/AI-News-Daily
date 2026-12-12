@@ -1,0 +1,136 @@
+[
+  {
+    "step": "plan",
+    "agent": "notebook_plan",
+    "iteration": null,
+    "attempt": 1,
+    "status": "success",
+    "elapsed_seconds": 15.313,
+    "usage": {
+      "prompt_tokens": 22886,
+      "output_tokens": 2122,
+      "total_tokens": 25008
+    }
+  },
+  {
+    "step": "opening",
+    "agent": "notebook_opening",
+    "iteration": null,
+    "attempt": 1,
+    "status": "success",
+    "elapsed_seconds": 4.758,
+    "usage": {
+      "prompt_tokens": 2636,
+      "output_tokens": 541,
+      "total_tokens": 3177
+    }
+  },
+  {
+    "step": "development",
+    "agent": "notebook_development",
+    "iteration": null,
+    "attempt": 1,
+    "status": "success",
+    "elapsed_seconds": 17.398,
+    "usage": {
+      "prompt_tokens": 12833,
+      "output_tokens": 2838,
+      "total_tokens": 15671
+    }
+  },
+  {
+    "step": "ending",
+    "agent": "notebook_ending",
+    "iteration": null,
+    "attempt": 1,
+    "status": "success",
+    "elapsed_seconds": 4.169,
+    "usage": {
+      "prompt_tokens": 16525,
+      "output_tokens": 551,
+      "total_tokens": 17076
+    }
+  },
+  {
+    "step": "structure_repair",
+    "agent": "notebook_structure_repair",
+    "iteration": null,
+    "attempt": 1,
+    "status": "error",
+    "elapsed_seconds": 25.266,
+    "retryable": true,
+    "schema_repair": true,
+    "permanent_quota_error": false,
+    "error_type": "ValidationError",
+    "error": "1 validation error for ScopedScriptDraft\n  Value error, Repair must preserve the complete structural contract: payoff omits the reserved historical outcome [type=value_error, input_value={'sections': [{'id': 'ste...'severidad de errores']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+    "usage": {}
+  },
+  {
+    "step": "structure_repair",
+    "agent": "notebook_structure_repair",
+    "iteration": null,
+    "attempt": 2,
+    "status": "success",
+    "elapsed_seconds": 26.76,
+    "usage": {
+      "prompt_tokens": 17710,
+      "output_tokens": 3997,
+      "total_tokens": 21707
+    }
+  },
+  {
+    "step": "factual_review",
+    "agent": "notebook_factual_review",
+    "iteration": null,
+    "attempt": 1,
+    "status": "success",
+    "elapsed_seconds": 6.614,
+    "usage": {
+      "prompt_tokens": 11104,
+      "output_tokens": 1101,
+      "total_tokens": 12205
+    }
+  },
+  {
+    "step": "factual_repair",
+    "agent": "notebook_factual_repair",
+    "iteration": null,
+    "attempt": 1,
+    "status": "error",
+    "elapsed_seconds": 23.986,
+    "retryable": true,
+    "schema_repair": true,
+    "permanent_quota_error": false,
+    "error_type": "ValidationError",
+    "error": "1 validation error for ScopedScriptDraft\n  Value error, Repair must preserve the complete structural contract: historical opening cannot carry current-news evidence references [type=value_error, input_value={'sections': [{'id': 'ste...'severidad de errores']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+    "usage": {}
+  },
+  {
+    "step": "factual_repair",
+    "agent": "notebook_factual_repair",
+    "iteration": null,
+    "attempt": 2,
+    "status": "error",
+    "elapsed_seconds": 23.825,
+    "retryable": true,
+    "schema_repair": true,
+    "permanent_quota_error": false,
+    "error_type": "ValidationError",
+    "error": "1 validation error for ScopedScriptDraft\nsections.0\n  Value error, step9_epica: reserved outcome claims cannot precede story_payoff [type=value_error, input_value={'id': 'step9_epica', 'te...de septiembre de 2010']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+    "usage": {}
+  },
+  {
+    "step": "factual_repair",
+    "agent": "notebook_factual_repair",
+    "iteration": null,
+    "attempt": 3,
+    "status": "error",
+    "elapsed_seconds": 25.315,
+    "retryable": true,
+    "schema_repair": true,
+    "permanent_quota_error": false,
+    "error_type": "ValidationError",
+    "error": "1 validation error for ScopedScriptDraft\n  Value error, Repair must preserve the complete structural contract: historical opening cannot carry current-news evidence references [type=value_error, input_value={'sections': [{'id': 'ste...'severidad de errores']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+    "usage": {}
+  }
+]

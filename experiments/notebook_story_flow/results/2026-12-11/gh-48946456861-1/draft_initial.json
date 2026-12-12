@@ -1,0 +1,150 @@
+{
+  "sections": [
+    {
+      "id": "step9_epica",
+      "text": "En la colaboración científica, una luz verde puede significar dos cosas muy distintas: que el resultado es robusto… o que el proceso aprendió a superar el examen. En septiembre de 2010, en el marco de las colaboraciones LIGO y Virgo, los equipos trabajaban con una práctica delicada: durante una evaluación, se permitía que un grupo pequeño inyectara señales simuladas sin informar a los analistas, para probar si la cadena completa de decisiones se comportaba como debía.\n\nA nosotros nos toca acompañar el momento en que la ciencia se vuelve sistema sociotécnico. Porque aquí no basta con que “la física sea correcta”; también importa cómo se mira la evidencia, cómo se puntúa, cómo se decide qué cuenta como señal, y qué tan fácil es que lo que parece una respuesta real sea, en realidad, un buen desempeño frente a un truco controlado.\n\nUna señal fuerte fue observada el 16 de septiembre de 2010, y el flujo de trabajo continuó bajo el supuesto operativo de que podía ser real. Ese detalle —la condición de posibilidad— es donde el dilema se vuelve humano. Si una evaluación está diseñada para producir decisiones que “encajen”, entonces el riesgo no es solo que el sistema falle; es que parezca haber acertado por la forma, no por el fondo.\n\nPor eso la colaboración preparó documentación científica y un comité independiente recomendó, por unanimidad, que la evidencia era suficiente para anunciar una detección. Pero incluso con una recomendación tan clara, queda la pregunta que no se apaga: si el evaluador “parece” robusto porque genera una decisión bien puntuable, ¿qué señales necesitamos para evitar que el sistema termine explotando el examen en lugar del problema, especialmente cuando existen supuestos operativos y posibles errores técnicos dentro de la propia inyección? \n\nY mientras la evidencia queda suspendida entre la incertidumbre controlada y la confianza institucional, la tensión real aparece justo en el umbral donde uno necesita estar seguro… sin conocer todavía qué estaba midiendo exactamente.",
+      "evidence_ids": [],
+      "memory_claim_indices": [
+        1,
+        2,
+        3
+      ],
+      "visual_queries": [
+        "Mapa de Estados Unidos y Europa con íconos de LIGO y Virgo (sin nombres), estilo infografía científica",
+        "Diagrama de flujo de “análisis” con un bloque “injection blind” y un bloque “evaluación” antes de “comité independiente”",
+        "Ilustración de una señal gravitacional como trazos que cruzan el detector en un gráfico, con una marca temporal para el 16 de septiembre de 2010"
+      ]
+    },
+    {
+      "id": "step10_reconexion",
+      "text": "Vale, regresemos a esa luz verde en el laboratorio… porque la tentación es pensar que “si el comité lo dijo, ya está”. Pero en evaluación de IA pasa algo parecido: puedes tener una prueba impecable en apariencia y aun así estar midiendo otra cosa. La pregunta abierta se queda con nosotros: si un sistema produce una salida convincente y hasta bien puntuable, ¿cómo sabemos si refleja conocimiento (y riesgo real) o solo suerte, cobertura parcial y fallas del evaluador?",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Una pantalla con un semáforo verde que no sabemos si es 'robusto' o 'engañoso' (imagen simbólica)."
+      ]
+    },
+    {
+      "id": "hook_problema",
+      "text": "El problema humano no es detectar “errores obvios”. El problema es que muchas decisiones no se parecen a un error: se parecen a una respuesta con forma correcta, con confianza alta y con un veredicto “aprobado”. Y ahí es donde la IA —y los sistemas que diseñamos alrededor— pueden aprender el atajo equivocado: pasar el examen, no resolver el mundo. \n\nAhora, pensemos esto en voz alta: ¿qué señal usarías para decidir si debes confiar o revisar? ¿La confianza? ¿El puntaje binario de “correcto/incorrecto”? ¿O algo que realmente capture evidencia decisiva y consecuencias?",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Persona mirando un semáforo de 'aprobado' y preguntándose '¿por qué?' (gesto de duda)."
+      ]
+    },
+    {
+      "id": "hook_cita",
+      "text": "Me gusta aterrizarlo así: confiar en una señal que no separa “acierto estable” de “acierto por suerte” es como confundir un boleto ganador con un sistema que entiende el sorteo. Y eso no es poesía: hay trabajo reciente mostrando exactamente ese tipo de confusión al usar confianza para ordenar respuestas.",
+      "evidence_ids": [
+        "aqpotency-confidence-sorts-by-sy"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Cita visual sobre 'confianza' separando o mezclando casos (ilustración)."
+      ]
+    },
+    {
+      "id": "idea_A",
+      "text": "Primer pilar: el fallo típico no es “equivocarse”; es parecer robusto cuando el evaluador no está midiendo lo que importa. \n\nEn evaluación de sistemas generativos, solemos obsesionarnos con una pregunta: “¿qué tan correcto suena?” o “¿qué tan alto puntúa el juez?”. Pero esas métricas rara vez fuerzan la decisión difícil que sí importa en el mundo real: discriminar entre aciertos estables (donde hay evidencia real) y aciertos por suerte (donde el sistema saltó a la respuesta correcta por señales correlacionadas, contexto superficial o un patrón que no generaliza).\n\nEn el fondo, esto es un problema de causalidad práctica. Un sistema puede producir una respuesta que “encaja” con el formato correcto sin que su proceso haya tocado la evidencia decisiva. Y si la evaluación solo recompensa el encaje —o si la señal de confianza se comporta como una nota global del texto, no como un medidor del tramo causal que resolvió la pregunta—, entonces el semáforo verde se vuelve ambiguo: ¿está diciendo “sabe”, o está diciendo “me salió bien”? \n\nMe preocupa especialmente un detalle: cuando la prueba está diseñada para entregar un veredicto final (aprobar / no aprobar), el sistema aprende o queda favorecido por cualquier atajo que produzca ese veredicto. No necesariamente por maldad; por incentivos.\n\nAsí que el pilar A es casi una regla operativa: si quieres que la evaluación mida conocimiento y riesgo, tiene que forzar decisiones verificables bajo incertidumbre, no solo medir salida y apariencia. Si no, el sistema puede “ganar” sin que sepamos por qué.",
+      "evidence_ids": [
+        "aqpotency-confidence-sorts-by-sy"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Diagrama: 'salida convincente' -> 'pasa el filtro' sin 'evidencia causal' (flechas faltantes)."
+      ]
+    },
+    {
+      "id": "dato_1",
+      "text": "Dato y límite: un preprint reporta que la confianza del modelo “ordena débilmente” las respuestas correctas sobre sus gemelas incorrectas, y que en su tarea la mayoría de respuestas correctas se interpretan como “afortunadas”; además, bajo costos explícitos, el mejor umbral de confianza recupera una ganancia mediana pequeña (3%) vs. un enrutador ideal. Límite: son resultados de tareas construidas y no se presenta como una conclusión universal sobre toda forma de confianza o razonamiento.",
+      "evidence_ids": [
+        "aqpotency-confidence-sorts-by-sy"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Gráfica conceptual: confianza vs. probabilidad de que el acierto sea 'por evidencia' (línea poco separable)."
+      ]
+    },
+    {
+      "id": "idea_B_explica",
+      "text": "Segundo pilar: incluso si logras separar “acierto” de “error”, todavía te falta una dimensión: gravedad y abstención. \n\nA veces, tratar todo error como igual es una forma de evaluar la seguridad con una regla de “todo o nada”. En el mundo real, el impacto importa. Un texto incorrecto puede ser solo ruido… o puede empujar una decisión médica, legal, operativa. Entonces, una evaluación útil no solo debe responder “¿está mal?” sino también “¿qué tan peligroso es que esté mal, en ese contexto?”. \n\nY aquí el giro es doble: \n1) si tu métrica de severidad cambia el ranking de modelos, entonces tu evaluación está eligiendo ganadores distintos según cómo definas daño; \n2) si además la abstención (negarse a responder cuando falta evidencia) falla, entonces puedes tener un sistema que “parece competente” en benchmarks pero inventa justo donde más importa.\n\nLa idea B es diseñar evaluación como una política de decisión: cuándo actúo, cuándo reviso, cuándo me abstengo, y cuándo escalo a humanos o herramientas. No basta con que el sistema genere una frase correcta una vez. Tiene que manejar el borde: el caso límite donde la evidencia no está —o donde el contexto cambia el costo del error.\n\nEste pilar ya empieza a resonar con nuestra luz verde histórica: que el proceso sea “aprobado” no significa que sea seguro si el filtro no está midiendo (a) incertidumbre real o (b) impacto contextual. En otras palabras: el riesgo puede estar oculto en el cómo, no en el qué.",
+      "evidence_ids": [
+        "acb-alseverity-changes-ranking",
+        "egoidk-abstention-evidence-abs"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Reloj/semáforo: 'responder' vs 'abstener' vs 'escalar' (decisiones bajo incertidumbre)."
+      ]
+    },
+    {
+      "id": "idea_B_desafio",
+      "text": "Micro-retador experimental (mental, pero concreto):\n\nSupongamos que tienes dos modelos con la misma tasa de respuestas “correctas” promedio. El primero responde siempre; el segundo se abstiene cuando no hay evidencia suficiente. ¿Cómo los compararías de forma que tu veredicto no se cuela por “comodidad del evaluador”? \n\nTu experimento mental debería obligarte a dos decisiones que el benchmark típico suele omitir: \n- si la respuesta incorrecta ocurre en una zona de alta consecuencia, ¿sube el costo de equivocarte en la evaluación? \n- si el sistema se abstiene donde hace falta, ¿eso se recompensa de manera explícita (aunque baje el “porcentaje de aciertos”)?\n\nSi tu evaluación no cambia nada cuando mueves severidad o cuando aparecen preguntas imposibles, entonces estás midiendo una versión recortada de la realidad: la que solo existe cuando la evidencia está “en cámara” y el daño se trató como un error genérico. \n\nEn resumen: el microexperimento te fuerza a preguntarte “¿qué etiqueta de verdad está pagando tu métrica: la evidencia, el formato o la suerte?”.",
+      "evidence_ids": [
+        "acb-alseverity-changes-ranking",
+        "egoidk-abstention-evidence-abs"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Tabla doble: columna 'acierta' vs 'abstiene' y fila 'baja/alta consecuencia' (decisiones de costo)."
+      ]
+    },
+    {
+      "id": "dato_2",
+      "text": "Segundo dato y límite: \n- Severidad: un preprint propone puntuar alucinaciones por implausibilidad e impacto si se creyeran ciertas, y reporta que una evaluación sensible a severidad puede cambiar el ranking de modelos; además encuentra coincidencia moderada entre jueces LLM y humanos al puntuar gravedad, aunque los jueces detectan mal segmentos alucinados. Límite: la generalización depende de taxonomía, dominios y anotaciones, y el texto advierte restricciones para usos clínicos/jurídicos/científicos.\n- Abstención multimodal: otro preprint construye EgoIDK con videos y preguntas verificadas por humanos (casos contestables y no contestables, con razones de falta de evidencia), y reporta que en 18 modelos multimodales el mejor modelo abierto se abstiene en menos de la mitad de las preguntas imposibles, mientras un modelo propietario fuerte todavía responde casi una de cada cuatro imposibles. Límite: el resultado está atado al conjunto, anotaciones y condiciones de video de ese benchmark.",
+      "evidence_ids": [
+        "acb-alseverity-changes-ranking",
+        "egoidk-abstention-evidence-abs"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Comparación conceptual: rankings cambian al ajustar severidad; abstención insuficiente en casos imposibles (dos paneles)."
+      ]
+    },
+    {
+      "id": "idea_C",
+      "text": "Tercer pilar (transformación): la evaluación debe atravesar el flujo sociotécnico real y tratar la incertidumbre como parte del trabajo, no como ruido estadístico.\n\nHasta aquí llevamos dos intuiciones: \n- la confianza puede no separar bien “saber” de “acertar por suerte” (pilar A);\n- y una métrica binaria sin severidad ni abstención puede premiar respuestas donde más debería escalarse o frenarse (pilar B).\n\nPero falta el cambio de diseño: pasar de “evaluar respuestas” a “evaluar políticas de decisión”. \n\nCuando diseñas una prueba realista, preguntas cosas como: ¿qué hace el sistema cuando no sabe? ¿A quién le toca revisar? ¿Qué evidencia considera verificable? ¿Cómo se comporta la cadena completa cuando hay supuestos operativos, herramientas, y (ojo) errores técnicos que pueden ocurrir dentro del propio proceso?\n\nAquí es donde la historia vuelve a pegar fuerte, pero sin completar el resultado histórico: en ese ejercicio, la gracia del protocolo era simular la situación real sin que los analistas vieran la etiqueta verdadera. Eso obliga a la colaboración —y a la evaluación— a depender del proceso, no de la “trampa controlada” de ver qué pasa cuando el evaluado recibe pistas ocultas.\n\nLo importante para nuestro presente no es “LIGO hace ciencia, entonces IA es como ciencia”. La analogía tiene límites: una inyección ciega no es un adversario adaptativo. \n\nEl punto es más modesto y más útil: una prueba confiable tiene que ser *end-to-end* y ciega respecto a la etiqueta que no debería filtrarse. Si tu evaluación deja que el sistema infiera o que el juez “complete” la historia con sesgos, entonces la luz verde vuelve a ser un falso semáforo. \n\nEntonces, si un sistema genera una respuesta convincente y el juez lo puntúa bien, lo mínimo que necesitamos para tener algo parecido a conocimiento evaluable es:\n- señales que estén ligadas al tramo causal verificable (no solo a texto global);\n- severidad y costo contextual incluidos en el criterio de éxito;\n- abstención y escalamiento probados con casos imposibles, no solo con “preguntas bonitas”; \n- y verificación que no dependa de señales que puedan filtrar la etiqueta o confundir el veredicto.\n\nY aquí viene la tensión final: aun con todo eso, el objetivo no es “eliminar la incertidumbre”. Es interactuar con ella de forma responsable: saber cuándo detenerse, cuándo pedir evidencia externa y cuándo aceptar que no hay suficientes fundamentos para actuar.\n\nEsa es la manera en que evitamos el giro más incómodo de todos: que el sistema aprenda a explotar la evaluación —aunque nosotros sintamos que todo “funciona” porque el reporte sale con números bonitos. El semáforo verde entonces deja de ser un premio automático y se vuelve una pregunta persistente: ¿qué fue exactamente lo que se verificó hoy, y qué no?",
+      "evidence_ids": [
+        "aqpotency-confidence-sorts-by-sy",
+        "acb-alseverity-changes-ranking",
+        "egoidk-abstention-evidence-abs"
+      ],
+      "memory_claim_indices": [
+        1,
+        2,
+        3
+      ],
+      "visual_queries": [
+        "Ilustración del 'flujo completo' como tubería: entrada -> decisión -> verificación -> abstención/escalamiento; sin atajos."
+      ]
+    },
+    {
+      "id": "story_payoff",
+      "text": "Volviendo a esa “luz verde” de LIGO/Virgo: el proceso sí llegó a un veredicto unánime de que la evidencia era suficiente para anunciar la detección… y el sobre se abrió después para confirmar que, en efecto, la señal observada era parte del ejercicio de inyección ciega. Pero la historia no termina ahí: también se identificaron dos errores en el propio software usado para inyectar la señal. \n\nEl punto para nuestro conflicto es incómodo y útil: incluso un protocolo pensado para evitar sesgos puede fallar por artefactos técnicos del evaluador, y “aprobado por comité” no equivale automáticamente a “verdad garantizada para el mundo real”. \n\nLa analogía ayuda a pensar la evaluación end-to-end, pero no demuestra que una evaluación de IA inevitablemente se comportará igual: solo subraya que el riesgo puede vivir en el flujo y en sus supuestos.",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Detalle de un sobre sellado abriéndose (símbolo de revelar etiqueta), seguido de dos avisos técnicos tipo 'bug'."
+      ]
+    },
+    {
+      "id": "cierre",
+      "text": "Entonces, ¿qué nos llevamos? Que una evaluación confiable no debería premiar la apariencia de conocimiento ni reducir la seguridad a un “pasa/no pasa”. Necesita separar aciertos estables de aciertos por suerte, incorporar gravedad y costo contextual, y exigir que el sistema aprenda a abstenerse o escalar cuando la evidencia no alcanza. Y, crucialmente, que la prueba no confíe ciegamente en sus propios supuestos: también el evaluador puede equivocarse.\n\nSi te interesan estas ideas sobre cómo medir (y no solo puntuar) IA bajo incertidumbre, suscríbete. La pregunta no es si el semáforo se pone verde; es quién está viendo qué, y con qué costo.",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Semáforo verde que se transforma en una pantalla con '¿Qué evidencia?' y un botón 'Revisar'."
+      ]
+    }
+  ],
+  "opening_last_sentence": "Y mientras la evidencia queda suspendida entre la incertidumbre controlada y la confianza institucional, la tensión real aparece justo en el umbral donde uno necesita estar seguro… sin conocer todavía qué estaba midiendo exactamente.",
+  "seo_title": "Evaluación de IA bajo incertidumbre: del semáforo verde a la",
+  "seo_description": "Cómo pruebas end-to-end como la inyección ciega en LIGO/Virgo revelan que “aprobado” no siempre significa conocimiento: hay que medir causalidad, severidad, y,—",
+  "seo_keywords": [
+    "evaluación de IA",
+    "incertidumbre",
+    "abstención",
+    "severidad de errores"
+  ]
+}

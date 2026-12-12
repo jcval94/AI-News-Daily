@@ -1,0 +1,132 @@
+{
+  "central_question": "Si un sistema produce una salida convincente y hasta ‘bien puntuable’, ¿cómo sabemos si eso refleja conocimiento (y riesgo real) o solo suerte, cobertura parcial y una falta de evidencia que el evaluador no modela?",
+  "provisional_thesis": "La evaluación confiable no es “qué tan correcto suena” ni “qué tan alto puntúa un juez”: es si el sistema toma decisiones verificables —discriminar aciertos estables de aciertos por suerte, atribuir gravedad según impacto contextual y abstenerse cuando falta evidencia—. Si el examen no fuerza esas decisiones (o usa señales internas mal calibradas), el sistema puede pasar el filtro y seguir siendo peligroso o inútil en trabajo real.",
+  "evolved_thesis": "Al diseñar evaluaciones para sistemas capaces de generar respuestas convincentes, el reto no es sólo detectar errores: es asegurar que el sistema aprenda a *interactuar con la incertidumbre* y con el *riesgo contextual*. La prueba debe “atravesar” el flujo real (personas, herramientas, decisiones y verificadores) y además garantizar que la etiqueta de verdad no se cuela por artefactos del evaluador; de lo contrario, la evaluación puede premiar el tipo de acierto equivocado y la omisión silenciosa del caso límite.",
+  "core_ideas": [
+    "El fallo típico no es fallar “obvio”, sino parecer bien cuando el evaluador no está midiendo lo que importa: causalidad, evidencia suficiente y gravedad contextual.",
+    "Una evaluación que recorre el flujo sociotécnico completo (sin avisar a quienes analizan) reduce el riesgo de que el desempeño sea un artefacto del proceso de prueba.",
+    "Las métricas de confianza y los juicios automáticos pueden confundir “razonamiento” con “suerte”; y las métricas binarias pueden ignorar el impacto real de los errores."
+  ],
+  "motif": "La luz verde que a veces no significa lo que creemos: “ya quedó”.",
+  "pillars": [
+    "Ejecución bajo condiciones realistas: pruebas “ciegas” end-to-end para que la evidencia no se filtre.",
+    "Señales internas no garantizan conocimiento: confianza y ranking pueden fallar en separar aciertos estables de aciertos por suerte.",
+    "Abstención y gravedad como decisiones, no como etiquetas: cuando falta evidencia o el impacto cambia, la evaluación debe obligar a actuar distinto."
+  ],
+  "epic_candidates": [
+    {
+      "memory_id": "ligo-big-dog-blind-injection",
+      "epicity": 10.0,
+      "relevance": 10.0,
+      "reason": "Es un simulacro ciego end-to-end donde la colaboración procede como si fuera real, y luego se revela que la etiqueta de verdad estaba escondida; además muestra que el propio mecanismo de evaluación puede fallar por bugs, lo que encaja con evaluar “si pasó el filtro por conocimiento o por artefacto”."
+    },
+    {
+      "memory_id": "nasa-asrs-confidential-near-miss-reporting",
+      "epicity": 7.5,
+      "relevance": 7.5,
+      "reason": "Ilustra gobernanza e incentivos para reportar “casi accidentes” sin castigo, útil para pensar abstención y aprendizaje del caso límite; pero es menos directo para el tema de evaluadores que introducen sesgos en el resultado."
+    },
+    {
+      "memory_id": "knight-capital-partial-deployment",
+      "epicity": 9.0,
+      "relevance": 8.5,
+      "reason": "Muestra un fallo por despliegue parcial que reanima código dormido y amplía el daño: es un análogo fuerte de cómo el sistema evaluado puede comportarse distinto en heterogeneidad invisible; menos “categórico” para medir la etiqueta de verdad como en un ejercicio ciego."
+    }
+  ],
+  "selected_memory_id": "ligo-big-dog-blind-injection",
+  "protagonist": "Los equipos de análisis de LIGO y Virgo (científicos y comités) que siguen un protocolo para decidir si anunciar o no una detección, bajo la posibilidad de una inyección ciega.",
+  "opposing_force": "El riesgo de que el resultado “pase” por apariencia: artefactos del evaluador, supuestos operativos y errores en el propio software de la inyección que distorsionan la evaluación.",
+  "conflict": "Durante el ejercicio de inyección ciega, el sistema sociotécnico debe decidir si la evidencia alcanza para un anuncio; el dilema es no saber la etiqueta verdadera mientras se corre el flujo real, y luego comprobar que incluso la prueba puede contener errores técnicos.",
+  "setup_claim_indices": [
+    1,
+    2,
+    3
+  ],
+  "payoff_claim_indices": [
+    4
+  ],
+  "unresolved_question": "Si un evaluador “parece” robusto porque produce una decisión bien puntuable, ¿qué señales —causales, de severidad e inevitablemente humanas— necesitamos para evitar que el sistema aprenda a explotar el examen en lugar del problema?",
+  "bridge_to_present": "En el presente, varios trabajos recientes muestran piezas del mismo rompecabezas: la confianza interna puede no separar bien aciertos por suerte; las métricas de gravedad cambian rankings, y en multimodalidad la abstención sigue siendo imperfecta cuando la evidencia no está en cámara. La pregunta entonces no es sólo “qué tan correcto”, sino “qué decisiones bajo incertidumbre” está forzando tu forma de evaluación —y si esa evaluación puede fallar también como mecanismo.",
+  "analogy_limits": "La inyección ciega de LIGO usa modelos físicos y no es un adversario adaptativo; además, el ejercicio no equivale a publicar una afirmación falsa a público general, sino a entrenar y validar el flujo científico. Por tanto, el caso no prueba que el mismo diseño evite gaming en IA; sólo muestra que una prueba realista end-to-end puede revelar fallas tanto en el proceso evaluado como en el evaluador.",
+  "ledger": [
+    {
+      "evidence_id": "aqpotency-confidence-sorts-by-sy",
+      "news_id": "n_2086c1d8fc093c14",
+      "supported_facts": [
+        "Un preprint reporta que, en una tarea construida, la confianza del modelo ordena débilmente por encima de gemelas erróneas, y que la mayoría de aciertos se interpretan como ‘afortunados’.",
+        "Se describe que, bajo costos explícitos, el umbral de confianza recupera una mediana de 3% de la ganancia de un enrutador ideal.",
+        "El material reportado corresponde a resultados de tareas construidas y comparaciones de fechas, y no se presenta como prueba universal."
+      ],
+      "allowed_interpretations": [
+        "La confianza interna, en ese tipo de tarea, parece insuficiente como criterio único para decidir cuándo enrutado/revisión adicional."
+      ],
+      "hypotheses": [
+        "Es plausible que en tareas reales con evidencia causal diferente, la señal de confianza falle de maneras análogas, pero esto no está demostrado."
+      ],
+      "uncertainties": [
+        "No se establece que este comportamiento ocurra en todas las tareas, todos los dominios o con todos los modelos.",
+        "No se cuantifica cómo cambia el rendimiento cuando la evaluación incluye verificadores externos o herramientas."
+      ],
+      "prohibited_claims": [
+        "No afirmar que ‘la confianza siempre es inútil’ o que no se puede calibrar.",
+        "No afirmar que los aciertos sean siempre por suerte; el texto lo enmarca como ‘interpretación’ en su tarea."
+      ],
+      "source_limitations": [
+        "Resultados sobre tareas construidas y modelos específicos; el propio preprint limita la generalización."
+      ]
+    },
+    {
+      "evidence_id": "acb-alseverity-changes-ranking",
+      "news_id": "n_9bb43121a6024911",
+      "supported_facts": [
+        "Un preprint propone puntuar alucinaciones con dos dimensiones: implausibilidad e impacto si se creyera cierta.",
+        "Tras anotar generaciones en varios dominios, se reporta que muchas desviaciones son plausibles y benignas.",
+        "Se informa que una evaluación sensible a severidad puede cambiar el ranking de modelos.",
+        "Se reporta coincidencia moderada entre jueces LLM y humanos al puntuar gravedad, aunque los jueces detectan mal segmentos alucinados.",
+        "Se indica que el conjunto y la taxonomía/juzgadores limitan la generalización (p. ej., a usos clínicos, jurídicos o científicos)."
+      ],
+      "allowed_interpretations": [
+        "Las métricas binarias o de ‘error sí/no’ pueden ser insuficientes para priorizar revisiones según daño."
+      ],
+      "hypotheses": [
+        "Podría ser que en escenarios de alto riesgo, medir impacto contextual disminuya errores de priorización, pero esto requiere validación."
+      ],
+      "uncertainties": [
+        "No se establece una relación causal directa entre la métrica de gravedad propuesta y reducción real de daños en producción."
+      ],
+      "prohibited_claims": [
+        "No afirmar que la gravedad por sí sola resuelve la seguridad.",
+        "No afirmar desempeño equivalente en todos los idiomas o dominios no incluidos."
+      ],
+      "source_limitations": [
+        "Dependencia de dominios, taxonomía y anotaciones humanas; y evaluación de jueces LLM con limitaciones."
+      ]
+    },
+    {
+      "evidence_id": "egoidk-abstention-evidence-abs",
+      "news_id": "n_254daf3119d97d03",
+      "supported_facts": [
+        "Un preprint presenta EgoIDK usando etiquetas #unsure de narradores de Ego4D: 490 videos con preguntas verificadas por humanos, balanceadas entre casos contestables y no contestables y con razones de falta de evidencia.",
+        "Se reporta que, en 18 modelos multimodales, el mejor modelo abierto se abstiene en menos de la mitad de las preguntas imposibles.",
+        "También se reporta que un modelo propietario fuerte todavía responde casi una de cada cuatro preguntas imposibles.",
+        "Se indica que los modelos rechazan premisas falsas con facilidad, pero el resultado está limitado a el conjunto, anotaciones y condiciones de video."
+      ],
+      "allowed_interpretations": [
+        "En multimodalidad, la capacidad de abstención puede ser un criterio crucial de seguridad, no solo el acierto cuando existe evidencia."
+      ],
+      "hypotheses": [
+        "Podría ser que mejores entrenamientos o objetivos de abstención reduzcan respuestas inventadas cuando falta evidencia, pero no se prueba aquí."
+      ],
+      "uncertainties": [
+        "No se establece desempeño en escenarios distintos a los del benchmark (otras cámaras, culturas, condiciones de señal)."
+      ],
+      "prohibited_claims": [
+        "No afirmar que los modelos fallarán en todos los escenarios donde falte evidencia.",
+        "No convertir el benchmark en evidencia clínica o de seguridad general."
+      ],
+      "source_limitations": [
+        "Limitación explícita del conjunto de datos y condiciones; falta de demostración fuera del benchmark."
+      ]
+    }
+  ]
+}

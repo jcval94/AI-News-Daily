@@ -1,0 +1,26 @@
+{
+  "approved": false,
+  "risk": "high",
+  "historical_grounding": 6.2,
+  "invented_details": [
+    "En el guion, se afirma: “En 2010–2011, dentro de las colaboraciones LIGO y Virgo, se acordó que un grupo pequeño pudiera inyectar señales simuladas sin informar a quienes analizaban.” (step9_epica). Aunque es consistente con los verified_claims provistos, el guion no limita explícitamente el alcance (“quiénes analizaban” y qué desconocían exactamente).",
+    "En el guion, se afirma: “Un ‘sí’ unánime, una luz verde institucional.” (step9_epica). El ledger de verified_claims respalda recomendación unánime del comité, pero la expresión “luz verde institucional” y el encuadre emocional no aportan hecho verificable y pueden inducir a confundir “recomendación del comité” con “decisión institucional final” sin ese matiz explícito en el texto.",
+    "En el guion, se afirma: “posteriormente se identificaron dos errores en el software usado para inyectar la señal (un modelo antiguo y un signo incorrecto en un detector).” (story_payoff). El detalle de “modelo antiguo” y “signo incorrecto” coincide con los verified_claims, pero el guion no aclara si esos errores se identificaron tras la apertura del sobre o en qué fase posterior (solo dice “posteriormente”)."
+  ],
+  "source_issues": [
+    "El guion usa los IDs de ledger solo en algunas secciones, pero no enlaza de forma trazable cada afirmación “de dato” a un evidence_id concreto (por ejemplo, en step9_epica y story_payoff hay afirmaciones narrativas que deberían quedar estrictamente amarradas al claim_catalog 1-4 del memory).",
+    "En las secciones de actualidad (arXiv), el guion en general respeta el resumen del news_items, pero incluye formulaciones generales (“gran parte… se interpretan como afortunados”, “ganancia mediana pequeña”) que requieren fidelidad cuidadosa a lo “reportado”; al no auditar el raw_content completo del preprint más allá del resumen provisto, queda riesgo de pequeñas sobreinterpretaciones de redacción.",
+    "No hay referencia factual adicional externa obligatoria, pero el contrato exige detectar cuando la prosa “convierte” inferencias del resumen en afirmaciones más fuertes (p. ej., “puede convertir conocimiento (y riesgo) en una cuestión de suerte…” en cierre). Es probable que sea retórico, pero el auditor pide que, si se presenta como afirmación general, se limite explícitamente a “en el contexto de estas tareas/esta evidencia”."
+  ],
+  "unsupported_claims": [
+    "“la evaluación debe incluir validación del propio mecanismo” (idea_C y story_payoff) está formulado como exigencia normativa. No es un hecho derivado directamente de los news_items ni de los verified_claims; como recomendación es defendible como opinión del narrador, pero el contrato solo permite marcar interpretaciones/hipótesis y exigir que no se presente como conclusión factual universal.",
+    "“no confundas semáforo verde con conocimiento garantizado” (story_payoff) es una conclusión general sobre seguridad/evaluaciones de IA no demostrada por las evidencias provistas; requiere al menos una limitación explícita (p. ej., “en los casos estudiados” o “puede ocurrir”).",
+    "“esto no elimina la incertidumbre. La obliga a ser manejada con un estándar de interacción” (idea_C) es una afirmación programática, no respaldada como hecho por los materiales provistos."
+  ],
+  "repair_instructions": [
+    "Restringir el encuadre factual en step9_epica y story_payoff: sustituir expresiones tipo “luz verde institucional” por “comité recomendado por unanimidad” (o equivalente) sin inferir un mecanismo decisorio institucional distinto; y si aplica, especificar que los “dos errores” se reportan tras abrir el sobre (o indicar “después de” sin sugerir otra causalidad temporal).",
+    "Marcar explícitamente las conclusiones generales como hipótesis/interpretación y limitar el alcance: por ejemplo, en idea_C y cierre, cambiar “debe”/“puede convertir conocimiento en suerte” por “podría”/“en contextos como los reportados” o incluir una frase de límite (“según los resultados revisados/estos estudios”) para evitar universalización factual.",
+    "Para cada afirmación “de dato” tomada del memory (claims 1-4) y de news_items, asegurar que esté alineada con un evidence_id/claim_catalog: en la implementación del guion, añadir o referenciar evidencia IDs existentes (aqpotency-confidence-sorts-by-sy, acb-alseverity-changes-ranking, egoidk-abstention-evidence-abs, y el memory_claim_indices correspondientes) cuando se enuncie el dato, no solo cuando se mencione el tema.",
+    "Evitar presentar normativa como hecho: donde se recomienda “validación del propio mecanismo” o “estándar de interacción”, tratarlo inequívocamente como propuesta/criterio de diseño (interpretación atribuida al narrador) y no como derivación causal demostrada de los estudios."
+  ]
+}
