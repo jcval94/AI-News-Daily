@@ -1,0 +1,29 @@
+{
+  "approved": false,
+  "risk": "high",
+  "historical_grounding": 6.0,
+  "invented_details": [
+    "(step9_epica) “Imagina el problema… Tienen tráfico cifrado… Pero entonces aparece una etiqueta…”: se presenta como situación/escena general sin respaldo documental en el guion (no se cita en la evidencia que esa “etiqueta” aparezca exactamente así en el mensaje ni cómo se “veía” en la mesa).",
+    "(step9_epica) “En términos humanos: ¿con tus datos actuales ya alcanzará… o necesitas provocar un error en el adversario…”: parte como diálogo/escena contrafactual (“necesitas provocar…”) y no está respaldada por una fuente histórica específica sobre cómo pensaban los actores.",
+    "(idea_C) “el tiempo que tienes para verificar seguridad con rigor se acorta” y “puedes terminar con una ‘luz verde’”: afirmaciones causales/operativas generales sobre sistemas de agentes; no están apoyadas por las dos noticias provistas ni por la memoria histórica (es extrapolación no documentada).",
+    "(story_payoff) “Midway transmitió en claro una avería ficticia de agua” está parcialmente respaldado, pero el guion lo formula como “confirma… en concreto ‘AF’ con esa condición” y “lectura final quedó confirmada” como si fuera certeza total; en la memoria se indica que no se conserva la orden original y que la reconstrucción depende de interceptos/testimonios."
+  ],
+  "source_issues": [
+    "No se usaron evidence_ids de forma consistente con las afirmaciones del guion: en varias secciones que dependen de memoria/noticia (p. ej., step9_epica, step10_reconexion, idea_A/idea_B/idea_C) se deja evidence_ids vacío o incompleto, dificultando trazabilidad aunque los textos estén presentes.",
+    "En step9_epica, la secuencia “a comienzos de 1942… JN-25… etiqueta ‘AF’” y “Luego… Pearl Harbor… mensaje falso… Y el 22 de mayo… FRUMEL…” no presenta límites/uncertainties cuando la memoria incluye incertidumbre sobre la orden original y sobre el rol causal único.",
+    "El guion afirma causalidad/resultado (“luz verde… evidencia discriminativa”) y generalización a IA sin que el ledger imponga suficientes limitaciones explícitas más allá de las fuentes dadas."
+  ],
+  "unsupported_claims": [
+    "(hook_problema) “puede parecer que no hay motivo para frenar… pero quizá lo que cambió no fue el comportamiento, sino la forma en que sabemos qué pasó, y la forma en que los jueces interpretan reglas.”: premisa interpretativa general; no hay respaldo empírico en las fuentes para afirmar que eso ocurra en organizaciones reales.",
+    "(idea_A) “En vez de una etiqueta críptica… categorías internas… métricas parciales… Si la organización ajusta su proceso… puede que el sistema siga funcionando… pero… se vuelva más incierto el horizonte.”: extrapolación no respaldada por evidencia específica de las noticias o memoria.",
+    "(idea_B_desafio) “Microdesafío… Si la consistencia baja, estás ante una señal de que la evaluación ya no es un termómetro sino una decoración.”: propone un criterio como si fuera directamente interpretable; no está demostrado por las fuentes resumidas (solo se reporta inconsistencia en escenarios simplificados).",
+    "(idea_C) “el tiempo que tienes… se acorta” y “puedes terminar con una ‘luz verde’ que se enciende por una combinación peligrosa” y “verificación independiente… se vuelve la pieza”: recomendaciones plausibles pero no documentadas por las fuentes; deben mantenerse como hipótesis/guía, no como mecanismo establecido."
+  ],
+  "repair_instructions": [
+    "Añade límites explícitos cuando uses la memoria histórica: indicar que no se conserva la orden original y que la reconstrucción se apoya en interceptos supervivientes/testimonios; evita lenguaje de “lectura final confirmada” sin matiz (“correlación existente; la maniobra ayudó a cerrar la controversia restante”, no “causa única” ni “certeza total”).",
+    "Reformula las secciones escénicas/dialogadas (p. ej., step9_epica) para describir hechos observables y lo que se sabe en las fuentes, eliminando o marcando inequívocamente como inferencia creativa toda parte que no esté respaldada (p. ej., “en términos humanos… necesitas provocar…”).",
+    "Mantén las extrapolaciones a IA como hipótesis/guía operativa y no como mecanismo causal establecido: cambia frases causales (“se acorta”, “puedes terminar con…”, “la evaluación deja de ser informativa”) por formulaciones condicionadas basadas en la evidencia disponible (solo: “podría”/“como hipótesis” y enlazar con “inconsistencia” y “incertidumbre” reportadas).",
+    "Alinea evidence_ids con los claims que ya están sustentados: por cada afirmación que derive de ai-judges-soften-rules o anthropic-uncertain-autonomous-r, completa evidence_ids correspondiente en esas secciones para trazabilidad factual.",
+    "En el desenlace (cierre/story_payoff), evita presentar como probado que las “luz verde” en auditorías reales dependen de esos factores; formula como lección estructural: “una señal ambigua/informatividad cambiante requiere verificación independiente”, con el matiz de que la evidencia histórica e investigativa no demuestra frecuencia/impacto en despliegues reales."
+  ]
+}

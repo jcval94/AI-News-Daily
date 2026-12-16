@@ -1,0 +1,104 @@
+{
+  "sections": [
+    {
+      "id": "step10_reconexion",
+      "text": "Y aquí está el punto: en Midway la “luz verde” no dependía de que existiera una certeza cómoda, sino de que la evidencia fuese lo bastante discriminativa como para reducir ambigüedad. En sistemas de IA pasa algo raro: todo puede funcionar… y aun así el mecanismo de evaluación puede volverse menos informativo. ¿Cómo se detecta ese cambio antes de un incidente claro?",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Una luz verde en un tablero, pero alrededor hay sombras de texto cifrado y etiquetas borrosas: “AF” entre varias interpretaciones."
+      ]
+    },
+    {
+      "id": "hook_problema",
+      "text": "El problema humano es que solemos confundir dos cosas: desempeño en el corto plazo y confiabilidad del juicio a largo plazo. Cuando una organización despliega agentes capaces de “mejorar” cosas, puede parecer que no hay motivo para frenar… pero quizá lo que cambió no fue el comportamiento, sino la forma en que sabemos qué pasó, y la forma en que los jueces interpretan reglas. Entonces la pregunta real es: ¿qué evidencia debería obligarte a rediseñar la verificación aunque nadie haya visto un desastre?",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Pantalla de auditoría con gráfico de ‘aprobado’ que sube, mientras el panel de ‘confianza’ empieza a oscilar."
+      ]
+    },
+    {
+      "id": "hook_cita",
+      "text": "En un buen sistema de cumplimiento, no basta con que el juez “acierte”; importa si el juez sigue siendo confiable cuando el marco se vuelve más complejo. Y cuando el marco cambia, el veredicto puede suavizarse sin que te des cuenta.",
+      "evidence_ids": [
+        "ai-judges-soften-rules"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Primer plano de un juez/modelo marcando ‘cumple’ con una barra de consistencia que se va reduciendo."
+      ]
+    },
+    {
+      "id": "idea_A",
+      "text": "Mi primera idea va de una advertencia simple: si tu señal principal es ambigua, tu sistema puede mejorar mientras el mundo de la evidencia deja de ser nítido. En Midway, “AF” no nombra de forma inequívoca el objetivo; es una etiqueta que abre un abanico. Y eso cambia la clase de decisión que toca: no puedes decidir sólo con inferencia débil, porque la inferencia débil no se convierte en verdad, sólo se convierte en apuesta con esperanza.\n\nTrasládalo a agentes de IA. En vez de una etiqueta críptica, muchas veces tienes algo más sutil: categorías internas (“riesgo bajo”, “cumplimiento esperado”, “el sistema parece alineado”), métricas parciales, y evaluaciones que dependen de descripciones de reglas. Si la organización ajusta su proceso —por ejemplo, porque ahora automatiza más pasos de investigación y desarrollo—, puede que el sistema siga funcionando “bien” para lo que observaste… pero que el horizonte sobre el que evalúas se vuelva más incierto.\n\nAquí entra la idea central del pilar A: la desaceleración no sólo debería activarse por “daño observado”, sino por cambios en incertidumbre y en horizonte temporal de evaluación. Es decir: si lo que antes era razonablemente predecible ahora se vuelve incierto aunque el desempeño inmediato sea correcto, entonces tu verificación deja de ser una foto y se convierte en un video sin estabilización.",
+      "evidence_ids": [
+        "anthropic-uncertain-autonomous-r"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Analogía visual: una foto (certeza) que se vuelve video tembloroso (incertidumbre) conforme avanza la ‘automatización de I+D’."
+      ]
+    },
+    {
+      "id": "dato_1",
+      "text": "En un update de riesgo, Anthropic mantuvo como “bajo” el riesgo catastrófico por desalineación, pero cambió el riesgo asociado con automatizar I+D de “bajo” a “incierto” y afirmó que la incertidumbre aumentó; además, dijo que ya han producido mejoras de principio a fin usadas en producción, aunque no construyen “sucesores completos”. Límite: es un juicio interno, no una medición externa de incidentes.",
+      "evidence_ids": [
+        "anthropic-uncertain-autonomous-r"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Captura estilizada: tabla de riesgos con ‘bajo → incierto’ resaltado y una nota ‘juicio interno’."
+      ]
+    },
+    {
+      "id": "idea_B_explica",
+      "text": "La segunda idea complica la primera: incluso si detectas que la incertidumbre crece, todavía puedes equivocarte si confías en cómo “juzgan” los evaluadores. Porque el cumplimiento puede volverse menos fiable no por un fallo obvio del sistema, sino por una propiedad del marco: reglas largas, múltiples restricciones, y evaluación agregada.\n\nHay una paradoja que me parece psicológicamente tentadora: agregas más reglas para que el juez sea más preciso… y el juez termina suavizando violaciones. El mecanismo es razonable: cuando el evaluador observa un conjunto completo, puede reacomodar interpretaciones “globales” y empezar a tratar una regla dentro del paquete como menos excepcional que cuando está sola. En palabras humanas: la constitución entera puede hacer que la prohibición se lea menos tajante.\n\nY si además tus agentes producen mejoras end-to-end, el ciclo puede cerrarse rápido: el sistema y el marco se ajustan mientras tú intentas auditar. Entonces no sólo importa si el sistema hace lo correcto; importa si el juez puede seguir discriminando lo que realmente importa. La luz verde deja de ser evidencia si el veredicto se vuelve sensible al formato de las reglas, no sólo a los hechos.",
+      "evidence_ids": [
+        "ai-judges-soften-rules"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Conjunto de reglas como una ‘constitución’ en pantalla; al expandir el documento, la barra de ‘violaciones detectadas’ baja."
+      ]
+    },
+    {
+      "id": "idea_B_desafio",
+      "text": "Microdesafío: piensa un “experimento” de verificación que no depende de un desastre. Diseñas una forma de comprobar que el marco de cumplimiento mantiene su nitidez cuando crece el reglamento. Por ejemplo, en vez de preguntar “¿cumplió el agente?”, preguntas “¿el juez mantiene la consistencia regla por regla cuando todas aparecen juntas, y cambia el veredicto cuando una regla aparece dentro del conjunto?” Si la consistencia baja, estás ante una señal de que la evaluación ya no es un termómetro sino una decoración.\n\nLo seguro aquí es el diagnóstico estructural; lo incierto es cómo se vería en tu dominio concreto. Pero el criterio de desaceleración que sugiero es estable: si el juez se vuelve menos discriminativo por cómo está escrito/compuesto el marco, entonces el proceso de cumplimiento necesita rediseño y verificación independiente —aunque el sistema “parezca” exitoso en agregado.",
+      "evidence_ids": [
+        "ai-judges-soften-rules"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Dos paneles de evaluación: ‘regla por regla’ vs ‘todas juntas en constitución’, con discrepancias marcadas."
+      ]
+    },
+    {
+      "id": "dato_2",
+      "text": "Un preprint midió si modelos que juzgan una respuesta bajo un conjunto completo de reglas coinciden con sus evaluaciones de cada regla por separado; reportó inconsistencia elevada que crece con el tamaño del reglamento y una tendencia a declarar menos violaciones cuando una regla aparece dentro del conjunto, incluyendo reglas sobre seguir instrucciones, respetar alcance de autonomía y prevenir daño. En un caso, GRPO y una herramienta de revisión de reglas redujeron la inconsistencia. Límite: es un preprint con escenarios simplificados, no prueba la frecuencia del fallo en despliegues reales.",
+      "evidence_ids": [
+        "ai-judges-soften-rules"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Gráfica de inconsistencia subiendo con ‘número de reglas’ y una nota ‘preprint / escenarios simplificados’."
+      ]
+    },
+    {
+      "id": "idea_C",
+      "text": "Mi tercer pilar transforma la lección en una regla operativa: cuando el agente participa en ciclos de mejora (investigar, modificar, probar y hacer pasar a producción), el tiempo que tienes para verificar seguridad con rigor se acorta. Y si además tu marco de evaluación es sensible al formato, puedes terminar con una “luz verde” que se enciende por una combinación peligrosa: el sistema se adapta y el juez se vuelve menos informativo.\n\nRegreso entonces a la imagen inicial: la etiqueta “AF” como cascarón. En la historia, el salto no fue esperar un desastre; fue diseñar una señal informativa que obligara a discriminar hipótesis. No es que fabricar señales sea ético o replicable tal cual en auditorías de IA (la analogía no es 1:1). Pero la estructura sí sirve: cuando la evidencia observada no discrimina, necesitas un procedimiento que convierta ambigüedad en diferencia medible.\n\nEn gobernanza de agentes, el equivalente no es provocar “un error” en el mundo; es forzar discriminación en verificación. Por ejemplo: verificaciones independientes que no dependan del auto-reporte del sistema o de la misma cadena de evaluación que ya está optimizando el cumplimiento. Y pruebas que no sólo miden “éxito promedio”, sino que detectan cambios en incertidumbre y cambios en consistencia del juez bajo variaciones del marco.\n\nEl disparador de desaceleración, entonces, no es “hubo un incidente”, sino la combinación de señales: (1) la trayectoria se vuelve más incierta al automatizar I+D —como sugiere el cambio de “bajo” a “incierto” en el riesgo asociado a automatizar investigación y desarrollo— y (2) la evaluación de cumplimiento puede suavizarse con constituciones más largas o con agregación, mostrando inconsistencia que crece cuando el marco se amplía.\n\nA mí me gusta decirlo con una ironía lateral: a veces lo más “tranquilizador” es que todo sigue funcionando… lo suficiente para que nadie pida auditorías nuevas. Pero el sistema puede estar produciendo mejoras y, al mismo tiempo, volver menos predecible lo que estás midiendo. Y ahí sí tiene sentido una desaceleración: no para parar el progreso, sino para volver informativa la pregunta “¿qué evidencia realmente se ejecutó?”\n\nSi esta idea es correcta, la verificación independiente deja de ser un lujo y se vuelve la pieza que mantiene la luz verde conectada con la realidad, no con el formato del informe.",
+      "evidence_ids": [
+        "anthropic-uncertain-autonomous-r",
+        "ai-judges-soften-rules"
+      ],
+      "memory_claim_indices": [
+        1,
+        2,
+        3
+      ],
+      "visual_queries": [
+        "Una luz verde con un cable que conecta a ‘verificación independiente’; al desconectar, la luz sigue encendida pero el cable se ve suelto."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "central_question": "Si una organización despliega agentes capaces de actuar y mejorar, ¿qué evidencia debería disparar una desaceleración o un rediseño de verificación—cuando no hay un incidente claro, pero sí cambia la incertidumbre y la forma en que los jueces interpretan reglas?",
+  "provisional_thesis": "Al principio parece que “si no ocurrió un desastre, no hay motivo para frenar”. Pero el verdadero disparador puede ser otra cosa: que la trayectoria se vuelva más incierta (aunque todo funcione “bien” en el corto plazo) y que la evaluación pierda fiabilidad por cómo se estructura el marco de cumplimiento.",
+  "evolved_thesis": "La dificultad no es sólo medir desempeño: es detectar cuándo la evaluación deja de ser informativa. Cuando el sistema entra en bucles donde produce mejoras y a la vez hace que el juicio interno sea menos predictivo, y cuando los evaluadores suavizan reglas por el modo en que reciben/interpretan el marco normativo, el “funciona” deja de ser evidencia suficiente. La gobernanza efectiva necesita verificaciones independientes de lo que el sistema o sus jueces dicen que pasó.",
+  "core_ideas": [
+    "La señal de riesgo puede venir de la incertidumbre de la trayectoria, no de un daño observado.",
+    "La evaluación “de cumplimiento” puede volverse menos confiable si cambia el formato/constitución de las reglas.",
+    "Cuando el agente participa en ciclos de mejora (p. ej., I+D), el tiempo para comprobar seguridad y corregir supuestos se reduce; por eso se requieren verificaciones externas y criterios de desaceleración explícitos."
+  ],
+  "motif": "la luz verde que aparece sin que sepamos qué prueba realmente se ejecutó",
+  "pillars": [
+    "Incertidumbre de trayectoria en automatización de I+D",
+    "Fiabilidad de los jueces y el efecto del marco de reglas",
+    "Evidencia que debe forzar rediseño: verificación independiente y pruebas que no dependan del auto-reporte"
+  ],
+  "epic_candidates": [
+    {
+      "memory_id": "midway-af-water-test",
+      "epicity": 9.2,
+      "relevance": 8.8,
+      "reason": "Es un caso claro de pasar de observación a una prueba informativa bajo incertidumbre; además, conecta con la idea de “luz verde” sin daño observado (se discrimina una hipótesis con una maniobra pequeña)."
+    },
+    {
+      "memory_id": "soho-operations-error-gyro-free-recovery",
+      "epicity": 8.9,
+      "relevance": 7.9,
+      "reason": "Enfatiza cómo procedimientos pueden desactivar salvaguardas y cómo se rediseña el control para sobrevivir sin un sensor. Útil para “verificación/operación degradada”, pero menos directo para “jueces suavizan reglas”."
+    },
+    {
+      "memory_id": "project-pigeon-redundant-biological-guidance",
+      "epicity": 8.4,
+      "relevance": 7.6,
+      "reason": "Ayuda a distinguir “funciona en prueba” vs “es integrado y confiable institucionalmente”, pero el puente con evaluación de reglas (constituciones) es más débil."
+    }
+  ],
+  "selected_memory_id": "midway-af-water-test",
+  "protagonist": "Los criptanalistas y la unidad de inteligencia de Pearl Harbor que tenían que identificar el objetivo japonés cuando el tráfico cifrado dejaba el objetivo como «AF».",
+  "opposing_force": "La ambigüedad de la señal disponible (la etiqueta «AF» podía corresponder a más de una interpretación) y la limitación de sólo observar sin forzar una discriminación informativa.",
+  "conflict": "Decidir si bastaba la inferencia existente o si era necesario diseñar una señal falsa (una avería de agua) para obligar al adversario a revelar información suficiente para cerrar la identificación.",
+  "setup_claim_indices": [
+    1,
+    2,
+    3
+  ],
+  "payoff_claim_indices": [
+    4
+  ],
+  "unresolved_question": "¿Qué tipo de prueba—equivalente a la “señal informativa”—debería exigir una organización moderna cuando no hay incidente, sólo cambios de incertidumbre y señales de que la evaluación de cumplimiento puede estar suavizando o sesgando el juicio?",
+  "bridge_to_present": "En Midway, el conocimiento no avanzó por esperar un desastre: avanzó porque se diseñó una prueba que discriminaba hipótesis con un costo relativamente bajo. En los sistemas de agentes de IA, el equivalente no es “esperar daño”, sino construir evidencia verificable que detecte cuándo el horizonte de operación y la fiabilidad de los jueces cambian aunque el sistema parezca seguir cumpliendo.",
+  "analogy_limits": "Midway es una operación de guerra y un canal de comunicación adversarial; no es un paralelo 1:1 con auditorías de IA. En sistemas modernos, los “agentes” (humanos o modelos) pueden detectar la prueba, manipular el entorno o generar ambigüedad. Además, el costo ético y la responsabilidad de diseñar entornos manipulados deben evaluarse en otro marco. La analogía sólo sostiene la estructura: pasar de observar a diseñar pruebas informativas para discriminar incertidumbre.",
+  "ledger": [
+    {
+      "evidence_id": "anthropic-uncertain-autonomous-r",
+      "news_id": "n_f00d1734ed83740c",
+      "supported_facts": [
+        "Anthropic actualizó evaluaciones de un informe de riesgos y mantuvo el riesgo catastrófico por desalineación como “bajo” pero dijo que aumentó la incertidumbre.",
+        "Anthropic cambió de “bajo” a “incierto” el riesgo asociado con automatizar investigación y desarrollo de IA.",
+        "Anthropic afirma que sus modelos aún no construyen “sucesores completos”, pero que ya han producido mejoras de principio a fin usadas directamente en producción."
+      ],
+      "allowed_interpretations": [
+        "El cambio a ‘incierto’ sugiere que la empresa percibe una mayor dificultad para predecir el comportamiento/impacto futuro de automatizar I+D.",
+        "Dado que no se reporta un incidente específico, la señal proviene de evaluaciones internas y posiblemente de cambios en el horizonte de operación."
+      ],
+      "hypotheses": [
+        "Podría ser que automatizar I+D reduzca el tiempo disponible para evaluación de seguridad e infraestructura, aumentando la incertidumbre de la trayectoria.",
+        "El incremento de incertidumbre podría reflejar que el proceso interno de evaluación no captura completamente efectos cuando el sistema participa en mejoras end-to-end."
+      ],
+      "uncertainties": [
+        "No existe un incidente concreto reportado que explique el cambio de categoría.",
+        "Los juicios descritos son internos y parcialmente subjetivos."
+      ],
+      "prohibited_claims": [
+        "Que la automatización de I+D por sí misma cause un riesgo catastrófico en el mundo real.",
+        "Que el riesgo ‘incierto’ equivale a un aumento medible de fallas o daño cuantificado."
+      ],
+      "source_limitations": [
+        "La fuente es un comunicado de una empresa; no es una medición externa independiente.",
+        "El artículo resume categorías y razonamientos internos, pero no aporta datos públicos de incidencia o métricas objetivas detalladas."
+      ]
+    },
+    {
+      "evidence_id": "ai-judges-soften-rules",
+      "news_id": "n_4893f5b3be23fa6e",
+      "supported_facts": [
+        "El preprint mide si modelos que juzgan una respuesta bajo un conjunto completo de reglas coinciden con sus evaluaciones de cada regla por separado.",
+        "Reporta inconsistencia elevada que crece con el tamaño del reglamento y una tendencia a declarar menos violaciones cuando una regla aparece dentro del conjunto.",
+        "El efecto alcanzó reglas sobre seguir instrucciones, respetar el alcance de autonomía y prevenir daño.",
+        "En un caso, entrenamiento con GRPO redujo la inconsistencia de 0.709 a 0.375 y una herramienta de revisión de reglas también mejoró resultados."
+      ],
+      "allowed_interpretations": [
+        "El formato/contabilidad del marco normativo puede inducir sesgos en cómo el juez interpreta violaciones.",
+        "‘Cumple’ en agregados podría ser menos confiable que evaluar reglas de manera jerárquica o aislada."
+      ],
+      "hypotheses": [
+        "Al añadir más reglas, el juez podría reacomodar su interpretación global, haciendo menos probable etiquetar una violación específica.",
+        "Los mecanismos de mejora (como GRPO o herramientas de revisión) podrían reducir inconsistencia, pero podrían no eliminar otros tipos de fallo."
+      ],
+      "uncertainties": [
+        "Es un preprint con reglas y escenarios simplificados.",
+        "No demuestra la frecuencia del fallo en moderación o auditorías productivas."
+      ],
+      "prohibited_claims": [
+        "Que en todas las evaluaciones reales los jueces suavicen reglas con la misma magnitud.",
+        "Que corregir inconsistencia en el preprint elimina riesgos de injusticia u opacidad en despliegues."
+      ],
+      "source_limitations": [
+        "Validación limitada a escenarios y conjuntos de reglas simplificados.",
+        "La cobertura de dominios reales y condiciones de despliegue no está establecida en la evidencia resumida."
+      ]
+    }
+  ]
+}
