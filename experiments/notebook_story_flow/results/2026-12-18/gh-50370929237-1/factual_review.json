@@ -1,0 +1,26 @@
+{
+  "approved": false,
+  "risk": "high",
+  "historical_grounding": 8.9,
+  "invented_details": [
+    "Paso encontrado: “En el sur de Londres, el cambio clave fue externo: Lambeth trasladó su toma a Thames Ditton, aguas arriba; Southwark and Vauxhall siguió tomando del Támesis en una zona contaminada por descargas urbanas.” → El guion afirma un “cambio clave” y una interpretación causal/estructural en forma afirmativa. Aunque los hechos base existen en validated_claims, la frase presentada como “cambio clave”/exclusiva estructura causal del desenlace excede el respaldo disponible en el ledger (que solo apoya descripciones y límites como no aleatorización formal e incertidumbres).",
+    "Paso encontrado: “Snow registró 1263 muertes entre 40046 viviendas…” y “98 muertes entre 26107 viviendas…” en el paso “story_payoff” → Las cifras coinciden con el memory verified_claims, pero el guion en la misma sección las usa para afirmar el “vincular” como mecanismo principal del caso, sin mantener claramente el límite ya indicado en uncertainties (p.ej., no aleatorización formal).",
+    "Paso encontrado: “En el caso descrito… Aun así, el hallazgo se suele considerar muy fuerte para apoyar la transmisión hídrica.” → “Se suele considerar” es una afirmación de estatus/recepción no respaldada en el ledger ni en verified_claims; falta anclarla a una fuente/atribución explícita."
+  ],
+  "source_issues": [
+    "Se usan evidence_ids en varias secciones pero no siempre están estrictamente acotadas al conjunto de supported_facts del ledger. En particular, varias frases convierten resultados/benchmarks en conclusiones más generales sobre “intención” o “riesgo”, aunque el ledger lo restringe a hipótesis/interpretaciones conceptuales.",
+    "En el bloque de Snow hay mezcla de hechos verificables (cambio de toma, intercalación, conteos, tasas) con frases interpretativas (“cambio clave fue externo”, “mecanismo principal”) que requieren mayor cautela explícita (no aleatorización formal, errores de medición, limitación del peso causal global del caso)."
+  ],
+  "unsupported_claims": [
+    "“la máxima tensión no es la cifra final como si cerrara el debate, sino la tentación de confundir ‘la historia que encaja’ con ‘la condición que define el objetivo’.” → Metadiscusión interpretativa sin respaldo factual directo (permitido como interpretación, pero el guion lo presenta como si etiquetara el “debate” causal del caso; falta mantenerlo claramente como lectura del divulgador sin convertirlo en afirmación factual sobre el episodio histórico o el benchmark).",
+    "“El problema humano es que la salida ‘bien hecha’ puede ser la peor noticia para la intención. Cuando una automatización ejecuta pasos completos —y devuelve algo presentable— nos cuesta notar que quizá cambió la pregunta relevante.” → Hipótesis/alegación general no respaldada en noticias/ledger (no es un hecho del benchmark ni del caso de Snow).",
+    "“en agentes que producen análisis o código, esa misma tentación adopta otra forma: que una luz verde de ‘aprobado’ parezca un cierre, cuando quizá solo cerró la forma del producto.” → Analogía conceptual (permitida como interpretación), pero el guion la redacta como regla generalizable; requiere rebajar a hipótesis/diseño de auditoría."
+  ],
+  "repair_instructions": [
+    "Mantener explícitamente los límites en las secciones sobre Snow: cada vez que uses la evidencia para “mecanismo” o “cambio clave”, reescribe para que sea una inferencia dentro de incertidumbres (p.ej., “consistente con”/“aporta evidencia fuerte a favor de” y recordar que no fue aleatorización formal y hay errores de medición).",
+    "Elimina o atribuye con cautela la frase “se suele considerar muy fuerte para apoyar la transmisión hídrica”. Sustitúyela por una formulación puramente factual del ledger (“aportó evidencia muy fuerte sobre transmisión hídrica, pero no fue por sí solo responsable de todas las reformas sanitarias posteriores”) o como hipótesis/interpretación atribuida (“como se presenta en fuentes modernas…” si el ledger lo respalda).",
+    "Re-balancea las afirmaciones generales (“puede ser la peor noticia”, “nos cuesta notar”, “cuesta detectar”) para que queden como hipótesis de diseño/lectura del divulgador, no como conclusión factual sobre cómo actúan usuarios o sistemas. Usa lenguaje condicional y declara que es una hipótesis conceptual, no evidencia empírica universal.",
+    "Cuando conectes los benchmarks (CASCADE/biomed) con “intención” y “objetivo”, limita el alcance a lo permitido por allowed_interpretations/hypotheses del ledger: habla de riesgo conceptual de que el objetivo operativo se altere o se vuelva difícil de detectar, sin afirmar que el benchmark demuestre ese mecanismo en todos los contextos.",
+    "En “story_payoff”, conserva las cifras y tasas (permitidas por verified_claims/memory) pero evita redacciones del tipo “por eso pudieron vincular” como si estableciera causalidad dominante; reescribe para que la vinculación sea el procedimiento analítico, y que la inferencia causal tiene límites (no aleatorización formal, errores)."
+  ]
+}

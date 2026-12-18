@@ -1,0 +1,120 @@
+[
+  {
+    "step": "plan",
+    "agent": "notebook_plan",
+    "iteration": null,
+    "attempt": 1,
+    "status": "success",
+    "elapsed_seconds": 16.58,
+    "usage": {
+      "prompt_tokens": 22885,
+      "output_tokens": 2318,
+      "total_tokens": 25203
+    }
+  },
+  {
+    "step": "opening",
+    "agent": "notebook_opening",
+    "iteration": null,
+    "attempt": 1,
+    "status": "success",
+    "elapsed_seconds": 3.923,
+    "usage": {
+      "prompt_tokens": 2650,
+      "output_tokens": 585,
+      "total_tokens": 3235
+    }
+  },
+  {
+    "step": "development",
+    "agent": "notebook_development",
+    "iteration": null,
+    "attempt": 1,
+    "status": "success",
+    "elapsed_seconds": 17.071,
+    "usage": {
+      "prompt_tokens": 11886,
+      "output_tokens": 2686,
+      "total_tokens": 14572
+    }
+  },
+  {
+    "step": "ending",
+    "agent": "notebook_ending",
+    "iteration": null,
+    "attempt": 1,
+    "status": "success",
+    "elapsed_seconds": 5.604,
+    "usage": {
+      "prompt_tokens": 15748,
+      "output_tokens": 630,
+      "total_tokens": 16378
+    }
+  },
+  {
+    "step": "structure_repair",
+    "agent": "notebook_structure_repair",
+    "iteration": null,
+    "attempt": 1,
+    "status": "success",
+    "elapsed_seconds": 23.434,
+    "usage": {
+      "prompt_tokens": 16890,
+      "output_tokens": 3688,
+      "total_tokens": 20578
+    }
+  },
+  {
+    "step": "factual_review",
+    "agent": "notebook_factual_review",
+    "iteration": null,
+    "attempt": 1,
+    "status": "success",
+    "elapsed_seconds": 8.527,
+    "usage": {
+      "prompt_tokens": 10144,
+      "output_tokens": 1274,
+      "total_tokens": 11418
+    }
+  },
+  {
+    "step": "factual_repair",
+    "agent": "notebook_factual_repair",
+    "iteration": null,
+    "attempt": 1,
+    "status": "error",
+    "elapsed_seconds": 23.994,
+    "retryable": true,
+    "schema_repair": true,
+    "permanent_quota_error": false,
+    "error_type": "ValidationError",
+    "error": "1 validation error for ScopedScriptDraft\n  Value error, Repair must preserve the complete structural contract: historical opening cannot carry current-news evidence references [type=value_error, input_value={'sections': [{'id': 'ste...bilidad intención IA']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+    "usage": {}
+  },
+  {
+    "step": "factual_repair",
+    "agent": "notebook_factual_repair",
+    "iteration": null,
+    "attempt": 2,
+    "status": "success",
+    "elapsed_seconds": 27.982,
+    "usage": {
+      "prompt_tokens": 11881,
+      "output_tokens": 4213,
+      "total_tokens": 16094
+    }
+  },
+  {
+    "step": "factual_recheck",
+    "agent": "notebook_factual_recheck",
+    "iteration": null,
+    "attempt": 1,
+    "status": "success",
+    "elapsed_seconds": 9.715,
+    "usage": {
+      "prompt_tokens": 10286,
+      "output_tokens": 1135,
+      "total_tokens": 11421
+    }
+  }
+]

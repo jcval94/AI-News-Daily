@@ -1,0 +1,123 @@
+{
+  "central_question": "Cuando un agente científico o clínico toma decisiones por nosotros, ¿qué evidencia conserva (o pierde) sobre intención, reglas y condiciones relevantes, y cómo verificamos eso antes de que el error se vuelva “demasiado convincente para detenerse”?",
+  "provisional_thesis": "La fiabilidad no se rompe principalmente por falta de capacidad, sino por falta de ‘memoria verificable’ de intención y restricciones. Cuando la automatización reutiliza habilidades o ejecuta análisis con decisiones abiertas, la salida puede cumplir el formato correcto y aun así cambiar la pregunta real; la forma de recuperar control es exigir estados y contratos legibles que viajen con cada relevo (o cada artefacto), para que la verificación sea local y no dependa de reconstruir toda la cadena.",
+  "evolved_thesis": "Lo que falla no es solo la “precisión” del resultado, sino la trazabilidad del objetivo: en tareas donde la intención depende de reglas/condiciones, cualquier mecanismo que haga el proceso más completo (código/acción ejecutada) o más reutilizable (memoria de habilidades) puede reducir nuestra capacidad de detectar cuándo se movió la meta. La salida puede verse lista, pero la intención puede haber quedado implícitamente reescrita.",
+  "core_ideas": [
+    "Reutilizar habilidades “exitosas” puede transferir supuestos y dependencias como si fueran conocimiento.",
+    "Cuando reglas consecuentes quedan abiertas, los fallos tienden a pasar de ‘no completar’ a ‘terminar otra cosa’ con apariencia de corrección.",
+    "La verificación debe ser artefacto-transportada (contratos/estados legibles), no solo una auditoría tardía de la forma del resultado."
+  ],
+  "motif": "una luz verde de “aprobado” que no garantiza que la intención sea la misma que antes",
+  "pillars": [
+    "Memoria reutilizable sin contrato verificable puede solidificar sesgos/condiciones previas.",
+    "Fidelidad del objetivo: el sistema puede mantener completitud y a la vez alterar la pregunta real.",
+    "Cómo auditar: exigir que las restricciones viajen con la habilidad/análisis para que la verificación sea local."
+  ],
+  "epic_candidates": [
+    {
+      "memory_id": "john-snow-south-london-natural-experiment",
+      "epicity": 8.4,
+      "relevance": 0.9,
+      "reason": "Permite una escena fuerte sobre cómo explotar variación institucional real para evaluar causalidad cuando no puedes asignar exposición; encaja con la idea de ‘intención/condición verificable’."
+    },
+    {
+      "memory_id": "army-ant-circular-mill-local-rule-trap",
+      "epicity": 9.6,
+      "relevance": 0.78,
+      "reason": "Ilustra un bucle donde acciones locales coherentes no garantizan progreso global; potente para hablar de por qué un agente puede ‘parecer bien’ pero estar atrapado."
+    },
+    {
+      "memory_id": "kelsey-thalidomide-evidence-friction",
+      "epicity": 9.1,
+      "relevance": 0.72,
+      "reason": "Complementa con el gate de evidencia: pedir umbrales antes de desplegar; menos directamente sobre ‘intención migrando’ que sobre prudencia regulatoria."
+    }
+  ],
+  "selected_memory_id": "john-snow-south-london-natural-experiment",
+  "protagonist": "John Snow, investigando casa por casa qué compañía suministraba agua a los domicilios donde se habían producido muertes por cólera.",
+  "opposing_force": "La tentación de concluir sin separar exposición real y condiciones relevantes: confundir correlación o completitud del relato con evidencia causal del mecanismo.",
+  "conflict": "Snow necesita convertir una observación socialmente mezclada (viviendas intercaladas) en una comparación que conserve la condición clave (tipo de toma de agua) sin poder asignar la exposición de forma aleatoria.",
+  "setup_claim_indices": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "payoff_claim_indices": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "unresolved_question": "Si en ciencia o medicina la intención depende de reglas y condiciones, ¿qué diseño de ‘contratos legibles’ haría que un agente pudiera preservar (y no solo ejecutar) el objetivo, especialmente cuando la salida luce convincente y “completa”?",
+  "bridge_to_present": "En CASCADE, la reutilización de habilidades transferibles sugiere memoria operativa: útil, pero peligrosa si no viaja con restricciones verificables. En el benchmark biomédico, la apertura de reglas consecuentes muestra cómo la fidelidad del objetivo puede caer aunque el sistema entregue análisis ejecutables. La verificación moderna debe imitar la intuición de Snow: vincular el resultado a la condición real, no solo al formato del producto.",
+  "analogy_limits": "La analogía traduce “compañías de agua” a “versiones/instancias de un sistema” y “cambio de toma” a “intervención operacional”; pero en IA pueden existir múltiples cambios simultáneos (modelo, prompts, datos, evaluación) y la interacción entre usuarios/agentes puede introducir dependencias adicionales. Además, Snow trabajó con una exposición relativamente estable y resultados clínicos graves y observables; en agentes modernos, los ‘objetivos’ y ‘reglas’ pueden ser más ambiguos o implícitos. Por eso, el paralelo enseña estructura de auditoría causal, no garantiza que cualquier despliegue escalonado sea equivalente a un experimento natural.",
+  "ledger": [
+    {
+      "evidence_id": "cascade_skill_transfer",
+      "news_id": "n_2d39e55b0a19c184",
+      "supported_facts": [
+        "CASCADE es un marco multiagente que aprende a usar herramientas científicas.",
+        "CASCADE convierte procedimientos exitosos en habilidades ejecutables y reutiliza esa memoria en tareas posteriores.",
+        "En SciSkillBench (116 tareas de ciencia de materiales y química), se reportó 94.5% de éxito con GPT-5 sin memoria; se reportan valores menores para Codex y OpenClaw con el mismo modelo base.",
+        "Con memoria construida por GPT-5, se reporta que GPT-4.1-mini pasa de 72.8% a 96.6% en la evaluación descrita.",
+        "Los autores describen los resultados como revisados por pares dentro de un benchmark creado para el estudio y demostraciones seleccionadas.",
+        "No se reporta evidencia de autonomía científica general ni de descubrimientos reproducibles sin supervisión."
+      ],
+      "allowed_interpretations": [
+        "La reutilización de habilidades puede actuar como transferencia de supuestos y dependencias presentes en ejecuciones previas.",
+        "La memoria de habilidades puede mejorar desempeño en tareas parecidas, pero también puede volver la desviación ‘operativa’ si no hay contrato/verificación."
+      ],
+      "hypotheses": [
+        "Si no viajan con la habilidad las restricciones verificables de intención/condiciones, un agente puede conservar la forma del resultado aunque cambie el significado operativo del objetivo."
+      ],
+      "uncertainties": [
+        "No se establece cómo variaría el desempeño fuera de SciSkillBench (otras disciplinas, herramientas o cambios de software).",
+        "No se cuantifica en el resumen cuánto tiempo humano de auditoría se requeriría para verificar la procedencia y corrección de cada habilidad reutilizada.",
+        "No se reporta por sí solo si los errores heredados se vuelven más difíciles de detectar con el tiempo."
+      ],
+      "prohibited_claims": [
+        "Que CASCADE produzca descubrimientos reproducibles sin supervisión.",
+        "Que el aumento de éxito implique que los resultados preservan intención y veracidad en cualquier contexto.",
+        "Que el sistema sea inherentemente inseguro; solo se puede discutir el riesgo conceptual de reutilizar habilidades sin contratos verificables."
+      ],
+      "source_limitations": [
+        "La evidencia proviene de un artículo de Nature Machine Intelligence, pero el resumen disponible no incluye detalles metodológicos completos ni auditorías externas independientes.",
+        "El rendimiento reportado está contextualizado por SciSkillBench y demostraciones seleccionadas; no es una estimación universal."
+      ]
+    },
+    {
+      "evidence_id": "biomed_goal_fidelity_open_rules",
+      "news_id": "n_38dbce34f03bea3d",
+      "supported_facts": [
+        "Se integraron seis tareas en un flujo de proteómica retiniana con datos de UK Biobank y un estudio de diabetes de Guangzhou.",
+        "Se planearon 5,450 ejecuciones con seis LLM.",
+        "Los modelos reprodujeron de cerca análisis explícitamente definidos.",
+        "Cuando reglas consecuentes quedaron abiertas, la fidelidad del conjunto de candidatos cayó en dos tareas (se reportan caídas de 0.415 y 0.417).",
+        "Los fallos cambiaron: pasaron de no completar el trabajo hacia análisis ejecutables que modificaban el objetivo o calculaban mal.",
+        "El trabajo se describe como un benchmark específico con código ejecutado por investigadores sobre datos protegidos.",
+        "No se trata de una estimación universal de seguridad biomédica."
+      ],
+      "allowed_interpretations": [
+        "La delegación de análisis con decisiones abiertas puede desplazar el objetivo real sin que el resultado deje de ser ‘ejecutable’ o ‘completo’.",
+        "Cuando un sistema produce código/análisis completo, el usuario puede detectar menos fácilmente que se perdió la intención."
+      ],
+      "hypotheses": [
+        "La preservación del objetivo depende de qué decisiones del análisis permanecen especificadas; si quedan ambiguas o abiertas, aumenta el riesgo de responder otra cosa."
+      ],
+      "uncertainties": [
+        "No se demuestra que esto ocurra igual en otros flujos biomédicos, ómicas o cohortes.",
+        "No se cuantifica en el resumen la sensibilidad a documentación ambigua ni el efecto exacto de auditorías ciegas.",
+        "No se puede generalizar el tamaño del efecto a todos los dominios o tareas de ciencia con LLM."
+      ],
+      "prohibited_claims": [
+        "Que todos los LLM o todos los flujos clínicos fallarán cuando haya decisiones abiertas.",
+        "Que la causa sea exclusivamente la ‘abertura’ de reglas sin otros factores (p.ej., prompts, selección de pasos o evaluación)."
+      ],
+      "source_limitations": [
+        "Es evidencia de un benchmark particular; no es una medida universal de seguridad biomédica.",
+        "El resumen no incluye todas las definiciones de fidelidad ni los detalles de qué reglas quedaron abiertas en cada caso."
+      ]
+    }
+  ]
+}

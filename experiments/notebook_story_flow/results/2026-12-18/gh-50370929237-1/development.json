@@ -1,0 +1,115 @@
+{
+  "sections": [
+    {
+      "id": "step10_reconexion",
+      "text": "Bien: Snow está tratando de que el “objetivo” sea verificable, aunque el mundo social no coopere. Y ahora la pregunta se vuelve moderna: cuando un agente científico o clínico toma decisiones por nosotros, ¿qué conserva (o pierde) de esa intención —y cómo lo verificamos antes de que el error se vuelva “demasiado convincente para detenerse”?",
+      "evidence_ids": [],
+      "memory_claim_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "visual_queries": [
+        "Plano del mapa del sur de Londres con calles intercaladas; dos tramas de color para Lambeth vs Southwark/Vauxhall que se mezclan en el vecindario."
+      ]
+    },
+    {
+      "id": "hook_problema",
+      "text": "El problema humano es que la salida “bien hecha” puede ser la peor noticia para la intención. Cuando una automatización ejecuta pasos completos —y encima devuelve resultados presentables— nos cuesta notar que en realidad cambió la pregunta relevante. Lo inquietante no es solo que falle: es que falle de una forma que parece éxito.",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Interfaz con una luz verde de “aprobado” junto a un panel de ‘pregunta real’ que no coincide con lo esperado (sin números inventados)."
+      ]
+    },
+    {
+      "id": "hook_cita",
+      "text": "En biomedicina asistida por modelos, cuando las reglas consecuentes quedan abiertas, se reporta caída de fidelidad y el tipo de error cambia: de no completar a producir análisis ejecutables que alteran el objetivo o calculan mal. La cita aquí no es una frase famosa: es una idea medible del benchmark.",
+      "evidence_ids": [
+        "biomed_goal_fidelity_open_rules"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Grafica simple tipo ‘antes / después’: ‘no completa’ vs ‘ejecuta pero cambia objetivo’."
+      ]
+    },
+    {
+      "id": "idea_A",
+      "text": "Mi primera hipótesis es incómoda: la confiabilidad no se rompe tanto por falta de “capacidad” como por falta de memoria verificable sobre intención y restricciones. En términos simples: no basta con que el sistema entregue un resultado que “encaja” en el formato. Necesitamos recordar —y poder verificar— cuáles eran las condiciones relevantes en ese momento.\n\nY ahí Snow nos da una pista metodológica. Él no puede asignar exposición al azar entre hogares: las viviendas están intercaladas, las compañías captan agua de zonas distintas, y aun así los mapas sociales hacen que parezca que “todo el vecindario” recibe lo mismo. Entonces, su trabajo es construir una comparación que conserve la condición clave: el tipo de toma de agua. Cuando esa condición no se separa, la historia suena causal, pero puede que sea solo coincidencia.\n\nAhora pasemos esa estructura a agentes contemporáneos. Un agente científico o clínico —o un flujo automatizado que corre código sobre datos— puede aprender a “hacer bien” un procedimiento. Si ese procedimiento se convierte en una habilidad reutilizable, el agente deja de partir desde cero: arranca con una memoria de cómo se logró “resolver” antes. Eso ahorra tiempo, sí; pero también puede arrastrar supuestos sobre qué era importante, qué decisiones estaban dadas por hecho, y qué parte de la intención estaba realmente cerrada.\n\nLa luz verde de ‘aprobado’ funciona como esa trampa de mapa: te da una sensación de continuidad, pero no prueba que la intención sea la misma. La verificación tarde ya no sirve si el proceso completo parece coherente y el daño conceptual ya quedó embebido en la trazabilidad.\n\nAsí que el primer pilar de la tesis sería este: si la intención depende de reglas/condiciones, entonces la automatización debe viajar con un contrato legible sobre esas condiciones. Si no, la memoria operativa (lo que el sistema aprendió a ejecutar) puede solidificar condiciones viejas como si fueran conocimiento estable, aunque el contexto haya cambiado.",
+      "evidence_ids": [
+        "biomed_goal_fidelity_open_rules"
+      ],
+      "memory_claim_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "visual_queries": [
+        "Animación conceptual: ‘intención’ como etiqueta que viaja con cada paso; cuando no viaja, el agente conserva forma pero cambia semántica."
+      ]
+    },
+    {
+      "id": "dato_1",
+      "text": "En un benchmark de proteómica retiniana, con reglas consecuentes abiertas la fidelidad del conjunto de candidatos cae en dos tareas (0.415 y 0.417) y el patrón de error cambia hacia análisis ejecutables que alteran el objetivo o calculan mal.",
+      "evidence_ids": [
+        "biomed_goal_fidelity_open_rules"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Dos barras: ‘fidelidad’ baja en 2 tareas; otra barra: ‘tipo de error’ pasa a “ejecutable pero incorrecto”."
+      ]
+    },
+    {
+      "id": "idea_B_explica",
+      "text": "Segundo pilar: la reutilización de habilidades “exitosas” puede transferir supuestos y dependencias como si fueran conocimiento. Ojo: no digo que sea siempre malo; digo que es peligroso cuando esos supuestos no vienen con un contrato verificable.\n\nMira CASCADE: el marco aprende a usar herramientas científicas, convierte procedimientos exitosos en habilidades ejecutables y reutiliza esa memoria en tareas posteriores. En SciSkillBench reportan que, en 116 tareas de ciencia de materiales y química, el desempeño con GPT-5 sin memoria llega a 94.5%, y con memoria construida por GPT-5, GPT-4.1-mini sube de 72.8% a 96.6% en la evaluación descrita.\n\nEso suena como eficiencia impecable. Pero la parte conceptual es otra: si una habilidad reutilizable encapsula no solo el “cómo” sino también el “bajo qué condiciones funcionó”, entonces el sistema puede empezar a operar con una versión implícita del objetivo. Es decir: la salida luce lista, pero la pregunta real puede haber cambiado.\n\nAquí encaja nuestra pregunta original: ¿qué evidencia conserva (o pierde) sobre intención, reglas y condiciones relevantes? La respuesta probable es: conserva lo que está codificado en el artefacto que viaja con el proceso. Si el artefacto es una habilidad ejecutable sin un manifiesto verificable de restricciones —por ejemplo, qué decisiones quedaron abiertas, qué umbrales importan, qué criterio define el objetivo— entonces la verificación se vuelve global y tardía. Y cuando se vuelve global, ya es demasiado tarde para detectar que “la intención se movió”.\n\nPor eso, si Snow intenta que la condición clave se conserve al comparar, en agentes modernos necesitamos que el agente conserve un “equivalente verificable” de esa condición clave. No se trata de pedir magia; se trata de pedir trazabilidad local: estados legibles, reglas cerradas cuando importan, y evidencia que viaje con la habilidad.\n\nLa metáfora de la luz verde sirve otra vez: puedes tener una ejecución completa, revisable en apariencia, pero sin el contrato correcto. Ese es el tipo de error que se vuelve persuasivo.",
+      "evidence_ids": [
+        "cascade_skill_transfer"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Diagrama: ‘habilidad’ como caja negra con una etiqueta faltante (‘restricciones/objetivo’) que cuando falta hace que el agente reutilice supuestos antiguos."
+      ]
+    },
+    {
+      "id": "dato_2",
+      "text": "En CASCADE, el marco convierte procedimientos exitosos en habilidades ejecutables y las reutiliza; en SciSkillBench reportan 94.5% de éxito con GPT-5 sin memoria, y con memoria construida por GPT-5, GPT-4.1-mini pasa de 72.8% a 96.6% en la evaluación descrita (resultados contextualizados al benchmark).",
+      "evidence_ids": [
+        "cascade_skill_transfer"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Tabla simple: ‘sin memoria’ vs ‘con memoria’ y ‘en qué benchmark’ (sin extrapolar)."
+      ]
+    },
+    {
+      "id": "idea_B_desafio",
+      "text": "Aquí viene el microdesafío: si tu proceso de verificación solo mira el formato del resultado —“¿cumplió el pipeline? ¿se ejecutó el código? ¿da una lista razonable?”— entonces estás midiendo completitud, no fidelidad del objetivo.\n\nEl problema se parece a confundir “no se detuvo” con “hizo la tarea correcta”. En el benchmark biomédico, cuando las decisiones abiertas quedan en el aire, la falla se vuelve un análisis ejecutable que puede cambiar el objetivo; eso significa que la señal de error ya no es el típico ‘no terminó’. \n\nEntonces, el desafío seguro es: antes de desplegar o reutilizar habilidades, hay que forzar que las reglas/condiciones que definen la intención estén explícitas y verificables como parte del artefacto. Y esa verificación debe ser local: que se pueda revisar sin reconstruir cada paso a mano desde el principio.",
+      "evidence_ids": [
+        "biomed_goal_fidelity_open_rules"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Esquema tipo checklist: ‘¿qué reglas quedaron abiertas?’ debe salir en pantalla; si no aparece, no hay aprobación."
+      ]
+    },
+    {
+      "id": "idea_C",
+      "text": "Tercer pilar: cómo auditar sin caer en auditorías tardías. Si el motivo recurrente es la “luz verde”, entonces la transformación que propongo es cambiar qué significa “aprobado”.\n\nEn la práctica, necesitamos contratos legibles que viajen con cada relevo (o con cada artefacto reutilizado). No es un detalle burocrático: es cómo recuperas control cuando el sistema es más completo y, por tanto, potencialmente más convincente.\n\nImagina el mismo dilema de Snow, pero ahora con un agente que corre análisis en biomédica: si una decisión consecuente queda abierta, el sistema puede “resolver” igual, y ese ‘igual’ es el veneno. En vez de confiar en que el resultado final coincide con la pregunta original, exiges evidencia de intención: qué reglas estaban cerradas, qué umbral definía éxito, qué criterios determinaban el objetivo.\n\nY en agentes con memoria reutilizable (como CASCADE), exiges lo mismo pero aplicado a habilidades. Si una habilidad se reutiliza, no debería hacerlo como una caja negra histórica. Debería llevar:\n- qué supuestos operativos venían “pegados” a ella,\n- qué condiciones fueron necesarias para el “éxito” anterior,\n- qué parte del objetivo era fija y cuál quedaba abierta,\n- y qué versión del pipeline y de las herramientas afectó la ejecución.\n\nLa razón por la que esto importa es estructural: en ambos evidentes —fidelidad afectada por reglas abiertas y reutilización de habilidades ejecutables— el fallo tiende a moverse de “no terminé” a “terminé otra cosa”. En ese desplazamiento, la auditoría clásica por salida tiene menos poder.\n\nAhora, ¿cómo se ve esa verificación local sin convertirlo en un proceso interminable? Aquí va una idea simple: que cada artefacto que va de un paso a otro incluya un resumen verificable de intención y restricciones, y que la aprobación requiera que ese resumen sea compatible con el contexto actual. Es como decir: no solo revisamos el mapa final; revisamos el origen del agua y la ruta de las tuberías equivalentes.\n\nVolviendo a la pregunta central del episodio —cuando un agente toma decisiones por nosotros, ¿qué evidencia conserva (o pierde) sobre intención, reglas y condiciones relevantes, y cómo lo verificamos antes de que el error se vuelva demasiado convincente para detenerse?— mi respuesta evoluciona así: lo que más se pierde no es precisión numérica; es trazabilidad del objetivo. Y cuando aumentas compleción o reutilizas habilidades, puedes aumentar también la dificultad de detectar que el objetivo implícito se reescribió.\n\nPor eso mi tesis final, provisional pero más afilada, es esta: en tareas con intención dependiente de reglas, cualquier mecanismo que haga el proceso más completo o más reutilizable puede reducir nuestra capacidad de detectar cuándo se movió la meta. La solución no es solo “mejorar el modelo”, sino empaquetar contratos legibles con estados y restricciones que permitan una verificación local. Esa sería la forma de que la luz verde signifique algo más cercano a “la intención es la misma que antes”, no solo “la ejecución salió bien”.",
+      "evidence_ids": [
+        "cascade_skill_transfer",
+        "biomed_goal_fidelity_open_rules"
+      ],
+      "memory_claim_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "visual_queries": [
+        "Contrato/etiqueta viajando con cada habilidad y cada ejecución; la luz verde solo se ilumina si la etiqueta coincide con el objetivo actual."
+      ]
+    }
+  ]
+}
