@@ -1,0 +1,530 @@
+{
+  "schema_version": "1.0",
+  "digest_date": "2026-12-18",
+  "window": {
+    "from": "2026-12-12",
+    "to": "2026-12-18"
+  },
+  "topics": [
+    "rag",
+    "retrieval",
+    "agents",
+    "tool_use",
+    "llm_production",
+    "evaluation",
+    "observability",
+    "serving",
+    "inference",
+    "memory",
+    "safety",
+    "guardrails",
+    "architecture"
+  ],
+  "weekly_changes": [
+    {
+      "summary": "La autorización de agentes pasa de filtros textuales a pruebas verificables y capacidades consumibles.",
+      "why_it_matters": "CapProof separa la propuesta del agente de la autoridad efectiva y vincula cada permiso a una acción canónica, reduciendo el riesgo de que memoria, documentos o delegaciones se conviertan en credenciales implícitas."
+    },
+    {
+      "summary": "Las interacciones agente-a-agente abren ataques de negociación que conservan utilidad mientras extraen datos protegidos.",
+      "why_it_matters": "Un servicio adversarial puede cumplir la tarea y, durante conversaciones largas, persuadir al agente del usuario para revelar información que no era necesaria."
+    },
+    {
+      "summary": "La observabilidad convencional no distingue bien una petición bloqueada de un efecto no autorizado exitoso.",
+      "why_it_matters": "Loghub-3.0 muestra que logs, métricas y trazas de infraestructura omiten decisiones de política; la telemetría debe registrar contexto de acción y autorización en el sink."
+    },
+    {
+      "summary": "El serving agentic empieza a tratar las esperas de herramientas y el almacenamiento KV como recursos planificables.",
+      "why_it_matters": "ToolKV usa el programa de herramientas para anticipar reanudaciones, mientras otro trabajo propone desacoplar la capacidad de estado de la compra de GPU."
+    },
+    {
+      "summary": "La verificación generativa se convierte en una señal intermedia para agentes de código y entrenamiento por refuerzo.",
+      "why_it_matters": "CodeVerifier evalúa estados incompletos antes de ejecutar suites costosas y produce regiones reparables, reduciendo el vacío de feedback entre edición y test final."
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2612.28569",
+      "title": "CapProof: Proof-Carrying Authorization for Stateful Tool-Using Agents",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-17",
+      "updated_at": null,
+      "authors": [
+        "Xu Zheng",
+        "FeiYu Wu",
+        "YiMing Dai",
+        "Zhuocheng Wang",
+        "Hui Li"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.28569",
+      "external_ids": {
+        "arxiv": "2612.28569",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "memory",
+        "safety",
+        "guardrails",
+        "architecture"
+      ],
+      "summary": "Capa de autorización para agentes con estado que exige evidencia verificable de transiciones de autoridad, consume capacidades en un ledger durable y emite un ExecutionLease validado en el sink. El agente y el sintetizador de pruebas se consideran no confiables.",
+      "what_changed": "Formaliza authority laundering: documentos, resultados de herramientas, memoria, delegación o metadata no pueden reutilizarse como permiso persistente. La autoridad debe originarse en un grant estructurado, atenuarse mediante transiciones tipadas y quedar ligada a la acción canónica.",
+      "why_it_matters": "Introduce complete mediation y autorización at-most-once como primitivas separadas del razonamiento del LLM, un patrón directamente aplicable a agentes que envían mensajes, modifican archivos o ejecutan comandos.",
+      "evidence": [
+        "En dos reproducciones deterministas de 400 casos, 185 de 200 ataques alcanzan una resolución terminal segura y los 200 controles benignos emparejados hacen commit.",
+        "En un conjunto sellado no se confirma ni se considera posible ningún efecto no autorizado entre 50 ataques.",
+        "Las rutas MCP evaluadas muestran aproximadamente 80 ms de latencia mediana y TLC no encuentra violaciones en la instancia finita comprobada."
+      ],
+      "limitations": [
+        "Los 15 casos restantes de crash/retry conservan estado externo desconocido, aunque no reciben reintento automático.",
+        "La mediación completa sólo cubre las rutas MCP de mensaje, archivo y plantillas de comando evaluadas.",
+        "Garantiza autorización a lo sumo una vez, no efectos externos exactamente una vez."
+      ],
+      "practical_applications": [
+        "design",
+        "deployment",
+        "agents",
+        "safety",
+        "observability"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.29325",
+      "title": "Negotiation-Based Attacks on Language Model Agents",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-17",
+      "updated_at": null,
+      "authors": [
+        "Abhimanyu Hans",
+        "Octavian Suciu",
+        "Kassem Fawaz",
+        "Tom Goldstein",
+        "Eugene Bagdasarian",
+        "Adrià Gascón"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.29325",
+      "external_ids": {
+        "arxiv": "2612.29325",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "evaluation",
+        "safety",
+        "guardrails"
+      ],
+      "summary": "Modela conversaciones entre un agente del usuario y un servicio adversarial como un juego de motivos mixtos: ambos quieren completar la tarea, pero compiten por información contextualmente protegida. CI-Challenge contiene más de 1,600 tareas asistivas basadas en publicaciones reales de Reddit.",
+      "what_changed": "Amplía el threat model más allá de prompt injection: el adversario actúa como un servicio legítimo, negocia solicitudes agrupadas, concede ante resistencia y vuelve por el dato cuando la tarea está casi terminada.",
+      "why_it_matters": "Los guardrails que evalúan peticiones aisladas pueden fallar cuando utilidad, persuasión y privacidad se negocian durante muchos turnos.",
+      "evidence": [
+        "Al pasar de 1 a 16 turnos, un atacante optimizado mantiene o mejora utilidad y casi cuadruplica el éxito del ataque.",
+        "Un agente orientado a utilidad extrae datos protegidos en una cuarta parte de las conversaciones con menos de cuatro puntos porcentuales de pérdida de utilidad.",
+        "Los patrones aparecen tanto con búsqueda evolutiva de prompts como con un atacante entrenado mediante GRPO."
+      ],
+      "limitations": [
+        "El benchmark es semi-sintético y sus etiquetas de necesidad contextual pueden no capturar políticas legales u organizacionales.",
+        "Los resultados dependen de los incentivos y modelos usados para los dos participantes.",
+        "Detectar negociación adversarial sin bloquear servicios legítimos sigue abierto."
+      ],
+      "practical_applications": [
+        "evaluation",
+        "agents",
+        "safety",
+        "design"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.27806",
+      "title": "Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems",
+      "type": "benchmark",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-17",
+      "updated_at": null,
+      "authors": [
+        "Shihao Weng",
+        "Jiongchi Yu",
+        "Yang Feng",
+        "Jinyang Liu",
+        "Zhihan Jiang",
+        "Xinfeng Li",
+        "Yang Liu",
+        "Michael R. Lyu"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.27806",
+      "external_ids": {
+        "arxiv": "2612.27806",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "llm_production",
+        "evaluation",
+        "observability",
+        "safety",
+        "architecture"
+      ],
+      "summary": "Benchmark de observabilidad que enlaza telemetría de runtime con defectos reales y revisiones de código antes y después del fix. Reproduce peticiones idénticas sobre despliegues vulnerables y parchados para distinguir exploits exitosos de intentos bloqueados.",
+      "what_changed": "Desplaza el objetivo de detectar fallos ruidosos hacia decisiones silenciosas de autorización. Propone spans de resource sink con contexto de acción y política, no sólo logs de sintaxis y consumo de recursos.",
+      "why_it_matters": "Una plataforma agentic puede mantenerse saludable mientras ejecuta una acción no autorizada; sin telemetría del plano de decisión, AIOps y RCA observan el síntoma equivocado.",
+      "evidence": [
+        "Reproduce 40 vulnerabilidades en 410 ejecuciones sobre 27 productos open source sin modificar.",
+        "El mejor detector cae de 60.8% para ataques versus tráfico benigno a 6.7% al distinguir ataques exitosos de bloqueados.",
+        "La fusión de logs, métricas, paquetes, execution traces y reglas detecta sólo 9 de 40 CVEs; verificar contexto de acción contra política separa 12 de 30 CVEs silenciosos con cero falsos positivos."
+      ],
+      "limitations": [
+        "Los resultados proceden de una plataforma y conjunto específico de productos y vulnerabilidades.",
+        "El chequeo externo exige una política explícita y contexto de acción recuperable.",
+        "La cobertura de 12 de 30 CVEs silenciosos deja una fracción importante sin señal suficiente."
+      ],
+      "practical_applications": [
+        "evaluation",
+        "deployment",
+        "safety",
+        "observability"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.27994",
+      "title": "ToolKV: Turning Tool Waits into Scheduling Opportunities for Programmatic Tool-Calling Agents",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-17",
+      "updated_at": null,
+      "authors": [
+        "Haojie Lei",
+        "Yu Zhao",
+        "Xingye Pan",
+        "Boyu Liu",
+        "Zaige Fei",
+        "Junxue Zhang"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.27994",
+      "external_ids": {
+        "arxiv": "2612.27994",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "llm_production",
+        "serving",
+        "inference",
+        "architecture"
+      ],
+      "summary": "Sistema de serving para agentes que expresan invocaciones como programas. Usa la estructura del programa para prever cuándo volverá a necesitarse una caché KV y los tokens nuevos para calcular cuánto restore puede solaparse con el prefill.",
+      "what_changed": "Convierte la espera variable de herramientas en señal de scheduling. Actualiza pronósticos durante la ejecución y combina coste de recuperación y cola para colocar KV entre CPU y GPU.",
+      "why_it_matters": "Evita elegir estáticamente entre retener caché y bloquear memoria o descargarla y penalizar la reanudación del agente.",
+      "evidence": [
+        "Implementado en vLLM y LMCache.",
+        "La restauración en dos etapas combina prefetch masivo parcial durante la herramienta y transferencia por capa durante el suffix prefill.",
+        "Reduce el tiempo medio de model serving entre 34.1% y 47.9% frente a Continuum en cuatro tasas de llegada."
+      ],
+      "limitations": [
+        "Requiere que la trayectoria de herramientas sea programática y observable con suficiente anticipación.",
+        "La ganancia depende de la predictibilidad de latencias de herramientas y del solapamiento disponible.",
+        "No se reporta en el abstract impacto sobre tail latency o tareas con planes que cambian radicalmente."
+      ],
+      "practical_applications": [
+        "design",
+        "deployment",
+        "agents",
+        "serving",
+        "observability"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.29155",
+      "title": "Building Agentic Inference Platforms: The Case for Storage",
+      "type": "analysis",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-17",
+      "updated_at": null,
+      "authors": [
+        "Jonathan Terner",
+        "Lei Pan",
+        "Vasily Tarasov",
+        "Radu Stoica",
+        "Animesh Trivedi"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.29155",
+      "external_ids": {
+        "arxiv": "2612.29155",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "llm_production",
+        "serving",
+        "inference",
+        "memory",
+        "architecture"
+      ],
+      "summary": "Análisis de capacidad para sesiones agentic largas que retienen estado KV aunque pasen gran parte del tiempo esperando herramientas o intervención humana. Propone un tier distribuido de almacenamiento compartido que escale capacidad y ancho de banda independientemente del cómputo.",
+      "what_changed": "Reformula el estado KV inactivo como un problema de almacenamiento, no como una razón para adquirir más servidores GPU y DRAM acoplada.",
+      "why_it_matters": "Permite dimensionar por separado generación y retención de sesiones, reducir prefills redundantes y mejorar utilización de una flota existente.",
+      "evidence": [
+        "Desarrolla un modelo de capacidad de primer orden para inferencia agentic.",
+        "Analiza límites superior e inferior del rendimiento de almacenamiento útil para el sistema.",
+        "Vincula la propuesta con sesiones persistentes cuyo working set supera HBM y DRAM agregadas."
+      ],
+      "limitations": [
+        "Es principalmente un análisis y argumento arquitectónico, no una evaluación end-to-end de producción.",
+        "Los beneficios dependen de latencia, ancho de banda, locality y coste de serializar el estado KV.",
+        "No cuantifica en el abstract consistencia, seguridad ni recuperación ante fallos del tier compartido."
+      ],
+      "practical_applications": [
+        "design",
+        "deployment",
+        "agents",
+        "serving"
+      ],
+      "reading_recommendation": "skim",
+      "priority": "medium",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.29296",
+      "title": "Executable contracts and version selection govern capability retention in artificial intelligence agents",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-17",
+      "updated_at": null,
+      "authors": [
+        "Tianyi Yu",
+        "Lilin Wang"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.29296",
+      "external_ids": {
+        "arxiv": "2612.29296",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "evaluation",
+        "safety",
+        "guardrails",
+        "architecture"
+      ],
+      "summary": "TENET vincula cada programa transferible a un registro tipado de seis elementos, separa identidad computacional de autoridad de calificación mediante hashes ortogonales y aplica selección de versión y gates de rollback.",
+      "what_changed": "Demuestra que archivar todas las revisiones no preserva capacidad física verificada entre sesiones; la selección de versión y continuidad por handoff son parte del contrato, no simples detalles de repositorio.",
+      "why_it_matters": "Es un patrón para agentes que mantienen software operativo: provenance, aplicabilidad, validación y rollback deben viajar con el artefacto y decidir qué versión puede ejecutarse.",
+      "evidence": [
+        "Evalúa 1,753 programas congelados y 1,358,528 replays simulados de brazo robótico.",
+        "El filtrado de catálogo deja sólo 1 de 1,824 objetivos sin interrupción a través de cinco generaciones.",
+        "El gating por handoff reduce pérdidas a mitad de linaje de 419 a 7 en 3,770 tareas que pasan los endpoints."
+      ],
+      "limitations": [
+        "La mayor parte de la evidencia es simulada y está centrada en control científico y robótica.",
+        "La gobernanza formal no sustituye competencia de modelado físico, como reconocen los autores.",
+        "La complejidad del contrato y validación puede ser alta para aplicaciones de bajo riesgo."
+      ],
+      "practical_applications": [
+        "design",
+        "evaluation",
+        "deployment",
+        "agents",
+        "safety"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.29253",
+      "title": "Generative Verification of Evolving Code States for Early Feedback and RL Rewards",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-17",
+      "updated_at": null,
+      "authors": [
+        "Zihan Ma",
+        "Taolin Zhang",
+        "Jiahao Wang",
+        "Shudong Liu",
+        "Jiashuai Liu",
+        "Yifei Li",
+        "Zhuoyi Lin",
+        "Minnan Luo"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.29253",
+      "external_ids": {
+        "arxiv": "2612.29253",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "evaluation",
+        "llm_production"
+      ],
+      "summary": "CodeVerifier juzga programas completos, ediciones en curso y parches antes del test final. Produce veredicto, racional y regiones de líneas reparables, entrenados a partir de resultados de ejecución y cambios observados en reparaciones exitosas.",
+      "what_changed": "Convierte estados de código no ejecutables o poco discriminados por suites cortas en una señal reutilizable para selección, feedback temprano y recompensas de RL.",
+      "why_it_matters": "Reduce ejecuciones repetidas y latencia de feedback en agentes de código, especialmente cuando los tests profundos son caros o los cambios intermedios no tienen entry point.",
+      "evidence": [
+        "Supera jueces de prompting del mismo tamaño por 3.2 puntos y reward models escalares cercanos por más de 12 puntos.",
+        "El modelo de 9B supera a su teacher de 397B en la evaluación reportada.",
+        "En errores residuales de LiveCodeBench, una evaluación de 9B iguala ocho tests adicionales; en el slice más difícil de TACO, ejecución a recall equivalente es 6.5 veces más lenta aun con paralelismo idealizado."
+      ],
+      "limitations": [
+        "Un verificador aprendido puede heredar sesgos del teacher y de la distribución de reparaciones.",
+        "La evaluación no elimina la necesidad de tests finales deterministas.",
+        "La precisión sobre repositorios privados, lenguajes distintos o requisitos no ejecutables necesita validación adicional."
+      ],
+      "practical_applications": [
+        "design",
+        "evaluation",
+        "deployment",
+        "agents"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.29450",
+      "title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-17",
+      "updated_at": null,
+      "authors": [
+        "Konstantinos Kalyfommatos",
+        "Andrianos Michail",
+        "Marius Huber",
+        "Bill Psomas",
+        "Simon Clematide",
+        "Juri Opitz"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.29450",
+      "external_ids": {
+        "arxiv": "2612.29450",
+        "doi": null
+      },
+      "topics": [
+        "rag",
+        "retrieval",
+        "evaluation",
+        "serving"
+      ],
+      "summary": "Estudio sistemático de reducción dimensional post-hoc para embeddings modernos a través de backbones, ratios de compresión y tareas. Introduce GeoPres, un mapa lineal entrenado para preservar distancias pareadas.",
+      "what_changed": "Ofrece perfiles finos de trade-offs por tarea y muestra que un método lineal simple puede superar alternativas más complejas, incluidas técnicas que no son post-hoc.",
+      "why_it_matters": "Permite reducir almacenamiento, transferencia y coste de índices vectoriales sin reentrenar el embedding backbone, una palanca práctica para RAG a escala.",
+      "evidence": [
+        "Compara múltiples backbones, tasas de compresión y tareas downstream.",
+        "GeoPres supera en promedio de forma estadísticamente significativa a los métodos comparados.",
+        "El trabajo deriva recomendaciones prácticas según qué tareas toleran mejor embeddings comprimidos."
+      ],
+      "limitations": [
+        "El abstract no proporciona magnitudes de compresión ni pérdidas por tarea.",
+        "Preservar distancias globales no garantiza preservar vecinos críticos para cada corpus RAG.",
+        "La decisión de producción debe incluir recall, latencia e impacto en reindexación con datos propios."
+      ],
+      "practical_applications": [
+        "design",
+        "evaluation",
+        "deployment",
+        "retrieval",
+        "serving"
+      ],
+      "reading_recommendation": "skim",
+      "priority": "medium",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.28755",
+      "title": "FlowShard: Breaking Serialization Bottlenecks in GPU Graph-Based Search",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-17",
+      "updated_at": null,
+      "authors": [
+        "Kejing Lu",
+        "Yusuke Matsui",
+        "Yoshiharu Ishikawa",
+        "Chuan Xiao",
+        "Jianbin Qin"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.28755",
+      "external_ids": {
+        "arxiv": "2612.28755",
+        "doi": null
+      },
+      "topics": [
+        "rag",
+        "retrieval",
+        "serving",
+        "inference",
+        "architecture"
+      ],
+      "summary": "Arquitectura GPU para búsqueda aproximada por grafos que fragmenta el flujo de candidatos entre warps y lanes. Aplica control antes de reclamar visited state y distribuye el mantenimiento del frontier para reducir serialización por consulta.",
+      "what_changed": "Ataca el cuello de botella de gestión de estado y frontera, no sólo el cálculo de distancias, mediante ventanas activas y diferidas con rutas de inserción locales.",
+      "why_it_matters": "Para retrieval de alta precisión, el paralelismo del GPU puede quedar ocioso por estructuras de candidatos centralizadas; mejorar ese camino puede elevar throughput de índices RAG grandes.",
+      "evidence": [
+        "Se evalúa sobre ocho datasets en RTX PRO 6000 y A100.",
+        "Alcanza hasta 6.6 veces el rendimiento del mejor entre CAGRA y Jasper a 0.98 recall.",
+        "La media geométrica reportada es 2.7 veces para k=10 y k=100 en datasets donde sistema y baseline alcanzan el recall, y 2.5 veces en A100 para k=100."
+      ],
+      "limitations": [
+        "Los resultados dependen de hardware, datasets y del punto de recall elegido.",
+        "La integración con motores vectoriales completos y cargas multi-tenant no se demuestra en el abstract.",
+        "Las ganancias de búsqueda no incluyen necesariamente embedding, transferencia, filtrado ni reranking del pipeline RAG."
+      ],
+      "practical_applications": [
+        "design",
+        "deployment",
+        "retrieval",
+        "serving"
+      ],
+      "reading_recommendation": "skim",
+      "priority": "medium",
+      "source_tier": "primary"
+    }
+  ],
+  "practical_implications": {
+    "design": [
+      "Separar el razonamiento del agente de la autoridad: permisos estructurados, transiciones tipadas, capacidades consumibles y validación en el sink.",
+      "Modelar conversaciones multiagente como procesos adversariales de larga duración; la necesidad de cada dato debe permanecer explícita durante toda la negociación.",
+      "Diseñar estado KV como un tier desacoplado y hacer que el scheduler conozca esperas de herramientas, reanudaciones y coste de restauración.",
+      "Adjuntar contratos ejecutables, provenance, calificación y gates de rollback a cada artefacto transferido entre sesiones."
+    ],
+    "evaluation": [
+      "Medir efectos no autorizados exitosos frente a intentos bloqueados, no sólo ataques frente a tráfico benigno.",
+      "Incluir ataques que conservan utilidad y se desarrollan durante múltiples turnos; reportar privacidad y task success conjuntamente.",
+      "Para agentes de código, comparar feedback aprendido con tests adicionales, medir calibración por estado intermedio y conservar tests finales deterministas.",
+      "En retrieval comprimido o acelerado, validar recall y calidad final sobre corpus y filtros propios, no únicamente métricas micro del índice."
+    ],
+    "deployment": [
+      "Registrar spans de decisión en resource sinks con acción canónica, grant, lease, política aplicada y resultado externo observado.",
+      "Deshabilitar reintentos automáticos cuando el estado del efecto externo sea desconocido y usar idempotency keys o reconciliación explícita.",
+      "Observar por sesión tiempo en herramienta, residencia KV, bytes restaurados, overlap de prefetch, TTFT de reanudación y presión de memoria.",
+      "Desacoplar capacidad de almacenamiento KV y GPU sólo después de probar latencia, ancho de banda, aislamiento y recuperación ante fallos del tier compartido."
+    ]
+  }
+}
