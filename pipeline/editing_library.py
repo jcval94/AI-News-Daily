@@ -298,6 +298,7 @@ def build_library(episode: Path, targets: dict[str, int] | None = None) -> dict:
             cls = "documentary_candidate"
         problems = []
         results = {}
+        offset = 0.0
         if cue_counts[cue] > 1:
             problems.append("duplicate_cue_id")
         if name in duplicate_files:
@@ -369,6 +370,7 @@ def build_library(episode: Path, targets: dict[str, int] | None = None) -> dict:
             "intent": direction.get("intent") or "", "visual_role": role,
             "evidence_ids": evidence_ids, "status": state, "asset_class": cls, "problems": problems,
             "file": name, "provider": provider, "source_url": source, "license": license_name,
+            "source_offset_s": offset,
             "creator": record.get("creator") or credit.get("creator") or "",
             "requires_attribution": credit.get("requires_attribution"), "details": results,
         })

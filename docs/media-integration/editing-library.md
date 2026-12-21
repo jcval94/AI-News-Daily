@@ -117,3 +117,8 @@ falla con 0.26 s. Ejecutar con FFmpeg y ffprobe instalados para incluirla.
 python -m unittest discover -s tests -p test_editing_library.py -v
 python -m unittest discover -s tests -p test_editing_library.py -k video_duration -v
 ```
+
+
+## Exportación al contrato audiovisual compartido
+
+Consulta [el exportador portable T12](video-contract-export.md) para crear un paquete privado ligado al guion, con permisos explícitos y hashes verificados.
