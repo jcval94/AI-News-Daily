@@ -55,7 +55,7 @@ python -m pipeline.editing_library --episode-dir multimedia/2026-09-25 \
 Las brechas nunca cambian una clasificación, una aprobación ni un workflow;
 no son una orden de rellenar con stock para cumplir la cuota.
 
-## Reproducción del 25 de septiembre de 2026
+## Referencia histórica del 25 de septiembre de 2026 (anterior a T06)
 
 El guion aprobado pregunta quién responde cuando un agente actúa sin una
 persona presente. En el checkout canónico se verificaron 53 archivos físicos
@@ -72,3 +72,53 @@ el ensayo, 99.9 de 233.1 segundos de cues planeados están cubiertos
 ```bash
 python -m unittest discover -s tests -p test_editing_library.py -v
 ```
+
+## Verificación local por escena (T06)
+
+El índice cruza cada `timeline[].media.file` con una fila física y un crédito por
+`file`. Una clave repetida no selecciona arbitrariamente la primera copia.
+Los identificadores y tiempos declarados deben concordar. Si se repiten los
+bytes entre cues, incluso con otra ruta, **todos** los usos se señalan con
+`duplicate_physical_media` y se excluyen de los segundos listos. Una repetición
+deliberada también requiere revisión. Los códigos por cue están en `problems`
+en JSON y CSV y se muestran en HTML.
+
+- Cada SHA-256 o `rendition_id` declarado se contrasta con los bytes. Para
+  registros históricos sin hash se calcula la huella actual sin afirmar que
+  sea idéntica a una versión anterior.
+- Pillow comprueba y abre los píxeles. FFmpeg decodifica la primera pista de
+  video sin carátulas ni audio. La duración debe cubrir el desplazamiento
+  original más el cue. Un fallo o tiempo agotado bloquea el archivo. Usar
+  FFmpeg con soporte para `-fps_mode passthrough`.
+- Se exige fuente HTTPS, proveedor, licencia reconocida, validación positiva
+  en el manifiesto y crédito coincidente. Las licencias que exigen atribución
+  requieren autor y marca explícita en el crédito. Los errores históricos de
+  búsqueda pueden preceder a una descarga correcta. Los bloqueos explícitos
+  del editor sí impiden el estado listo.
+- Un rol `evidence` o una sección con `evidence_ids` exige procedencia
+  `exact` con `source_asset_id`. El stock declarado y los medios de Pexels,
+  Pixabay o Unsplash siguen siendo contextuales incluso con esa etiqueta.
+  El vínculo documental es candidato a revisión humana. El índice no verifica
+  el contenido de las páginas ni concede permisos de publicación.
+
+En `library.json`, `coverage.intervals` contiene uniones de intervalos
+[inicio, fin) en segundos para `planned`, `ready`, `context_ready`,
+`evidence_planned` y `evidence_ready`. Las categorías pueden coincidir en
+tiempo. Usar la unión global para el total. Por ejemplo, con contexto listo
+de 0 a 6 s, evidencia documental de 2 a 5 s y stock rechazado como evidencia
+de 4 a 8 s, hay **6 de 8 s** listos y **3 de 6 s** documentales. El stock
+sigue figurando como pendiente aunque se solape con otro recurso listo.
+
+La prueba de video crea un MP4 temporal con 1 s de imagen y 4 s de audio.
+Un cue de 3 s falla. Uno de 0.75 s cabe con desplazamiento de 0.25 s y
+falla con 0.26 s. Ejecutar con FFmpeg y ffprobe instalados para incluirla.
+
+```bash
+python -m unittest discover -s tests -p test_editing_library.py -v
+python -m unittest discover -s tests -p test_editing_library.py -k video_duration -v
+```
+
+
+## Exportación al contrato audiovisual compartido
+
+Consulta [el exportador portable T12](video-contract-export.md) para crear un paquete privado ligado al guion, con permisos explícitos y hashes verificados.
