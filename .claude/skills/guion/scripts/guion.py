@@ -664,8 +664,18 @@ BASE_SIN_SKILL = {
 }
 
 
-def prompt(guion_texto: str, tarea: str, con_skill: bool = True) -> dict:
-    """Devuelve {"sistema", "usuario"}: el mismo pedido para cualquier proveedor, con o sin la skill."""
+def prompt(guion_texto: str, tarea: str = "potenciar", con_skill: bool = True, instruccion: str | None = None) -> dict:
+    """Devuelve {"sistema", "usuario"}: el mismo pedido para cualquier proveedor, con o sin la skill.
+
+    Con `instruccion` el pedido es idéntico en las dos versiones y lo único que cambia es si la skill va en el
+    sistema: así se compara a ciegas el efecto de la skill y no el de dos pedidos distintos."""
+    if instruccion:
+        sistema = "Eres un guionista experto en video. Escribe en español de México neutro."
+        usuario = f"{instruccion}\n\n<guion>\n{guion_texto}\n</guion>"
+        if not con_skill:
+            return {"sistema": sistema, "usuario": usuario}
+        con = prompt(guion_texto, tarea, True)
+        return {"sistema": con["sistema"], "usuario": usuario}
     if not con_skill:
         return {"sistema": "Eres un guionista experto en video.", "usuario": f"{BASE_SIN_SKILL[tarea]}\n\n{guion_texto}"}
     partes = [(SKILL / "SKILL.md").read_text(encoding="utf-8")]
@@ -796,6 +806,7 @@ def main(argv=None) -> int:
     s.add_argument("guion", type=Path)
     s.add_argument("--tarea", choices=tuple(TAREAS), default="potenciar")
     s.add_argument("--sin-skill", action="store_true", help="la versión de control, sin la skill")
+    s.add_argument("--instruccion", help="pedido propio, idéntico con y sin skill (para pruebas a ciegas)")
     s = sub.add_parser("plantilla", help="un guion vacío para empezar")
     s.add_argument("--formato", choices=FORMATOS, default="ensayo")
     a = p.parse_args(argv)
@@ -809,7 +820,7 @@ def main(argv=None) -> int:
             return 0
         texto = a.guion.read_text(encoding="utf-8")
         if a.cmd == "prompt":
-            print(json.dumps(prompt(texto, a.tarea, not a.sin_skill), ensure_ascii=False, indent=1))
+            print(json.dumps(prompt(texto, a.tarea, not a.sin_skill, a.instruccion), ensure_ascii=False, indent=1))
             return 0
         if a.cmd == "revisar":
             r = revisar_sketch(texto) if es_sketch(texto) else revisar(leer(a.guion), a.velocidad)

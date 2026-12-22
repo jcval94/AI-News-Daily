@@ -1,6 +1,6 @@
 # Copia de la skill de guion
 
-Copiada de jcval94/harness-video, `.claude/skills/guion/`, commit 1fa36fa8f44025c455edd0588b0374ed2c710b00.
+Copiada de jcval94/harness-video, `.claude/skills/guion/`, commit 7809c151e264400afd2655ca96fc0253f0b34978.
 No la edites aquí: cámbiala en harness-video y vuelve a copiarla con `scripts/copiar.py`.
 
 | Archivo | sha256 |
@@ -14,4 +14,4 @@ No la edites aquí: cámbiala en harness-video y vuelve a copiarla con `scripts/
 | `scripts/contrato_v1/schema.json` | `46d71eb6ab8ea5832acbafb7f922d4e4bd7c05da1ffae248e58fef1a5b06c202` |
 | `scripts/contrato_v1/validate.py` | `ab40806697ac9ff0feaa94199e8e0649c1e9f2b202d3d00adb121d44c3338422` |
 | `scripts/copiar.py` | `b22081ff67c143504c655edd54e30be7bd25d8072a91f1a74cd561e98793a992` |
-| `scripts/guion.py` | `7c18a855ebc39f9b8caed61a10d7c5185067d400bcef73fcf33d3c956a86f2a7` |
+| `scripts/guion.py` | `3fce5dbf0bea7969c232af593b0ec9230259bd7c815b4fe8bbfd884c4835fa32` |
