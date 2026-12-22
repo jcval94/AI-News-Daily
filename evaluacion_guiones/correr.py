@@ -35,6 +35,9 @@ def _guion():
 
 def _tarifas(modelo: str) -> dict:
     tarifas = json.loads((RAIZ / "config/cost_rates.json").read_text(encoding="utf-8"))["models"]
+    extra = AQUI / "tarifas_extra.json"          # precios de modelos que el pipeline no usa, solo para esta ronda
+    if extra.exists():
+        tarifas = {**json.loads(extra.read_text(encoding="utf-8"))["models"], **tarifas}
     if modelo in tarifas:
         return tarifas[modelo]
     raise SystemExit(f"No hay precio para {modelo} en config/cost_rates.json; no corro sin poder topar el gasto.")
@@ -68,17 +71,20 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
     G = _guion()
     pruebas = json.loads((AQUI / "pruebas.json").read_text(encoding="utf-8"))
-    modelo = os.environ.get("OPENAI_MODEL") or "gpt-5.4-nano"
-    tarifa = _tarifas(modelo)
-    pedidos = []
-    for pr in pruebas["pruebas"]:
-        texto = (AQUI / pr["material"]).read_text(encoding="utf-8")
-        for con in (True, False):
-            pedidos.append((pr["id"], "con-skill" if con else "sin-skill",
-                            G.prompt(texto, pr["tarea"], con, pr["instruccion"])))
-    peor = lambda pd: (_tokens(pd["sistema"] + pd["usuario"]) * tarifa["input_per_million"]
-                       + MAX_SALIDA * tarifa["output_per_million"]) / 1e6
-    print(f"{len(pedidos)} llamadas a {modelo}; costo máximo posible ≈ {sum(peor(x[2]) for x in pedidos):.3f} USD")
+    base = os.environ.get("OPENAI_MODEL") or "gpt-5.4-nano"
+    modelos = pruebas.get("modelos") or [{"modelo": base, "etiqueta": "openai", "variantes": ["con-skill", "sin-skill"]}]
+    pedidos = []                                  # (prueba, variante, pedido, modelo, tarifa)
+    for m in modelos:
+        modelo = base if m["modelo"] == "${OPENAI_MODEL}" else m["modelo"]
+        tarifa = _tarifas(modelo)
+        for pr in pruebas["pruebas"]:
+            texto = (AQUI / pr["material"]).read_text(encoding="utf-8")
+            for v in m["variantes"]:
+                pedidos.append((pr["id"], f"{m['etiqueta']}-{v}",
+                                G.prompt(texto, pr["tarea"], v == "con-skill", pr["instruccion"]), modelo, tarifa))
+    peor = lambda pd, tarifa: (_tokens(pd["sistema"] + pd["usuario"]) * tarifa["input_per_million"]
+                               + MAX_SALIDA * tarifa["output_per_million"]) / 1e6
+    print(f"{len(pedidos)} llamadas; costo máximo posible ≈ {sum(peor(x[2], x[4]) for x in pedidos):.3f} USD")
     if a.en_seco:
         return 0
     autorizo = AQUI / "AUTORIZO.json"
@@ -91,14 +97,14 @@ def main(argv=None) -> int:
         raise SystemExit("Falta OPENAI_API_KEY")
     SALIDAS.mkdir(exist_ok=True)
     gastado, hechas = 0.0, []
-    for pid, variante, pedido in pedidos:
-        destino = SALIDAS / f"{pid}__openai-{variante}.json"
+    for pid, variante, pedido, modelo, tarifa in pedidos:
+        destino = SALIDAS / f"{pid}__{variante}.json"
         if destino.exists():
             previo = json.loads(destino.read_text(encoding="utf-8"))
             gastado += previo["costo_usd"]
             hechas.append(previo)
             continue
-        if gastado + peor(pedido) > tope:
+        if gastado + peor(pedido, tarifa) > tope:
             print(f"Me detengo antes de {pid} {variante}: podría pasar el tope de {tope} USD (gastado {gastado:.4f}).")
             break
         r = _llamar(clave, modelo, pedido)
@@ -106,12 +112,13 @@ def main(argv=None) -> int:
         costo = (uso.get("prompt_tokens", 0) * tarifa["input_per_million"]
                  + uso.get("completion_tokens", 0) * tarifa["output_per_million"]) / 1e6
         gastado += costo
-        salida = {"prueba": pid, "variante": f"openai-{variante}", "modelo": r.get("model", modelo),
+        salida = {"prueba": pid, "variante": variante, "modelo": r.get("model", modelo),
                   "texto": r["choices"][0]["message"]["content"], "uso": uso, "costo_usd": round(costo, 6)}
         destino.write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         hechas.append(salida)
         print(f"{pid} {variante}: {uso.get('completion_tokens')} tokens de salida, {costo:.4f} USD")
-    resumen = {"modelo": modelo, "llamadas": len(hechas), "costo_usd": round(gastado, 6), "tope_usd": tope}
+    resumen = {"modelos": sorted({h["modelo"] for h in hechas}), "llamadas": len(hechas),
+               "costo_usd": round(gastado, 6), "tope_usd": tope}
     (SALIDAS / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(resumen, ensure_ascii=False))
     return 0
