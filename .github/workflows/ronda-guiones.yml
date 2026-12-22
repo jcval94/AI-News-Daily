@@ -1,0 +1,33 @@
+# Ronda a ciegas de guiones (skill de guion con y sin ella, OpenAI). Solo corre en la rama claude/ronda-guiones y
+# solo llama a la API si existe evaluacion_guiones/AUTORIZO.json con el tope que aprobó José Carlos.
+name: ronda-guiones
+on:
+  push:
+    branches: [claude/ronda-guiones]
+    paths: [evaluacion_guiones/AUTORIZO.json]
+permissions:
+  contents: write
+concurrency:
+  group: ronda-guiones
+  cancel-in-progress: false
+jobs:
+  correr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Correr la parte de OpenAI
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-5.4-nano' }}
+        run: python evaluacion_guiones/correr.py
+      - name: Guardar salidas en la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evaluacion_guiones/salidas || true
+          git diff --cached --quiet || git commit -m "Salidas de la ronda a ciegas de guiones [skip ci]"
+          git push
