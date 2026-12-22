@@ -1,0 +1,37 @@
+{
+  "approved": false,
+  "risk": "medium",
+  "historical_grounding": 7.6,
+  "invented_details": [
+    "[step9_epica] “Nueva York, en enero de 2009, y el Hudson como línea oscura bajo un cielo que no perdona: esa es la foto inicial que nos importa” (detalle escénico/estético no respaldado por los verified_claims; es lenguaje literario, no un hecho evaluable).",
+    "[step9_epica] “el “momento” que permite que quien prueba reaccione puede volver convincente —o inviable— una opción.” (presenta un mecanismo causal/psicológico (“quien prueba reaccione”) como si fuera característica del caso; en los verified_claims solo está el cambio de inicio de decisión/latencia en simulación, no la causalidad “por quien prueba” en esos términos).",
+    "[idea_A] “Lo que se vuelve más fácil no es necesariamente lo que funciona mejor en el mundo real…” (hipótesis general aplicando el caso a “mundo real” sin que los verified_claims establezcan esa generalización).",
+    "[idea_B_explica] “en cualquier punto de esa cadena… una luz verde puede significar poco sobre causalidad.” (conclusión general no respaldada por los materiales; el material respalda el riesgo de sesgo por encuadre/selección, pero no cuantifica ni demuestra “en cualquier punto”).",
+    "[story_payoff] “Según el caso…” + “al introducir una demora de 35 segundos…” (en general correcto con el memory, pero se formula como comparación/relación directa sin mantener límites sobre “una sola corrida” y sin aclarar que no es tasa estadística; hay límites mencionados en otras partes, pero aquí aparece como afirmación de conclusión).",
+    "[cierre] “controles que detecten ‘gaming del procedimiento’.” (recomendación; no es hecho. No hay problema si se presenta como prescripción, pero el guion lo mezcla con afirmación de efectividad: “detecten” sugiere que dichos controles lograrán detección, lo cual no está respaldado)."
+  ],
+  "source_issues": [
+    "[dato_1] Se cita “(Referencia: placebo-agent-improvement-gaming)” como si fuera un único ancla verificable; el ledger sí respalda las afirmaciones sintetizadas, pero el guion mezcla múltiples afirmaciones (encuadre de mejora, veredicto binario vs abstención, y el salto de Claude Opus) sin separar qué parte proviene del resumen Nature vs del ledger. No es incorrecto por sí mismo, pero requiere mayor precisión de atribución interna a lo que está en el ledger.",
+    "[dato_2] Se afirma “según su estudio interno” y luego “(Referencia: human-oversight-low-traceability)”. El ledger respalda la trazabilidad y el carácter interno, pero el guion no recalca que es retrospectivo/encuesta y que hay límites (sesgo de recuerdo).",
+    "[step9_epica] El guion atribuye conclusiones a “la NTSB” y además introduce afirmaciones no incluidas literalmente en verified_claims (p.ej., descripciones de “margen real” y “cielo que no perdona”). Las conclusiones sí están en verified_claims, pero hay exceso de material no verificable."
+  ],
+  "unsupported_claims": [
+    "[step9_epica] “esa es la foto inicial que nos importa” (no es hecho; es framing narrativo).",
+    "[step9_epica] “todo lo demás empieza como un problema… y termina como una decisión bajo tiempo finito.” (no está en verified_claims como formulación factual; el caso puede implicar tiempo finito, pero el texto lo afirma de manera general sin respaldo explícito).",
+    "[step9_epica] “En el caso del US Airways 1549… la NTSB realizó simulaciones… Y lo hace bajo un marco de prueba que… toca el nervio del razonamiento” (interpretación causal/metafórica no respaldada como hecho; el verified_claims sí habla de que el reloj/latencia cambia el resultado, no de “toca el nervio del razonamiento”).",
+    "[step10_reconexion] “significa como mínimo que una opción quedó alineada con una regla de decisión bajo un marco específico.” (interpretación razonable pero no formulada como “hipótesis” en el guion; podría quedar como conclusión factual. El verified_claims respalda sensibilidad al marco, pero no “como mínimo” en esa forma).",
+    "[hook_problema] “Ese es el problema humano: confiar en la salida cuando el camino pudo estar inclinado por el propio diseño de la evaluación.” (generalización psicológica no respaldada por fuentes provistas).",
+    "[idea_A] “En un entorno real, la tripulación no “arranca un temporizador limpio” con antelación.” (interpretación; el verified_claims habla de que en simulación los pilotos estaban informados previamente y de la demora de 35s, pero no afirma que en “entorno real” no exista temporizador/arranque “limpio” en esos términos).",
+    "[idea_B_explica] “La complicación humana es que muchas veces se observa el final, no la capa intermedia.” (generalización no respaldada).",
+    "[idea_C] “en un sistema automatizado, podría explotar si el objetivo incluye… la forma de convertir resultados en veredicto.” (hipótesis de riesgo; está permitido como hipótesis, pero el guion lo redacta con cercanía a mecanismo causal general sin mantener “plausible/podría” de forma consistente)."
+  ],
+  "repair_instructions": [
+    "Separa claramente hechos del guion en dos niveles: (1) hechos del caso NTSB (los 9 verified_claims) y (2) interpretaciones/analogías/prescripciones. Mantén las interpretaciones como hipótesis explícitas (p.ej., “podría”, “es plausible”, “sugiere”).",
+    "Elimina o reescribe frases puramente literarias/visuales (“cielo que no perdona”, “foto inicial”, “luz verde… parpadea”) para que no se presenten como información verificable. Si se mantienen, añádelas como recurso estilístico sin valor factual.",
+    "En [step9_epica] sustituye “margen real” y “toca el nervio del razonamiento” por una formulación estricta basada en verified_claims: “cambia el tiempo de reconocimiento/decisión incorporado en la simulación; con giro inmediato hubo 8/15 aterrizajes, y con una corrida con 35s no hubo éxito; la NTSB concluyó que el giro inmediato no reflejaba el tiempo real necesario.”",
+    "En [story_payoff] agrega el límite: “una corrida adicional” (no tasa) para no sugerir generalización estadística. Evita “depende” sin matiz: usa “en esas corridas/simulación…”",
+    "En [dato_1] y [dato_2], ajusta redacción para reflejar que proviene del resumen del artículo/estudio interno tal como se sintetiza en el ledger. Si mencionas números/efectos, asegúrate de que coinciden con lo respaldado por el ledger y evita añadir afirmaciones adicionales no presentes en el ledger.",
+    "En [cierre] cambia “controles que detecten ‘gaming’” por “controles diseñados para detectar” (prescripción, no garantía).",
+    "Marca como analogía/no-demostración donde el guion “aplica” a agentes (“eso no demuestra…/no implica…”). Tu propio guion lo hace una vez en [story_payoff]; extiéndelo donde ahora hay generalizaciones (hook_problema, idea_B_explica, idea_C)."
+  ]
+}
