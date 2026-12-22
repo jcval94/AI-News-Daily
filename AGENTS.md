@@ -55,6 +55,23 @@ For every lane:
 - do not weaken deterministic validators merely to make one generated payload pass.
 
 
+## Guiones fuera del pipeline: skill `guion`
+
+`.claude/skills/guion/` es una copia fijada (ver su `ORIGEN.md`) de la skill de guion del canal, cuya fuente de verdad
+está en jcval94/harness-video. Úsala cuando una persona pida escribir, potenciar o revisar un guion a mano, o revisar
+lo que produjo el pipeline. No reemplaza al escritor, a los jueces ni a los gates deterministas de este repo, y aquí la
+voz vigente es `editorial/voice_profile.md` + `editorial/discourse_profile.md` (la skill lo dice).
+
+```bash
+python .claude/skills/guion/scripts/guion.py importar scripts/AAAA-MM-DD/script_sections.json -o /tmp/guion.md
+python .claude/skills/guion/scripts/guion.py revisar /tmp/guion.md          # reglas fijas, sin red ni modelos
+python .claude/skills/guion/scripts/guion.py exportar /tmp/guion.md -o /tmp/script.json   # contrato T13 1.0.0
+python .claude/skills/guion/scripts/guion.py prompt /tmp/guion.md --tarea revisar        # pedido para cualquier modelo
+```
+
+`revisar` no decide nada del episodio: es un informe para una persona. No la edites aquí; se actualiza con
+`copiar.py` desde harness-video.
+
 ## Narrative Memory contract
 
 Reusable verified historical/scientific/economic/natural parallels live in `editorial/narrative_memory.jsonl`; the contract is `docs/narrative_memory_contract.md`.
