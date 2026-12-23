@@ -19,7 +19,10 @@ avísale que el otro quedó viejo (ver `docs/KNOWN_LIMITATIONS.md`).
 - Español latinoamericano neutro con ligera cercanía mexicana, formalidad 6 de 10. «Tú» con moderación; muchas veces
   «nosotros» suena mejor. Sin voseo ni giros rioplatenses (vos, mirá, pará, acá, pensá, suscribite).
 - Sirven «mira», «ojo con esto», «a ver, pensemos esto», «no sé si te pasa algo parecido», «el problema de fondo
-  aquí es…». Sin regionalismos fuertes.
+  aquí es…», «al final, yo creo que…». Sin regionalismos fuertes.
+- Un ritmo que reconoce como suyo: dos frases que arrancan igual y una tercera que las rompe («Puede sonar útil en
+  cada paso. Puede verse competente de principio a fin. Pero…»).
+- Palabras que no usa: «glamoroso/a». Si una palabra suena a traducción o a revista, busca la que él diría.
 - **Claridad antes que jerga.** Si existe la palabra cotidiana, va primero. Un término técnico (benchmark, tokens,
   RAG, fine-tuning) solo entra si aporta y se explica en la misma frase. Prueba: si una persona curiosa de 15 años
   tendría que pausar el video para entender la frase, se reescribe.

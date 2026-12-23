@@ -12,6 +12,8 @@ formato: ensayo                # ensayo | datos | suelto | short | intro
 duracion_objetivo: 10          # minutos (solo para avisar)
 velocidad: 2.5                 # palabras por segundo al hablar (≈150 por minuto); mídela con su voz
 pregunta: ¿Quién comprueba lo que una máquina da por terminado?
+tesis: La respuesta que el video defiende (opcional; importar la trae de episode_plan.json)
+pregunta_final: La única pregunta que puede quedar al final (opcional)
 promesa: Lo que el video sí puede mostrar
 ---
 
