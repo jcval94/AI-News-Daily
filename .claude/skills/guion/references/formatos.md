@@ -24,6 +24,9 @@
 
 - **No se redacta el guion formal antes de la aprobación científica** del episodio (RESEARCH_APPROVED en su
   expediente). Antes solo se anotan momentos fuertes con su evidencia.
+- **El guion parte del mapa de capítulos** de la skill `capitulos` (DataCollectionMov,
+  `discovery_labs/shared/methodology/capitulos/`): pégalo tal cual de su `escaleta.md`. Cada escena dice su
+  `> capitulo:`. Sin mapa, `revisar` bloquea; después de redactar, `guion.py mapa` comprueba que el guion lo respetó.
 - Las afirmaciones vienen del registro de claims del episodio; no las escribas de nuevo. Una afirmación en borrador
   no pasa a edición.
 - El exportador oficial de ese repo (T10, `story/VIDEO_EXPORT.md`) sigue siendo el camino para episodios aprobados.
