@@ -57,6 +57,16 @@ For every lane:
 
 ## Guiones fuera del pipeline: skill `guion`
 
+Solo para encargos manuales y revisión humana de salidas, fuera del pipeline.
+Al escribir, reescribir, potenciar, acortar, cronometrar o revisar un guion de video, lee y aplica
+[guion](.claude/skills/guion/SKILL.md) aunque el pedido diga solo libreto, escaleta, gancho, apertura,
+cierre, locución o teleprompter. Sigue el flujo de la skill según el encargo.
+Al responder preguntas, audita la evidencia antes de redactar. Para revisar un borrador completo,
+ejecuta por separado desde la raíz `python .claude/skills/guion/scripts/guion.py` con
+`revisar guion.md`, `auditar guion.md` y `curva guion.md` sobre el archivo correspondiente.
+Informa los tres resultados o qué no pudiste ejecutar. El GO de revisar no valida la evidencia.
+Interpreta la curva según el formato, sin exigir drama a un ensayo.
+
 `.claude/skills/guion/` es una copia fijada (ver su `ORIGEN.md`) de la skill de guion del canal, cuya fuente de verdad
 está en jcval94/harness-video. Úsala cuando una persona pida escribir, potenciar o revisar un guion a mano, o revisar
 lo que produjo el pipeline. No reemplaza al escritor, a los jueces ni a los gates deterministas de este repo, y aquí la
