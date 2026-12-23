@@ -137,7 +137,7 @@ midió al público.
 El autor resuelve los bloqueos, conserva los aciertos y devuelve solo las líneas cambiadas. Por ritmo o voz no se
 reabre la investigación; solo un error material respaldado la reabre.
 
-## 6. Cómo se entrega una revisión
+## 6. Revisión: ya no es un paso suelto
 
 En la tercera ronda todas las revisiones sacaron 3. La que eligió fue la única que **auditaba la evidencia** (qué
 afirmación no pudo comprobar y contra qué fuente revisarla) y daba un diagnóstico accionable. Y dejó una duda que
@@ -156,3 +156,24 @@ contexto («siete preguntas antes de la final») desconectada de lo que el episo
 4. **Lo que se conserva tal cual** y el **veredicto** GO o REVISAR.
 
 Con números (duración, segundos por escena) usa la tabla de `guion.py revisar`; la prosa va alrededor.
+
+**Decisión del 23 dic 2026:** él eligió partir la revisión en dos. La parte de evidencia va **antes de escribir**,
+al responder cada pregunta (`references/auditoria.md`, `guion.py auditar`). La parte del guion es la **curva
+dramática** (§7). El formato de arriba sigue sirviendo si él pide una revisión completa.
+
+## 7. Curva dramática
+
+Un guion tiene altos y bajos; un ensayo puede darse el lujo de no tenerlos. Para cada escena pregunta:
+
+- **¿Qué la sube?** Alguien con nombre que tiene que decidir, chisme (quién hizo qué, quién se equivocó, quién lo
+  supo y no dijo), un conflicto, una revelación que cambia lo que creíamos, una cifra que sorprende.
+- **¿Qué la aplana?** Varias ideas abstractas seguidas, sin nadie ni nada en juego; una explicación que solo prepara
+  la siguiente; repetir la tesis con otras palabras.
+- **¿Dónde está el pico?** Debe haber al menos uno fuerte antes de la mitad y otro cerca del final. Más de 4 minutos
+  sin un momento alto se sienten largos.
+
+`guion.py curva` lo aproxima con reglas fijas: parte de la intención de la escena (una revelación pesa más que una
+explicación), sube si hay nombres propios o palabras de conflicto (pero, error, nadie, se desplomó…) y baja si hay
+muchas palabras abstractas (-ción, -dad, -ismo) sin nadie en escena. Cuenta instituciones como nombres. Es un mapa
+para saber dónde mirar; no mide si engancha. Para mejorar un tramo plano: mete a una persona que decide, adelanta
+la consecuencia, convierte la explicación en la pregunta que alguien se hizo en ese momento, o corta.

@@ -17,7 +17,8 @@ detalle está en `references/`; aquí va el camino. Escribe siempre en español,
 |---|---|
 | Un guion nuevo | pasos 2 a 6 |
 | Mejorar o «potenciar» un guion suyo | paso 5 primero, luego solo los cambios de mayor impacto; respeta su texto |
-| Revisar, cronometrar o «¿está listo?» | `$G revisar` + las dos lecturas del paso 5 |
+| Revisar, cronometrar o «¿está listo?» | `$G revisar`, `$G auditar guion.md` y `$G curva guion.md` (paso 5) |
+| Comprobar las respuestas a sus preguntas | `$G auditar preguntas.md` (paso 2, punto 5) |
 | Un gancho, una apertura o un cierre | paso 3 o 4, con dos o tres opciones; `$G prompt --tarea apertura\|cierre` |
 | Texto para teleprompter o voz | `$G locucion guion.md -o locucion.txt` |
 | Dejarlo listo para editar | paso 6 |
@@ -36,6 +37,11 @@ en mvp-ds-course, y un episodio de datos no se redacta antes de su aprobación c
 3. El **lenguaje del tema**: expresiones de las fuentes primarias, con su fuente, separando quién habla de quién
    describe (`references/oficio.md` §1).
 4. Si hay varias tramas posibles, presenta **preguntas rivales** de motivos distintos y deja que él elija.
+5. **Auditoría de evidencia, pregunta por pregunta, antes de escribir** (`references/auditoria.md`): para cada
+   pregunta interesante, la respuesta en una frase, las afirmaciones que la sostienen (fuente, estado, lo que no
+   prueban), lo que no se pudo comprobar y contra qué revisarlo, y lo que él aprendió al buscarlo. Empieza con
+   `$G plantilla --formato auditoria > preguntas.md` y revísala con `$G auditar preguntas.md`. Es la parte de la
+   revisión que él valoró (ronda a ciegas del 23 dic) y le sirve también para aprender, no solo para el video.
 
 ## 3. Escribir
 
@@ -71,13 +77,13 @@ comentarios» le suena formal y básico. Si cambias el cierre, revisa que la ape
    afirmaciones, CTA, voseo, frases de plástico, jerga sin explicar, frases demasiado largas, ritmo parejo y tramos
    largos sin cambio, aperturas que arrancan con «Imagina», cierres con varias preguntas o que no vuelven a la
    historia, y CTA de fórmula. Salida 0 = GO, 2 = REVISAR. Las reglas dicen dónde mirar, no si el guion es bueno.
-2. **Retención y ojos frescos** (`references/oficio.md` §5): dos lecturas separadas por alguien que no escribió el
-   texto. Si las haces con agentes, lanza uno nuevo por lectura y dale solo la audiencia, la locución y lo que se
-   verá, nunca la investigación ni la otra revisión. Di siempre que es una simulación, no audiencia medida.
-3. **Cómo se entrega una revisión** (`references/oficio.md` §6): primero el contexto (de qué trata, su pregunta
-   central y si el guion la contesta), luego cómo se sostiene el arco contra la pregunta central, la tesis y la
-   pregunta final del `episode_plan.json` (`importar` las trae al encabezado), después los cambios y al final lo que
-   se conserva y el veredicto. Prosa clara con subtítulos cortos; nada de conteos sueltos («siete preguntas»).
+2. **Evidencia del borrador:** `$G auditar guion.md` dice qué cifra no tiene afirmación que la respalde, qué
+   escena usa un dato de una afirmación que no cita, y qué afirmación no tiene fuente, límites o no se usa.
+3. **Curva dramática** (`references/oficio.md` §7): en un guion él espera chisme, drama, altos y bajos; en un ensayo
+   no. `$G curva guion.md` dibuja un nivel de 1 a 5 por escena con reglas fijas y avisa de tramos planos, escenas
+   que suenan a ensayo y minutos sin un momento alto. La lectura de verdad es de alguien que no escribió el texto:
+   él, otra persona o un agente nuevo con `$G prompt guion.md --tarea curva`. Esto reemplaza a la revisión general
+   del guion terminado, que en la ronda a ciegas no le sirvió (todas sacaron 3).
 4. **Potenciar** = 3 a 5 cambios de mayor impacto, cada uno con la línea exacta, por qué y el arreglo propuesto.
    Prioriza: gancho que no se entiende sin contexto, promesa sin pago, giro ausente, CTA vago, jerga, tramos que
    se pueden mover sin que pase nada. Conserva lo que ya funciona y su manera de decir las cosas; no reescribas
