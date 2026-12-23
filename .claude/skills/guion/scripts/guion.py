@@ -1,6 +1,6 @@
 """Revisa, cronometra y exporta guiones del canal de José Carlos. Sin red, sin modelos y sólo biblioteca estándar.
 
-    python guion.py plantilla --formato ensayo > mi_guion.md      # ensayo | datos | suelto | short | sketch
+    python guion.py plantilla --formato ensayo > mi_guion.md      # ensayo | datos | suelto | short | intro
     python guion.py revisar mi_guion.md                           # tiempos, promesas, claims, voz y ritmo
     python guion.py revisar mi_guion.md --json                    # lo mismo para otra herramienta
     python guion.py exportar mi_guion.md -o paquete/script.json   # contrato común T13 1.0.0, ya validado
@@ -11,8 +11,6 @@
 `importar` entiende script.json del contrato T13 (DataCollectionMov T10, AI-News-Daily T12), script_sections.json
 del escritor de AI-News-Daily (con su episode_plan.json), voz/indice.json de las intros de mvp-ds-course y texto
 suelto (un párrafo por escena).
-
-`revisar` también lee un sketch pegado desde Google Docs (bloques «[Personaje] (5 segundos | Emoción | Acción)»).
 
 Salida de `revisar`: 0 = GO, 2 = REVISAR (hay bloqueos), 1 = no se pudo leer. Las revisiones son reglas fijas: dicen
 dónde mirar, no si el guion es bueno. La lectura de retención y la de ojos frescos siguen siendo de una persona o de
@@ -39,7 +37,7 @@ CONTRATO = AQUI / "contrato_v1" / "validate.py"          # copia fijada del cont
 INTENCIONES = ("apertura", "seccion", "cifra", "explicacion", "definicion", "revelacion", "cita", "profundidad",
                "cierre")
 AFIRMAN = {"cifra", "revelacion", "cita"}          # el contrato exige claims en estas escenas
-FORMATOS = ("ensayo", "datos", "suelto", "short", "intro", "sketch")
+FORMATOS = ("ensayo", "datos", "suelto", "short", "intro")
 SIN_CTA = ("short", "intro")              # formatos donde la llamada a la acción es opcional
 VELOCIDAD = 2.5                                     # palabras por segundo al hablar (≈150 por minuto)
 EDITORIAL = {"titulo": "title", "promesa": "promise", "valor": "value", "prefijo": "prefix", "sufijo": "suffix",
@@ -62,7 +60,13 @@ ESTRUCTURA_DICHA = ("primer giro", "segunda revelación", "primera revelación",
 JERGA = ("runtime", "orchestration", "orquestación", "inference", "inferencia", "embedding", "latency", "latencia",
          "agentic", "benchmark", "fine-tuning", "fine tuning", "rag", "token", "tokens", "pipeline", "dataset",
          "framework", "prompt", "llm", "machine learning")
-HIPOTESIS = ("imagina", "supongamos", "supón", "pensemos que", "digamos que", "pongamos que", "qué pasaría si")
+HIPOTESIS = ("imagina", "supongamos", "supón", "pensemos que", "digamos que", "pongamos que", "qué pasaría si",
+             "historia inventada", "es inventada", "no ocurrió", "no pasó así")
+# Comentarios de José Carlos en la ronda a ciegas guiones-1 (23 dic 2026).
+NO_USA = ("glamoroso", "glamorosa", "glamorosos", "glamorosas")
+ARRANQUE_PREDECIBLE = ("imagina", "imaginemos", "imagínate", "supongamos", "piensa en", "hoy vamos a", "hoy te")
+CTA_FORMULA = (r"si (este|esta|el) (video|ensayo|charla|episodio)? ?te (sirvio|ayudo|gusto)", r"suscribete y cuentame",
+               r"cuentame en (los )?comentarios", r"dale like", r"no olvides suscribirte")
 
 
 @dataclass
@@ -174,10 +178,6 @@ def leer(ruta: Path) -> Guion:
     return Guion(meta, escenas, claims, ruta)
 
 
-def es_sketch(texto: str) -> bool:
-    return len(re.findall(r"\\?\[[^\]\n]+\\?\]\**\s*\(\s*\d+(?:[.,]\d+)?\s*segundos?", texto)) >= 2
-
-
 # ---------------------------------------------------------------- tiempos
 
 def velocidad(g: Guion, forzada=None) -> float:
@@ -281,8 +281,34 @@ def revisar(g: Guion, vel=None) -> dict:
             if primera.startswith(_plano(f)) or f" {_plano(f)} " in f" {primera[:60]} ":
                 a(ap[0], f"abre como noticiero («{f}»); mejor una escena, tensión o contradicción")
                 break
+        if any(primera.startswith(_plano(f)) for f in ARRANQUE_PREDECIBLE):
+            a(ap[0], "arranca con «" + " ".join(_palabras((_frases(ap[0].texto) or [""])[0])[:2]) + "…», la entrada "
+                     "más predecible; prueba una historia con nombres y una decisión que se queda sin resolver "
+                     "(oficio.md §2). Si es inventada, dilo con naturalidad, no con «imagina»")
         if formato == "short" and ap[3] - ap[2] > 3.5:
             a(ap[0], "en un Short el gancho escrito dura 2 a 3 s; acórtalo")
+    # cierre: da respuestas y cierra la historia del inicio
+    ci = g.escenas[-1] if g.escenas[-1].intencion == "cierre" else None
+    if ci:
+        cta_txt = _plano(ci.meta.get("cta", ""))
+        dichas = [f for f in _frases(ci.texto) if not (cta_txt and _plano(f) in cta_txt)]
+        preguntas = [f for f in dichas if f.rstrip().endswith("?")]
+        if len(preguntas) > 1:
+            a(ci, f"el cierre hace {len(preguntas)} preguntas; un cierre da respuestas: resuelve la historia del "
+                  "inicio y deja, si acaso, una sola pregunta")
+        nombres = set()
+        if g.escenas[0].intencion == "apertura":
+            for fr in _frases(g.escenas[0].texto):
+                for w in _palabras(fr)[1:]:
+                    w = w.strip("«»“”\"'.,;:¿?¡!()")
+                    if len(w) > 2 and w[0].isupper() and not w.isupper():
+                        nombres.add(w)
+        if nombres and not any(re.search(rf"(?<!\w){re.escape(n)}(?!\w)", ci.texto) for n in nombres):
+            a(ci, "el cierre no vuelve a nadie de la apertura (" + ", ".join(sorted(nombres)[:3]) + "); cuenta qué "
+                  "le pasó y a qué costo antes de la reflexión")
+        if cta_txt and any(re.search(r, cta_txt) for r in CTA_FORMULA):
+            a(ci, "la llamada a la acción es de fórmula; que salga de la historia o deje una duda que dé ganas "
+                  "de comentar")
     # voz
     jerga_vista = set()
     for e in g.escenas:
@@ -294,6 +320,9 @@ def revisar(g: Guion, vel=None) -> dict:
         for f in PLASTICO:
             if _plano(f) in plano:
                 a(e, f"frase de plástico: «{f}»")
+        for w in NO_USA:
+            if re.search(rf"(?<!\w){_plano(w)}(?!\w)", plano):
+                a(e, f"«{w}» no es una palabra suya; dilo como él lo diría")
         for f in ESTRUCTURA_DICHA:
             if _plano(f) in plano:
                 a(e, f"se pronuncia la estructura («{f}»); que el público no oiga el esqueleto")
@@ -338,74 +367,11 @@ def revisar(g: Guion, vel=None) -> dict:
         seg = float(objetivo) * 60
         if abs(total - seg) > 0.2 * seg:
             a(None, f"dura ≈{total / 60:.1f} min contra {float(objetivo):g} min de objetivo")
-    return {"formato": formato, "velocidad": vel, "duracion_s": total,
+    return {"formato": formato, "velocidad": vel, "duracion_s": total, "pregunta": g.meta.get("pregunta", ""),
+            "tesis": g.meta.get("tesis", ""), "pregunta_final": g.meta.get("pregunta_final", ""),
             "escenas": [{"id": e.id, "intencion": e.intencion, "titulo": e.titulo, "palabras": n,
                          "inicio": i, "fin": f} for e, n, i, f in filas],
             "bloqueos": bloqueos, "avisos": avisos, "veredicto": "REVISAR" if bloqueos else "GO"}
-
-
-# ---------------------------------------------------------------- sketches (formato de sus guiones en Drive)
-
-def revisar_sketch(texto: str) -> dict:
-    texto = re.sub(r"\\([\[\]_!*])", r"\1", texto)        # Google Docs escapa [ ] _ ! *
-    patron = re.compile(r"^\**\s*\[([^\]\n]+)\]\**\s*\(\s*(\d+(?:[.,]\d+)?)\s*segundos?\s*\|\s*([^|)]*)\|\s*([^)]*)\)",
-                        re.M)
-    marcas = list(patron.finditer(texto))
-    bloques = []
-    for k, m in enumerate(marcas):
-        cuerpo = texto[m.end(): marcas[k + 1].start() if k + 1 < len(marcas) else len(texto)]
-        lineas, sonidos = [], 0
-        for raw in cuerpo.splitlines():
-            ln = raw.strip().strip("*").strip()
-            if not ln or re.fullmatch(r"\**[A-ZÁÉÍÓÚÑ ]{3,}\**", ln.strip("*")) or ln.startswith("---"):
-                continue
-            if ln.upper().startswith("OSD"):
-                sonidos += 1
-                continue
-            sin_codigo = re.sub(r"\s*\([^)]*\)\s*$", "", raw.strip())
-            if re.fullmatch(r"\*\*[^*]+(?:\*+[^*]*)*\*\*", sin_codigo) and len(_palabras(sin_codigo)) <= 3:
-                sonidos += 1                      # «**Snif, snif** (PP Jefe)»: sonido sin la marca OSD
-                continue
-            lineas.append(re.sub(r"\s*\([^)]*\)\s*$", "", ln).replace("*", ""))
-        dicho = " ".join(lineas)
-        bloques.append({"personaje": m.group(1).strip(), "segundos": float(m.group(2).replace(",", ".")),
-                        "emocion": m.group(3).strip(), "accion": m.group(4).strip(),
-                        "palabras": len(_palabras(dicho)), "sonidos": sonidos, "texto": dicho})
-    if len(bloques) < 2:
-        raise ErrorGuion("no reconocí bloques «[Personaje] (N segundos | emoción | acción)»")
-    bloqueos, avisos, apretados = [], [], []
-    for i, bl in enumerate(bloques, 1):
-        pps = bl["palabras"] / bl["segundos"] if bl["segundos"] else 99
-        if pps > 3.5:
-            apretados.append((i, bl, pps))
-        if bl["palabras"] == 0:
-            bloqueos.append(f"bloque {i} ({bl['personaje']}): sin diálogo")
-    palabras = sum(bl["palabras"] for bl in bloques)
-    segundos = sum(bl["segundos"] for bl in bloques)
-    if len(apretados) > 3:
-        peor = max(apretados, key=lambda x: x[2])
-        avisos.append(f"{len(apretados)} de {len(bloques)} bloques traen más palabras de las que caben en sus segundos "
-                      f"(más de 3.5 por segundo); en total {palabras} palabras en {segundos:g} s "
-                      f"(≈{palabras / max(segundos, 1):.1f}/s). El más apretado: bloque {peor[0]} ({peor[1]['personaje']}, "
-                      f"{peor[1]['palabras']} palabras en {peor[1]['segundos']:g} s)")
-    else:
-        for i, bl, pps in apretados:
-            avisos.append(f"bloque {i} ({bl['personaje']}): {bl['palabras']} palabras en {bl['segundos']:g} s "
-                          f"(≈{pps:.1f}/s); no cabe dicho con calma")
-    reparto = {}
-    for bl in bloques:
-        reparto[bl["personaje"]] = reparto.get(bl["personaje"], 0) + 1
-    seguidos = [(i, bloques[i]["personaje"]) for i in range(1, len(bloques))
-                if bloques[i]["personaje"] == bloques[i - 1]["personaje"]]
-    for i, p in seguidos:
-        avisos.append(f"bloque {i + 1}: {p} habla dos veces seguidas; ¿falta una reacción del otro?")
-    ultimo = bloques[-1]
-    if ultimo["segundos"] > 6:
-        avisos.append(f"el remate dura {ultimo['segundos']:g} s; un remate corto pega más")
-    total = sum(bl["segundos"] for bl in bloques)
-    return {"formato": "sketch", "duracion_s": total, "palabras": palabras, "bloques": len(bloques), "reparto": reparto,
-            "sonidos": sum(bl["sonidos"] for bl in bloques), "bloqueos": bloqueos, "avisos": avisos,
-            "veredicto": "REVISAR" if bloqueos else "GO"}
 
 
 # ---------------------------------------------------------------- exportar al contrato común T13
@@ -591,7 +557,8 @@ def importar_secciones(doc: dict, plan: dict | None, nombre: str, produccion: li
         escenas.append((intencion, s["section_key"].replace("beat:", ""), m, texto, None))
     meta = {"episodio": nombre, "revision": 1, "idioma": "es-MX", "formato": "ensayo",
             "duracion_objetivo": (plan or {}).get("target_duration_minutes"),
-            "pregunta": (plan or {}).get("central_question", "")}
+            "pregunta": (plan or {}).get("central_question", ""), "tesis": (plan or {}).get("thesis", ""),
+            "pregunta_final": (plan or {}).get("closing_question", "")}
     return _md(meta, escenas, claims)
 
 
@@ -639,8 +606,6 @@ def importar(ruta: Path, formato: str = "suelto") -> str:
         if "lineas" in doc:
             return importar_intro(doc, nombre)
         raise ErrorGuion("no reconozco este JSON (espero script.json T13, script_sections.json o voz/indice.json)")
-    if es_sketch(texto):
-        raise ErrorGuion("un sketch ya se revisa tal cual con «revisar»; no hace falta importarlo")
     return importar_texto(texto, nombre, formato)
 
 
@@ -650,17 +615,29 @@ TAREAS = {
     "potenciar": "Potencia este guion. Devuelve primero 3 a 5 cambios de mayor impacto (línea exacta, por qué y "
                  "arreglo) y después el guion completo ya corregido, en el mismo formato guion.md, conservando su "
                  "voz, sus afirmaciones y lo que ya funciona. No inventes datos, fechas, citas ni anécdotas.",
-    "revisar": "Haz la lectura de retención de este guion (oficio.md §5): por bloque, qué se pregunta, qué se ve, "
-               "qué cambia y dónde podría perderse; dos momentos memorables; bloqueos de envío; veredicto GO o "
-               "REVISAR y los 3 a 5 cambios de mayor impacto con la línea exacta. No reescribas el guion.",
-    "apertura": "Escribe dos aperturas distintas para este guion (una escena que ya está pasando y una imagen o "
-                "acción que haga visible la tensión), de 2 a 4 frases cada una, y di cuál elegirías y por qué en "
-                "una frase. No prometas lo que el guion no muestra.",
+    "revisar": "Revisa este guion antes de grabar siguiendo oficio.md §5. Empieza con un párrafo de contexto: de qué "
+               "trata, cuál es su pregunta central (la del encabezado si la trae) y si el guion la contesta. Luego "
+               "di si el arco se sostiene contra su pregunta central, su tesis y su pregunta final: dónde se abre "
+               "la historia, dónde cambia la lectura y si el cierre la resuelve. Después los 3 a 5 cambios de mayor "
+               "impacto, cada uno con la línea exacta, por qué importa y el arreglo; no cuentes cosas por contarlas "
+               "(«siete preguntas»), di qué se siente al oírlo. Cierra con lo que hay que conservar tal cual y el "
+               "veredicto GO o REVISAR. Prosa clara con subtítulos cortos; no reescribas el guion.",
+    "apertura": "Escribe tres aperturas distintas para este guion, de 60 a 120 palabras cada una. Al menos una abre "
+                "con una historia (real con su fuente, o inventada y dicho con naturalidad) en la que una persona "
+                "con nombre tiene que decidir entre opciones que tiran a lados distintos, y se queda sin resolver "
+                "para pagarse en el cierre; luego un puente a la decisión de hoy. Ninguna empieza con «Imagina». "
+                "Di en una frase cuál elegirías y qué tendría que contar el cierre para pagarla. No prometas lo que "
+                "el guion no muestra.",
+    "cierre": "Escribe dos cierres para este guion. Un cierre da respuestas: primero resuelve la historia del inicio "
+              "(qué le pasó a la persona y a qué costo), luego la respuesta del video en primera persona («Al final, "
+              "yo creo que…») y, si acaso, una sola pregunta. La acción final sale de la historia y deja una duda "
+              "que dé ganas de comentar; nada de «si te sirvió, suscríbete».",
 }
 BASE_SIN_SKILL = {
     "potenciar": "Mejora este guion para un video de YouTube. Devuelve los cambios principales y el guion mejorado.",
     "revisar": "Revisa este guion de video de YouTube y di qué mejorarías.",
     "apertura": "Escribe dos aperturas mejores para este guion de video de YouTube y di cuál elegirías.",
+    "cierre": "Escribe dos cierres mejores para este guion de video de YouTube.",
 }
 
 
@@ -728,25 +705,7 @@ PLANTILLAS = {
     ]),
 }
 
-SKETCH = """**–Script–**
-
-**[Personaje_1]** (5 segundos | Curiosidad | Mira serio)
-Primera línea (ES)
-
-**[Personaje_2]** (4 segundos | Preocupación | Se rasca la cabeza)
-Respuesta (PA-D*1.2)
-OSD (**Dum!**) (ZI*1.3)
-
-**[Personaje_1]** (2 segundos | Sorpresa | Se sobresalta)
-Remate corto (PP Personaje_1)
-
-**PASILLO**
-"""
-
-
 def plantilla(formato: str) -> str:
-    if formato == "sketch":
-        return SKETCH
     nombre, minutos, escenas = PLANTILLAS[formato]
     out = ["---", "episodio: mi-episodio", "revision: 1", "idioma: es-MX", f"formato: {nombre}",
            f"duracion_objetivo: {minutos}", f"velocidad: {VELOCIDAD}", "pregunta: ¿La pregunta que el público se lleva?",
@@ -766,15 +725,15 @@ def plantilla(formato: str) -> str:
 # ---------------------------------------------------------------- CLI
 
 def _imprimir(r: dict) -> None:
-    if r["formato"] == "sketch":
-        print(f"Sketch · {r['bloques']} bloques · {r['duracion_s']:g} s · reparto: "
-              + ", ".join(f"{k} {v}" for k, v in r["reparto"].items()) + f" · {r['sonidos']} sonidos")
-    else:
-        print(f"Guion {r['formato']} · {len(r['escenas'])} escenas · ≈{r['duracion_s'] / 60:.1f} min "
-              f"a {r['velocidad']:g} palabras/s")
-        for e in r["escenas"]:
-            print(f"  {e['id']:<6} {e['intencion']:<12} {e['inicio']:>7.1f}–{e['fin']:<7.1f} {e['palabras']:>4} pal  "
-                  f"{e['titulo']}")
+    print(f"Guion {r['formato']} · {len(r['escenas'])} escenas · ≈{r['duracion_s'] / 60:.1f} min "
+          f"a {r['velocidad']:g} palabras/s")
+    for clave, rotulo in (("pregunta", "Pregunta central"), ("tesis", "Tesis"), ("pregunta_final", "Pregunta final")):
+        if r.get(clave):
+            print(f"{rotulo}: {r[clave]}")
+    print()
+    for e in r["escenas"]:
+        print(f"  {e['id']:<6} {e['intencion']:<12} {e['inicio']:>7.1f}–{e['fin']:<7.1f} {e['palabras']:>4} pal  "
+              f"{e['titulo']}")
     for titulo, lista in (("Bloqueos", r["bloqueos"]), ("Avisos", r["avisos"])):
         if lista:
             print(f"\n{titulo} ({len(lista)}):")
@@ -823,11 +782,9 @@ def main(argv=None) -> int:
             print(json.dumps(prompt(texto, a.tarea, not a.sin_skill, a.instruccion), ensure_ascii=False, indent=1))
             return 0
         if a.cmd == "revisar":
-            r = revisar_sketch(texto) if es_sketch(texto) else revisar(leer(a.guion), a.velocidad)
+            r = revisar(leer(a.guion), a.velocidad)
             print(json.dumps(r, ensure_ascii=False, indent=1)) if a.json else _imprimir(r)
             return 2 if r["bloqueos"] else 0
-        if es_sketch(texto):
-            raise ErrorGuion("un sketch no usa el contrato T13; usa «revisar»")
         g = leer(a.guion)
         if a.cmd == "locucion":
             out = "\n\n".join(e.texto for e in g.escenas) + "\n"

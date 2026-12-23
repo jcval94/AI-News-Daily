@@ -1,6 +1,6 @@
 ---
 name: guion
-description: Ayuda a José Carlos a crear, potenciar y revisar guiones de su canal (ensayos sobre IA, episodios con datos, videos sueltos, Shorts y sketches de comedia) con su voz, un gancho honesto, promesas que se pagan, afirmaciones respaldadas y un cierre con una sola acción, y deja el guion listo para editar (script.json del contrato T13). Úsala siempre que pida escribir, mejorar, reescribir, acortar, cronometrar o revisar un guion, libreto, escaleta, gancho, apertura, cierre, teleprompter o texto para grabar, aunque no diga «guion».
+description: Ayuda a José Carlos a crear, potenciar y revisar guiones de su canal (ensayos sobre IA, episodios con datos, videos sueltos, Shorts e intros del curso) con su voz, una apertura con historia que se queda abierta, un cierre que la resuelve y da respuestas, afirmaciones respaldadas y una sola acción que intrigue, y deja el guion listo para editar (script.json del contrato T13). Úsala siempre que pida escribir, mejorar, reescribir, acortar, cronometrar o revisar un guion, libreto, escaleta, gancho, apertura, cierre, teleprompter o texto para grabar, aunque no diga «guion».
 ---
 
 # Guion
@@ -18,14 +18,14 @@ detalle está en `references/`; aquí va el camino. Escribe siempre en español,
 | Un guion nuevo | pasos 2 a 6 |
 | Mejorar o «potenciar» un guion suyo | paso 5 primero, luego solo los cambios de mayor impacto; respeta su texto |
 | Revisar, cronometrar o «¿está listo?» | `$G revisar` + las dos lecturas del paso 5 |
-| Un gancho, una apertura o un cierre | paso 3 o 4, siempre con dos opciones |
+| Un gancho, una apertura o un cierre | paso 3 o 4, con dos o tres opciones; `$G prompt --tarea apertura\|cierre` |
 | Texto para teleprompter o voz | `$G locucion guion.md -o locucion.txt` |
 | Dejarlo listo para editar | paso 6 |
 | Trabajar un guion que salió de otro repo | `$G importar` (ver abajo) y luego paso 5 |
 
-Elige el formato (`ensayo`, `datos`, `suelto`, `short`, `intro`, `sketch`) con `references/formatos.md`. Ahí también está lo
-que **no** es de esta skill: los guiones docentes del curso se quedan en mvp-ds-course, y un episodio de datos no
-se redacta antes de su aprobación científica. Pregunta solo lo que cambia el guion: ¿para quién?, ¿cuánto dura?,
+Elige el formato (`ensayo`, `datos`, `suelto`, `short`, `intro`) con `references/formatos.md`. Ahí también está lo
+que **no** es de esta skill: sus sketches de comedia son un trabajo aparte, los guiones docentes del curso se quedan
+en mvp-ds-course, y un episodio de datos no se redacta antes de su aprobación científica. Pregunta solo lo que cambia el guion: ¿para quién?, ¿cuánto dura?,
 ¿qué tiene que poder hacer o entender el público al final?
 
 ## 2. Material antes que prosa
@@ -44,8 +44,11 @@ su intención (`apertura`, `seccion`, `cifra`, `explicacion`, `definicion`, `rev
 `cierre`): de eso depende qué efecto elige después `combinar-efectos`, así que márcala con cuidado (una cita
 anunciada «como dijo…» se edita distinto que una que va primero).
 
-- **Apertura primero, dos opciones** (escena que ya pasa / imagen que hace visible la tensión). Que en 30 a 60 s se
-  entienda qué pasa, qué se quiere averiguar y qué se gana. La apuesta antes que la revelación.
+- **Apertura primero, varias opciones.** La que más le gusta: una **historia con personas con nombre** que tienen
+  que decidir entre opciones que tiran a lados distintos (el general quiere rapidez, el comandante prudencia, el
+  amigo un atajo), contada hasta el momento de decidir y **dejada sin resolver**; luego el puente a la decisión de
+  hoy. No arranques con «Imagina»: todas las versiones lo hacían y es lo más predecible (`references/oficio.md` §2).
+  Que en 30 a 60 s se entienda qué pasa, qué se quiere averiguar y qué se gana.
 - **Movimiento, no tesis + ejemplos:** evidencia fuerte pronto, una revelación que cambie la lectura, una
   complicación y un giro. Si la conclusión se adivina en el minuto 2, el arco está plano.
 - Un **motivo** que vuelva 2 a 4 veces cambiando de sentido, una **escena concreta** y analogías con su límite.
@@ -54,20 +57,26 @@ anunciada «como dijo…» se edita distinto que una que va primero).
 
 ## 4. Cerrar
 
-Contesta la pregunta inicial con palabras comunes, regresa a la imagen del inicio en lugar de explicarla y deja
-**una sola acción** (`> cta:`) ligada a lo descubierto, con destino que exista. Si cambias el cierre, revisa que el
-gancho cuente la misma historia.
+**Un cierre da respuestas, no abre más preguntas.** Primero resuelve la historia de la apertura (qué le pasó a la
+persona y a qué costo: «Ubaldo Rubio no volvió a competir. Ganó la carrera, pero…»), luego contesta la pregunta del
+video en primera persona («Al final, yo creo que…») y deja, si acaso, una sola pregunta. La acción final (`> cta:`)
+sale de la historia y deja una duda que dé ganas de comentar; «si te sirvió, suscríbete y cuéntame en los
+comentarios» le suena formal y básico. Si cambias el cierre, revisa que la apertura cuente la misma historia.
 
 ## 5. Revisar y potenciar
 
 1. **Reglas fijas (gratis):** `$G revisar guion.md`. Cronometra cada escena, revisa promesas abiertas y pagadas,
    afirmaciones, CTA, voseo, frases de plástico, jerga sin explicar, frases demasiado largas, ritmo parejo y tramos
-   largos sin cambio. Salida 0 = GO, 2 = REVISAR. Con un sketch pegado de Drive revisa tiempos por bloque, reparto
-   y remate. Las reglas dicen dónde mirar, no si el guion es bueno.
+   largos sin cambio, aperturas que arrancan con «Imagina», cierres con varias preguntas o que no vuelven a la
+   historia, y CTA de fórmula. Salida 0 = GO, 2 = REVISAR. Las reglas dicen dónde mirar, no si el guion es bueno.
 2. **Retención y ojos frescos** (`references/oficio.md` §5): dos lecturas separadas por alguien que no escribió el
    texto. Si las haces con agentes, lanza uno nuevo por lectura y dale solo la audiencia, la locución y lo que se
    verá, nunca la investigación ni la otra revisión. Di siempre que es una simulación, no audiencia medida.
-3. **Potenciar** = 3 a 5 cambios de mayor impacto, cada uno con la línea exacta, por qué y el arreglo propuesto.
+3. **Cómo se entrega una revisión** (`references/oficio.md` §6): primero el contexto (de qué trata, su pregunta
+   central y si el guion la contesta), luego cómo se sostiene el arco contra la pregunta central, la tesis y la
+   pregunta final del `episode_plan.json` (`importar` las trae al encabezado), después los cambios y al final lo que
+   se conserva y el veredicto. Prosa clara con subtítulos cortos; nada de conteos sueltos («siete preguntas»).
+4. **Potenciar** = 3 a 5 cambios de mayor impacto, cada uno con la línea exacta, por qué y el arreglo propuesto.
    Prioriza: gancho que no se entiende sin contexto, promesa sin pago, giro ausente, CTA vago, jerga, tramos que
    se pueden mover sin que pase nada. Conserva lo que ya funciona y su manera de decir las cosas; no reescribas
    todo el guion para que suene a ti.
@@ -79,12 +88,12 @@ gancho cuente la misma historia.
 | Origen | Qué entiende |
 |---|---|
 | `script.json` del contrato T13 (DataCollectionMov T10, AI-News-Daily T12) | todo: escenas, intenciones, claims, gráficos, cues |
-| `scripts/AAAA-MM-DD/script_sections.json` de AI-News-Daily | secciones y su tipo, claims del `episode_plan.json`, visual y CTA de `production_script.md` |
+| `scripts/AAAA-MM-DD/script_sections.json` de AI-News-Daily | secciones y su tipo; del `episode_plan.json`, claims, pregunta central, tesis y pregunta final; visual y CTA de `production_script.md` |
 | `site/casos/N-N/voz/indice.json` de mvp-ds-course | líneas de la intro; cada «Toca…» abre un tramo |
 | texto o Markdown suelto (`--formato`) | un párrafo por escena |
 
-Un sketch no se importa: `revisar` lo lee tal cual. Para pedirle el trabajo a otro modelo (por ejemplo el OpenAI que
-usa AI-News-Daily), `$G prompt guion.md --tarea potenciar|revisar|apertura` arma el mismo pedido con la skill;
+Para pedirle el trabajo a otro modelo (por ejemplo el OpenAI que usa AI-News-Daily),
+`$G prompt guion.md --tarea potenciar|revisar|apertura|cierre` arma el mismo pedido con la skill;
 `--sin-skill` da la versión de control para comparar a ciegas.
 
 ## 6. Dejarlo listo para editar

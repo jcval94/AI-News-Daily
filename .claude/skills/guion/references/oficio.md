@@ -22,16 +22,29 @@ propias de investigación (gates científicos, aprobaciones); aquí queda lo que
 
 ## 2. La apertura (se diseña antes que el resto y se ajusta al final)
 
-1. Escribe **dos aperturas** de 2 a 4 frases: una escena que ya está pasando y una imagen o acción que haga visible la
-   tensión. No abras con currículum, siglas, tesis ni una negación que obligue a descifrar.
+1. Escribe **dos o tres aperturas** distintas. La que él prefiere (ronda a ciegas del 23 dic 2026, su ejemplo):
+
+   > En 1843 un soldado recibió la orden de llevar provisiones a la unidad 2. Su general quería que llegaran cuanto
+   > antes. Su comandante, que conocía el terreno, le dijo que más valía llegar unas horas tarde que no llegar. Y su
+   > amigo le habló de un viejo atajo: muchas horas antes y sin enemigos, pero fácil perderse. El soldado tuvo que
+   > decidir… (se deja abierto y se resuelve al final). Hoy nuestras decisiones son más triviales: ir a un
+   > restaurante…
+
+   Lo que la hace funcionar: **personas con nombre** (también en escenas de hoy: Ana, Luis, no «una persona»), un
+   **dilema con consejos que tiran a lados distintos**, el corte justo **antes de la decisión** y el **puente** a la
+   decisión pequeña de hoy que tiene la misma forma. Mejor si la historia es real y tiene fuente (el reflejo histórico
+   del episodio sirve); si es inventada, dilo con naturalidad («esta historia es inventada, pero…»), nunca la
+   disfraces de hecho. **No arranques con «Imagina»**: en la ronda todas las versiones lo hicieron y le pareció
+   predecible y sin trama. Tampoco abras con currículum, siglas, tesis ni una negación que obligue a descifrar.
 2. Elige la que mejor deja claro, en 30 a 60 s, qué pasa, qué quiere averiguar el público y qué gana si se queda.
    Escribe plano inicial, locución y dos desenlaces posibles de la apuesta. **La apuesta va antes de la revelación.**
 3. Anota dónde se paga cada promesa (`> abre:` / `> paga:`) y qué imagen puede regresar en el cierre.
 
-Intriga extrema pero honesta: escena sin explicación inmediata, afirmación contraintuitiva, detalle histórico raro y
-verdadero, imagen cotidiana que cambiará de sentido, salto en el tiempo, dos hechos verdaderos que parecen
-incompatibles. Prohibido «no vas a creer…», falsa urgencia o cliffhangers vacíos. Una escena hipotética se anuncia
-(«imagina», «supongamos»).
+Intriga extrema pero honesta: una historia que se corta antes de la decisión, escena sin explicación inmediata,
+afirmación contraintuitiva, detalle histórico raro y verdadero, imagen cotidiana que cambiará de sentido, salto en el
+tiempo, dos hechos verdaderos que parecen incompatibles. Prohibido «no vas a creer…», falsa urgencia o cliffhangers
+vacíos. Una escena hipotética se anuncia, pero de otra forma que «imagina» («pongamos que», «esta historia es
+inventada, pero…»).
 
 **Radiografía de los primeros 25 s:** alguien sin contexto dice qué vio, qué está en juego y qué espera. Si espera
 algo que el video no va a mostrar, la apertura no pasa. Debe funcionar también solo con audio.
@@ -54,13 +67,19 @@ revelación → complicación → giro (el problema era otro) → tesis evolucio
 - Con datos: siempre n/N junto al porcentaje; un nulo se muestra con su intervalo y lo que todavía no se distingue;
   hechos cercanos en el tiempo no prueban causa.
 
-## 4. El cierre
+## 4. El cierre: da respuestas
 
-1. Contesta la pregunta inicial en palabras comunes: qué cambió, qué no quedó probado. No recites todo ni metas
-   pruebas nuevas.
-2. **Regresa a la imagen** en lugar de explicarla; que la apertura se vea distinta en retrospectiva.
-3. **Una sola acción** (`> cta:`) ligada a lo descubierto, de baja fricción y con destino que exista. Luego una frase
-   o plano limpio que se recuerde.
+En la ronda a ciegas los cierres le parecieron cierres que abren más preguntas. Un cierre **contesta**:
+
+1. **Resuelve la historia de la apertura** primero, con su costo. Su ejemplo: «Ubaldo Rubio no volvió a competir.
+   Ganó la carrera, pero a un costo irreparable…». Que la apertura se vea distinta en retrospectiva.
+2. **La respuesta del video en primera persona**, en palabras comunes: «Al final, yo creo que…» le suena suyo. Qué
+   cambió en la lectura y qué no quedó probado. No recites todo ni metas pruebas nuevas.
+3. **A lo mucho una pregunta.** Una lista de preguntas («¿qué hizo?, ¿con qué autoridad?, ¿quién puede
+   detenerlo?…») es lo contrario de un cierre.
+4. **Una sola acción** (`> cta:`) que salga de la historia y deje una duda que dé ganas de comentar («¿tú qué camino
+   habrías tomado?»), con destino que exista. «Si este video te sirvió, suscríbete y cuéntame en los comentarios» le
+   suena básico y formal. Luego una frase o plano limpio que se recuerde.
 
 Si gancho y cierre cuentan historias distintas, ajústalos juntos y repite las dos lecturas en los tramos cambiados.
 
@@ -87,3 +106,18 @@ midió al público.
 
 El autor resuelve los bloqueos, conserva los aciertos y devuelve solo las líneas cambiadas. Por ritmo o voz no se
 reabre la investigación; solo un error material respaldado la reabre.
+
+## 6. Cómo se entrega una revisión
+
+En la ronda a ciegas la revisión que mejor le pareció fue la más ordenada, y la peor fue una lista de arreglos sin
+contexto («siete preguntas antes de la final») desconectada de lo que el episodio ya tiene planeado. Entrega así:
+
+1. **Contexto** en un párrafo: de qué trata el guion, su **pregunta central**, su tesis y si el guion la contesta.
+   En AI-News-Daily salen de `episode_plan.json` (`central_question`, `thesis`, `narrative_arc`,
+   `closing_question`); `guion.py importar` las pone en el encabezado y `revisar` las imprime arriba.
+2. **El arco contra lo planeado**: dónde se abre la historia, dónde cambia la lectura (revelación, giro), si la
+   pregunta final llega ganada y si el cierre resuelve lo que abrió la apertura.
+3. **3 a 5 cambios** con subtítulo corto, la línea exacta, qué se siente al oírlo y el arreglo. Sin conteos sueltos.
+4. **Lo que se conserva tal cual** y el **veredicto** GO o REVISAR.
+
+Con números (duración, segundos por escena) usa la tabla de `guion.py revisar`; la prosa va alrededor.
