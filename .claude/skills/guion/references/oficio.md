@@ -36,6 +36,17 @@ propias de investigación (gates científicos, aprobaciones); aquí queda lo que
    del episodio sirve); si es inventada, dilo con naturalidad («esta historia es inventada, pero…»), nunca la
    disfraces de hecho. **No arranques con «Imagina»**: en la ronda todas las versiones lo hicieron y le pareció
    predecible y sin trama. Tampoco abras con currículum, siglas, tesis ni una negación que obligue a descifrar.
+
+   Lo que aprendimos en la segunda ronda (23 dic 2026):
+   - **La historia tiene que ser el mismo problema, no un adorno.** Ganó la que *es* el tema (un relevo de 4x100: dos
+     personas que saben hacer su parte y una entrega). Las pasarelas del Hyatt, aunque reales y con fuente, se
+     sintieron desconectadas de lo que se decía después.
+   - **El puente no presenta otro reparto.** Pasar del cabo o del corredor a «Ana, Luis y Marta» se sintió como
+     empezar otro tema. El puente dice en una o dos frases qué tiene en común la historia con la decisión de hoy,
+     hablándole al espectador («a ti te pasa…», «a nosotros…»); si hace falta una escena nueva con nombres, va más
+     adelante, no pegada a la historia.
+   - **Palabras de plática, no de novela:** nada de términos de época o poco comunes («ensilla el caballo»). Si él no
+     la diría al platicar, cámbiala.
 2. Elige la que mejor deja claro, en 30 a 60 s, qué pasa, qué quiere averiguar el público y qué gana si se queda.
    Escribe plano inicial, locución y dos desenlaces posibles de la apuesta. **La apuesta va antes de la revelación.**
 3. Anota dónde se paga cada promesa (`> abre:` / `> paga:`) y qué imagen puede regresar en el cierre.
@@ -67,14 +78,19 @@ revelación → complicación → giro (el problema era otro) → tesis evolucio
 - Con datos: siempre n/N junto al porcentaje; un nulo se muestra con su intervalo y lo que todavía no se distingue;
   hechos cercanos en el tiempo no prueban causa.
 
-## 4. El cierre: da respuestas
+## 4. El cierre: cierra la trama, no le resuelve todo al espectador
 
-En la ronda a ciegas los cierres le parecieron cierres que abren más preguntas. Un cierre **contesta**:
+En la primera ronda los cierres abrían más preguntas; en la segunda, uno se pasó al otro lado y le daba al espectador
+la lección masticada. Lo que él quiere está en medio: **una cosa es cerrar la trama del inicio y otra darle la
+respuesta directa al espectador; se vale dejarlo pensar.**
 
 1. **Resuelve la historia de la apertura** primero, con su costo. Su ejemplo: «Ubaldo Rubio no volvió a competir.
-   Ganó la carrera, pero a un costo irreparable…». Que la apertura se vea distinta en retrospectiva.
-2. **La respuesta del video en primera persona**, en palabras comunes: «Al final, yo creo que…» le suena suyo. Qué
-   cambió en la lectura y qué no quedó probado. No recites todo ni metas pruebas nuevas.
+   Ganó la carrera, pero a un costo irreparable…». El desenlace tiene que tener sentido en el mundo del personaje:
+   «el soldado nunca volvió a hacerle caso a otra voz» no funciona, porque obedecer es su oficio. Que la apertura se
+   vea distinta en retrospectiva.
+2. **Tu postura en primera persona**, en palabras comunes: «Al final, yo creo que…» le suena suyo. Es una opinión,
+   no la moraleja completa: deja espacio para que el espectador saque la suya. No recites todo ni metas pruebas
+   nuevas.
 3. **A lo mucho una pregunta.** Una lista de preguntas («¿qué hizo?, ¿con qué autoridad?, ¿quién puede
    detenerlo?…») es lo contrario de un cierre.
 4. **Una sola acción** (`> cta:`) que salga de la historia y deje una duda que dé ganas de comentar («¿tú qué camino

@@ -47,7 +47,8 @@ anunciada «como dijo…» se edita distinto que una que va primero).
 - **Apertura primero, varias opciones.** La que más le gusta: una **historia con personas con nombre** que tienen
   que decidir entre opciones que tiran a lados distintos (el general quiere rapidez, el comandante prudencia, el
   amigo un atajo), contada hasta el momento de decidir y **dejada sin resolver**; luego el puente a la decisión de
-  hoy. No arranques con «Imagina»: todas las versiones lo hacían y es lo más predecible (`references/oficio.md` §2).
+  hoy. La historia tiene que ser el mismo problema del video, y el puente no presenta personajes nuevos: le habla
+  al espectador. No arranques con «Imagina» y usa palabras de plática (`references/oficio.md` §2).
   Que en 30 a 60 s se entienda qué pasa, qué se quiere averiguar y qué se gana.
 - **Movimiento, no tesis + ejemplos:** evidencia fuerte pronto, una revelación que cambie la lectura, una
   complicación y un giro. Si la conclusión se adivina en el minuto 2, el arco está plano.
@@ -57,9 +58,10 @@ anunciada «como dijo…» se edita distinto que una que va primero).
 
 ## 4. Cerrar
 
-**Un cierre da respuestas, no abre más preguntas.** Primero resuelve la historia de la apertura (qué le pasó a la
-persona y a qué costo: «Ubaldo Rubio no volvió a competir. Ganó la carrera, pero…»), luego contesta la pregunta del
-video en primera persona («Al final, yo creo que…») y deja, si acaso, una sola pregunta. La acción final (`> cta:`)
+**Un cierre cierra la trama, sin abrir más preguntas ni masticarle la lección al espectador.** Primero resuelve la
+historia de la apertura (qué le pasó a la persona y a qué costo: «Ubaldo Rubio no volvió a competir. Ganó la carrera,
+pero…»), con un desenlace que tenga sentido para ese personaje; luego tu postura en primera persona («Al final, yo
+creo que…») y, si acaso, una sola pregunta que lo deje pensando. La acción final (`> cta:`)
 sale de la historia y deja una duda que dé ganas de comentar; «si te sirvió, suscríbete y cuéntame en los
 comentarios» le suena formal y básico. Si cambias el cierre, revisa que la apertura cuente la misma historia.
 

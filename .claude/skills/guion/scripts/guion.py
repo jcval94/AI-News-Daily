@@ -63,7 +63,7 @@ JERGA = ("runtime", "orchestration", "orquestación", "inference", "inferencia",
 HIPOTESIS = ("imagina", "supongamos", "supón", "pensemos que", "digamos que", "pongamos que", "qué pasaría si",
              "historia inventada", "es inventada", "no ocurrió", "no pasó así")
 # Comentarios de José Carlos en la ronda a ciegas guiones-1 (23 dic 2026).
-NO_USA = ("glamoroso", "glamorosa", "glamorosos", "glamorosas")
+NO_USA = ("glamoroso", "glamorosa", "glamorosos", "glamorosas", "ensilla", "ensillar", "ensilló")
 ARRANQUE_PREDECIBLE = ("imagina", "imaginemos", "imagínate", "supongamos", "piensa en", "hoy vamos a", "hoy te")
 CTA_FORMULA = (r"si (este|esta|el) (video|ensayo|charla|episodio)? ?te (sirvio|ayudo|gusto)", r"suscribete y cuentame",
                r"cuentame en (los )?comentarios", r"dale like", r"no olvides suscribirte")
@@ -625,12 +625,15 @@ TAREAS = {
     "apertura": "Escribe tres aperturas distintas para este guion, de 60 a 120 palabras cada una. Al menos una abre "
                 "con una historia (real con su fuente, o inventada y dicho con naturalidad) en la que una persona "
                 "con nombre tiene que decidir entre opciones que tiran a lados distintos, y se queda sin resolver "
-                "para pagarse en el cierre; luego un puente a la decisión de hoy. Ninguna empieza con «Imagina». "
+                "para pagarse en el cierre; luego un puente a la decisión de hoy. La historia tiene que ser el mismo "
+                "problema del video, no un adorno, y el puente no presenta personajes nuevos: le habla al espectador. "
+                "Usa palabras de plática, nada de época ni rebuscadas. Ninguna empieza con «Imagina». "
                 "Di en una frase cuál elegirías y qué tendría que contar el cierre para pagarla. No prometas lo que "
                 "el guion no muestra.",
-    "cierre": "Escribe dos cierres para este guion. Un cierre da respuestas: primero resuelve la historia del inicio "
-              "(qué le pasó a la persona y a qué costo), luego la respuesta del video en primera persona («Al final, "
-              "yo creo que…») y, si acaso, una sola pregunta. La acción final sale de la historia y deja una duda "
+    "cierre": "Escribe dos cierres para este guion. Primero resuelve la historia del inicio (qué le pasó a la "
+              "persona y a qué costo), con un desenlace que tenga sentido para ese personaje; luego tu postura en "
+              "primera persona («Al final, yo creo que…»), sin darle al espectador la lección masticada, y si "
+              "acaso una sola pregunta que lo deje pensando. La acción final sale de la historia y deja una duda "
               "que dé ganas de comentar; nada de «si te sirvió, suscríbete».",
 }
 BASE_SIN_SKILL = {
