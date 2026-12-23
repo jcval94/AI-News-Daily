@@ -66,7 +66,32 @@ Locución…
 - `> ancla:` trozo literal de la locución para alinear con la grabación (por defecto, las primeras 6 palabras).
 - `> medio: evidencia | propósito` (también `contexto`, `grafico`, `decoracion`): un medio previsto; queda como cue.
 - `> hipotetica: sí` obliga a anunciarla («imagina», «supongamos»).
-- `> pausa: 1.5` segundos extra de silencio en el cálculo de tiempos.
+- `> pausa: 1.5` segundos de silencio; cuentan en la duración, no en la voz.
+- `> observar: 6` segundos de visual sin voz para mirar un resultado (un gráfico, una tabla). Cuentan en la
+  duración y `revisar` los suma aparte: voz, visual sin voz y pausas.
+- `> depende: c1, lectura` lo que tiene que haberse dicho antes: una afirmación (la primera escena que la cita), un
+  `> id:` fijo o un capítulo del mapa. Si el orden lo rompe, `revisar` bloquea. Los ids s1, s2… no sirven aquí
+  porque cambian al mover escenas: fija uno con `> id:`.
+- `> capitulo: Q-ERAS` la escena es parte de ese capítulo del mapa (episodios de datos).
 - `> id: e7` fija el id de la escena (por defecto s1, s2…). Cambiarlo rompe la alineación con versiones anteriores.
 
-`abre`, `paga`, `motivo`, `cta`, `hipotetica` y `pausa` sirven para revisar y no viajan en el contrato.
+`abre`, `paga`, `motivo`, `cta`, `hipotetica`, `pausa`, `observar`, `depende` y `capitulo` sirven para revisar y no
+viajan en el contrato (los tiempos estimados sí incluyen pausas y tiempo para mirar).
+
+## Mapa de capítulos (episodios de datos)
+
+Lo arma la skill `capitulos` de DataCollectionMov y viene al final de su `escaleta.md`. No se escribe a mano: si el
+orden de la investigación cambia, se vuelve a armar. `guion.py mapa guion.md --mapa arquitectura.json` avisa si el
+mapa pegado ya no coincide.
+
+```markdown
+## Mapa de capítulos
+> fuente: bob-ross:arquitectura · capitulos 0.2.0
+- Q-FOGATA: ¿Cuántas personas hay…? | resultado: R-FOGATA | estado: comprobado | signo: negativo | cifras: 1 | depende: — | editorial: — | observar: 8 | voz: 140 | pausa: 2
+- Q-CREDITOS: ¿Sabe la tabla quién pintó…? | resultado: R-STE | estado: comprobado | signo: negativo | depende: Q-FOGATA | observar: 8 | voz: 140 | pausa: 2
+```
+
+`depende` = la bitácora registra (o muestra con cita) que ese resultado provocó esta pregunta: el orden es
+obligatorio. `editorial` = un puente que nadie registró: se puede mover, con aviso. Dos capítulos sin camino entre
+ellos son independientes y se pueden intercambiar. Un capítulo `pendiente` no se cuenta como hallazgo; uno `nulo` o
+`negativo` se paga como cualquier resultado.

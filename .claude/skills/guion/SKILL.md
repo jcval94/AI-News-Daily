@@ -17,7 +17,8 @@ detalle está en `references/`; aquí va el camino. Escribe siempre en español,
 |---|---|
 | Un guion nuevo | pasos 2 a 6 |
 | Mejorar o «potenciar» un guion suyo | paso 5 primero, luego solo los cambios de mayor impacto; respeta su texto |
-| Revisar, cronometrar o «¿está listo?» | `$G revisar`, `$G auditar guion.md` y `$G curva guion.md` (paso 5) |
+| Revisar, cronometrar o «¿está listo?» | `$G revisar`, `$G auditar guion.md`, `$G curva guion.md` y `$G orden guion.md` (paso 5) |
+| Un episodio de datos | primero el mapa de capítulos (skill `capitulos` de DataCollectionMov); luego pasos 3 a 6 y `$G mapa` |
 | Comprobar las respuestas a sus preguntas | `$G auditar preguntas.md` (paso 2, punto 5) |
 | Un gancho, una apertura o un cierre | paso 3 o 4, con dos o tres opciones; `$G prompt --tarea apertura\|cierre` |
 | Texto para teleprompter o voz | `$G locucion guion.md -o locucion.txt` |
@@ -26,7 +27,10 @@ detalle está en `references/`; aquí va el camino. Escribe siempre en español,
 
 Elige el formato (`ensayo`, `datos`, `suelto`, `short`, `intro`) con `references/formatos.md`. Ahí también está lo
 que **no** es de esta skill: sus sketches de comedia son un trabajo aparte, los guiones docentes del curso se quedan
-en mvp-ds-course, y un episodio de datos no se redacta antes de su aprobación científica. Pregunta solo lo que cambia el guion: ¿para quién?, ¿cuánto dura?,
+en mvp-ds-course, y un episodio de datos no se redacta antes de su aprobación científica. **Un episodio de datos parte
+del mapa de capítulos** que arma la skill `capitulos` de DataCollectionMov (`escaleta.md` ya lo trae en
+«## Mapa de capítulos»): cada capítulo con su id, la pregunta que hereda de un resultado anterior, su resultado y el
+tiempo para mirarlo. `revisar` no deja pasar un guion `datos` sin ese mapa. Pregunta solo lo que cambia el guion: ¿para quién?, ¿cuánto dura?,
 ¿qué tiene que poder hacer o entender el público al final?
 
 ## 2. Material antes que prosa
@@ -61,6 +65,10 @@ anunciada «como dijo…» se edita distinto que una que va primero).
 - Un **motivo** que vuelva 2 a 4 veces cambiando de sentido, una **escena concreta** y analogías con su límite.
 - **Voz** de `references/voz.md`: claridad antes que jerga, frases de largo distinto, sin voseo, sin frases de
   plástico, sin pronunciar el esqueleto, sin recuerdos inventados.
+- **Di de qué depende cada escena** que necesita algo anterior: `> depende: c1, lectura` (una afirmación, un
+  `> id:` fijo o un capítulo). Sin eso la revisión no ve el orden: barajar las escenas daba el mismo GO.
+- **Tres relojes, no uno:** la voz, lo que el público mira sin voz (`> observar: 6`) y los silencios (`> pausa: 1`).
+  Si el episodio dura 12 min y la voz 8:30, los otros 3:30 son para mirar resultados; no los rellenes con texto.
 
 ## 4. Cerrar
 
@@ -84,7 +92,14 @@ comentarios» le suena formal y básico. Si cambias el cierre, revisa que la ape
    que suenan a ensayo y minutos sin un momento alto. La lectura de verdad es de alguien que no escribió el texto:
    él, otra persona o un agente nuevo con `$G prompt guion.md --tarea curva`. Esto reemplaza a la revisión general
    del guion terminado, que en la ronda a ciegas no le sirvió (todas sacaron 3).
-4. **Potenciar** = 3 a 5 cambios de mayor impacto, cada uno con la línea exacta, por qué y el arreglo propuesto.
+4. **Orden y mapa:** `$G orden guion.md` baraja las escenas centrales y quita una por una: dice cuántos órdenes
+   respetan dependencias y promesas, qué pares se pueden intercambiar sin romper nada y qué se queda sin sustento si
+   quitas cada escena. «CIEGO» quiere decir que la revisión acepta cualquier orden: faltan `> depende:` o el mapa.
+   En un episodio de datos, `$G mapa guion.md --mapa arquitectura.json` es el control después de redactar: el
+   guion respeta las dependencias del mapa, cada capítulo paga su pregunta con su afirmación, un resultado pendiente
+   no se presenta como hallazgo, cada resultado tiene su tiempo para mirarlo y la voz no se come ese tiempo. También
+   avisa si alguien editó el mapa pegado para que pase. **Un GO es técnico: no es aprobación editorial ni científica.**
+5. **Potenciar** = 3 a 5 cambios de mayor impacto, cada uno con la línea exacta, por qué y el arreglo propuesto.
    Prioriza: gancho que no se entiende sin contexto, promesa sin pago, giro ausente, CTA vago, jerga, tramos que
    se pueden mover sin que pase nada. Conserva lo que ya funciona y su manera de decir las cosas; no reescribas
    todo el guion para que suene a ti.

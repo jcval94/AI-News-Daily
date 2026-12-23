@@ -10,6 +10,8 @@
     python guion.py auditar preguntas.md                          # qué sostiene cada respuesta (antes de escribir)
     python guion.py auditar mi_guion.md                           # cifras sin afirmación, fuentes y límites
     python guion.py curva mi_guion.md                             # mapa de altos y bajos por escena
+    python guion.py orden mi_guion.md                             # qué órdenes y qué cortes aguanta el guion
+    python guion.py mapa mi_guion.md --mapa arquitectura.json     # ¿respetó el mapa de capítulos? (episodios de datos)
 
 `importar` entiende script.json del contrato T13 (DataCollectionMov T10, AI-News-Daily T12), script_sections.json
 del escritor de AI-News-Daily (con su episode_plan.json), voz/indice.json de las intros de mvp-ds-course y texto
@@ -25,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import itertools
 import json
 import re
 import statistics
@@ -89,6 +92,7 @@ class Guion:
     escenas: list
     claims: dict
     ruta: Path
+    mapa: dict = field(default_factory=dict)       # «## Mapa de capítulos»: id → pregunta, resultado, depende…
 
 
 class ErrorGuion(ValueError):
@@ -129,21 +133,38 @@ def leer(ruta: Path) -> Guion:
                 k, v = ln.split(":", 1)
                 meta[k.strip().lower()] = v.split("  #")[0].strip()
         texto = texto[fin + 4:]
-    escenas, claims, actual, en_claims = [], {}, None, False
+    escenas, claims, mapa, actual, en_claims, en_mapa = [], {}, {}, None, False, False
     for n, ln in enumerate(texto.splitlines(), 1):
         m = re.match(r"^##\s+\[([^\]]+)\]\s*(.*)$", ln)
         if m:
             intencion = _plano(m.group(1).strip())
             if intencion not in INTENCIONES:
                 raise ErrorGuion(f"línea {n}: «{m.group(1)}» no es una intención; usa una de: {', '.join(INTENCIONES)}")
-            actual, en_claims = Escena(f"s{len(escenas) + 1}", intencion, m.group(2).strip(), linea=n), False
+            actual, en_claims, en_mapa = Escena(f"s{len(escenas) + 1}", intencion, m.group(2).strip(), linea=n), False, False
             escenas.append(actual)
             continue
         if re.match(r"^##\s+afirmaciones\s*$", _plano(ln)):
-            actual, en_claims = None, True
+            actual, en_claims, en_mapa = None, True, False
+            continue
+        if re.match(r"^##\s+mapa de capitulos\s*$", _plano(ln)):
+            actual, en_claims, en_mapa = None, False, True
             continue
         if ln.startswith("# ") or ln.startswith("## "):
-            actual = None
+            actual, en_claims, en_mapa = None, False, False
+            continue
+        if en_mapa:
+            m = re.match(r"^\s*[-*]\s*([A-Za-z0-9][\w.:-]*)\s*:\s*(.+)$", ln)
+            if m:
+                partes = [p.strip() for p in m.group(2).split("|")]
+                c = {"pregunta": partes[0], "linea": n}
+                for p in partes[1:]:
+                    if ":" in p:
+                        k, v = p.split(":", 1)
+                        c[_plano(k.strip())] = v.strip()
+                mapa[m.group(1)] = c
+            elif ln.startswith(">") and ":" in ln:
+                k, v = ln[1:].split(":", 1)
+                mapa.setdefault("_meta", {})[_plano(k.strip())] = v.strip()
             continue
         if en_claims:
             m = re.match(r"^\s*[-*]\s*([A-Za-z0-9][\w.:-]*)\s*:\s*(.+)$", ln)
@@ -178,10 +199,27 @@ def leer(ruta: Path) -> Guion:
             e.id = e.meta["id"]
     if not escenas:
         raise ErrorGuion("no encontré escenas («## [intencion] título»)")
-    return Guion(meta, escenas, claims, ruta)
+    return Guion(meta, escenas, claims, ruta, mapa)
 
 
 # ---------------------------------------------------------------- tiempos
+# Tres relojes distintos (pedido de Jake, 23 dic 2026): la locución, lo que el público mira sin voz («> observar:»)
+# y los silencios («> pausa:»). Un episodio de 12 min con 8:30 de voz deja 3:30 para mirar; no se rellena con texto.
+
+def _seg(e: Escena, clave: str) -> float:
+    try:
+        return float(e.meta.get(clave, 0) or 0)
+    except ValueError:
+        return 0.0
+
+
+def relojes(g: Guion, vel: float) -> dict:
+    voz = sum(max(1.0, round(len(_palabras(e.texto)) / vel, 1)) for e in g.escenas)
+    vis = sum(_seg(e, "observar") for e in g.escenas)
+    pau = sum(_seg(e, "pausa") for e in g.escenas)
+    return {"voz_s": round(voz, 1), "visual_sin_voz_s": round(vis, 1), "pausas_s": round(pau, 1),
+            "total_s": round(voz + vis + pau, 1)}
+
 
 def velocidad(g: Guion, forzada=None) -> float:
     return float(forzada or g.meta.get("velocidad") or VELOCIDAD)
@@ -191,7 +229,7 @@ def tiempos(g: Guion, vel: float) -> list:
     t, filas = 0.0, []
     for e in g.escenas:
         n = len(_palabras(e.texto))
-        dur = max(1.0, round(n / vel, 1)) + float(e.meta.get("pausa", 0) or 0)
+        dur = max(1.0, round(n / vel, 1)) + _seg(e, "pausa") + _seg(e, "observar")
         filas.append((e, n, round(t, 1), round(t + dur, 1)))
         t += dur
     return filas
@@ -250,16 +288,25 @@ def revisar(g: Guion, vel=None) -> dict:
         if not d.get("fuente"):
             b(None, f"la afirmación «{c}» no dice su fuente")
     # promesas y pagos
-    abiertas = {}
+    bloqueos += _promesas(g.escenas)
+    # orden: de qué depende cada escena y, en episodios de datos, el mapa de capítulos
+    ob, oa = reglas_orden(g)
+    bloqueos += ob
+    avisos += oa
+    centrales = [e for e in g.escenas if e.intencion not in ("apertura", "cierre")]
+    if _capitulos(g):
+        mb, ma = revisar_mapa(g, vel)
+        bloqueos += mb
+        avisos += ma
+    elif formato == "datos":
+        b(None, "un episodio de datos necesita su mapa de capítulos («## Mapa de capítulos», lo arma la skill capitulos "
+                "de DataCollectionMov en escaleta.md); sin él la revisión no puede saber si el orden tiene sentido")
+    elif formato == "ensayo" and len(centrales) >= 3 and not any(e.meta.get("depende") for e in g.escenas):
+        a(None, "ninguna escena dice de qué depende («> depende:»); sin eso la revisión no ve el orden y barajar las "
+                "escenas daría el mismo GO (prueba `orden`)")
     for e in g.escenas:
-        for p in e.meta.get("paga", []):
-            if p not in abiertas:
-                b(e, f"paga la promesa «{p}» antes de abrirla (o nunca se abrió)")
-            abiertas.pop(p, None)
-        for p in e.meta.get("abre", []):
-            abiertas[p] = e
-    for p, e in abiertas.items():
-        b(e, f"la promesa «{p}» se abre y nunca se paga")
+        if _seg(e, "observar") and not e.meta.get("visual"):
+            a(e, "pide tiempo para mirar («> observar:») pero no dice qué se mira («> visual:»)")
     # cierre y llamada a la acción
     ctas = [e for e in g.escenas if e.meta.get("cta")]
     if formato not in SIN_CTA and not ctas:
@@ -377,7 +424,241 @@ def revisar(g: Guion, vel=None) -> dict:
             "tesis": g.meta.get("tesis", ""), "pregunta_final": g.meta.get("pregunta_final", ""),
             "escenas": [{"id": e.id, "intencion": e.intencion, "titulo": e.titulo, "palabras": n,
                          "inicio": i, "fin": f} for e, n, i, f in filas],
-            "bloqueos": bloqueos, "avisos": avisos, "veredicto": "REVISAR" if bloqueos else "GO"}
+            "tiempo": relojes(g, vel), "bloqueos": bloqueos, "avisos": avisos,
+            "veredicto": "REVISAR" if bloqueos else "GO", "nota": NOTA_GO}
+
+
+NOTA_GO = "GO quiere decir que pasan las reglas fijas; no es aprobación editorial ni científica."
+
+
+# ---------------------------------------------------------------- orden: dependencias, mapa de capítulos y ablación
+# Jake (23 dic 2026) barajó las tres escenas centrales del ejemplo y los seis órdenes salieron GO. La revisión no
+# sabía de qué dependía cada escena. Ahora una escena puede decirlo («> depende: c1, lectura») y un episodio de datos
+# trae el mapa de capítulos de la skill capitulos (DataCollectionMov), con las dependencias registradas en bitácora.
+
+def _lista(v) -> list:
+    return [x.strip() for x in re.split(r"[,;]", v or "") if x.strip() and x.strip() not in ("—", "-")]
+
+
+def _capitulos(g: Guion) -> dict:
+    return {k: v for k, v in g.mapa.items() if k != "_meta"}
+
+
+def _promesas(escenas: list) -> list:
+    out, abiertas = [], {}
+    for e in escenas:
+        for p in e.meta.get("paga", []):
+            if p not in abiertas:
+                out.append(f"{e.id} [{e.intencion}] (línea {e.linea}): paga la promesa «{p}» antes de abrirla "
+                           "(o nunca se abrió)")
+            abiertas.pop(p, None)
+        for p in e.meta.get("abre", []):
+            abiertas[p] = e
+    for p, e in abiertas.items():
+        out.append(f"{e.id} [{e.intencion}] (línea {e.linea}): la promesa «{p}» se abre y nunca se paga")
+    return out
+
+
+def _posiciones(escenas: list):
+    """Dónde queda presentado cada id fijo («> id:»), cada afirmación y cada capítulo del mapa."""
+    pos, caps = {}, {}
+    for i, e in enumerate(escenas):
+        if e.meta.get("id"):
+            pos.setdefault(e.meta["id"], i)
+        for c in _lista(e.meta.get("claims")):
+            pos.setdefault(c, i)
+        cap = e.meta.get("capitulo")
+        if cap:
+            d = caps.setdefault(cap, {"primera": i, "ultima": i, "paga": None})
+            d["ultima"] = i
+            if d["paga"] is None and _lista(e.meta.get("claims")):
+                d["paga"] = i
+    return pos, caps
+
+
+def _dicho(caps: dict, cap: str) -> int:
+    d = caps[cap]
+    return d["paga"] if d["paga"] is not None else d["ultima"]
+
+
+def reglas_orden(g: Guion, escenas=None) -> tuple:
+    """Bloqueos y avisos que dependen solo del orden de las escenas (sirven para barajar y para quitar escenas)."""
+    escenas = g.escenas if escenas is None else escenas
+    bloqueos, avisos = [], []
+    pos, caps = _posiciones(escenas)
+    for i, e in enumerate(escenas):
+        quien = f"{e.id} [{e.intencion}] (línea {e.linea})"
+        for d in _lista(e.meta.get("depende")):
+            if d in caps:
+                donde = _dicho(caps, d)
+            elif d in pos:
+                donde = pos[d]
+            elif d in g.claims or d in g.mapa or any(x.meta.get("id") == d for x in g.escenas):
+                bloqueos.append(f"{quien}: depende de «{d}», que ninguna escena presenta")
+                continue
+            else:
+                bloqueos.append(f"{quien}: depende de «{d}», que no es un id fijo de escena («> id:»), una "
+                                "afirmación ni un capítulo del mapa")
+                continue
+            if donde > i:
+                bloqueos.append(f"{quien}: usa «{d}» antes de que aparezca (llega en {escenas[donde].id}); el "
+                                "público oiría la consecuencia antes que el dato que la explica")
+    capmap = _capitulos(g)
+    for cid, c in capmap.items():
+        if cid not in caps:
+            bloqueos.append(f"mapa: el capítulo «{cid}» ({c['pregunta'][:70]}) no aparece en el guion "
+                            f"(ninguna escena con «> capitulo: {cid}»)")
+            continue
+        for clave, duro in (("depende", True), ("editorial", False)):
+            for dep in _lista(c.get(clave)):
+                if dep not in caps:
+                    if duro and dep in capmap:
+                        bloqueos.append(f"mapa: «{cid}» hereda su pregunta del resultado de «{dep}», que ya no está "
+                                        "en el guion")
+                    continue
+                if caps[cid]["primera"] <= _dicho(caps, dep):
+                    msg = (f"mapa: «{cid}» empieza antes de que se diga el resultado de «{dep}»")
+                    if duro:
+                        bloqueos.append(msg + ", y según la bitácora ese resultado es el que provoca su pregunta")
+                    else:
+                        avisos.append(msg + "; la conexión es editorial (nadie la registró), así que se puede mover, "
+                                            "pero cuenta el puente de otra forma")
+    for cap in caps:
+        if capmap and cap not in capmap:
+            bloqueos.append(f"mapa: «> capitulo: {cap}» no está en el mapa de capítulos")
+    return bloqueos, avisos
+
+
+def revisar_mapa(g: Guion, vel: float) -> tuple:
+    """Después de redactar: ¿cada capítulo pagó su pregunta y dejó tiempo para mirar su resultado?"""
+    bloqueos, avisos = [], []
+    for cid, c in _capitulos(g).items():
+        es = [e for e in g.escenas if e.meta.get("capitulo") == cid]
+        if not es:
+            continue
+        estado = _plano(c.get("estado", ""))
+        citan = [e for e in es if _lista(e.meta.get("claims"))]
+        if estado == "pendiente":
+            hallazgo = [e.id for e in citan if e.intencion in ("cifra", "revelacion")]
+            if hallazgo:
+                bloqueos.append(f"mapa: «{cid}» no se ha ejecutado y {', '.join(hallazgo)} lo presenta como hallazgo; "
+                                "cuéntalo como prueba pendiente con sus dos finales")
+        elif not citan:
+            bloqueos.append(f"mapa: «{cid}» pregunta «{c['pregunta'][:70]}» y ninguna escena paga la respuesta "
+                            "(cita su afirmación con «> claims:»)")
+        else:
+            cifras = [x.strip() for x in re.split(r";", c.get("cifras", "")) if x.strip() not in ("", "—", "-")]
+            textos = [e.texto for e in es] + [g.claims[x]["texto"] for e in citan for x in _lista(e.meta.get("claims"))
+                                             if x in g.claims]
+            if cifras and not any(_respalda(n.replace(",", "."), textos) or n in " ".join(textos) for n in cifras):
+                avisos.append(f"mapa: «{cid}» no dice ninguna cifra de su resultado ({'; '.join(cifras)})")
+        pide = float(c.get("observar") or 0)
+        da = sum(_seg(e, "observar") for e in es)
+        if pide and da < pide:
+            bloqueos.append(f"mapa: «{cid}» deja {da:g} s para mirar su resultado y el mapa pide {pide:g} s "
+                            "(«> observar:» en sus escenas); no lo tapes con voz")
+        voz = sum(len(_palabras(e.texto)) / vel for e in es)
+        if c.get("voz") and voz > 1.25 * float(c["voz"]):
+            avisos.append(f"mapa: «{cid}» tiene ≈{voz:.0f} s de voz y el mapa le da {float(c['voz']):g} s; el tiempo "
+                          "que sobra es para visuales y pausas, no para más texto")
+    return bloqueos, avisos
+
+
+def mapa_de_arquitectura(doc: dict) -> dict:
+    """Convierte arquitectura.json (skill capitulos ≥ 0.2) al mapa que entiende este guion."""
+    p = doc.get("payload") or {}
+    mapa = {"_meta": {"fuente": f"{doc.get('artifact_id')} · capitulos {doc.get('skill_version')}"}}
+    for c in p.get("capitulos", []):
+        cid = c.get("id") or c["pregunta"]["id"]
+        dep = c.get("depende") or []
+        t = c.get("tiempos") or {}
+        mapa[cid] = {"pregunta": c["pregunta"]["texto"], "resultado": c["resultado"].get("id", ""),
+                     "estado": c["resultado"].get("estado", ""), "signo": c["resultado"].get("signo", ""),
+                     "cifras": "; ".join(str(x.get("valor", x)) if isinstance(x, dict) else str(x)
+                                         for x in c["resultado"].get("cifras") or []),
+                     "depende": ", ".join(d["capitulo"] for d in dep if d.get("relacion") == "documentada"),
+                     "editorial": ", ".join(d["capitulo"] for d in dep if d.get("relacion") != "documentada"),
+                     "observar": str(t.get("visual_sin_voz_s", "")), "voz": str(t.get("voz_s", "")),
+                     "pausa": str(t.get("pausa_s", ""))}
+    return mapa
+
+
+def comparar_mapa(g: Guion, doc: dict) -> list:
+    """Diferencias entre el mapa pegado en el guion y arquitectura.json (que nadie lo edite para que pase)."""
+    esperado, actual = _capitulos(Guion({}, [], {}, Path("."), mapa_de_arquitectura(doc))), _capitulos(g)
+    out = []
+    if list(esperado) != list(actual):
+        out.append(f"los capítulos del mapa no son los de arquitectura.json: {', '.join(actual) or '—'} contra "
+                   f"{', '.join(esperado)}")
+    for cid in set(esperado) & set(actual):
+        for k in ("depende", "editorial", "estado"):
+            if set(_lista(esperado[cid].get(k))) != set(_lista(actual[cid].get(k))):
+                out.append(f"«{cid}»: {k} dice «{actual[cid].get(k, '')}» y arquitectura.json «{esperado[cid].get(k)}»")
+    return out
+
+
+def control_mapa(g: Guion, arquitectura=None, vel=None) -> dict:
+    """El control después de redactar: dependencias, preguntas pagadas, tiempo para mirar y voz que no rellena."""
+    vel = velocidad(g, vel)
+    bloqueos = []
+    if arquitectura:
+        doc = json.loads(Path(arquitectura).read_text(encoding="utf-8"))
+        if _capitulos(g):
+            bloqueos += [f"mapa: {x}" for x in comparar_mapa(g, doc)]
+        else:
+            g.mapa = mapa_de_arquitectura(doc)
+    if not _capitulos(g):
+        bloqueos.append("no hay mapa de capítulos: pega el de escaleta.md («## Mapa de capítulos») o usa --mapa")
+        avisos = []
+    else:
+        ob, avisos = reglas_orden(g)
+        mb, ma = revisar_mapa(g, vel)
+        bloqueos += ob + mb
+        avisos += ma
+    filas = tiempos(g, vel)
+    return {"formato": g.meta.get("formato", "datos"), "velocidad": vel, "duracion_s": filas[-1][3] if filas else 0,
+            "escenas": [{"id": e.id, "intencion": e.intencion, "titulo": e.titulo, "palabras": n, "inicio": i,
+                         "fin": f} for e, n, i, f in filas],
+            "capitulos": list(_capitulos(g)), "tiempo": relojes(g, vel), "bloqueos": bloqueos, "avisos": avisos,
+            "veredicto": "REVISAR" if bloqueos else "GO", "nota": NOTA_GO}
+
+
+def orden(g: Guion, tope: int = 7) -> dict:
+    """Prueba adversarial barata: baraja las escenas centrales y quita una por una. Dice si la revisión ve el orden."""
+    esc = g.escenas
+    ini = 1 if esc and esc[0].intencion == "apertura" else 0
+    fin = len(esc) - 1 if len(esc) > 1 and esc[-1].intencion == "cierre" else len(esc)
+    medio = esc[ini:fin]
+    malas = lambda lista: reglas_orden(g, lista)[0] + _promesas(lista)
+    base = malas(esc)
+    n = len(medio)
+    if n <= tope:
+        candidatos, exhaustivo = list(itertools.permutations(range(n))), True
+    else:
+        candidatos = [tuple(range(n))]
+        for i, j in itertools.combinations(range(n), 2):
+            q = list(range(n))
+            q[i], q[j] = q[j], q[i]
+            candidatos.append(tuple(q))
+        exhaustivo = False
+    validos = [q for q in candidatos if not malas(esc[:ini] + [medio[k] for k in q] + esc[fin:])]
+    libres = []
+    for i, j in itertools.combinations(range(n), 2):
+        q = list(range(n))
+        q[i], q[j] = q[j], q[i]
+        if not malas(esc[:ini] + [medio[k] for k in q] + esc[fin:]):
+            libres.append([medio[i].id, medio[j].id])
+    antes = set(base)
+    ablacion = []
+    for k, e in enumerate(medio):
+        sin = esc[:ini] + medio[:k] + medio[k + 1:] + esc[fin:]
+        nuevos = [x for x in malas(sin) if x not in antes]
+        ablacion.append({"id": e.id, "intencion": e.intencion, "titulo": e.titulo, "pierde": nuevos})
+    ciego = n >= 2 and len(validos) == len(candidatos)
+    return {"escenas_centrales": n, "ordenes_probados": len(candidatos), "ordenes_validos": len(validos),
+            "exhaustivo": exhaustivo, "original_valido": not base, "bloqueos_original": base,
+            "intercambiables": libres, "ablacion": ablacion,
+            "veredicto": "CIEGO" if ciego else ("REVISAR" if base else "VE EL ORDEN")}
 
 
 # ---------------------------------------------------------------- auditoría de evidencia y curva dramática
@@ -871,9 +1152,10 @@ PLANTILLAS = {
          ["visual: plano inicial", "abre: p1", "motivo: (imagen que regresará)"]),
         ("cifra", "Primera evidencia fuerte", "La primera evidencia llega pronto y hace trabajo real.",
          ["visual: qué se ve", "claims: c1", "valor: 0"]),
-        ("explicacion", "Tesis provisional", "Una lectura inicial, a propósito incompleta.", ["visual: qué se ve"]),
+        ("explicacion", "Tesis provisional", "Una lectura inicial, a propósito incompleta.",
+         ["visual: qué se ve", "id: lectura", "depende: c1"]),
         ("revelacion", "Algo cambia", "Lo que hace que la lectura inicial ya no alcance.",
-         ["visual: qué se ve", "claims: c1", "frase: la frase que se queda"]),
+         ["visual: qué se ve", "claims: c1", "frase: la frase que se queda", "depende: lectura"]),
         ("explicacion", "Complicación y giro", "El problema importante no era el que parecía.",
          ["visual: qué se ve", "motivo: (la misma imagen, con otro sentido)"]),
         ("cierre", "Payoff", "Contesta la pregunta inicial, vuelve a la imagen y deja una pregunta abierta.",
@@ -885,10 +1167,10 @@ PLANTILLAS = {
          ["visual: plano inicial", "abre: p1"]),
         ("seccion", "Cómo lo vamos a averiguar", "La unidad de datos en palabras comunes y su punto ciego.",
          ["visual: tarjeta de sección", "titulo: TÍTULO"]),
-        ("cifra", "El primer indicio", "Siempre n/N junto al porcentaje.",
-         ["visual: gráfico", "claims: c1", "grafico: barras | Título"]),
+        ("cifra", "El primer indicio", "Siempre n/N junto al porcentaje. Deja que el público mire el gráfico.",
+         ["visual: gráfico", "capitulo: C1", "observar: 6", "claims: c1", "grafico: barras | Título"]),
         ("revelacion", "El giro", "Qué cambia al mirar con otro denominador o un contraejemplo.",
-         ["visual: qué se ve", "claims: c1"]),
+         ["visual: qué se ve", "capitulo: C2", "observar: 4", "claims: c1"]),
         ("cierre", "La firma", "La afirmación cuantificada, su límite y la siguiente pregunta.",
          ["visual: la imagen del inicio", "paga: p1", "cta: una sola acción"]),
     ]),
@@ -928,6 +1210,12 @@ def plantilla(formato: str) -> str:
         out.insert(out.index("> grafico: barras | Título") + 1, "")
         i = out.index("> grafico: barras | Título") + 1
         out[i:i] = ["| Grupo | Valor |", "|---|---|", "| A | 1 |", "| B | 2 |"]
+    if formato == "datos":
+        out += ["## Mapa de capítulos",
+                "> fuente: pega aquí el mapa de escaleta.md (skill capitulos de DataCollectionMov); no lo escribas a mano",
+                "- C1: ¿La primera pregunta? | resultado: R1 | estado: comprobado | signo: positivo | observar: 6 | voz: 40",
+                "- C2: ¿La pregunta que deja el primer resultado? | resultado: R2 | estado: comprobado | signo: negativo"
+                " | depende: C1 | observar: 4 | voz: 40", ""]
     out += ["## Afirmaciones", "- c1: Texto exacto de lo que se afirma | fuente: archivo, enlace o informe | "
                                "estado: borrador | limites: qué no prueba", "",
             "- p1 se abre en la apertura y se paga en el cierre (las promesas no se exportan)."]
@@ -951,7 +1239,30 @@ def _imprimir(r: dict) -> None:
             print(f"\n{titulo} ({len(lista)}):")
             for x in lista:
                 print(f"  - {x}")
-    print(f"\n{r['veredicto']}")
+    if r.get("tiempo"):
+        t = r["tiempo"]
+        print(f"\nTiempo: {t['voz_s'] / 60:.1f} min de voz + {t['visual_sin_voz_s']:g} s de visuales sin voz + "
+              f"{t['pausas_s']:g} s de pausas = {t['total_s'] / 60:.1f} min")
+    print(f"\n{r['veredicto']}" + (f" · {r['nota']}" if r.get("nota") else ""))
+
+
+def _imprimir_orden(r: dict) -> None:
+    modo = "todos los órdenes" if r["exhaustivo"] else "el original y cada intercambio de dos escenas"
+    print(f"Orden · {r['escenas_centrales']} escenas entre la apertura y el cierre · probé {modo}")
+    print(f"  {r['ordenes_validos']} de {r['ordenes_probados']} órdenes respetan dependencias y promesas"
+          + ("" if r["original_valido"] else " (el orden actual no)"))
+    if r["intercambiables"]:
+        print("  Se pueden intercambiar sin romper nada: " + ", ".join(f"{a}↔{b}" for a, b in r["intercambiables"]))
+    print("\nSi se quita una escena:")
+    for x in r["ablacion"]:
+        print(f"  {x['id']:<10} {x['intencion']:<12} " + ("nada depende de ella" if not x["pierde"] else
+                                                            f"{len(x['pierde'])} cosa(s) quedan sin sustento"))
+        for y in x["pierde"][:4]:
+            print(f"      - {y}")
+    for y in r["bloqueos_original"]:
+        print(f"  - {y}")
+    print(f"\n{r['veredicto']}" + (": la revisión acepta cualquier orden; di de qué depende cada escena "
+                                   "(«> depende:») o pega el mapa de capítulos" if r["veredicto"] == "CIEGO" else ""))
 
 
 def _imprimir_auditoria(r: dict) -> None:
@@ -1009,6 +1320,14 @@ def main(argv=None) -> int:
     s.add_argument("guion", type=Path)
     s.add_argument("--json", action="store_true")
     s.add_argument("--velocidad", type=float)
+    s = sub.add_parser("orden", help="baraja y quita escenas: ¿la revisión ve el orden?")
+    s.add_argument("guion", type=Path)
+    s.add_argument("--json", action="store_true")
+    s = sub.add_parser("mapa", help="después de redactar: ¿el guion respetó el mapa de capítulos?")
+    s.add_argument("guion", type=Path)
+    s.add_argument("--mapa", type=Path, help="arquitectura.json de la skill capitulos; compara y, si falta, lo usa")
+    s.add_argument("--json", action="store_true")
+    s.add_argument("--velocidad", type=float)
     s = sub.add_parser("exportar", help="script.json del contrato común T13")
     s.add_argument("guion", type=Path)
     s.add_argument("-o", "--salida", type=Path, required=True)
@@ -1049,6 +1368,14 @@ def main(argv=None) -> int:
             r = curva(leer(a.guion), a.velocidad)
             print(json.dumps(r, ensure_ascii=False, indent=1)) if a.json else _imprimir_curva(r)
             return 0
+        if a.cmd == "orden":
+            r = orden(leer(a.guion))
+            print(json.dumps(r, ensure_ascii=False, indent=1)) if a.json else _imprimir_orden(r)
+            return 2 if r["veredicto"] != "VE EL ORDEN" else 0
+        if a.cmd == "mapa":
+            r = control_mapa(leer(a.guion), a.mapa, a.velocidad)
+            print(json.dumps(r, ensure_ascii=False, indent=1)) if a.json else _imprimir(r)
+            return 2 if r["bloqueos"] else 0
         if a.cmd == "revisar":
             r = revisar(leer(a.guion), a.velocidad)
             print(json.dumps(r, ensure_ascii=False, indent=1)) if a.json else _imprimir(r)
