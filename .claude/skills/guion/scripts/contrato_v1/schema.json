@@ -1,0 +1,637 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ADL video exchange v1.0.0",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "episode_id",
+        "revision",
+        "language",
+        "synthetic",
+        "kind",
+        "claims",
+        "scenes",
+        "budget"
+      ],
+      "properties": {
+        "schema_version": {
+          "enum": [
+            "1.0.0"
+          ]
+        },
+        "episode_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "script"
+          ]
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "revision",
+              "text",
+              "evidence_id",
+              "evidence_revision",
+              "source",
+              "limitations",
+              "status",
+              "allowed_use"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "evidence_revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "status": {
+                "enum": [
+                  "draft",
+                  "verified",
+                  "blocked"
+                ]
+              },
+              "allowed_use": {
+                "enum": [
+                  "internal",
+                  "editorial",
+                  "none"
+                ]
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "narration",
+              "anchor",
+              "intention",
+              "visual_purpose",
+              "times",
+              "claims",
+              "cues"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "narration": {
+                "type": "string",
+                "minLength": 1
+              },
+              "anchor": {
+                "type": "string",
+                "minLength": 1
+              },
+              "intention": {
+                "enum": [
+                  "apertura",
+                  "seccion",
+                  "cifra",
+                  "explicacion",
+                  "definicion",
+                  "revelacion",
+                  "cita",
+                  "profundidad",
+                  "cierre"
+                ]
+              },
+              "visual_purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "times": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "estimated"
+                ],
+                "properties": {
+                  "estimated": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "first_cut": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "montage": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "revision"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "minItems": 0
+              },
+              "cues": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "role",
+                    "required",
+                    "purpose",
+                    "claims",
+                    "alternative_cue_id"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                    },
+                    "role": {
+                      "enum": [
+                        "context",
+                        "evidence",
+                        "chart",
+                        "decoration"
+                      ]
+                    },
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "purpose": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "claims": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "revision"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                          },
+                          "revision": {
+                            "type": "integer",
+                            "minimum": 1
+                          }
+                        }
+                      },
+                      "minItems": 0
+                    },
+                    "alternative_cue_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "offset_s": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "duration_s": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "minItems": 0
+              },
+              "chart": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "tipo",
+                  "tabla"
+                ],
+                "properties": {
+                  "tipo": {
+                    "enum": [
+                      "barras",
+                      "histograma",
+                      "linea",
+                      "area",
+                      "caja",
+                      "dispersion",
+                      "clustering",
+                      "ridgeline",
+                      "dona",
+                      "cascada",
+                      "mapa_calor",
+                      "carrera"
+                    ]
+                  },
+                  "tabla": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": [
+                          "string",
+                          "number"
+                        ]
+                      },
+                      "minItems": 1
+                    },
+                    "minItems": 2
+                  },
+                  "titulo": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "editorial": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "promise": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "prefix": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "suffix": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "term": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "definition": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "quote": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "author": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "phrase": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "hook_anchor": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "max_api_calls",
+            "max_attempts",
+            "currency",
+            "cost_actual",
+            "cost_limit",
+            "stop_rule"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "offline",
+                "capped"
+              ]
+            },
+            "max_api_calls": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_attempts": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "currency": {
+              "enum": [
+                "MXN",
+                "USD"
+              ]
+            },
+            "cost_actual": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "cost_limit": {
+              "type": "number",
+              "minimum": 0
+            },
+            "stop_rule": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "episode_id",
+        "revision",
+        "language",
+        "synthetic",
+        "kind",
+        "script_sha256",
+        "assets"
+      ],
+      "properties": {
+        "schema_version": {
+          "enum": [
+            "1.0.0"
+          ]
+        },
+        "episode_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "media"
+          ]
+        },
+        "script_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cue_id",
+              "scene_id",
+              "role",
+              "status",
+              "path",
+              "sha256",
+              "kind",
+              "provenance_kind",
+              "duration_s",
+              "source_offset_s",
+              "source",
+              "credit",
+              "license",
+              "permission",
+              "audio_use",
+              "claims"
+            ],
+            "properties": {
+              "cue_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "scene_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "role": {
+                "enum": [
+                  "context",
+                  "evidence",
+                  "chart",
+                  "decoration"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "ready",
+                  "review",
+                  "missing"
+                ]
+              },
+              "path": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "kind": {
+                "enum": [
+                  "image",
+                  "video",
+                  "audio",
+                  "data",
+                  "unknown"
+                ]
+              },
+              "provenance_kind": {
+                "enum": [
+                  "documentary",
+                  "original",
+                  "stock",
+                  "unknown"
+                ]
+              },
+              "duration_s": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "source_offset_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "credit": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "license": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "permission": {
+                "enum": [
+                  "authorized",
+                  "own",
+                  "public_domain",
+                  "licensed",
+                  "uncertain",
+                  "denied"
+                ]
+              },
+              "audio_use": {
+                "enum": [
+                  "mute",
+                  "authorized",
+                  "not_applicable"
+                ]
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "revision"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "minItems": 0
+              }
+            }
+          },
+          "minItems": 0
+        }
+      }
+    }
+  ]
+}
