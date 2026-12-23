@@ -1,6 +1,6 @@
 {
  "ronda": "guiones-3",
- "nota": "Qué modelo de OpenAI y qué nivel de razonamiento escriben mejor con la skill de guion (pidió José Carlos el 23 dic 2026, tras ver que nano y mini quedaban básicos). Recomendaciones de la guía de OpenAI: GPT-6.3 Astra con esfuerzo bajo para pulir con un estilo dado, GPT-6.2 Sol con esfuerzo medio para borradores, GPT-6.1 Terra para escritura clara y natural. Se prueba Terra en dos niveles, como sugiere la guía.",
+ "nota": "Qué modelo de OpenAI y qué nivel de razonamiento escriben mejor con la skill de guion, con ejemplos nuevos de distintas partes del guion (pidió José Carlos el 23 dic 2026: «innova, dame ejemplos nuevos, y de diferentes partes del script»). La guía de OpenAI recomienda GPT-6.3 Astra con esfuerzo bajo para pulir con un estilo dado y GPT-6.2 Sol con esfuerzo medio para borradores; GPT-6.1 Terra se anuncia para escritura clara y natural, y se prueba en dos niveles.",
  "max_salida": 12000,
  "modelos": [
   {
@@ -38,22 +38,34 @@
  ],
  "pruebas": [
   {
-   "id": "g3-apertura-12-01",
+   "id": "g3-apertura-09-01",
    "tarea": "apertura",
-   "material": "material/ensayo_2026-12-01_v2.md",
-   "instruccion": "Escribe una sola apertura nueva para este ensayo, de 120 a 200 palabras, siguiendo la skill de guion: una historia con personas con nombre que sea el mismo problema del video (no un adorno), contada hasta el momento de la decisión o de la entrega y cortada sin desenlace; luego un puente que le hable al espectador sin presentar personajes nuevos, y la pregunta central dicha con naturalidad. No empieces con «Imagina». Usa palabras de plática, nada rebuscado. Si la historia es real, que sea un hecho conocido y verificable; si es inventada, dilo con naturalidad. Devuelve solo la locución, sin títulos ni notas."
+   "material": "material/ensayo_2026-09-01_v2.md",
+   "instruccion": "Escribe una sola apertura nueva para este ensayo (hoy abre con «Imagina dos escenas»), de 130 a 200 palabras, siguiendo la skill: una historia con personas con nombre que sea el mismo problema del video, contada hasta el momento de la decisión y cortada sin desenlace, para pagarla en el cierre; luego un puente que le hable al espectador sin presentar personajes nuevos, y la pregunta central dicha con naturalidad. No empieces con «Imagina». No uses ejemplos que ya vimos en rondas anteriores: el soldado y el atajo, el relevo de Pekín, las pasarelas del Hyatt, la cena de Ana, Luis y Marta, ni la administradora de la marca verde. Usa palabras de plática, nada rebuscado ni de época. No inventes datos: si una historia es real, que sea un hecho conocido y verificable; si es inventada, dilo con naturalidad. Devuelve solo la locución, sin títulos ni notas."
   },
   {
-   "id": "g3-cierre-12-01",
+   "id": "g3-giro-09-25",
+   "tarea": "potenciar",
+   "material": "material/ensayo_2026-09-25_v2.md",
+   "instruccion": "Reescribe solo la sección «delegation-needs-an-institution» (el giro del ensayo, donde entra la electrificación) para que se oiga como un momento y no como una explicación: que la lección histórica llegue a través de una escena con personas, que cambie lo que el espectador creía y que conecte sin costura con la idea de institución. Conserva lo que afirma la sección sobre la electrificación sin agregar cifras ni detalles históricos nuevos; si necesitas una escena, que sea hipotética y se note. Entre 180 y 260 palabras. No uses ejemplos que ya vimos en rondas anteriores: el soldado y el atajo, el relevo de Pekín, las pasarelas del Hyatt, la cena de Ana, Luis y Marta, ni la administradora de la marca verde. Usa palabras de plática, nada rebuscado ni de época. No inventes datos: si una historia es real, que sea un hecho conocido y verificable; si es inventada, dilo con naturalidad. Devuelve solo la locución, sin títulos ni notas."
+  },
+  {
+   "id": "g3-cifras-12-01",
+   "tarea": "potenciar",
+   "material": "material/ensayo_2026-12-01_v2.md",
+   "instruccion": "Reescribe solo la sección «competence-is-not-continuity» (el tramo con las cifras del estudio) para que se entienda al oírla: que cada número tenga una imagen o comparación que lo haga sentir, que no se amontonen y que quede claro qué no prueba el estudio. No cambies ni agregues cifras: usa solo las de la afirmación respaldada. Marca entre corchetes qué cifra va en pantalla, por ejemplo [en pantalla: 98 → 12.7]. Entre 200 y 280 palabras. No uses ejemplos que ya vimos en rondas anteriores: el soldado y el atajo, el relevo de Pekín, las pasarelas del Hyatt, la cena de Ana, Luis y Marta, ni la administradora de la marca verde. Usa palabras de plática, nada rebuscado ni de época. No inventes datos: si una historia es real, que sea un hecho conocido y verificable; si es inventada, dilo con naturalidad. Devuelve solo la locución, sin títulos ni notas."
+  },
+  {
+   "id": "g3-cierre-09-04",
    "tarea": "cierre",
-   "material": "material/ensayo_2026-12-01_v2.md",
-   "instruccion": "La apertura nueva de este ensayo es esta (borrador; los datos del relevo están por verificar):\n\n<apertura>\nPekín, agosto de 2008. Eliminatoria del relevo 4x100. Estados Unidos corre con algunos de los hombres más rápidos del mundo. En la última entrega, Darvis Patton llega a toda velocidad y Tyson Gay ya va corriendo, con la mano hacia atrás, esperando sentir el testigo.\n\nCada uno ha hecho miles de entregas. Cada uno, por separado, está entre los mejores del planeta. Lo único que tienen que hacer es lo más sencillo de la carrera: pasar un tubo de aluminio de una mano a otra, sin frenar, dentro de una zona marcada en la pista.\n\nLa mano de Patton se estira. La de Gay se cierra.\n\nVamos a volver a esa mano. Porque algo muy parecido les pasa hoy a los asistentes de IA. Ana, Luis y Marta le piden a uno que organice la cena del viernes: Ana no quiere compartir su ubicación, Luis es alérgico a los mariscos, Marta pide que no sea caro. El asistente sabe buscar, comparar y reservar. Cada parte la hace bien.\n\nLa pregunta es qué pasa en la entrega: por qué una IA puede ser competente en cada paso y volverse poco fiable justo cuando tiene que pasar la intención al siguiente.\n</apertura>\n\nEscribe un solo cierre nuevo para el ensayo, de 150 a 220 palabras, siguiendo la skill de guion: primero resuelve la historia de esa apertura con su costo y con un desenlace que tenga sentido para esas personas; luego tu postura en primera persona («Al final, yo creo que…») sin darle al espectador la lección masticada; a lo mucho una pregunta que lo deje pensando, y una acción final que salga de la historia y no suene a fórmula. No inventes datos que la apertura no tenga. Devuelve solo la locución."
+   "material": "material/ensayo_2026-09-04_v2.md",
+   "instruccion": "Escribe un solo cierre nuevo para este ensayo, de 150 a 230 palabras, siguiendo la skill: primero resuelve la historia de la apertura (la estudiante que se queda en silencio cuando le quitan la pantalla; puedes darle nombre) con un desenlace que tenga sentido para ella y su costo; luego tu postura en primera persona («Al final, yo creo que…») sin darle al espectador la lección masticada; a lo mucho una pregunta que lo deje pensando, y una acción final que salga de la historia y no suene a fórmula. No uses ejemplos que ya vimos en rondas anteriores: el soldado y el atajo, el relevo de Pekín, las pasarelas del Hyatt, la cena de Ana, Luis y Marta, ni la administradora de la marca verde. Usa palabras de plática, nada rebuscado ni de época. No inventes datos: si una historia es real, que sea un hecho conocido y verificable; si es inventada, dilo con naturalidad. Devuelve solo la locución, sin títulos ni notas."
   },
   {
-   "id": "g3-revision-12-01",
+   "id": "g3-revision-09-01",
    "tarea": "revisar",
-   "material": "material/ensayo_2026-12-01_v2.md",
-   "instruccion": "Revisa este guion antes de grabar siguiendo oficio.md §5 y §6 de la skill. Empieza con un párrafo de contexto: de qué trata, cuál es su pregunta central (la del encabezado), su tesis y si el guion la contesta. Luego di si el arco se sostiene contra la pregunta central, la tesis y la pregunta final: dónde se abre la historia, dónde cambia la lectura y si el cierre resuelve lo que abrió la apertura. Después 3 a 5 cambios de mayor impacto, cada uno con un subtítulo corto, la línea exacta, qué se siente al oírlo y el arreglo; no cuentes cosas por contarlas. Cierra con lo que hay que conservar tal cual y el veredicto GO o REVISAR. Máximo 450 palabras, prosa clara; no reescribas el guion."
+   "material": "material/ensayo_2026-09-01_v2.md",
+   "instruccion": "Revisa este guion antes de grabar siguiendo oficio.md §5 y §6 de la skill. Empieza con un párrafo de contexto: de qué trata, su pregunta central (la del encabezado), su tesis y si el guion la contesta. Luego di si el arco se sostiene contra la pregunta central, la tesis y la pregunta final: dónde se abre la historia, dónde cambia la lectura y si el cierre resuelve lo que abrió la apertura. Después 3 a 5 cambios de mayor impacto, cada uno con un subtítulo corto, la línea exacta, qué se siente al oírlo y el arreglo; no cuentes cosas por contarlas. Cierra con lo que hay que conservar tal cual y el veredicto GO o REVISAR. Máximo 450 palabras, prosa clara; no reescribas el guion."
   }
  ]
 }
