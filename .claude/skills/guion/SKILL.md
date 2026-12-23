@@ -94,6 +94,12 @@ comentarios» le suena formal y básico. Si cambias el cierre, revisa que la ape
 | `site/casos/N-N/voz/indice.json` de mvp-ds-course | líneas de la intro; cada «Toca…» abre un tramo |
 | texto o Markdown suelto (`--formato`) | un párrafo por escena |
 
+**Qué modelo usar si no eres tú.** En la ronda a ciegas del 23 dic 2026 (5 partes del guion, él calificó):
+GPT-6.1 Terra con razonamiento medio empató en promedio con GPT-6.2 Sol (3.6 de 5) a la mitad del costo, y ganó
+dos de las cinco pruebas. Subirle el razonamiento a alto no mejoró nada, y GPT-6.3 Astra con razonamiento bajo
+costó siete veces más y sacó el promedio más bajo (3.4). gpt-5.4-nano y gpt-5.4-mini quedaron muy por debajo en la
+primera ronda. Claude con esta skill sacó 4.0. Es una sola persona y cinco textos: tómalo como punto de partida.
+
 Para pedirle el trabajo a otro modelo (por ejemplo el OpenAI que usa AI-News-Daily),
 `$G prompt guion.md --tarea potenciar|revisar|apertura|cierre` arma el mismo pedido con la skill;
 `--sin-skill` da la versión de control para comparar a ciegas.

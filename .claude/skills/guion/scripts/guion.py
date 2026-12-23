@@ -306,6 +306,9 @@ def revisar(g: Guion, vel=None) -> dict:
         if nombres and not any(re.search(rf"(?<!\w){re.escape(n)}(?!\w)", ci.texto) for n in nombres):
             a(ci, "el cierre no vuelve a nadie de la apertura (" + ", ".join(sorted(nombres)[:3]) + "); cuenta qué "
                   "le pasó y a qué costo antes de la reflexión")
+        if re.search(r"historia (es )?inventada|no se (que|como) (hizo|paso|termino|acabo)", _plano(ci.texto)):
+            a(ci, "el cierre recuerda que la historia es inventada o dice que no sabes cómo termina; si es tuya, "
+                  "dale un final y no lo repitas")
         if cta_txt and any(re.search(r, cta_txt) for r in CTA_FORMULA):
             a(ci, "la llamada a la acción es de fórmula; que salga de la historia o deje una duda que dé ganas "
                   "de comentar")

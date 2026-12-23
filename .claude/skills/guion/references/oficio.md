@@ -47,6 +47,12 @@ propias de investigación (gates científicos, aprobaciones); aquí queda lo que
      adelante, no pegada a la historia.
    - **Palabras de plática, no de novela:** nada de términos de época o poco comunes («ensilla el caballo»). Si él no
      la diría al platicar, cámbiala.
+
+   Y en la tercera ronda (23 dic 2026) ganó una historia real: Wiles anuncia que demostró el teorema de Fermat y
+   meses después un revisor le hace la pregunta que no puede contestar. Su nota: **cambia la anécdota escolar genérica
+   por un conflicto real y deja una tensión sostenida; hacia allá hay que apuntar.** Las cuatro versiones que abrían
+   con «Esta historia es inventada, pero…» y una maestra con su alumno se sintieron genéricas. Busca primero un caso
+   real y verificable donde el conflicto sea el mismo del video; inventa solo si no hay ninguno.
 2. Elige la que mejor deja claro, en 30 a 60 s, qué pasa, qué quiere averiguar el público y qué gana si se queda.
    Escribe plano inicial, locución y dos desenlaces posibles de la apuesta. **La apuesta va antes de la revelación.**
 3. Anota dónde se paga cada promesa (`> abre:` / `> paga:`) y qué imagen puede regresar en el cierre.
@@ -77,6 +83,10 @@ revelación → complicación → giro (el problema era otro) → tesis evolucio
   quítalo.
 - Con datos: siempre n/N junto al porcentaje; un nulo se muestra con su intervalo y lo que todavía no se distingue;
   hechos cercanos en el tiempo no prueban causa.
+- **Cifras al oído** (la versión que más le gustó en la tercera ronda): pocas cifras y una por frase, cada una con una
+  traducción simple («de casi siempre a casi nunca»), la cifra exacta en pantalla, una sola analogía y una línea
+  clara de lo que el estudio no prueba. **El público tiene criterio:** quita las frases que le explican lo que ya
+  entendió («si marcáramos en verde cada intento que salió bien…»).
 
 ## 4. El cierre: cierra la trama, no le resuelve todo al espectador
 
@@ -88,6 +98,10 @@ respuesta directa al espectador; se vale dejarlo pensar.**
    Ganó la carrera, pero a un costo irreparable…». El desenlace tiene que tener sentido en el mundo del personaje:
    «el soldado nunca volvió a hacerle caso a otra voz» no funciona, porque obedecer es su oficio. Que la apertura se
    vea distinta en retrospectiva.
+   - **No abras otra incógnita al cerrar.** Ganó el cierre que no dejaba pendiente «¿y qué calificación le
+     pusieron?».
+   - **Si la historia es tuya, termínala.** «No sé qué hizo después» en una historia que tú inventaste suena a hueco;
+     dale un final. Y no repitas «esta historia es inventada» en el cierre: si había que decirlo, ya se dijo al inicio.
 2. **Tu postura en primera persona**, en palabras comunes: «Al final, yo creo que…» le suena suyo. Es una opinión,
    no la moraleja completa: deja espacio para que el espectador saque la suya. No recites todo ni metas pruebas
    nuevas.
@@ -124,6 +138,11 @@ El autor resuelve los bloqueos, conserva los aciertos y devuelve solo las línea
 reabre la investigación; solo un error material respaldado la reabre.
 
 ## 6. Cómo se entrega una revisión
+
+En la tercera ronda todas las revisiones sacaron 3. La que eligió fue la única que **auditaba la evidencia** (qué
+afirmación no pudo comprobar y contra qué fuente revisarla) y daba un diagnóstico accionable. Y dejó una duda que
+sigue abierta: en un guion espera chisme, drama, altos y bajos; en un ensayo no, así que una revisión de ensayo no le
+dice si el guion engancha.
 
 En la ronda a ciegas la revisión que mejor le pareció fue la más ordenada, y la peor fue una lista de arreglos sin
 contexto («siete preguntas antes de la final») desconectada de lo que el episodio ya tiene planeado. Entrega así:
