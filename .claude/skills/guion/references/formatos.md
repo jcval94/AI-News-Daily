@@ -2,17 +2,25 @@
 
 | Formato | Dónde nace hoy | Qué cambia |
 |---|---|---|
-| `ensayo` · ensayo sobre IA, 7 a 20 min | a mano, o el escritor automático de AI-News-Daily | La noticia es evidencia, no la estructura. Voz completa de `voz.md`. |
+| `video` · video largo de YouTube, 8 a 15 min (antes `ensayo`) | a mano, o el escritor automático de AI-News-Daily | Una historia con gente y conflicto; la noticia es evidencia, no la estructura. Título, miniatura y re-ganchos. |
 | `datos` · episodio de descubrimiento con datos | DataCollectionMov (`discovery_labs/episodes/`) | La investigación manda: ver abajo. |
 | `suelto` · video del canal sin investigación | a mano | Mismo oficio, sin afirmaciones de datos o con pocas. |
 | `short` · vertical de menos de 1 min | a mano o recortado de un episodio | Gancho escrito 2 a 3 s, una sola idea, sin cierre largo. |
 | `intro` · intro cinematográfica de un caso del curso | mvp-ds-course (`site/casos/*/voz/indice.json`) | Pocas líneas, interacción («Toca…»), termina en la pregunta del caso; sin CTA. |
 
-## Ensayo sobre IA
+Todos los formatos son para YouTube salvo `intro`, que vive en el sitio del curso. **Ninguno es un ensayo**: él lo
+pidió así el 24 dic 2026 («no quiero ensayos ni tesis, quiero un video llamativo»). `formato: ensayo` se sigue
+leyendo como `video` para no romper guiones viejos.
 
+## Video largo de YouTube (antes «ensayo sobre IA»)
+
+- Empaque primero: `titulo:` y `miniatura:` en el encabezado, y una apertura que toca esa promesa antes de 30 s
+  (`oficio.md` §0). La duración sale de cuánto vale la pena contar: 1 o 2 casos fuertes sostienen 8 a 10 min; más
+  de 15 min necesita una segunda historia, no más argumento.
 - Si el guion lo produjo el pipeline de AI-News-Daily (`pipeline.run_hardened`, cuatro jueces y reparación), **no
   lo reescribas aquí**: ese repo ya tiene sus propios jueces y su memoria narrativa. Esta skill sirve para revisarlo
-  con `guion.py revisar` después de pasarlo a `guion.md`, o para escribir a mano un ensayo fuera del pipeline.
+  con `guion.py revisar` después de pasarlo a `guion.md`, o para escribir a mano un video fuera del pipeline. Ese
+  escritor todavía se llama «de ensayos» y su `discourse_profile.md` pide ensayos: cambiarlo es decisión suya.
 - Por defecto 1 o 2 piezas de evidencia fuertes; una tercera solo si añade un mecanismo, contraejemplo o
   consecuencia distinta.
 - Apertura: mejor una historia con personas con nombre y una decisión que se queda abierta (`oficio.md` §2).
@@ -34,7 +42,9 @@
 
 ## Short
 
-- Primera escena `apertura` con `> frase:` = el gancho que se lee en grande, sin subtítulos, 2 a 3 s.
+- `titulo:` en el encabezado (en un Short el título casi no se ve; lo que manda es el primer cuadro).
+- Primera escena `apertura` con `> frase:` = el gancho que se lee en grande, sin subtítulos, 2 a 3 s. Nada de
+  saludo ni presentación: el Short empieza a la mitad de la acción.
 - Una sola idea con su prueba. El CTA es opcional (`revisar` no lo exige en `short`).
 - Para recortar un Short de un episodio largo existe `recetas.entrega.short_desde_horizontal`.
 

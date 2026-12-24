@@ -58,9 +58,12 @@ For every lane:
 ## Guiones fuera del pipeline: skill `guion`
 
 `.claude/skills/guion/` es una copia fijada (ver su `ORIGEN.md`) de la skill de guion del canal, cuya fuente de verdad
-está en jcval94/harness-video. Úsala cuando una persona pida escribir, potenciar o revisar un guion a mano, o revisar
-lo que produjo el pipeline. No reemplaza al escritor, a los jueces ni a los gates deterministas de este repo, y aquí la
-voz vigente es `editorial/voice_profile.md` + `editorial/discourse_profile.md` (la skill lo dice).
+está en jcval94/harness-video. Úsala cuando una persona pida escribir, potenciar o revisar a mano un guion de video
+de YouTube (largo o Short), un gancho, una apertura, un cierre, el título o la miniatura, o revisar lo que produjo el
+pipeline. La skill escribe videos que enganchan, no ensayos (José Carlos, 24 dic 2026: «no quiero ensayos ni tesis,
+quiero un video llamativo»). No reemplaza al escritor, a los jueces ni a los gates deterministas de este repo; el
+escritor sigue los perfiles de `editorial/` (que todavía piden ensayos) hasta que él decida cambiarlos, y aquí la voz
+vigente es `editorial/voice_profile.md` + `editorial/discourse_profile.md` (la skill lo dice).
 
 ```bash
 python .claude/skills/guion/scripts/guion.py importar scripts/AAAA-MM-DD/script_sections.json -o /tmp/guion.md

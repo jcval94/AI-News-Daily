@@ -1,8 +1,8 @@
 # La voz del canal
 
 Resumen de `editorial/voice_profile.md` y `editorial/discourse_profile.md` de **jcval94/AI-News-Daily**
-(commit e4c3ba1, 22 dic 2026). Allá siguen siendo la fuente de verdad del escritor automático de ensayos; esta copia
-es para escribir y revisar a mano con Claude cualquier guion del canal. Si José Carlos cambia su voz en un lado,
+(commit e4c3ba1, 22 dic 2026). Allá siguen siendo la fuente de verdad del escritor automático (que todavía escribe ensayos);
+esta copia es para escribir y revisar a mano con Claude cualquier guion del canal, que es un video de YouTube. Si José Carlos cambia su voz en un lado,
 avísale que el otro quedó viejo (ver `docs/KNOWN_LIMITATIONS.md`).
 
 ## Quién habla
@@ -41,10 +41,12 @@ avísale que el otro quedó viejo (ver `docs/KNOWN_LIMITATIONS.md`).
   las implicaciones como si el espectador no pudiera inferir nada.
 - Pronunciar el esqueleto: «primer giro», «segunda revelación», «evidencia 1».
 
-## En los ensayos sobre IA
+## En los videos sobre IA
 
-- **El ensayo es el producto; la noticia es evidencia.** ≈40 % información, 60 % reflexión, contexto e impacto humano.
-- 7 a 20 minutos; la duración sale de cuánto vale la pena decir. 1 o 2 casos fuertes sostienen 7 a 10 minutos.
+- **No es un ensayo** (él, 24 dic 2026: «no quiero ensayos ni tesis, quiero un video llamativo»). **La historia es
+  el producto; la noticia es evidencia.** Más personas, consecuencias y chisme que resumen; la reflexión sale de lo
+  que le pasó a alguien, no de una tesis.
+- 8 a 15 minutos; la duración sale de cuánto vale la pena contar. 1 o 2 casos fuertes sostienen 8 a 10 minutos.
 - Interesan educación, cognición y dependencia de algoritmos, razonamiento, ética y sesgos, empleo, tecnología que
   resuelve problemas físicos. Se despriorizan drama corporativo, rondas de inversión y marketing sin cambio real.
 

@@ -1,18 +1,20 @@
 # El archivo guion.md
 
 Un guion es un Markdown normal que se lee de corrido y que `.claude/skills/guion/scripts/guion.py` entiende. Empieza con
-`python .claude/skills/guion/scripts/guion.py plantilla --formato ensayo > guion.md`.
+`python .claude/skills/guion/scripts/guion.py plantilla --formato video > guion.md`.
 
 ```markdown
 ---
 episodio: luz-verde            # se vuelve el episode_id del contrato
 revision: 1                    # súbelo cada vez que cambie la locución
 idioma: es-MX
-formato: ensayo                # ensayo | datos | suelto | short | intro
+formato: video                 # video | datos | suelto | short | intro («ensayo» se lee como video)
 duracion_objetivo: 10          # minutos (solo para avisar)
 velocidad: 2.5                 # palabras por segundo al hablar (≈150 por minuto); mídela con su voz
+titulo: Las pruebas pasaron. La pregunta no.   # menos de 60 caracteres
+miniatura: Palomita verde enorme y Lucía mirándola de reojo | ¿QUIÉN REVISÓ?   # qué se ve | 1 a 4 palabras
 pregunta: ¿Quién comprueba lo que una máquina da por terminado?
-tesis: La respuesta que el video defiende (opcional; importar la trae de episode_plan.json)
+tesis: La idea central (opcional; importar la trae de episode_plan.json); no se dice en voz alta
 pregunta_final: La única pregunta que puede quedar al final (opcional)
 promesa: Lo que el video sí puede mostrar
 ---

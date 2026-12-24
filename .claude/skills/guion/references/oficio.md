@@ -5,6 +5,23 @@ video-ending, video-retention-review, fresh-eyes-audience, lenguaje-de-los-datos
 22 dic 2026) y de la dramaturgia de `editorial/discourse_profile.md` de AI-News-Daily. Allá siguen con sus reglas
 propias de investigación (gates científicos, aprobaciones); aquí queda lo que sirve para cualquier guion del canal.
 
+## 0. Empaque: título y miniatura (YouTube)
+
+Él no quiere ensayos ni tesis; quiere un video llamativo (24 dic 2026). En YouTube la gente decide con el título y la
+miniatura si hace clic, y en los primeros segundos si se queda. Por eso el empaque se escribe **antes** que el guion
+y la apertura se escribe para cumplirlo.
+
+- **Título:** menos de 60 caracteres (en el celular se corta), una pregunta concreta en la cabeza de quien lo lee,
+  palabras de plática. Funciona con un conflicto («Las pruebas pasaron. La pregunta no.»), una persona y su apuesta,
+  una cifra que choca con lo que uno cree, o dos cosas verdaderas que parecen incompatibles. Nada de «no vas a creer»,
+  mayúsculas de grito ni promesas que el video no paga.
+- **Miniatura:** una sola imagen que se entiende en un vistazo (una cara con una emoción, un objeto, un contraste) y
+  un texto de 1 a 4 palabras que **no repite el título**: agrega la emoción, la cifra o la pregunta.
+- **Título, miniatura y apertura cuentan lo mismo.** Quien hizo clic tiene que ver en los primeros 30 s que el video
+  va a cumplir. Si la apertura cuenta otra cosa, se van aunque el video sea bueno.
+- Propón 3 a 5 pares y deja que él elija (`guion.py prompt guion.md --tarea empaque`). Él decide; un agente no
+  mide clics.
+
 ## 1. Antes de escribir
 
 - **Una pregunta y una promesa** que la evidencia pueda cumplir. Si el video solo muestra un boceto o un piloto,
@@ -53,9 +70,12 @@ propias de investigación (gates científicos, aprobaciones); aquí queda lo que
    por un conflicto real y deja una tensión sostenida; hacia allá hay que apuntar.** Las cuatro versiones que abrían
    con «Esta historia es inventada, pero…» y una maestra con su alumno se sintieron genéricas. Busca primero un caso
    real y verificable donde el conflicto sea el mismo del video; inventa solo si no hay ninguno.
-2. Elige la que mejor deja claro, en 30 a 60 s, qué pasa, qué quiere averiguar el público y qué gana si se queda.
+2. **La primera frase ya es la historia.** Sin «hola», «bienvenidos», «en este video», «hoy vamos a» ni presentarte:
+   una persona con nombre en una situación, en menos de 20 palabras («Viernes, dos de la mañana: Lucía ve diez
+   errores marcados en verde.»). Los saludos y la suscripción, si van, van después.
+3. Elige la que mejor deja claro, en 30 a 60 s, qué pasa, qué quiere averiguar el público y qué gana si se queda.
    Escribe plano inicial, locución y dos desenlaces posibles de la apuesta. **La apuesta va antes de la revelación.**
-3. Anota dónde se paga cada promesa (`> abre:` / `> paga:`) y qué imagen puede regresar en el cierre.
+4. Anota dónde se paga cada promesa (`> abre:` / `> paga:`) y qué imagen puede regresar en el cierre.
 
 Intriga extrema pero honesta: una historia que se corta antes de la decisión, escena sin explicación inmediata,
 afirmación contraintuitiva, detalle histórico raro y verdadero, imagen cotidiana que cambiará de sentido, salto en el
@@ -68,8 +88,16 @@ algo que el video no va a mostrar, la apertura no pasa. Debe funcionar también 
 
 ## 3. El cuerpo: movimiento, no tesis + ejemplos
 
-Gramática (no plantilla): tensión o escena → misterio → tesis provisional → evidencia fuerte pronto → primera
-revelación → complicación → giro (el problema era otro) → tesis evolucionada → payoff → pregunta final.
+Gramática (no plantilla): alguien en problemas → qué está en juego → lo que todos creen (la lectura fácil, contada
+como lo que alguien pensó) → prueba fuerte pronto → «pero entonces…» (revelación, chisme) → complicación → giro (el
+problema era otro) → lo que ahora sabemos → qué le pasó a la persona del inicio. No hay tesis que defender: hay una
+historia que se mueve y una idea que el público descubre en el camino.
+
+- **Re-ganchos:** no más de 60 a 90 s sin algo que reactive la atención (una revelación, una cifra que sorprende,
+  una cita, una pregunta nueva con `> abre:` que se paga después, otra persona, otro lugar). Una promesa abierta es
+  una razón para no irse; una explicación larga es una razón para irse.
+- **Cambios de patrón:** si tres escenas seguidas tienen la misma forma (voz sobre b-roll explicando), la cuarta
+  rompe: un gráfico que se mira en silencio (`> observar:`), una cita, una pregunta directa al espectador.
 
 - Si se puede adivinar la conclusión exacta en el minuto 2, el arco está plano.
 - Al menos un movimiento del tipo «hasta aquí pensaba que el problema era X; viendo esto, creo que es Y» (sin
@@ -147,7 +175,8 @@ dice si el guion engancha.
 En la ronda a ciegas la revisión que mejor le pareció fue la más ordenada, y la peor fue una lista de arreglos sin
 contexto («siete preguntas antes de la final») desconectada de lo que el episodio ya tiene planeado. Entrega así:
 
-1. **Contexto** en un párrafo: de qué trata el guion, su **pregunta central**, su tesis y si el guion la contesta.
+1. **Contexto** en un párrafo: de qué trata el guion, su **pregunta central**, su idea central y si el guion la
+   contesta.
    En AI-News-Daily salen de `episode_plan.json` (`central_question`, `thesis`, `narrative_arc`,
    `closing_question`); `guion.py importar` las pone en el encabezado y `revisar` las imprime arriba.
 2. **El arco contra lo planeado**: dónde se abre la historia, dónde cambia la lectura (revelación, giro), si la
