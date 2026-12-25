@@ -5,6 +5,7 @@
 Lee review/manual.json. Cada entrada trae scene_id, modality, why y una de dos formas de señalar el archivo:
   candidate_id                     algo que el buscador ya había encontrado
   provider + query + title         una búsqueda nueva, hecha por una persona o por Claude
+  provider + query + explore       solo anota qué hay, sin bajar nada
 in_s y out_s son opcionales: si faltan, el segmento lo elige la máquina.
 """
 from __future__ import annotations
@@ -48,7 +49,7 @@ def main(argv=None) -> int:
     scenes = {s["scene_id"]: s for s in json.loads((HERE / "input/media_requests.json").read_text("utf-8"))["scenes"]}
     wanted = json.loads((HERE / "review/manual.json").read_text("utf-8"))["entries"]
     eyes = ears = None
-    if not a.no_models:
+    if not a.no_models and any(not e.get("explore") for e in wanted if e["scene_id"] in a.scenes.split(",")):
         from .models import Ears, Eyes
         eyes, ears = Eyes(), Ears()
     for sid in a.scenes.split(","):
@@ -56,11 +57,23 @@ def main(argv=None) -> int:
         case = Case(scenes[sid], config, a.out, web, False)
         log = case.state.setdefault("manual_log", [])
         for entry in [e for e in wanted if e["scene_id"] == sid]:
-            key = json.dumps({k: entry.get(k) for k in ("candidate_id", "title", "modality", "in_s", "out_s")}, sort_keys=True)
+            key = json.dumps({k: entry.get(k) for k in ("candidate_id", "title", "modality", "provider", "query", "explore", "in_s", "out_s")}, sort_keys=True)
             if any(x["key"] == key and x["ok"] for x in log):
                 continue
             note = {"key": key, "ok": False, "why": entry["why"]}
             try:
+                if entry.get("explore"):
+                    rows, _ = _cached(web, entry["provider"], entry["query"], entry["modality"], 20, config["archive_trusted_collections"])
+                    trusted = set(config["archive_trusted_collections"]) | {"radio-aporee-maps"}
+                    for r in rows:
+                        r["rights"] = rights.assess(r, False, bool(trusted & set(r.get("collections") or [])))
+                    case.state.setdefault("explored", []).append({"provider": entry["provider"], "query": entry["query"], "modality": entry["modality"], "rows": rows})
+                    case.state["queries"].append({"scene_id": sid, "strategy": "M", "modality": entry["modality"], "provider": entry["provider"], "query": entry["query"], "origin": "manual",
+                                                  "status": "ok" if rows else "empty", "count": len(rows), "seconds": 0})
+                    note.update(ok=True, found=len(rows))
+                    log.append(note)
+                    save(case.path, case.state)
+                    continue
                 cand = find(case, entry)
                 if cand["rights"]["status"] != "eligible":
                     raise PermissionError("derechos: " + cand["rights"]["reason"])
