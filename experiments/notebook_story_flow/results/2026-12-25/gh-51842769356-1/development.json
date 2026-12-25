@@ -1,0 +1,102 @@
+{
+  "sections": [
+    {
+      "id": "step10_reconexion",
+      "text": "Vale, regresemos a esa pregunta del inicio: ¿qué pasa cuando intentamos convertir “IA responsable” en un sí/no basado en evidencia ejecutable… y descubrimos que la evidencia puede estar incompleta, que la evaluación puede sesgarse, o que el propio proceso de verificación puede fallar? \n\nLo que me incomoda de usar “luz verde” como si fuera una lámpara objetiva es que, a veces, la luz solo prueba que el filtro funcionó… no que el riesgo real quedó acotado. Y hoy tenemos dos pistas actuales para aterrizarlo, sin necesidad de esperar a otra tragedia histórica.",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Una pantalla que dice “APROBADO” mientras se ve que solo se ejecutó una parte del checklist; luego el checklist muestra “10 de 93 subrequisitos”."
+      ]
+    },
+    {
+      "id": "hook_problema",
+      "text": "Piensa en un veredicto binario como si fuera un semáforo para sistemas de alto impacto: salud, energía, transporte. Nadie quiere “quizá”. Queremos “pasa” o “no pasa”. \n\nPero cuando la decisión depende de evidencia que se puede ejecutar, medir o adjuntar como prueba, aparece una tentación: si la evidencia no cubre todo, el proceso aun así puede producir un resultado elegante… que no necesariamente corresponde a la seguridad completa. \n\nLa ironía es cruel: el formato “no aprobado / evidencia insuficiente” puede sonar a honestidad, cuando en realidad puede significar “el estándar que estamos usando no sabe leer ciertas incertidumbres”.",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Un semáforo que cambia a rojo por “evidencia insuficiente”; al lado, un gráfico con “zonas fuera del alcance del estándar”."
+      ]
+    },
+    {
+      "id": "hook_cita",
+      "text": "Me gusta anclar esto en algo que suena técnico pero es profundamente humano: cuando dependes de un sistema que produce evidencia verificable, también dependes de que la verificación sea realmente independiente y completa. \n\nEn ciencia, por ejemplo, se ha visto que incluso con revisión editorial pueden persistir referencias a trabajos inexistentes, y que casi la mitad de ciertas referencias falsas sobrevivieron cuando los investigadores podían cotejar con la publicación definitiva. No es idéntico a la IA, pero es un espejo: la cadena de verificación puede “parchear” síntomas sin cerrar el hueco de fondo.",
+      "evidence_ids": [
+        "citas_falsas_persisten_revision"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Capturas de pantalla de un artículo con una bibliografía resaltada; una nota dice “trabajo inexistente”."
+      ]
+    },
+    {
+      "id": "idea_A",
+      "text": "Primer pilar: la evaluación binaria exige evidencia ejecutable… y si esa evidencia es parcial, el veredicto termina midiendo el diseño del filtro, no necesariamente el riesgo real.\n\nAterrízalo con una imagen mental simple: imaginemos una prueba de certificación que toma un estándar largo—demasiado largo para checarlo completo en tiempo—y decide que solo con una porción ya “vemos el patrón”. Si el experimento se diseña para correr rápido, casi seguro que el sistema quedará “bien” en lo que se probó y quedará “gris” donde no se probó.\n\nAhora viene el punto clave: un rechazo por “cobertura, robustez y calibración” puede ser correcto… pero también puede estar diciendo algo distinto. Puede estar diciendo: “la evidencia que te traje no completa el rompecabezas que el estándar, en teoría, pretende resolver”. \n\nY aquí el veredicto se vuelve ambiguo. “Evidencia insuficiente” puede significar incertidumbre genuina del componente. O puede significar incertidumbre del procedimiento: la pregunta de seguridad que importa no está siendo evaluada.\n\nEsto conecta con el puente histórico que ya vimos: si la decisión institucional se arma con recortes de historia técnica—quién ve qué, y qué parte llega con el peso adecuado—la luz verde/no verde no prueba que la duda desapareció. Prueba que el sistema de decisión encontró una forma de operar con duda sin necesariamente eliminarla.\n\nEn IA responsable, ese recorte suele aparecer como “cumplimiento parcial”: se verifica el modelo en condiciones de laboratorio, o se verifica solo un subconjunto de fallos, o se verifica documentación… y luego se transforma eso en un sí/no que suena universal. Pero “un veredicto universal” construido con evidencia parcial es como sellar una puerta usando solo la cerradura, sin probar la pared.",
+      "evidence_ids": [
+        "certificacion_incompleta_standar"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Diagrama del estándar: 93 casillas; la prueba solo marca 10; el informe final concluye “evidencia insuficiente” sin haber tocado el resto."
+      ]
+    },
+    {
+      "id": "dato_1",
+      "text": "Dato y límite: un artículo describe una prueba de certificación de IA crítica donde se aplican 10 de 93 subrequisitos de un estándar propuesto a una red de detección de fallos sobre datos simulados de turbinas; el ejercicio rechazó el componente por cobertura, robustez y calibración, y declaró evidencia insuficiente en otros criterios. \n\nLímite: el mismo resumen presenta el ejercicio como prueba de concepto y no como validación independiente del estándar completo, así que el caso no demuestra que “siempre” se rechaza por la misma razón ni que ese estándar completo produciría idéntico resultado.",
+      "evidence_ids": [
+        "certificacion_incompleta_standar"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Tarjeta “10/93” y una lista “coverage/robustness/calibration” tachada parcialmente."
+      ]
+    },
+    {
+      "id": "idea_B_explica",
+      "text": "Segundo pilar: incluso cuando el intento de revisión es serio, la verificación distribuida o automatizada puede dejar pasar errores—y peor aún, puede generar la ilusión de que “ya se revisó”.\n\nAquí la estructura típica es tentadora: “hagamos que un modelo prepare la bibliografía / hagamos que un sistema produzca informes / hagamos que la auditoría consolide evidencias”. Eso reduce el trabajo humano… pero introduce una dependencia nueva: que la máquina y el proceso de revisión identifiquen exactamente los fallos importantes.\n\nEn particular, piensa en cómo se construye la “evidencia ejecutable”. Si el flujo depende de herramientas que proponen referencias o conclusiones con apariencia plausible, la verificación puede convertirse en un filtro de forma: “se ve citada”, “se ve consistente”, “parece trazable”. Y si el filtro humano se enfoca en lo dudoso que detecta la herramienta, o en coincidencias superficiales, se produce un fenómeno muy parecido al de los recortes de cobertura: el proceso corrige lo que encuentra.\n\nNo estoy diciendo que la revisión humana “siempre falle”. Estoy diciendo algo más sutil y más incómodo: cuando el proceso no está diseñado para buscar el tipo específico de error que el sistema comete, la verificación puede fallar de forma sistemática.\n\nY eso se conecta con tu inquietud original: si la decisión final “no aprueba” o “evidencia insuficiente” depende de una cadena que puede equivocarse, el veredicto no necesariamente representa incertidumbre acotada. Puede representar, simplemente, que una parte de la cadena detectó un problema… o que no lo detectó todavía.\n\nEn otras palabras: el semáforo no solo necesita datos; necesita garantías de independencia, de cobertura y de contraerrores. Sin esas garantías, la luz verde puede significar “se revisó lo suficiente para que el proceso se sienta bien”, no “se eliminó lo peligroso”.",
+      "evidence_ids": [
+        "citas_falsas_persisten_revision"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Flujo de verificación: herramienta genera → editor revisa → veredicto; una caja indica “no detectó referencia inexistente”."
+      ]
+    },
+    {
+      "id": "idea_B_desafio",
+      "text": "Micro-desafío para que lo sientas: supón que tú eres el evaluador. Tu sistema te entrega un paquete de evidencias con “trazabilidad” y “coherencia”. ¿Qué tan seguro estarías si supieras que parte del paquete fue generado automáticamente y que la revisión humana solo detecta una fracción de los errores plausibles?\n\nAhora imagina lo peor pero realista: que el proceso de evaluación no tiene incentivos para invertir en búsqueda exhaustiva de contraejemplos, porque eso cuesta tiempo o porque “evidencia insuficiente” no es un resultado que la organización quiera dejar como final.\n\nSi te suena a auditorías corporativas con KPI, vas por buen camino: el problema no es solo el algoritmo. Es el sistema de evaluación como decisión organizacional.",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Checklist de auditoría con un medidor: “tiempo de revisión” limitado; se marcan algunas casillas y otras quedan en blanco."
+      ]
+    },
+    {
+      "id": "dato_2",
+      "text": "Dato y límite: una auditoría documentó un aumento de referencias a trabajos inexistentes en repositorios científicos desde finales de 2022; en casos donde los investigadores podían cotejar con la publicación definitiva, algunas referencias falsas de preprints persistieron en registros casi la mitad de las veces. Los autores vinculan el patrón con el uso de modelos de lenguaje, pero el método no atribuye individualmente cada cita falsa a una herramienta específica.\n\nLímite: el estudio no prueba causalidad uno-a-uno por cita ni cuantifica qué porcentaje queda después de una segunda capa de control en cada revista o disciplina; solo muestra que la cadena de verificación puede no cerrar el hueco.",
+      "evidence_ids": [
+        "citas_falsas_persisten_revision"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Gráfica “casi la mitad persistió” con una nota “no atribuye herramienta específica”."
+      ]
+    },
+    {
+      "id": "idea_C",
+      "text": "Tercer pilar: transformación—de “evidencia parcial” a veredicto confiable con garantías de cobertura, independencia y contraerrores.\n\nHasta aquí hemos hablado de dos fallas distintas: (1) cobertura incompleta del estándar/evaluación; (2) verificación que parece sólida pero puede dejar pasar errores por cómo se distribuye o automatiza el trabajo. Ahora toca lo más importante para IA responsable: ¿qué garantías mínimas debería exigir una luz verde que no sea solo un “aprobado por formato”?\n\nMi lectura es que “aprobado/no aprobado” no es el villano. Lo que falla es tratarlo como si fuera equivalente a “seguro”. Si el sistema no puede explicar—de forma verificable—qué parte del riesgo quedó acotada, el veredicto se vuelve un empaque.\n\nEntonces, ¿qué pedirle al proceso? No una lista mágica de requisitos, sino tres ideas operativas (y ojo: las traduzco a garantías, no a promesas).\n\n1) Cobertura medible: que el evaluador pueda decir, con honestidad, qué subcomponentes del estándar se ejecutaron y cuáles no. Y que ese “no ejecutado” impacte el resultado, no quede disimulado detrás de palabras bonitas. El dato que vimos de la prueba de 10 de 93 subrequisitos ilustra el riesgo: “evidencia insuficiente” puede ser sincera, pero solo si también es traducida como incertidumbre real del sistema y no como incertidumbre del procedimiento.\n\n2) Independencia de la cadena: que quien diseña o provee el material de evidencia no sea quien controla la manera en que se valida. En IA, esto suele volverse difícil porque las auditorías pueden depender de instrumentos o datos que el propio proveedor suministra. Pero sin independencia, la revisión se parece demasiado a un jurado que audita su propio guion.\n\n3) Contraerrores contra el error plausible: que el sistema no solo detecte fallos fáciles, sino que contemple cómo puede engañarse a sí mismo. El caso de referencias inexistentes persistiendo, incluso cuando había capacidad de cotejo, sugiere que los errores plausibles pueden sobrevivir si la verificación no está orientada a los puntos donde la evidencia se vuelve creíble sin ser correcta.\n\n¿Y aquí entra el giro que cambia el significado del motivo de “la luz verde”? La luz verde no debería ser un semáforo hacia la seguridad. Debería ser un marcador de que el proceso—con sus límites—logró acotar incertidumbre sin incentivos a maquillarla.\n\nEn sistemas humanos de alto riesgo, un “no aprobado” por evidencia insuficiente puede ser honesto… pero también debe venir acompañado de una pregunta práctica: ¿evidencia insuficiente sobre el sistema, o evidencia insuficiente sobre el estándar y su forma de evaluarlo? Si no separas esas dos cosas, conviertes la decisión binaria en un filtro organizacional.\n\nY esa es la tensión final: el veredicto que promete responsabilidad puede terminar siendo un mecanismo que transfiere la carga de corregir errores a terceros (lectores, revisores tardíos, usuarios finales, o el próximo ciclo de auditoría). El reto es diseñar una verificación que pueda decir “no sabemos” de manera útil—y que, cuando diga “sí”, sepa demostrar qué dudas quedaron realmente acotadas.",
+      "evidence_ids": [
+        "certificacion_incompleta_standar",
+        "citas_falsas_persisten_revision"
+      ],
+      "memory_claim_indices": [
+        1,
+        2,
+        4
+      ],
+      "visual_queries": [
+        "Tres paneles titulados Cobertura / Independencia / Contraerrores; cada uno muestra qué evidencia entra y qué no. Al final, la luz verde aparece solo si los tres paneles están completos y auditables."
+      ]
+    }
+  ]
+}

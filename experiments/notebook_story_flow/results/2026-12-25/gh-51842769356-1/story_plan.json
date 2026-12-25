@@ -1,0 +1,106 @@
+{
+  "central_question": "¿Qué pasa cuando intentamos convertir “IA responsable” en una decisión binaria (aprobado/no aprobado) basada en evidencia ejecutable… y descubrimos que la evidencia puede ser incompleta, la evaluación puede tener sesgos o el propio proceso de verificación puede introducir errores?",
+  "provisional_thesis": "La dificultad no es que falten pruebas, sino que la evaluación ejecutable suele estar diseñada como un filtro: mide lo que es medible, deja zonas sin cubrir y, a veces, transfiere el costo de la verificación a terceros. En sistemas de alto riesgo, “aprobado” no debería equivaler a “seguro”: debería significar que la incertidumbre quedó acotada de forma verificable y sin incentivos a suavizar el resultado.",
+  "evolved_thesis": "Un veredicto de “no aprobado” o “evidencia insuficiente” puede ser honesto y, aun así, no resolver el problema: si el proceso de verificación es parcial, no independiente o incapaz de detectar errores de su propia cadena de evidencia, la evaluación termina midiendo más la calidad del filtro que la seguridad real. La pregunta clave no es “¿qué estándar?” sino “¿qué garantías de cobertura, independencia y contraerrores existen para que el veredicto sea confiable sin incentivos a maquillar?”.",
+  "core_ideas": [
+    "La evaluación binaria (aprobado/no aprobado) exige una forma de evidencia ejecutable; cuando esa evidencia es parcial, el veredicto captura el diseño del filtro más que el riesgo real.",
+    "Incluso cuando la revisión es “seria”, la verificación distribuida o automatizada puede dejar pasar errores (p. ej., evidencia que parece verificable pero no lo es).",
+    "Para sistemas con impacto humano alto, lo crítico es que el proceso de verificación pueda producir “no aprobado” por incertidumbre real sin convertirse en una caja negra institucional ni desplazar el costo a terceros."
+  ],
+  "motif": "La luz verde que no garantiza seguridad",
+  "pillars": [
+    "Cobertura: qué parte de la evidencia queda fuera del estándar o de la prueba ejecutable",
+    "Independencia y circulación: quién diseña, quién valida y cómo viaja la evidencia hasta el decisor",
+    "Contraerrores: qué pasa cuando la propia verificación falla (errores de referencia, sesgos del proceso, evidencia “plausible” pero equivocada)"
+  ],
+  "epic_candidates": [
+    {
+      "memory_id": "challenger-cold-o-ring-evidence",
+      "epicity": 9.4,
+      "relevance": 9.3,
+      "reason": "Encaja con la tensión central: una decisión de alto riesgo se forma con evidencia que se “ajusta” o se comunica de forma incompleta; el resultado es un veredicto que parece razonable bajo una presentación parcial de la incertidumbre."
+    },
+    {
+      "memory_id": "ligo-big-dog-blind-injection",
+      "epicity": 8.9,
+      "relevance": 8.1,
+      "reason": "Es potente para hablar de pruebas realistas y de cómo incluso el sistema de evaluación puede tener errores; pero enfatiza más la validación del proceso completo que la evaluación binaria como filtro bajo incentivos."
+    },
+    {
+      "memory_id": "hubble-null-corrector-discounted-tests",
+      "epicity": 8.3,
+      "relevance": 8.6,
+      "reason": "Ilustra que una referencia extremadamente precisa puede ser sistemáticamente falsa si no se valida su independencia; funciona muy bien para “contraerrores”, aunque el evento no está tan ligado a aprobar/rechazar institucionalmente."
+    }
+  ],
+  "selected_memory_id": "challenger-cold-o-ring-evidence",
+  "protagonist": "Los ingenieros y responsables técnicos de Thiokol involucrados en la decisión previa al lanzamiento del Challenger",
+  "opposing_force": "El proceso organizacional que trata señales de riesgo como tolerables y revierte recomendaciones pese a objeciones técnicas, con fallas en el alcance/comunicación de la evidencia",
+  "conflict": "Una recomendación técnica inicial contra lanzar con frío es revertida; la decisión final se toma sin que toda la historia relevante de fallas y objeciones técnicas llegue adecuadamente a quienes deciden.",
+  "setup_claim_indices": [
+    1,
+    2,
+    4
+  ],
+  "payoff_claim_indices": [
+    3,
+    5
+  ],
+  "unresolved_question": "Si un estándar produce decisiones “no aprobado/evidencia insuficiente” bajo evaluaciones parciales, ¿cómo diseñamos un veredicto que acote incertidumbre sin que el propio filtro se vuelva una caja negra—y qué pruebas deberían ser mínimas para confiar en esa luz verde?",
+  "bridge_to_present": "En dos frentes actuales aparece el mismo problema: (1) una prueba de certificación que aplica solo parte del estándar y aun así determina rechazo/evidencia insuficiente puede no validar realmente la seguridad completa; (2) en ciencias, incluso con revisión editorial, sobreviven referencias inexistentes, mostrando que la cadena de verificación puede fallar cuando depende de procesos parciales o automatizados.",
+  "analogy_limits": "Challenger fue un sistema físico con un mecanismo de fallo concreto y un desenlace inmediato; los riesgos de IA son más heterogéneos, contextuales y con fallas que pueden ser difíciles de atribuir. La analogía sugiere una estructura (evidencia parcial + comunicación/selección + veredicto institucional), pero no demuestra que cualquier discrepancia técnica en IA implique catástrofe ni que una sola visualización hubiera evitado el desastre.",
+  "ledger": [
+    {
+      "evidence_id": "certificacion_incompleta_standar",
+      "news_id": "n_01b8db3a7d95dcb0",
+      "supported_facts": [
+        "El artículo describe una prueba de certificación que aplica 10 de 93 subrequisitos de un estándar propuesto a una red de detección de fallos sobre datos simulados de turbinas.",
+        "En esa prueba, el componente fue rechazado por cobertura, robustez y calibración, y se declaró evidencia insuficiente en otros criterios.",
+        "La pieza se presenta como prueba de concepto de un marco, y el autor del marco también ofrece servicios de certificación, por lo que el ejercicio no se describe como validación independiente del estándar completo."
+      ],
+      "allowed_interpretations": [
+        "Un resultado 'no aprobado' en una evaluación parcial puede significar incertidumbre relevante, pero también puede significar que el diseño de la evaluación no cubre la pregunta completa."
+      ],
+      "hypotheses": [
+        "La falta de evaluadores independientes y la cobertura parcial podrían sesgar la forma en que se interpreta la incertidumbre hacia rechazo o hacia conclusiones menos precisas."
+      ],
+      "uncertainties": [
+        "No se establece que ese estándar completo, aplicado íntegramente e independientemente, necesariamente produciría el mismo rechazo.",
+        "No se cuantifica el impacto real de ese marco en decisiones de despliegue en condiciones operativas."
+      ],
+      "prohibited_claims": [
+        "No afirmar que el componente es inseguro en el mundo real.",
+        "No afirmar que cualquier certificación parcial es necesariamente inválida; solo que este caso no valida el estándar completo de forma independiente."
+      ],
+      "source_limitations": [
+        "El resumen indica que es prueba de concepto y que no es validación independiente del estándar completo."
+      ]
+    },
+    {
+      "evidence_id": "citas_falsas_persisten_revision",
+      "news_id": "n_d738e878f12eafc4",
+      "supported_facts": [
+        "El estudio documenta un aumento de referencias a trabajos inexistentes en repositorios científicos desde finales de 2022.",
+        "Algunas referencias falsas de preprints que investigadores podían cotejar con la publicación definitiva persistieron en registros casi la mitad de las veces.",
+        "Los autores vinculan el patrón con el uso de modelos de lenguaje, pero el método no atribuye cada cita falsa a una herramienta específica."
+      ],
+      "allowed_interpretations": [
+        "La verificación automatizada o parcialmente delegada puede desplazar el trabajo de corrección hacia lectores o procesos posteriores."
+      ],
+      "hypotheses": [
+        "Un filtro con revisión humana enfocada en coincidencias dudosas podría corregir más errores que una declaración genérica de uso de IA, aunque habría que medir efectos como falsos rechazos."
+      ],
+      "uncertainties": [
+        "El estudio no identifica exactamente qué citas reales sostuvieron afirmaciones específicas en cada caso.",
+        "No se establece qué porcentaje de errores persiste después de una segunda capa de control en cada revista o disciplina."
+      ],
+      "prohibited_claims": [
+        "No afirmar que 'la revisión editorial falla siempre'.",
+        "No afirmar causalidad directa entre modelos de lenguaje y cada referencia falsa individual."
+      ],
+      "source_limitations": [
+        "El resumen señala limitaciones del método para atribuir herramienta por cita y para detectar citas reales usadas para sostener afirmaciones."
+      ]
+    }
+  ]
+}
