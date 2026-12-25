@@ -99,7 +99,7 @@ def build(cases_dir: Path, lab: Path = HERE) -> dict:
             candidates += [{k: c.get(k) for k in ("scene_id", "strategy", "modality", "rank", "provider", "searched_with", "query", "candidate_id", "title", "creator", "date", "source_url",
                                                   "width", "height", "duration_s", "identity_in_text", "lexical_score", "rights")} for c in rows]
         acquisition += [{"scene_id": sid, **a} for a in case["acquisition"]]
-        chosen = {i: k[0] for k, v in case["picks"].items() if k[0] in "DEM" for i in v}
+        chosen = {i: s for s in "MED" for k, v in case["picks"].items() if k[0] == s for i in v}      # si la máquina ya lo aceptó, es suyo aunque yo lo volviera a elegir
         mine = []
         for a in case["assets"]:
             review = decisions.get(a["asset_id"])
@@ -195,9 +195,10 @@ def measure(queries, candidates, assets, needs, per_case, relevance, placed, mac
                          "megabytes_per_useful": round(sum(a.get("bytes") or 0 for a in assets) / 1e6 / total, 1), "duplicates": sum(bool(a.get("duplicate")) for a in assets),
                          "files_added_by_hand": sum(a["origin"] == "manual" for a in assets), "machine_files_rescued_by_hand": sum(a.get("rescued_by") == "manual" for a in assets), "cost_usd": 0, "paid_ai_calls": 0}
     exact_auto = [a for a in assets if a["selected_by"] == "D" and a["verdict"]]
+    strict = [a for a in exact_auto if a["verdict"] == "exact"]
     has = lambda m: {"machine_alone": table[m]["machine_alone"]["scenes_with_useful"], "after_hand": table[m]["scenes_with_useful"]}
     out["goals"] = {"identification": {"goal": .95, "got": None, "note": "Mide el plan contra el contrato; el mismo autor escribió ambos, así que no demuestra comprensión."},
-                    "accepted_precision": {"goal": .9, "got": rate(sum(a["verdict"] != "reject" for a in exact_auto), len(exact_auto))},
+                    "accepted_precision": {"goal": .9, "got": rate(sum(a["verdict"] != "reject" for a in exact_auto), len(exact_auto)), "exact_only": rate(len(strict), len(exact_auto))},
                     "video": {"goal": .7, "got": has("video")}, "audio": {"goal": .6, "got": has("audio")}, "image": {"goal": .85, "got": has("image")},
                     "contextual_passed_as_exact_by_the_machine": {"goal": 0, "got": sum(a["verdict"] == "contextual" for a in exact_auto), "of": len(exact_auto)}}
     out["per_case"] = per_case
