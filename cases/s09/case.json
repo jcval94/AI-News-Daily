@@ -638,6 +638,28 @@
    "status": "ok",
    "count": 3,
    "seconds": 0
+  },
+  {
+   "scene_id": "s09",
+   "strategy": "M",
+   "modality": "audio",
+   "provider": "openverse",
+   "query": "prize wheel",
+   "origin": "manual",
+   "status": "ok",
+   "count": 3,
+   "seconds": 0
+  },
+  {
+   "scene_id": "s09",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "clock ticking",
+   "origin": "manual",
+   "status": "ok",
+   "count": 8,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -4888,7 +4910,7 @@
    "media_url": "https://live.staticflickr.com/7505/15731994527_73816aef2c_b.jpg",
    "bytes": 200133,
    "sha256": "505eb1343d8553a3d48b010bf90f9f948772314abb611bb1b6e3395ac4c6bad8",
-   "retrieved_at": "2026-12-25T09:08:12Z",
+   "retrieved_at": "2026-12-25T11:12:04Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -4898,13 +4920,14 @@
     "dhash": "f8f060e1e2703116",
     "low_resolution": true
    },
+   "file": "media/s09-i04.jpg",
    "semantic_auto": {
     "method": "CLIP",
     "score": 0.004,
     "label": "an antique clock"
    },
-   "seconds": 0.98,
-   "sheet": "sheets/s09-i04.jpg"
+   "seconds": 0.35,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s09-i05",
@@ -5299,6 +5322,14 @@
    "bytes": 144387,
    "seconds": 2.66,
    "error": null
+  },
+  {
+   "asset_id": "s09-i05",
+   "candidate_id": "openverse:7cf03356-5c95-4945-8bd4-0513c1396686",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 200133,
+   "seconds": 0.35,
+   "error": null
   }
  ],
  "picks": {
@@ -5321,6 +5352,9 @@
   "D:audio": [],
   "E:audio": [
    "s09-a01"
+  ],
+  "M:image": [
+   "s09-i04"
   ]
  },
  "cost": {
@@ -5368,6 +5402,24 @@
    "ok": true,
    "why": "Hueco o duda después de la pasada automática",
    "found": 3
+  },
+  {
+   "key": "{\"candidate_id\": \"openverse:7cf03356-5c95-4945-8bd4-0513c1396686\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "Ruleta completa",
+   "asset_id": "s09-i04"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"audio\", \"out_s\": null, \"provider\": \"openverse\", \"query\": \"prize wheel\", \"title\": \"prize wheel\"}",
+   "ok": false,
+   "why": "Rueda con topes",
+   "error": "PermissionError: derechos: La licencia cubre la foto o el video, no el personaje o la obra que aparece"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"clock ticking\", \"title\": \"Andreas Huber clock ticking\"}",
+   "ok": false,
+   "why": "Reloj en marcha",
+   "error": "PermissionError: derechos: La licencia cubre la foto o el video, no el personaje o la obra que aparece"
   }
  ],
  "explored": [

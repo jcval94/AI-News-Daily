@@ -516,6 +516,28 @@
    "status": "ok",
    "count": 2,
    "seconds": 0
+  },
+  {
+   "scene_id": "s17",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "E-Type",
+   "origin": "manual",
+   "status": "ok",
+   "count": 20,
+   "seconds": 0
+  },
+  {
+   "scene_id": "s17",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "classic car",
+   "origin": "manual",
+   "status": "ok",
+   "count": 17,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -6903,7 +6925,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Jaguar_E-type_1961.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 2866085,
    "sha256": "e61f1d83981f9b1a5e7d4fcef949590d5d232fdc0b0f979f23cc7291be6dd928",
-   "retrieved_at": "2026-12-25T09:21:01Z",
+   "retrieved_at": "2026-12-25T11:16:51Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -6913,13 +6935,14 @@
     "dhash": "c7892b367dfcee8e",
     "low_resolution": false
    },
+   "file": "media/s17-i04.jpg",
    "semantic_auto": {
     "method": "CLIP",
     "score": 0.994,
     "label": "a classic Jaguar E-Type sports car with a very long hood"
    },
-   "seconds": 1.52,
-   "sheet": "sheets/s17-i04.jpg"
+   "seconds": 0.58,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s17-i05",
@@ -6952,7 +6975,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/1960s-Dolomiti-Jaguar-E-type-skirack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 100692,
    "sha256": "19ed078911d787d92bc813b8fcf3a191a324382cd2a2fa51f541f51e583f95d2",
-   "retrieved_at": "2026-12-25T09:21:02Z",
+   "retrieved_at": "2026-12-25T11:16:52Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -6962,13 +6985,14 @@
     "dhash": "bfcb5bf8b930f2fc",
     "low_resolution": false
    },
+   "file": "media/s17-i05.jpg",
    "semantic_auto": {
     "method": "CLIP",
     "score": 0.984,
     "label": "a classic Jaguar E-Type sports car with a very long hood"
    },
-   "seconds": 0.51,
-   "sheet": "sheets/s17-i05.jpg"
+   "seconds": 0.53,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s17-i06",
@@ -7973,6 +7997,22 @@
    "bytes": 2140856,
    "seconds": 37.11,
    "error": null
+  },
+  {
+   "asset_id": "s17-i08",
+   "candidate_id": "commons:148270915",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 2866085,
+   "seconds": 0.58,
+   "error": null
+  },
+  {
+   "asset_id": "s17-i08",
+   "candidate_id": "commons:156946071",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 100692,
+   "seconds": 0.53,
+   "error": null
   }
  ],
  "picks": {
@@ -8018,7 +8058,11 @@
   "D:audio": [
    "s17-a02"
   ],
-  "E:audio": []
+  "E:audio": [],
+  "M:image": [
+   "s17-i04",
+   "s17-i05"
+  ]
  },
  "cost": {
   "usd": 0,
@@ -8047,6 +8091,30 @@
    "ok": true,
    "why": "Hueco o duda después de la pasada automática",
    "found": 2
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"E-Type\", \"title\": null}",
+   "ok": true,
+   "why": "Hueco o duda después de la pasada automática",
+   "found": 20
+  },
+  {
+   "key": "{\"candidate_id\": \"commons:148270915\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "Serie 1 con año",
+   "asset_id": "s17-i04"
+  },
+  {
+   "key": "{\"candidate_id\": \"commons:156946071\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "Serie 1 en 1965",
+   "asset_id": "s17-i05"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"classic car\", \"title\": null}",
+   "ok": true,
+   "why": "Hueco restante",
+   "found": 17
   }
  ],
  "explored": [
@@ -8416,6 +8484,1722 @@
       "status": "eligible",
       "attribution": false,
       "reason": "Public domain / CC0"
+     }
+    }
+   ]
+  },
+  {
+   "provider": "commons",
+   "query": "E-Type",
+   "modality": "video",
+   "rows": [
+    {
+     "provider": "commons",
+     "provider_asset_id": "22476424",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Integrated-Genetic-and-Epigenetic-Analysis-Identifies-Haplotype-Specific-Methylation-in-the-FTO-pone.0014040.s007.ogv",
+     "title": "Integrated-Genetic-and-Epigenetic-Analysis-Identifies-Haplotype-Specific-Methylation-in-the-FTO-pone.0014040.s007.ogv",
+     "description": "Sliding windows for Linear Regression analyses across FTO LD block. | Diabetes mellitus type 2|Media from PLOS ONE|Genetic predispositions to diseases|Comparative genomics|Allele frequency|Uploaded with Open Access Media Importer|Ogv videos|Uploaded with Open Access Media Importer and needing category review|Video display resolution 320 x 240|Videos of obesity|DNA sequence analysis|Videos from open-access scholarly articles|Gene expression profiling|Oligonucleotide array sequence analysis|Base sequence|Videos of molecular evolution|Videos of population genetics|Videos of histones|Complex traits|Cpg islands|Dna methylation|Haplotypes|Videos of single nucleotide polymorphism",
+     "creator": "Bell C, Finer S, Lindgren C, Wilson G, Rakyan V, Teschendorff A, Akan P, Stupka E, Down T, Prokopenko I, Morison I, Mill J, Pidsley R, International Type 2 Diabetes 1q Consortium, Deloukas P, Frayling T, Hattersley A, McCarthy M, Beck S, Hi",
+     "license_raw": "CC BY 2.5",
+     "date": "2010",
+     "width": 320,
+     "height": 240,
+     "duration_s": 83.48879818594105,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Integrated-Genetic-and-Epigenetic-Analysis-Identifies-Haplotype-Specific-Methylation-in-the-FTO-pone.0014040.s007.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 532880,
+     "license_url": "https://creativecommons.org/licenses/by/2.5",
+     "credit": "Video S2 from Bell C, Finer S, Lindgren C, Wilson G, Rakyan V, Teschendorff A, Akan P, Stupka E, Down T, Prokopenko I, Morison I, Mill J, Pidsley R, International Type 2 Diabetes 1q Consortium, Deloukas P, Frayling T, Hattersley A, McCarthy",
+     "restrictions": "",
+     "file_title": "File:Integrated-Genetic-and-Epigenetic-Analysis-Identifies-Haplotype-Specific-Methylation-in-the-FTO-pone.0014040.s007.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Integrated-Genetic-and-Epigenetic-Analysis-Identifies-Haplotype-Specific-Methylation-in-the-FTO-pone.0014040.s007.ogv?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original",
+       "height": 240,
+       "bandwidth": 51061,
+       "type": "video/ogg; codecs=\"theora, vorbis\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 2.5",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "22786723",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S2.ogv",
+     "title": "Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S2.ogv",
+     "description": "ILA,female patient, 61 years-old, active, BMI = 29.9 kg/m2, complaining of atypical chest pain, hypertensive, dyslipidemic, with family history of coronary artery disease and previous exercise testing negative for myocardial ischemia. In exercise echocardiography, left ventricular mass index = 88.5 g/m2, ejection fraction = 0.69, peak exercise heart rate = 150 beats/min, WMSI in peak exercise = 1.13. time spent in treadmill exercise = 9 minutes, 3.4 mph, achieved the third stage of Bruce protocol. In peak exercise, presented hypokinesis in anterior and lateral-apical walls. | Diabetes mellitus type 2|Echocardiography|Medicine in Brazil|Uploaded with Open Access Media Importer|Ogv videos|Uploaded with Open Access Media Importer and needing category review|Videos of coronary artery disease|Video display resolution 768 x 576|Media from Cardiovascular Ultrasound|Videos from open-access schol",
+     "creator": "Oliveira J, Barreto-Filho J, Oliveira C, Santana T, Anjos-Andrade F, Alves É, Nascimento-Junior A, Góes T, Santana N, Vasconcelos F, Barreto M, D'Oliveira Junior A, Salvatori R, Aguiar-Oliveira M, Sousa A",
+     "license_raw": "CC BY 2.0",
+     "date": "2009",
+     "width": 768,
+     "height": 576,
+     "duration_s": 58.898548752834465,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S2.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 12973156,
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "credit": "Oliveira J, Barreto-Filho J, Oliveira C, Santana T, Anjos-Andrade F, Alves É, Nascimento-Junior A, Góes T, Santana N, Vasconcelos F, Barreto M, D'Oliveira Junior A, Salvatori R, Aguiar-Oliveira M, Sousa A (2009). \" Prognostic value of exerc",
+     "restrictions": "",
+     "file_title": "File:Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S2.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S2.ogv/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S2.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 319072,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S2.ogv/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S2.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 977520,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S2.ogv/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S2.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 801272,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "27440618",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S3.ogv",
+     "title": "Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S3.ogv",
+     "description": "Long axis EKV™ cine loop of an IGF-II/LDLR-/-ApoB100/100 mouse. Transthoracic echocardiography was performed with Vevo 770 high-resolution imaging system. Long axis cine loops showed markedly reduced anteroapical wall motion in the left ventricle in an IGF-II/LDLR-/-ApoB100/100 mouse, which presented calcified lesions covering 70% of the aortic lumen area at the sinus level and significant stenosis in both left and right coronary arteries (99.5% and 93.2%, respectively). Ejection fraction was reduced (41.2%) compared to control C57Bl/6 mice. | Insulin-like growth factor II|Diabetes mellitus type 2|Inbred C57BL mice|Left ventricular dysfunction|High-fat diet|Low density lipoprotein receptors|Uploaded with Open Access Media Importer|Ogv videos|Video display resolution 640 x 480|Uploaded with Open Access Media Importer and needing category review|Videos of coronary artery disease|Knockout m",
+     "creator": "Heinonen S, Merentie M, Hedman M, Makinen P, Loponen E, Kholova I, Bosch F, Laakso M, Yla-Herttuala S",
+     "license_raw": "CC BY 2.0",
+     "date": "2011",
+     "width": 640,
+     "height": 480,
+     "duration_s": 5.24,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S3.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 1215452,
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "credit": "Heinonen S, Merentie M, Hedman M, Makinen P, Loponen E, Kholova I, Bosch F, Laakso M, Yla-Herttuala S (2011). \" Left ventricular dysfunction with reduced functional cardiac reserve in diabetic and non-diabetic LDL-receptor deficient apolipo",
+     "restrictions": "",
+     "file_title": "File:Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S3.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3a/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S3.ogv/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S3.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 175432,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3a/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S3.ogv/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S3.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 814848,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3a/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S3.ogv/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S3.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 753808,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "22476419",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Integrated-Genetic-and-Epigenetic-Analysis-Identifies-Haplotype-Specific-Methylation-in-the-FTO-pone.0014040.s006.ogv",
+     "title": "Integrated-Genetic-and-Epigenetic-Analysis-Identifies-Haplotype-Specific-Methylation-in-the-FTO-pone.0014040.s006.ogv",
+     "description": "Sliding windows for Kruskal-Wallis analyses across FTO LD block. | Diabetes mellitus type 2|Media from PLOS ONE|Genetic predispositions to diseases|Comparative genomics|Allele frequency|Uploaded with Open Access Media Importer|Ogv videos|Uploaded with Open Access Media Importer and needing category review|Video display resolution 320 x 240|Videos of obesity|DNA sequence analysis|Videos from open-access scholarly articles|Gene expression profiling|Oligonucleotide array sequence analysis|Base sequence|Videos of molecular evolution|Videos of population genetics|Videos of histones|Complex traits|Cpg islands|Dna methylation|Haplotypes|Videos of single nucleotide polymorphism",
+     "creator": "Bell C, Finer S, Lindgren C, Wilson G, Rakyan V, Teschendorff A, Akan P, Stupka E, Down T, Prokopenko I, Morison I, Mill J, Pidsley R, International Type 2 Diabetes 1q Consortium, Deloukas P, Frayling T, Hattersley A, McCarthy M, Beck S, Hi",
+     "license_raw": "CC BY 2.5",
+     "date": "2010",
+     "width": 320,
+     "height": 240,
+     "duration_s": 83.48879818594105,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Integrated-Genetic-and-Epigenetic-Analysis-Identifies-Haplotype-Specific-Methylation-in-the-FTO-pone.0014040.s006.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 710419,
+     "license_url": "https://creativecommons.org/licenses/by/2.5",
+     "credit": "Video S1 from Bell C, Finer S, Lindgren C, Wilson G, Rakyan V, Teschendorff A, Akan P, Stupka E, Down T, Prokopenko I, Morison I, Mill J, Pidsley R, International Type 2 Diabetes 1q Consortium, Deloukas P, Frayling T, Hattersley A, McCarthy",
+     "restrictions": "",
+     "file_title": "File:Integrated-Genetic-and-Epigenetic-Analysis-Identifies-Haplotype-Specific-Methylation-in-the-FTO-pone.0014040.s006.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Integrated-Genetic-and-Epigenetic-Analysis-Identifies-Haplotype-Specific-Methylation-in-the-FTO-pone.0014040.s006.ogv?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original",
+       "height": 240,
+       "bandwidth": 68073,
+       "type": "video/ogg; codecs=\"theora, vorbis\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 2.5",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "27440609",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S1.ogv",
+     "title": "Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S1.ogv",
+     "description": "Long axis EKV™ cine loop of a C57Bl/6J mouse. Transthoracic echocardiography in C57Bl/6J mouse was performed with Vevo 770 high-resolution imaging system. Long axis cine loops showed preserved normal function of the left ventricular walls. No atherosclerotic lesion development was seen in either aorta or coronary arteries. Ejection fraction was 79.9%. | Insulin-like growth factor II|Diabetes mellitus type 2|Inbred C57BL mice|Left ventricular dysfunction|High-fat diet|Low density lipoprotein receptors|Uploaded with Open Access Media Importer|Ogv videos|Video display resolution 640 x 480|Uploaded with Open Access Media Importer and needing category review|Videos of coronary artery disease|Knockout mice|Videos from open-access scholarly articles|Mouse model of Diabetes mellitus|Videos of cardiotonic agents|Apolipoprotein B-100|Diabetic angiopathies|Media from Cardiovascular Diabetology",
+     "creator": "Heinonen S, Merentie M, Hedman M, Makinen P, Loponen E, Kholova I, Bosch F, Laakso M, Yla-Herttuala S",
+     "license_raw": "CC BY 2.0",
+     "date": "2011",
+     "width": 640,
+     "height": 480,
+     "duration_s": 4,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S1.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 816468,
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "credit": "Heinonen S, Merentie M, Hedman M, Makinen P, Loponen E, Kholova I, Bosch F, Laakso M, Yla-Herttuala S (2011). \" Left ventricular dysfunction with reduced functional cardiac reserve in diabetic and non-diabetic LDL-receptor deficient apolipo",
+     "restrictions": "",
+     "file_title": "File:Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S1.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S1.ogv/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S1.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 178944,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S1.ogv/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S1.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 857392,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S1.ogv/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S1.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 708136,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "27440613",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S2.ogv",
+     "title": "Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S2.ogv",
+     "description": "Long axis EKV™ cine loop of a LDLR-/-ApoB100/100 mouse. Transthoracic echocardiography was performed with Vevo 770 high-resolution imaging system. Long axis electrocardiogram kilohertz-based visualization (EKV™) cine loops show a poor systolic function (ejection fraction 18.1%) in a LDLR-/-ApoB100/100 mouse. The left ventricle was dilated with anteroapical akinesia and hypokinetic posterior wall. The mouse had aortic cross-sectional lesion area of 73.3% with calcification and the left coronary artery was markedly stenosed (94.3%). | Insulin-like growth factor II|Diabetes mellitus type 2|Inbred C57BL mice|Left ventricular dysfunction|High-fat diet|Low density lipoprotein receptors|Uploaded with Open Access Media Importer|Ogv videos|Video display resolution 640 x 480|Uploaded with Open Access Media Importer and needing category review|Videos of coronary artery disease|Knockout mice|Videos ",
+     "creator": "Heinonen S, Merentie M, Hedman M, Makinen P, Loponen E, Kholova I, Bosch F, Laakso M, Yla-Herttuala S",
+     "license_raw": "CC BY 2.0",
+     "date": "2011",
+     "width": 640,
+     "height": 480,
+     "duration_s": 4.68,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S2.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 839000,
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "credit": "Heinonen S, Merentie M, Hedman M, Makinen P, Loponen E, Kholova I, Bosch F, Laakso M, Yla-Herttuala S (2011). \" Left ventricular dysfunction with reduced functional cardiac reserve in diabetic and non-diabetic LDL-receptor deficient apolipo",
+     "restrictions": "",
+     "file_title": "File:Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S2.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7d/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S2.ogv/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S2.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 149168,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7d/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S2.ogv/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S2.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 861528,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7d/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S2.ogv/Left-ventricular-dysfunction-with-reduced-functional-cardiac-reserve-in-diabetic-and-non-diabetic-1475-2840-10-59-S2.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 678928,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "22786712",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S1.ogv",
+     "title": "Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S1.ogv",
+     "description": "RS, female patient, 73 years-old, active, BMI = 21 kg/m2, complaining of typical chest pain, hypertensive, with family history of coronary artery disease and previous exercise testing negative for myocardial ischemia. In exercise echocardiography, left ventricular mass index = 106.1 g/m2. Ejection fraction = 0.69, peak exercise heart rate = 145 beats/min, WMSI in peak exercise = 1.13. Time spent in treadmill exercise = 6.57 minutes, 2.5 mph, achieved second stage in Bruce protocol. In peak exercise, presented hypokinesis in anterior and lateral-apical walls. | Diabetes mellitus type 2|Echocardiography|Medicine in Brazil|Uploaded with Open Access Media Importer|Ogv videos|Uploaded with Open Access Media Importer and needing category review|Videos of coronary artery disease|Video display resolution 768 x 576|Media from Cardiovascular Ultrasound|Videos from open-access scholarly articles|Vi",
+     "creator": "Oliveira J, Barreto-Filho J, Oliveira C, Santana T, Anjos-Andrade F, Alves É, Nascimento-Junior A, Góes T, Santana N, Vasconcelos F, Barreto M, D'Oliveira Junior A, Salvatori R, Aguiar-Oliveira M, Sousa A",
+     "license_raw": "CC BY 2.0",
+     "date": "2009",
+     "width": 768,
+     "height": 576,
+     "duration_s": 34.192517006802724,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S1.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 6848867,
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "credit": "Oliveira J, Barreto-Filho J, Oliveira C, Santana T, Anjos-Andrade F, Alves É, Nascimento-Junior A, Góes T, Santana N, Vasconcelos F, Barreto M, D'Oliveira Junior A, Salvatori R, Aguiar-Oliveira M, Sousa A (2009). \" Prognostic value of exerc",
+     "restrictions": "",
+     "file_title": "File:Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S1.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d0/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S1.ogv/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S1.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 324176,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d0/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S1.ogv/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S1.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 969032,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d0/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S1.ogv/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S1.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 771408,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "22786734",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S4.ogv",
+     "title": "Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S4.ogv",
+     "description": "JCA male patient, 43 years-old, active, BMI = 22.46 kg/m2. History of myocardial infarction three years ago, complaining of atypical chest pain, hypertensive, dyslipidemic, with family history of coronary artery disease and precious exercise testing negative for myocardial ischemia. In exercise echocardiography, presented left ventricular mass index = 114.8 g/m2, ejection fraction = 0.56, peak exercise heart rate = 183 beats/min, WMSI in peak exercise = 1.13. Time spent in treadmill exercise = 12.53 minutes, 5.0 mph, achieved the fifth stage in Bruce protocol. Both at rest and in peak exercise presented hypokinesis in inferior-basal and inferior-medial walls. | Diabetes mellitus type 2|Echocardiography|Medicine in Brazil|Uploaded with Open Access Media Importer|Ogv videos|Uploaded with Open Access Media Importer and needing category review|Videos of coronary artery disease|Video display ",
+     "creator": "Oliveira J, Barreto-Filho J, Oliveira C, Santana T, Anjos-Andrade F, Alves É, Nascimento-Junior A, Góes T, Santana N, Vasconcelos F, Barreto M, D'Oliveira Junior A, Salvatori R, Aguiar-Oliveira M, Sousa A",
+     "license_raw": "CC BY 2.0",
+     "date": "2009",
+     "width": 768,
+     "height": 576,
+     "duration_s": 34.74979591836735,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S4.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 8107570,
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "credit": "Oliveira J, Barreto-Filho J, Oliveira C, Santana T, Anjos-Andrade F, Alves É, Nascimento-Junior A, Góes T, Santana N, Vasconcelos F, Barreto M, D'Oliveira Junior A, Salvatori R, Aguiar-Oliveira M, Sousa A (2009). \" Prognostic value of exerc",
+     "restrictions": "",
+     "file_title": "File:Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S4.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S4.ogv/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S4.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 214936,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S4.ogv/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S4.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 981920,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S4.ogv/Prognostic-value-of-exercise-echocardiography-in-diabetic-patients-1476-7120-7-24-S4.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 788888,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "181735708",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Woman_On_The_Run_1950.webm",
+     "title": "Woman On The Run 1950.webm",
+     "description": "Woman On The Run, 1950 film | PD US not renewed|Uploaded with video2commons|Files with closed captioning in Spanish|Woman on the Run",
+     "creator": "Norman Foster",
+     "license_raw": "Public domain",
+     "date": "29 November 1950",
+     "width": 1456,
+     "height": 1072,
+     "duration_s": 4713.479,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Woman_On_The_Run_1950.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 1170922369,
+     "license_url": "",
+     "credit": "Torrent",
+     "restrictions": "",
+     "file_title": "File:Woman On The Run 1950.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e7/Woman_On_The_Run_1950.webm/Woman_On_The_Run_1950.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 257776,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e7/Woman_On_The_Run_1950.webm/Woman_On_The_Run_1950.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 926848,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e7/Woman_On_The_Run_1950.webm/Woman_On_The_Run_1950.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 693440,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "33160725",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:ATR42_ATR_F-WWLY_19may14_LFBO.ogv",
+     "title": "ATR42 ATR F-WWLY 19may14 LFBO.ogv",
+     "description": "Waiting at Holding point S10 for take-off clearance | Ogv videos|Images with infobox aircraft|Videos of 2014|2014 at Toulouse Blagnac International Airport|F-WWLY (aircraft)|Video display resolution 1920 x 1080|Files with coordinates missing SDC location of creation|Videos from Toulouse Blagnac International Airport|ATR 42 at Toulouse Blagnac International Airport|Videos of ATR 42",
+     "creator": "Gyrostat",
+     "license_raw": "CC BY-SA 4.0",
+     "date": "19 May 2014, 10:46",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 15.348666666666666,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/ATR42_ATR_F-WWLY_19may14_LFBO.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 20752045,
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:ATR42 ATR F-WWLY 19may14 LFBO.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f8/ATR42_ATR_F-WWLY_19may14_LFBO.ogv/ATR42_ATR_F-WWLY_19may14_LFBO.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 370840,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f8/ATR42_ATR_F-WWLY_19may14_LFBO.ogv/ATR42_ATR_F-WWLY_19may14_LFBO.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1132704,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f8/ATR42_ATR_F-WWLY_19may14_LFBO.ogv/ATR42_ATR_F-WWLY_19may14_LFBO.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1304304,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f8/ATR42_ATR_F-WWLY_19may14_LFBO.ogv/ATR42_ATR_F-WWLY_19may14_LFBO.ogv.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 5212168,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "156470656",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Dr._Abraham_Kuyper.webm",
+     "title": "Dr. Abraham Kuyper.webm",
+     "description": "00.00 Tekst: Een der laatste opnamen van A. Kuyper tijdens zijn leven gemaakt op de Perstentoonstelling in Pulchri Studio te Den Haag 00.10 Beeld : Dr. Kuyper met een gezelschap van dames en heren zittend op rijen stoelen. Vervolgens in gesprek met de burgemeester van Den Haag, Jhr.Mr.Dr. H.A. van Karnebeek 00.17 Dr. Kuyper in gesprek met een journalist met op de achtergrond enige heren van het gezelschap 00.27 EINDE | Willy Mullens|Artworks without Wikidata item|Uploaded with OpenRefine|Unsupported object|Artworks with known accession number|Media from Open Beelden|PD-old-70|CC-PD-Mark",
+     "creator": "wikipedia:nl:Willy Mullens / wikipedia:nl:Haghefilm",
+     "license_raw": "Public domain",
+     "date": "8 June 1918 date QS:P571,+1918-06-08T00:00:00Z/11",
+     "width": 1024,
+     "height": 576,
+     "duration_s": 30.702,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Dr._Abraham_Kuyper.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 4017089,
+     "license_url": "",
+     "credit": "This media file is from the Open Images project , an initiative from the Netherlands Institute for Sound and Vision and Kennisland .",
+     "restrictions": "",
+     "file_title": "File:Dr. Abraham Kuyper.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2e/Dr._Abraham_Kuyper.webm/Dr._Abraham_Kuyper.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 227128,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2e/Dr._Abraham_Kuyper.webm/Dr._Abraham_Kuyper.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 974008,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2e/Dr._Abraham_Kuyper.webm/Dr._Abraham_Kuyper.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 738304,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "156475792",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Franeker-wm.webm",
+     "title": "Franeker-wm.webm",
+     "description": "00.00 De stadsgracht met aan de Turfkade afgemeerde tjalken en botters bij de Salverdervaart. 00.36 Stadsgracht Groenmarkt en rechts Eise Eisingastraat met op de achtergrond het stadhuis. 00.41 Detailopname van het Stadhuis. 00.48 Het trapbordes en de monumentale entree met 3 stenen wapenschilden, links Friesland, rechts Nassau-Diets, boven Van Saksen. 00.58 Het Stadhuis vanaf de Voorstraat gezien. 01.06 Godsacker met loopbruggetje. 01.11 Gevelrelief boven het voormalig weeshuis, hoek Dijkstraat - Godsacker, voorstellende het door de Stadsbrug zakken van Johan Maurits van Nassau. 01.16 De Breedeplaats. 01.22 Gevelplaquette met inscriptie boven de ingang van het Diaconie-weeshuis. 01.26 Het weeshuis van de zijkant gezien. 01.31 De Noord (waarschijnlijk). 01.36 De Voorstraat met op de achtergrond de Martinikerk van Franeker. 01.41 EINDE | Willy Mullens|Artworks without Wikidata item|Upload",
+     "creator": "wikipedia:nl:Willy Mullens / wikipedia:nl:Haghefilm",
+     "license_raw": "Public domain",
+     "date": "1 January 1922 date QS:P571,+1922-01-01T00:00:00Z/11",
+     "width": 1024,
+     "height": 576,
+     "duration_s": 103.896,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Franeker-wm.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 13415527,
+     "license_url": "",
+     "credit": "This media file is from the Open Images project , an initiative from the Netherlands Institute for Sound and Vision and Kennisland .",
+     "restrictions": "",
+     "file_title": "File:Franeker-wm.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b6/Franeker-wm.webm/Franeker-wm.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 242120,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b6/Franeker-wm.webm/Franeker-wm.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 968896,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b6/Franeker-wm.webm/Franeker-wm.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 688504,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "156475656",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Amersfoort-wm.webm",
+     "title": "Amersfoort-wm.webm",
+     "description": "00.00 Kerkplein of marktplein. Op de achtergrond kerk. 00.17 Straatje naast kerk. 00.24 Kerktoren met kruis en ooievaar. Pan omlaag. 00.40 Straat langs kerk. 00.45 Witgeverfde huizen, rechts een transportfiets. 00.50 Schilder zit te schilderen, pan naar boven: de huizen. 01.03 Stadhuis Weesp, Pan omlaag. 01.12 Gracht 01.15 Kerktoren Enkhuizen 01.19 Water, waarlangs huizen en straat op achtergrond. 01.25 Gracht met park en huizen op de achtergrond. 01.37 De 'Amersfoortse kei'. 01.43 Drukke winkelstraat waarin man met kruiwagen, man met handkar, auto's en voetgangers. 01.55 Drukke winkelstraat met voetgangers en fietsers. 02.02 Straat met gebouw met torens op de achtergrond. 02.10 Nauwe straat met toren op achtergrond, handkar passert. 02.17 Pan omhoog van kerktoren en steigers. 02.27 Einde. | Willy Mullens|Artworks without Wikidata item|Uploaded with OpenRefine|Unsupported object|Artworks",
+     "creator": "wikipedia:nl:Willy Mullens / wikipedia:nl:Haghefilm",
+     "license_raw": "Public domain",
+     "date": "1 January 1928 date QS:P571,+1928-01-01T00:00:00Z/11",
+     "width": 1024,
+     "height": 576,
+     "duration_s": 148.099,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Amersfoort-wm.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 19023244,
+     "license_url": "",
+     "credit": "This media file is from the Open Images project , an initiative from the Netherlands Institute for Sound and Vision and Kennisland .",
+     "restrictions": "",
+     "file_title": "File:Amersfoort-wm.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/72/Amersfoort-wm.webm/Amersfoort-wm.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 228248,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/72/Amersfoort-wm.webm/Amersfoort-wm.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 967592,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/72/Amersfoort-wm.webm/Amersfoort-wm.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 790344,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "22748749",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Sites-of-Glucose-Transporter-4-Vesicle-Fusion-with-the-Plasma-Membrane-Correlate-Spatially-with-pone.0043662.s010.ogv",
+     "title": "Sites-of-Glucose-Transporter-4-Vesicle-Fusion-with-the-Plasma-Membrane-Correlate-Spatially-with-pone.0043662.s010.ogv",
+     "description": "Microtubule sliding occurs relative to other microtubules in 3T3-L1 adipocytes. Adipocyte transfected with 3×GFP-EMTB was serum-starved prior to stimulation with 100 nM insulin. TIRF images were acquired ∼5 min following insulin stimulation at an acquisition rate of 20 frames per 1 s. Background-subtraction was performed. Elapsed time is indicated in min:sec. Scale bar is 2 µm. | Glucose transporter type 4|Media from PLOS ONE|Cell membrane|Uploaded with Open Access Media Importer|Ogv videos|Uploaded with Open Access Media Importer and needing category review|Videos from open-access scholarly articles|Videos of cell physiology|Insulin signaling cascade|Video display resolution 206 x 270",
+     "creator": "Dawicki-McKenna J, Goldman Y, Ostap E",
+     "license_raw": "CC BY 2.5",
+     "date": "2012",
+     "width": 206,
+     "height": 270,
+     "duration_s": 15,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Sites-of-Glucose-Transporter-4-Vesicle-Fusion-with-the-Plasma-Membrane-Correlate-Spatially-with-pone.0043662.s010.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 6396410,
+     "license_url": "https://creativecommons.org/licenses/by/2.5",
+     "credit": "Video S5 from Dawicki-McKenna J, Goldman Y, Ostap E (2012). \" Sites of Glucose Transporter-4 Vesicle Fusion with the Plasma Membrane Correlate Spatially with Microtubules \". PLOS ONE . DOI : 10.1371/journal.pone.0043662 . PMID 22916292 . PM",
+     "restrictions": "",
+     "file_title": "File:Sites-of-Glucose-Transporter-4-Vesicle-Fusion-with-the-Plasma-Membrane-Correlate-Spatially-with-pone.0043662.s010.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7e/Sites-of-Glucose-Transporter-4-Vesicle-Fusion-with-the-Plasma-Membrane-Correlate-Spatially-with-pone.0043662.s010.ogv/Sites-of-Glucose-Transporter-4-Vesicle-Fusion-with-the-Plasma-Membrane-Correlate-Spatially-with-pone.0043662.s010.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 352688,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7e/Sites-of-Glucose-Transporter-4-Vesicle-Fusion-with-the-Plasma-Membrane-Correlate-Spatially-with-pone.0043662.s010.ogv/Sites-of-Glucose-Transporter-4-Vesicle-Fusion-with-the-Plasma-Membrane-Correlate-Spatially-with-pone.0043662.s010.ogv.360p.mpeg4.mov",
+       "height": 270,
+       "bandwidth": 1330832,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 2.5",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "55691381",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:In-vivo-single-molecule-imaging-of-syntaxin1A-reveals-polyphosphoinositide--and-activity-dependent-ncomms13660-s2.ogv",
+     "title": "In-vivo-single-molecule-imaging-of-syntaxin1A-reveals-polyphosphoinositide--and-activity-dependent-ncomms13660-s2.ogv",
+     "description": "Supplementary Movie 1 Sx1A-mEos2 single molecule imaging at the motor nerve terminal. sptPALM imaging of Sx1A-mEos2 on a type-I bouton of abdominal muscle 6. Movie acquired at 33Hz and played back at acquired rate. Scale bar 5μm. | Media from Nature Communications|Uploaded with Open Access Media Importer|Uploaded with Open Access Media Importer and needing category review|Videos from open-access scholarly articles|Videos from studies uploaded with Open Access Media Importer",
+     "creator": "Bademosi A, Lauwers E, Padmanabhan P, Odierna L, Chai Y, Papadopulos A, Goodhill G, Verstreken P, van Swinderen B, Meunier F",
+     "license_raw": "CC BY 4.0",
+     "date": "2016-12-16",
+     "width": 168,
+     "height": 255,
+     "duration_s": 5,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/In-vivo-single-molecule-imaging-of-syntaxin1A-reveals-polyphosphoinositide--and-activity-dependent-ncomms13660-s2.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 1286062,
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "credit": "Video file from Bademosi A, Lauwers E, Padmanabhan P, Odierna L, Chai Y, Papadopulos A, Goodhill G, Verstreken P, van Swinderen B, Meunier F (2016). \" In vivo single-molecule imaging of syntaxin1A reveals polyphosphoinositide- and activity-",
+     "restrictions": "",
+     "file_title": "File:In-vivo-single-molecule-imaging-of-syntaxin1A-reveals-polyphosphoinositide--and-activity-dependent-ncomms13660-s2.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/6/6a/In-vivo-single-molecule-imaging-of-syntaxin1A-reveals-polyphosphoinositide--and-activity-dependent-ncomms13660-s2.ogv?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original",
+       "height": 255,
+       "bandwidth": 2057699,
+       "type": "video/ogg; codecs=\"theora\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "35649559",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:AIB_A320neo_F-WNEO_25sep14_LFBO.webm",
+     "title": "AIB A320neo F-WNEO 25sep14 LFBO.webm",
+     "description": "| WebM videos|Self-published work|Images with infobox aircraft|Videos of 2014|Airbus A320neo maiden flight|Video display resolution 1920 x 1080|Files with coordinates missing SDC location of creation|Videos from Toulouse Blagnac International Airport|Videos of Airbus A320",
+     "creator": "Gyrostat",
+     "license_raw": "CC BY-SA 4.0",
+     "date": "",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 11.148,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/AIB_A320neo_F-WNEO_25sep14_LFBO.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 14573666,
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:AIB A320neo F-WNEO 25sep14 LFBO.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5e/AIB_A320neo_F-WNEO_25sep14_LFBO.webm/AIB_A320neo_F-WNEO_25sep14_LFBO.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 212304,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5e/AIB_A320neo_F-WNEO_25sep14_LFBO.webm/AIB_A320neo_F-WNEO_25sep14_LFBO.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1149272,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5e/AIB_A320neo_F-WNEO_25sep14_LFBO.webm/AIB_A320neo_F-WNEO_25sep14_LFBO.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 513296,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5e/AIB_A320neo_F-WNEO_25sep14_LFBO.webm/AIB_A320neo_F-WNEO_25sep14_LFBO.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 2451088,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "44917791",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_ZMA.AVES.10338_-_Garrulus_glandarius_lusitanicus_Voous,_1953_-_Corvidae_-_bird_skin_specimen.webm",
+     "title": "Naturalis Biodiversity Center - ZMA.AVES.10338 - Garrulus glandarius lusitanicus Voous, 1953 - Corvidae - bird skin specimen.webm",
+     "description": "Garrulus glandarius lusitanicus Voous, 1953 | Media donated by Naturalis Biodiversity Center|Information field template with formatting|GWToolset Batch Upload|Threatened and extinct bird videos and photos at Naturalis from the Zoölogisch Museum Amsterdam|Garrulus glandarius fasciatus (museum specimens)",
+     "creator": "Voous, 1953",
+     "license_raw": "CC BY-SA 3.0",
+     "date": "",
+     "width": 464,
+     "height": 728,
+     "duration_s": 18,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Naturalis_Biodiversity_Center_-_ZMA.AVES.10338_-_Garrulus_glandarius_lusitanicus_Voous%2C_1953_-_Corvidae_-_bird_skin_specimen.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 2595984,
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "credit": "Naturalis Biodiversity Center",
+     "restrictions": "",
+     "file_title": "File:Naturalis Biodiversity Center - ZMA.AVES.10338 - Garrulus glandarius lusitanicus Voous, 1953 - Corvidae - bird skin specimen.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/19/Naturalis_Biodiversity_Center_-_ZMA.AVES.10338_-_Garrulus_glandarius_lusitanicus_Voous%2C_1953_-_Corvidae_-_bird_skin_specimen.webm/Naturalis_Biodiversity_Center_-_ZMA.AVES.10338_-_Garrulus_glandarius_lusitanicus_Voous%2C_1953_-_Corvidae_-_bird_skin_specimen.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 81696,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/19/Naturalis_Biodiversity_Center_-_ZMA.AVES.10338_-_Garrulus_glandarius_lusitanicus_Voous%2C_1953_-_Corvidae_-_bird_skin_specimen.webm/Naturalis_Biodiversity_Center_-_ZMA.AVES.10338_-_Garrulus_glandarius_lusitanicus_Voous%2C_1953_-_Corvidae_-_bird_skin_specimen.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 555400,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/19/Naturalis_Biodiversity_Center_-_ZMA.AVES.10338_-_Garrulus_glandarius_lusitanicus_Voous%2C_1953_-_Corvidae_-_bird_skin_specimen.webm/Naturalis_Biodiversity_Center_-_ZMA.AVES.10338_-_Garrulus_glandarius_lusitanicus_Voous%2C_1953_-_Corvidae_-_bird_skin_specimen.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 358704,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "44919311",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_ZMA.AVES.11089_-_Coereba_flaveola_bonairensis_Voous,_1955_-_Coerebidae_-_bird_skin_specimen.webm",
+     "title": "Naturalis Biodiversity Center - ZMA.AVES.11089 - Coereba flaveola bonairensis Voous, 1955 - Coerebidae - bird skin specimen.webm",
+     "description": "Coereba flaveola bonairensis Voous, 1955 | Media donated by Naturalis Biodiversity Center|Information field template with formatting|GWToolset Batch Upload|Threatened and extinct bird videos and photos at Naturalis from the Zoölogisch Museum Amsterdam|Coereba flaveola bonairensis (museum specimens)",
+     "creator": "Voous, 1955",
+     "license_raw": "CC BY-SA 3.0",
+     "date": "",
+     "width": 464,
+     "height": 728,
+     "duration_s": 18,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Naturalis_Biodiversity_Center_-_ZMA.AVES.11089_-_Coereba_flaveola_bonairensis_Voous%2C_1955_-_Coerebidae_-_bird_skin_specimen.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 2150004,
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "credit": "Naturalis Biodiversity Center",
+     "restrictions": "",
+     "file_title": "File:Naturalis Biodiversity Center - ZMA.AVES.11089 - Coereba flaveola bonairensis Voous, 1955 - Coerebidae - bird skin specimen.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/Naturalis_Biodiversity_Center_-_ZMA.AVES.11089_-_Coereba_flaveola_bonairensis_Voous%2C_1955_-_Coerebidae_-_bird_skin_specimen.webm/Naturalis_Biodiversity_Center_-_ZMA.AVES.11089_-_Coereba_flaveola_bonairensis_Voous%2C_1955_-_Coerebidae_-_bird_skin_specimen.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 77848,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/Naturalis_Biodiversity_Center_-_ZMA.AVES.11089_-_Coereba_flaveola_bonairensis_Voous%2C_1955_-_Coerebidae_-_bird_skin_specimen.webm/Naturalis_Biodiversity_Center_-_ZMA.AVES.11089_-_Coereba_flaveola_bonairensis_Voous%2C_1955_-_Coerebidae_-_bird_skin_specimen.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 481024,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/Naturalis_Biodiversity_Center_-_ZMA.AVES.11089_-_Coereba_flaveola_bonairensis_Voous%2C_1955_-_Coerebidae_-_bird_skin_specimen.webm/Naturalis_Biodiversity_Center_-_ZMA.AVES.11089_-_Coereba_flaveola_bonairensis_Voous%2C_1955_-_Coerebidae_-_bird_skin_specimen.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 298720,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "44931215",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_ZMA.AVES.45622_-_Fringilla_coelebs_gengleri_Van_Marle,_1949_-_Fringillidae_-_bird_skin_specimen.webm",
+     "title": "Naturalis Biodiversity Center - ZMA.AVES.45622 - Fringilla coelebs gengleri Van Marle, 1949 - Fringillidae - bird skin specimen.webm",
+     "description": "Fringilla coelebs gengleri Van Marle, 1949 | Media donated by Naturalis Biodiversity Center|Information field template with formatting|GWToolset Batch Upload|Threatened and extinct bird videos and photos at Naturalis from the Zoölogisch Museum Amsterdam|Fringilla coelebs gengleri (museum specimens)",
+     "creator": "Van Marle, 1949",
+     "license_raw": "CC BY-SA 3.0",
+     "date": "",
+     "width": 464,
+     "height": 728,
+     "duration_s": 18,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Naturalis_Biodiversity_Center_-_ZMA.AVES.45622_-_Fringilla_coelebs_gengleri_Van_Marle%2C_1949_-_Fringillidae_-_bird_skin_specimen.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 2349512,
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "credit": "Naturalis Biodiversity Center",
+     "restrictions": "",
+     "file_title": "File:Naturalis Biodiversity Center - ZMA.AVES.45622 - Fringilla coelebs gengleri Van Marle, 1949 - Fringillidae - bird skin specimen.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ce/Naturalis_Biodiversity_Center_-_ZMA.AVES.45622_-_Fringilla_coelebs_gengleri_Van_Marle%2C_1949_-_Fringillidae_-_bird_skin_specimen.webm/Naturalis_Biodiversity_Center_-_ZMA.AVES.45622_-_Fringilla_coelebs_gengleri_Van_Marle%2C_1949_-_Fringillidae_-_bird_skin_specimen.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 82552,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ce/Naturalis_Biodiversity_Center_-_ZMA.AVES.45622_-_Fringilla_coelebs_gengleri_Van_Marle%2C_1949_-_Fringillidae_-_bird_skin_specimen.webm/Naturalis_Biodiversity_Center_-_ZMA.AVES.45622_-_Fringilla_coelebs_gengleri_Van_Marle%2C_1949_-_Fringillidae_-_bird_skin_specimen.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 531848,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ce/Naturalis_Biodiversity_Center_-_ZMA.AVES.45622_-_Fringilla_coelebs_gengleri_Van_Marle%2C_1949_-_Fringillidae_-_bird_skin_specimen.webm/Naturalis_Biodiversity_Center_-_ZMA.AVES.45622_-_Fringilla_coelebs_gengleri_Van_Marle%2C_1949_-_Fringillidae_-_bird_skin_specimen.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 336784,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "147825255",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:CITY_OF_HEALTH_-_AMERICAN_WAR_WOUNDED_IN_NEW_ZEALAND_(1944).webm",
+     "title": "CITY OF HEALTH - AMERICAN WAR WOUNDED IN NEW ZEALAND (1944).webm",
+     "description": "OC-F9001 CITY OF HEALTH : AMERICAN WAR WOUNDED IN NEW ZEALAND | PD-1996|License review needed (video)|PD-New Zealand|Files with closed captioning in English|Uploaded with video2commons|Videos from Vimeo",
+     "creator": "Ngā Taonga",
+     "license_raw": "Public domain",
+     "date": "",
+     "width": 1280,
+     "height": 720,
+     "duration_s": 624.136,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/CITY_OF_HEALTH_-_AMERICAN_WAR_WOUNDED_IN_NEW_ZEALAND_%281944%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 216509482,
+     "license_url": "",
+     "credit": "Vimeo : OC-F9001 CITY OF HEALTH : AMERICAN WAR WOUNDED IN NEW ZEALAND ( view archived source )",
+     "restrictions": "",
+     "file_title": "File:CITY OF HEALTH - AMERICAN WAR WOUNDED IN NEW ZEALAND (1944).webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/CITY_OF_HEALTH_-_AMERICAN_WAR_WOUNDED_IN_NEW_ZEALAND_%281944%29.webm/CITY_OF_HEALTH_-_AMERICAN_WAR_WOUNDED_IN_NEW_ZEALAND_%281944%29.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 303392,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/CITY_OF_HEALTH_-_AMERICAN_WAR_WOUNDED_IN_NEW_ZEALAND_%281944%29.webm/CITY_OF_HEALTH_-_AMERICAN_WAR_WOUNDED_IN_NEW_ZEALAND_%281944%29.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 965168,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/CITY_OF_HEALTH_-_AMERICAN_WAR_WOUNDED_IN_NEW_ZEALAND_%281944%29.webm/CITY_OF_HEALTH_-_AMERICAN_WAR_WOUNDED_IN_NEW_ZEALAND_%281944%29.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 796000,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    }
+   ]
+  },
+  {
+   "provider": "commons",
+   "query": "classic car",
+   "modality": "video",
+   "rows": [
+    {
+     "provider": "commons",
+     "provider_asset_id": "25891210",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2931.ogv",
+     "title": "Period Piece - The Statesman Vintage & Classic Car Rally - Fort William - Kolkata 2013-01-13 2931.ogv",
+     "description": "The Statesman Vintage & Classic Car Rally was held at chilled morning on 13 January 2013 at the Eastern Command Stadium of Fort William, Kolkata, where 170 entrants were participated with cars and bikes manufactured from 1906 to 1978. This one day festival takes place on the 2nd Sunday of every January in Kolkata since 1968 with full of period costume and cultural period pieces. | GFDL|Personality rights warning|License migration redundant|Self-published work|Videos from Kolkata|Photographs by Biswarup Ganguly|Statesman Vintage & Classic Car Rally 2013",
+     "creator": "Biswarup Ganguly",
+     "license_raw": "CC BY 3.0",
+     "date": "2013-01-13",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 23.52,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2931.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 43741122,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "Own work",
+     "restrictions": "personality",
+     "file_title": "File:Period Piece - The Statesman Vintage & Classic Car Rally - Fort William - Kolkata 2013-01-13 2931.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e1/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2931.ogv/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2931.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 416232,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e1/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2931.ogv/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2931.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 968376,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e1/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2931.ogv/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2931.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1360160,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e1/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2931.ogv/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2931.ogv.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 5165416,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "198467339",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:2025-08-15_Pebble_auction_Ferrari_400_2407SA.webm",
+     "title": "2025-08-15 Pebble auction Ferrari 400 2407SA.webm",
+     "description": "1962 Ferrari 400 Superamerica Cabriolet s/n 2407SA on display at Gooding Christie's auction at Pebble Beach in August 2025 | Ferrari videos|Monterey Car Week 2025|1961 Ferrari 400 Superamerica Cabriolet s/n 2407SA",
+     "creator": "MericaF1 (Youtube account)",
+     "license_raw": "CC BY 4.0",
+     "date": "2025-08-15",
+     "width": 1842,
+     "height": 1032,
+     "duration_s": 35.677,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/2025-08-15_Pebble_auction_Ferrari_400_2407SA.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 22226184,
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "credit": "Classic Cars at Christie's Auction (Youtube video)",
+     "restrictions": "",
+     "file_title": "File:2025-08-15 Pebble auction Ferrari 400 2407SA.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fe/2025-08-15_Pebble_auction_Ferrari_400_2407SA.webm/2025-08-15_Pebble_auction_Ferrari_400_2407SA.webm.240p.vp9.webm",
+       "height": 238,
+       "bandwidth": 397408,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fe/2025-08-15_Pebble_auction_Ferrari_400_2407SA.webm/2025-08-15_Pebble_auction_Ferrari_400_2407SA.webm.360p.mpeg4.mov",
+       "height": 358,
+       "bandwidth": 1146224,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fe/2025-08-15_Pebble_auction_Ferrari_400_2407SA.webm/2025-08-15_Pebble_auction_Ferrari_400_2407SA.webm.480p.vp9.webm",
+       "height": 478,
+       "bandwidth": 1088544,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "198457117",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Festival_of_Speed_2026_Goodwood_-FAST_CARS_-_Walking_tour.webm",
+     "title": "Festival of Speed 2026 Goodwood -FAST CARS - Walking tour.webm",
+     "description": "Goodwood festival of speed is an annual event visited by car enthusiasts from all around the world to see some of their favourite cars being put to the test. Ferrari, Porsche, Lamborghini, Rolls-Royce, to name a few. Sawasawa Bar & Grill: https://sawasawabarandgrill.com/ Kenya tours & safaris: https://whenwekenyatours.com/ At The Festival of Speed. You can get a front-row look at iconic McLaren models and vintage cars on the track. This footage captures the unique atmosphere of the Festival of Speed, featuring a mix of modern supercars and classic vehicles displayed across the grounds. If you enjoy racing events, you will appreciate the detailed shots of the starting line, complete with traditional hay bales, and the raw performance of the race car numbered 99. Beyond the track action, we take a look at the design details inside a sports car interior. Whether you are a fan of vintage car",
+     "creator": "Travel Manifested",
+     "license_raw": "CC BY 4.0",
+     "date": "2026-08-24",
+     "width": 3840,
+     "height": 2160,
+     "duration_s": 795.328,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Festival_of_Speed_2026_Goodwood_-FAST_CARS_-_Walking_tour.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 1399309133,
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "credit": "YouTube : Festival of Speed 2026 Goodwood |FAST CARS | Walking tour – View/save archived versions on archive.org",
+     "restrictions": "",
+     "file_title": "File:Festival of Speed 2026 Goodwood -FAST CARS - Walking tour.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/51/Festival_of_Speed_2026_Goodwood_-FAST_CARS_-_Walking_tour.webm/Festival_of_Speed_2026_Goodwood_-FAST_CARS_-_Walking_tour.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 315664,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/51/Festival_of_Speed_2026_Goodwood_-FAST_CARS_-_Walking_tour.webm/Festival_of_Speed_2026_Goodwood_-FAST_CARS_-_Walking_tour.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 931688,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/51/Festival_of_Speed_2026_Goodwood_-FAST_CARS_-_Walking_tour.webm/Festival_of_Speed_2026_Goodwood_-FAST_CARS_-_Walking_tour.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 867624,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/51/Festival_of_Speed_2026_Goodwood_-FAST_CARS_-_Walking_tour.webm/Festival_of_Speed_2026_Goodwood_-FAST_CARS_-_Walking_tour.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 3238296,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "2732242",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Automobile_parade.ogv",
+     "title": "Automobile parade.ogv",
+     "description": "This may be the first annual automobile parade, held on November 4, 1899 in downtown Manhattan. At least ten different makes and models are seen, including electric and steam powered machines. | 1899 in New York City|Edison Studios films|Paper Print Collection|Alexander Winton|PD Old|1899 automobiles|Videos of automobiles|Ogv videos|Videos from the Library of Congress|CC-PD-Mark|Videos of 1899|Black and white videos|Silent films videos|Video display resolution 320 x 240|Unidentified locations in Manhattan, New York City|Groups of dissimilar land vehicles|1899 films of the United States|Videos of parades",
+     "creator": "Copyright: Thomas A. Edison; 6Feb1900; D3293.",
+     "license_raw": "Public domain",
+     "date": "1899-11-04",
+     "width": 320,
+     "height": 240,
+     "duration_s": 115.54876666666667,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Automobile_parade.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 8049440,
+     "license_url": "",
+     "credit": "This video is available from the United States Library of Congress 's Motion Picture, Broadcasting and Recorded Sound Division under the digital ID lcmp002.m2b46029 . This tag does not indicate the copyright status of the attached work. A n",
+     "restrictions": "",
+     "file_title": "File:Automobile parade.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/60/Automobile_parade.ogv/Automobile_parade.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 283904,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/60/Automobile_parade.ogv/Automobile_parade.ogv.360p.mpeg4.mov",
+       "height": 240,
+       "bandwidth": 999288,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "171199755",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Classic_Dashcam_Footage_Shows_Trooper_Hit_By_Car_-_1992.webm",
+     "title": "Classic Dashcam Footage Shows Trooper Hit By Car - 1992.webm",
+     "description": "An elderly couple driving down interstate, drives over emergency lane and hits a deputy. They hit Deputy Sendek on his side and he ended up bruised from the hip to knee and tore muscles in back. His body and gun was hit by their rear-view mirror and some loose side molding struck him in the leg ands tore his pants. A few inches closer and he is convinced it could have lost his leg. He was out of work for 2 weeks and on light desk work for 6 months for it to heal completely. To heal. GA State Patrol wrote the old man the following tickets: Failure to maintain Leaving the scene of an accident. The old man says that the couple thought police were shooting at them when they heard the noise from the impact of striking the officer. The couple was released at the scene and had to pay a fine. | Media from YouTube|Items with disputed copyright information|PD automated|June 1992 in Georgia (U.S. s",
+     "creator": "CCTV",
+     "license_raw": "Public domain",
+     "date": "1992-06-06",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 169.728,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Classic_Dashcam_Footage_Shows_Trooper_Hit_By_Car_-_1992.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 144410555,
+     "license_url": "",
+     "credit": "YouTube : Classic Dashcam Footage Shows Trooper Hit By Car - 1992 – View/save archived versions on archive.org",
+     "restrictions": "",
+     "file_title": "File:Classic Dashcam Footage Shows Trooper Hit By Car - 1992.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/Classic_Dashcam_Footage_Shows_Trooper_Hit_By_Car_-_1992.webm/Classic_Dashcam_Footage_Shows_Trooper_Hit_By_Car_-_1992.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 392472,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/Classic_Dashcam_Footage_Shows_Trooper_Hit_By_Car_-_1992.webm/Classic_Dashcam_Footage_Shows_Trooper_Hit_By_Car_-_1992.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1131720,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/Classic_Dashcam_Footage_Shows_Trooper_Hit_By_Car_-_1992.webm/Classic_Dashcam_Footage_Shows_Trooper_Hit_By_Car_-_1992.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1086984,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/Classic_Dashcam_Footage_Shows_Trooper_Hit_By_Car_-_1992.webm/Classic_Dashcam_Footage_Shows_Trooper_Hit_By_Car_-_1992.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 3903592,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "46699634",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9683.ogv",
+     "title": "Statesman Vintage & Classic Car Rally - Eastern Command Sports Stadium - Fort William - Kolkata 2016-01-31 9683.ogv",
+     "description": "The Statesman Vintage & Classic Car Rally 2016 at the Eastern Command Sports Stadium of Fort William, Kolkata. The rally was held at the morning on Sunday, 31 January 2016 at the ECS Stadium, where 196 entrants were registered with cars and bikes manufactured from 1906 to 1971. This one day festival usually takes place on the second Sunday of every January in Kolkata since 1968 with full of period costume and cultural period pieces. | GFDL|License migration redundant|Self-published work|Photographs by Biswarup Ganguly|Statesman Vintage & Classic Car Rally 2016",
+     "creator": "Biswarup Ganguly",
+     "license_raw": "CC BY 3.0",
+     "date": "2016-01-31",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 23.76,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9683.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 71260291,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:Statesman Vintage & Classic Car Rally - Eastern Command Sports Stadium - Fort William - Kolkata 2016-01-31 9683.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/49/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9683.ogv/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9683.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 389144,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/49/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9683.ogv/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9683.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 969896,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/49/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9683.ogv/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9683.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1332408,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/49/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9683.ogv/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9683.ogv.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 5127944,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "115268664",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:2019-10-04_Veritas_RS_on_Classic-car.webm",
+     "title": "2019-10-04 Veritas RS on Classic-car.webm",
+     "description": "Driving a Veritas RS (Rennsport) somewhere. | Videos of automobiles|Veritas racing cars",
+     "creator": "Classic-car.TV (youtube channel)",
+     "license_raw": "CC BY-SA 4.0",
+     "date": "2019-05-21",
+     "width": 1366,
+     "height": 768,
+     "duration_s": 11.044,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/2019-10-04_Veritas_RS_on_Classic-car.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 6615078,
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "credit": "[1]",
+     "restrictions": "",
+     "file_title": "File:2019-10-04 Veritas RS on Classic-car.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f6/2019-10-04_Veritas_RS_on_Classic-car.webm/2019-10-04_Veritas_RS_on_Classic-car.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 325000,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f6/2019-10-04_Veritas_RS_on_Classic-car.webm/2019-10-04_Veritas_RS_on_Classic-car.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1176760,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f6/2019-10-04_Veritas_RS_on_Classic-car.webm/2019-10-04_Veritas_RS_on_Classic-car.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 768192,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "46699110",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9636.ogv",
+     "title": "Statesman Vintage & Classic Car Rally - Eastern Command Sports Stadium - Fort William - Kolkata 2016-01-31 9636.ogv",
+     "description": "The Statesman Vintage & Classic Car Rally 2016 at the Eastern Command Sports Stadium of Fort William, Kolkata. The rally was held at the morning on Sunday, 31 January 2016 at the ECS Stadium, where 196 entrants were registered with cars and bikes manufactured from 1906 to 1971. This one day festival usually takes place on the second Sunday of every January in Kolkata since 1968 with full of period costume and cultural period pieces. | GFDL|License migration redundant|Self-published work|Photographs by Biswarup Ganguly|Statesman Vintage & Classic Car Rally 2016",
+     "creator": "Biswarup Ganguly",
+     "license_raw": "CC BY 3.0",
+     "date": "2016-01-31",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 17.28,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9636.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 64712027,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:Statesman Vintage & Classic Car Rally - Eastern Command Sports Stadium - Fort William - Kolkata 2016-01-31 9636.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8a/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9636.ogv/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9636.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 388272,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8a/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9636.ogv/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9636.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 975048,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8a/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9636.ogv/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9636.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1336288,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8a/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9636.ogv/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2016-01-31_9636.ogv.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 5142880,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "108784989",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:2017-08-19_Pebble_coast_Ferrari_250_0774TR.webm",
+     "title": "2017-08-19 Pebble coast Ferrari 250 0774TR.webm",
+     "description": "The 1959 Ferrari 250 Testa Rossa Fantuzzi s/n 0774TR on a drive at/during the Pebble Beach festivities in late August 2017 | WebM videos|Pacific Coast Highway|Videos from YouTube|License review needed (video)|Uploaded with video2commons|1959 Ferrari 250 Testa Rossa Fantuzzi s/n 0774TR|Videos taken on 2017-08-19|2017 Pebble Beach Concours d'Elegance|Ferrari videos",
+     "creator": "Classic-Car.TV",
+     "license_raw": "CC BY 3.0",
+     "date": "Taken on 19 August 2017",
+     "width": 1280,
+     "height": 720,
+     "duration_s": 3.6,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/2017-08-19_Pebble_coast_Ferrari_250_0774TR.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 921922,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "Pebble Beach 2017 (Youtube video)",
+     "restrictions": "",
+     "file_title": "File:2017-08-19 Pebble coast Ferrari 250 0774TR.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/2017-08-19_Pebble_coast_Ferrari_250_0774TR.webm/2017-08-19_Pebble_coast_Ferrari_250_0774TR.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 186536,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/2017-08-19_Pebble_coast_Ferrari_250_0774TR.webm/2017-08-19_Pebble_coast_Ferrari_250_0774TR.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 846792,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/2017-08-19_Pebble_coast_Ferrari_250_0774TR.webm/2017-08-19_Pebble_coast_Ferrari_250_0774TR.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 610008,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "55850866",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2017-01-29_4275.webm",
+     "title": "Statesman Vintage & Classic Car Rally - Eastern Command Sports Stadium - Fort William - Kolkata 2017-01-29 4275.webm",
+     "description": "The Statesman Vintage & Classic Car Rally 2017 that held at the Eastern Command Sports Stadium of Fort William, Kolkata. The rally was held at the morning on Sunday, 29 January 2017 at the ECS Stadium, where 188 entrants were registered with their cars and bikes/scooters manufactured from 1906 to 1975. This one day festival usually takes place on a Sunday of every January in Kolkata since 1968 with full of period costume and cultural period pieces. | GFDL|Personality rights warning|License migration redundant|Uploaded with VicuñaUploader|2017-01-29|January 2017 in India|Photographs by Biswarup Ganguly|Videos of 2017 from West Bengal|Statesman Vintage & Classic Car Rally 2017",
+     "creator": "gangulybiswarup",
+     "license_raw": "CC BY 3.0",
+     "date": "2017-01-29",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 16.2,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2017-01-29_4275.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 16826121,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "Own work",
+     "restrictions": "personality",
+     "file_title": "File:Statesman Vintage & Classic Car Rally - Eastern Command Sports Stadium - Fort William - Kolkata 2017-01-29 4275.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2017-01-29_4275.webm/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2017-01-29_4275.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 390952,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2017-01-29_4275.webm/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2017-01-29_4275.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 972728,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2017-01-29_4275.webm/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2017-01-29_4275.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1349832,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2017-01-29_4275.webm/Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2017-01-29_4275.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 5178432,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "108926694",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:0603_Look_at_Pontiac_for_1954_M02940_20_01_09_00_3mb.webm",
+     "title": "0603 Look at Pontiac for 1954 M02940 20 01 09 00 3mb.webm",
+     "description": "1954 Pontiac advertising film. Great shots of Pontiac showroom cars on rotating platforms. VS POV from inside Pontiac driving on race tracks and open road. 20:01:40:27 MS Middle-aged man in shirt and tie looks into telescope. 20:01:46:29 MS pan down row of people in front of blue backdrop: pretty woman, Man smiling holds binoculars, doctor in white lab coat, the artist with serious expression holding paint brush wearing a blue smock, journalist in could and hat with “Press” card in it, typical business man type in white shirt and tie. 20:02:11:04 Nice shot of 1954 Pontiac on rotating platform in front of magenta curtain. 20:02:34:27 1954 Pontiac on rotating platform in front of orange curtain. 20:03:13:26 CU 1954 Pontiac steering wheel and speedometer. 20:03:42:28 MS woman gets comfortable in 1954 Pontiac in showroom, slides seat forward and closes door. 20:05:17:20 Zoom to CU hood ornam",
+     "creator": "Handy (Jam) Organization",
+     "license_raw": "Public domain",
+     "date": "1953",
+     "width": 640,
+     "height": 480,
+     "duration_s": 603.043,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/0603_Look_at_Pontiac_for_1954_M02940_20_01_09_00_3mb.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 96731976,
+     "license_url": "",
+     "credit": "https://archive.org/details/0603_Look_at_Pontiac_for_1954_M02940_20_01_09_00",
+     "restrictions": "",
+     "file_title": "File:0603 Look at Pontiac for 1954 M02940 20 01 09 00 3mb.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/0603_Look_at_Pontiac_for_1954_M02940_20_01_09_00_3mb.webm/0603_Look_at_Pontiac_for_1954_M02940_20_01_09_00_3mb.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 202400,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/0603_Look_at_Pontiac_for_1954_M02940_20_01_09_00_3mb.webm/0603_Look_at_Pontiac_for_1954_M02940_20_01_09_00_3mb.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1133376,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/0603_Look_at_Pontiac_for_1954_M02940_20_01_09_00_3mb.webm/0603_Look_at_Pontiac_for_1954_M02940_20_01_09_00_3mb.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 639968,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "76807858",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:HM29-_1960%27s_at_Texas,_San_Francisco,_D.C.,_%2748_Campaign_%26_Australia.webm",
+     "title": "HM29- 1960's at Texas, San Francisco, D.C., '48 Campaign & Australia.webm",
+     "description": "Lady Bird Johnson Home Movie #29: 1960's at LBJ Ranch, coast, East Texas, San Francisco, Washington, 1948 Campaign & Australia Serial #: HM29 This is a silent color film consisting largely of outdoor footage. Following is a scene by scene description, courtesy of the Audio Visual Archives at LBJ Library. Rights Info: No usage fees. The Johnson family visiting friends at unknown location (See also HM 19) Lynda and Luci with unidentified boy and girl on porch. Two unidentified women sitting and later walking in garden. LBJ (shirt and walking shorts) relaxing near pool. Others relaxing near the pool. LBJ posing with unidentified woman. Lynda with unidentified boy and girl in the garden. Lynda and unidentified boy and girl in D.C. with the Washington Monument in the background. The front of large brick house with people (tourists?) visiting. The Johnsons and friends at the ranch. (1961 3?) U",
+     "creator": "TheLBJLibrary",
+     "license_raw": "CC BY 3.0",
+     "date": "2013-05-08",
+     "width": 638,
+     "height": 360,
+     "duration_s": 1452.017,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/HM29-_1960%27s_at_Texas%2C_San_Francisco%2C_D.C.%2C_%2748_Campaign_%26_Australia.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 57481274,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "YouTube : HM29: 1960's at Texas, San Francisco, D.C., '48 Campaign & Australia – View/save archived versions on archive.org",
+     "restrictions": "",
+     "file_title": "File:HM29- 1960's at Texas, San Francisco, D.C., '48 Campaign & Australia.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/HM29-_1960%27s_at_Texas%2C_San_Francisco%2C_D.C.%2C_%2748_Campaign_%26_Australia.webm/HM29-_1960%27s_at_Texas%2C_San_Francisco%2C_D.C.%2C_%2748_Campaign_%26_Australia.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 210440,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/HM29-_1960%27s_at_Texas%2C_San_Francisco%2C_D.C.%2C_%2748_Campaign_%26_Australia.webm/HM29-_1960%27s_at_Texas%2C_San_Francisco%2C_D.C.%2C_%2748_Campaign_%26_Australia.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1000328,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "46698573",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Pull_Start_-_Rytecraft_-_1935_-_98_cc_-_1_cyl_-_Kolkata_2016-01-31_9681.ogv",
+     "title": "Pull Start - Rytecraft - 1935 - 98 cc - 1 cyl - Kolkata 2016-01-31 9681.ogv",
+     "description": "The Statesman Vintage & Classic Car Rally 2016 at the Eastern Command Sports Stadium of Fort William, Kolkata. The rally was held at the morning on Sunday, 31 January 2016 at the ECS Stadium, where 196 entrants were registered with cars and bikes manufactured from 1906 to 1971. This one day festival usually takes place on the second Sunday of every January in Kolkata since 1968 with full of period costume and cultural period pieces. | GFDL|License migration redundant|Self-published work|Photographs by Biswarup Ganguly|Statesman Vintage & Classic Car Rally 2016",
+     "creator": "Biswarup Ganguly",
+     "license_raw": "CC BY 3.0",
+     "date": "2016-01-31",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 15.24,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Pull_Start_-_Rytecraft_-_1935_-_98_cc_-_1_cyl_-_Kolkata_2016-01-31_9681.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 26403291,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:Pull Start - Rytecraft - 1935 - 98 cc - 1 cyl - Kolkata 2016-01-31 9681.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2d/Pull_Start_-_Rytecraft_-_1935_-_98_cc_-_1_cyl_-_Kolkata_2016-01-31_9681.ogv/Pull_Start_-_Rytecraft_-_1935_-_98_cc_-_1_cyl_-_Kolkata_2016-01-31_9681.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 403872,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2d/Pull_Start_-_Rytecraft_-_1935_-_98_cc_-_1_cyl_-_Kolkata_2016-01-31_9681.ogv/Pull_Start_-_Rytecraft_-_1935_-_98_cc_-_1_cyl_-_Kolkata_2016-01-31_9681.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 975576,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2d/Pull_Start_-_Rytecraft_-_1935_-_98_cc_-_1_cyl_-_Kolkata_2016-01-31_9681.ogv/Pull_Start_-_Rytecraft_-_1935_-_98_cc_-_1_cyl_-_Kolkata_2016-01-31_9681.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1333952,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2d/Pull_Start_-_Rytecraft_-_1935_-_98_cc_-_1_cyl_-_Kolkata_2016-01-31_9681.ogv/Pull_Start_-_Rytecraft_-_1935_-_98_cc_-_1_cyl_-_Kolkata_2016-01-31_9681.ogv.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 5107872,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "19817518",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Thermostat-engineerguy.ogv",
+     "title": "Thermostat-engineerguy.ogv",
+     "description": "Armed with a pair of wire cutters Bill shows how a common thermostat reveals how good industrial designers keep track of the dimensions of a human being. Transcript: That thermostat is one of the greatest engineering designs of last cenutry. I know it seems such a mundane thing, but it features the single most important element of good design: It reflects us! Look at how perfectly it fits the human hand .... This was no accident. Its a design of genuis from Henry Dreyfuss ..... Dreyfus said he designed anything that could be \"ridden , sat upon, looked at, talked into, activated, operated, or in some way used by people.\" His claim hold up well. He created sinks, irons, tractors, airliners, typewriters, camera, vacuum cleaners and - my favorite - the flying car. [puts down book] They build a prototype, but it didn't exactly take off. To make these things fit into the human world he kept ve",
+     "creator": "William S. Hammack",
+     "license_raw": "CC BY-SA 3.0",
+     "date": "between 2010 and 2012 date QS:P,+2010-00-00T00:00:00Z/8,P1319,+2010-00-00T00:00:",
+     "width": 532,
+     "height": 300,
+     "duration_s": 186.94385487528345,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Thermostat-engineerguy.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 14095773,
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "credit": "http://www.engineerguy.com/video-series-01.htm",
+     "restrictions": "",
+     "file_title": "File:Thermostat-engineerguy.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/de/Thermostat-engineerguy.ogv/Thermostat-engineerguy.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 289912,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/de/Thermostat-engineerguy.ogv/Thermostat-engineerguy.ogv.360p.mpeg4.mov",
+       "height": 300,
+       "bandwidth": 969032,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "63032265",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Spring_Branch_Community_Car_Show.webm",
+     "title": "Spring Branch Community Car Show.webm",
+     "description": "This is the Ninth Annual Car Show presented by the Spring Branch High School to benefit the Senior's Project Prom. The car show was held on Saturday, April 28th, 2012 in the parking lot of the high school from 11:00 a.m. to 3:00 p.m. Plaques will be presented to the 1st, 2nd, and 3rd place winners. Cars are judged in the categories of: Custom-SUV-Truck-Domestic-Lowrider-Hot Rod-Classic-Antique-Custom Bike-Motorcycle-Other. $20 Entry fee for each participant. Marc Pollicove is the event organizer. | Lowriders|Files from external sources with reviewed licenses|Uploaded with video2commons|Videos from Vimeo",
+     "creator": "Jacqueline Adj-Omania",
+     "license_raw": "CC BY 3.0",
+     "date": "2012-04-29",
+     "width": 640,
+     "height": 360,
+     "duration_s": 123.156,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Spring_Branch_Community_Car_Show.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 13935348,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "Vimeo : Spring Branch Community Car Show ( view archived source )",
+     "restrictions": "",
+     "file_title": "File:Spring Branch Community Car Show.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b2/Spring_Branch_Community_Car_Show.webm/Spring_Branch_Community_Car_Show.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 361632,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b2/Spring_Branch_Community_Car_Show.webm/Spring_Branch_Community_Car_Show.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1133272,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "26881352",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:The_Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2013-01-13_3157.ogv",
+     "title": "The Statesman Vintage & Classic Car Rally - Eastern Command Sports Stadium - Fort William - Kolkata 2013-01-13 3157.ogv",
+     "description": "Videographed in Kolkata | Self-published work|Photographs by Biswarup Ganguly|Statesman Vintage & Classic Car Rally 2013",
+     "creator": "Biswarup Ganguly",
+     "license_raw": "CC BY 3.0",
+     "date": "2013-01-13",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 66.36,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/The_Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2013-01-13_3157.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 247779344,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:The Statesman Vintage & Classic Car Rally - Eastern Command Sports Stadium - Fort William - Kolkata 2013-01-13 3157.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ae/The_Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2013-01-13_3157.ogv/The_Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2013-01-13_3157.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 386240,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ae/The_Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2013-01-13_3157.ogv/The_Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2013-01-13_3157.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 963632,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ae/The_Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2013-01-13_3157.ogv/The_Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2013-01-13_3157.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1342232,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ae/The_Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2013-01-13_3157.ogv/The_Statesman_Vintage_%26_Classic_Car_Rally_-_Eastern_Command_Sports_Stadium_-_Fort_William_-_Kolkata_2013-01-13_3157.ogv.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 5161064,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "25891543",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2955.ogv",
+     "title": "Period Piece - The Statesman Vintage & Classic Car Rally - Fort William - Kolkata 2013-01-13 2955.ogv",
+     "description": "The Statesman Vintage & Classic Car Rally was held at chilled morning on 13 January 2013 at the Eastern Command Stadium of Fort William, Kolkata, where 170 entrants were participated with cars and bikes manufactured from 1906 to 1978. This one day festival takes place on the 2nd Sunday of every January in Kolkata since 1968 with full of period costume and cultural period pieces. | GFDL|Personality rights warning|License migration redundant|Self-published work|Photographs by Biswarup Ganguly|Statesman Vintage & Classic Car Rally 2013",
+     "creator": "Biswarup Ganguly",
+     "license_raw": "CC BY 3.0",
+     "date": "2013-01-13",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 20.28,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2955.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 45437861,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "Own work",
+     "restrictions": "personality",
+     "file_title": "File:Period Piece - The Statesman Vintage & Classic Car Rally - Fort William - Kolkata 2013-01-13 2955.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e3/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2955.ogv/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2955.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 414360,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e3/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2955.ogv/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2955.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 967112,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e3/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2955.ogv/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2955.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1363400,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e3/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2955.ogv/Period_Piece_-_The_Statesman_Vintage_%26_Classic_Car_Rally_-_Fort_William_-_Kolkata_2013-01-13_2955.ogv.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 5156968,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
      }
     }
    ]

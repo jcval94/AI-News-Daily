@@ -627,6 +627,17 @@
    "status": "ok",
    "count": 2,
    "seconds": 0
+  },
+  {
+   "scene_id": "s04",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "Morris Mini",
+   "origin": "manual",
+   "status": "empty",
+   "count": 0,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -10259,7 +10270,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/1971_Mini_Cooper_S_Mk_III_-_Flickr_-_The_Car_Spy_%2811%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 177592,
    "sha256": "0c3d81dddca8f930e0b70d7c2db3bad231732b11674879acb97a9635bd8f4ec5",
-   "retrieved_at": "2026-12-25T08:44:21Z",
+   "retrieved_at": "2026-12-25T11:09:55Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -10269,13 +10280,14 @@
     "dhash": "932868d0902ccac2",
     "low_resolution": false
    },
+   "file": "media/s04-i03.jpg",
    "semantic_auto": {
     "method": "CLIP",
     "score": 0.995,
     "label": "a lime green classic Mini car with a black hood"
    },
-   "seconds": 0.36,
-   "sheet": "sheets/s04-i03.jpg"
+   "seconds": 0.37,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s04-i04",
@@ -10662,6 +10674,14 @@
    "bytes": 382896,
    "seconds": 7.06,
    "error": null
+  },
+  {
+   "asset_id": "s04-i04",
+   "candidate_id": "wikipedia:en-85f0f8d567acbfc114e6",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 177592,
+   "seconds": 0.37,
+   "error": null
   }
  ],
  "picks": {
@@ -10684,6 +10704,9 @@
   "D:audio": [],
   "E:audio": [
    "s04-a01"
+  ],
+  "M:image": [
+   "s04-i03"
   ]
  },
  "cost": {
@@ -10725,6 +10748,18 @@
    "ok": true,
    "why": "Hueco o duda después de la pasada automática",
    "found": 2
+  },
+  {
+   "key": "{\"candidate_id\": \"wikipedia:en-85f0f8d567acbfc114e6\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "Segundo Mini clásico",
+   "asset_id": "s04-i03"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"Morris Mini\", \"title\": null}",
+   "ok": true,
+   "why": "Hueco restante",
+   "found": 0
   }
  ],
  "explored": [
@@ -11469,6 +11504,12 @@
      }
     }
    ]
+  },
+  {
+   "provider": "commons",
+   "query": "Morris Mini",
+   "modality": "video",
+   "rows": []
   }
  ]
 }

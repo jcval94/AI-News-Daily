@@ -4062,7 +4062,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Dial_up_modem_noises_explained_final.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 864673,
    "sha256": "af6024d2ccaa8eaccef6a1bbf8dc8999d5ac07157823bf8ddd4c373bb6a6de05",
-   "retrieved_at": "2026-12-25T09:13:56Z",
+   "retrieved_at": "2026-12-25T11:16:05Z",
    "technical": {
     "ok": true,
     "format": "PNG",
@@ -4072,13 +4072,14 @@
     "dhash": "6ae0e28a8bc383b6",
     "low_resolution": false
    },
+   "file": "media/s15-i03.jpg",
    "semantic_auto": {
     "method": "CLIP",
     "score": 0.634,
     "label": "an internal modem card"
    },
-   "seconds": 1.18,
-   "sheet": "sheets/s15-i03.jpg"
+   "seconds": 0.42,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s15-i04",
@@ -4258,7 +4259,7 @@
    "media_url": "https://live.staticflickr.com/4030/4406606292_95b78867c0_b.jpg",
    "bytes": 94474,
    "sha256": "bfe4e805ed0a6334e620e435f0d6637c98049dc3089a6f568833f86a7a53439e",
-   "retrieved_at": "2026-12-25T09:14:02Z",
+   "retrieved_at": "2026-12-25T11:16:04Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -4268,13 +4269,14 @@
     "dhash": "213f39f9d2ecf8f8",
     "low_resolution": false
    },
+   "file": "media/s15-i07.jpg",
    "semantic_auto": {
     "method": "CLIP",
     "score": 0.862,
     "label": "an external dial-up telephone modem with status lights"
    },
-   "seconds": 0.36,
-   "sheet": "sheets/s15-i07.jpg"
+   "seconds": 0.21,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s15-i08",
@@ -4754,7 +4756,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Dial_up_modem_noises.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 426843,
    "sha256": "52cb128a6e07cba77c7a571238bb16356a9a84e4d50c9e37a714c1f54da7cc21",
-   "retrieved_at": "2026-12-25T09:14:42Z",
+   "retrieved_at": "2026-12-25T11:16:06Z",
    "technical": {
     "ok": true,
     "container": "ogg",
@@ -4762,20 +4764,20 @@
     "sample_rate_hz": 44100,
     "channels": 2,
     "source_duration_s": 28.59,
-    "lufs": -24.5,
-    "lra": 9.3,
-    "true_peak_db": -11.6,
+    "lufs": -20.4,
+    "lra": 13.8,
+    "true_peak_db": -7.6,
     "flat_factor": 0.0,
     "silence_s": 0,
     "silent": false,
     "clipped": false
    },
    "segment": {
-    "in_s": 0.0,
-    "out_s": 12.0,
-    "duration_s": 12.0,
+    "in_s": 2,
+    "out_s": 27,
+    "duration_s": 25,
     "after_first_30s": false,
-    "chosen_by": "automatic"
+    "chosen_by": "manual"
    },
    "semantic_auto": {
     "method": "CLAP + AST",
@@ -4814,7 +4816,8 @@
    },
    "file": "media/s15-a02.mp3",
    "sheet": "sheets/s15-a02.png",
-   "seconds": 3.83
+   "seconds": 4.36,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s15-a03",
@@ -5338,6 +5341,30 @@
    "bytes": 488426,
    "seconds": 8.2,
    "error": null
+  },
+  {
+   "asset_id": "s15-i09",
+   "candidate_id": "openverse:826229c0-2430-470c-a8db-abef9dd2d956",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 94474,
+   "seconds": 0.21,
+   "error": null
+  },
+  {
+   "asset_id": "s15-i09",
+   "candidate_id": "wikipedia:en-bd60f5c733ef378d6294",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 864673,
+   "seconds": 0.42,
+   "error": null
+  },
+  {
+   "asset_id": "s15-a06",
+   "candidate_id": "commons:12353274",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 426843,
+   "seconds": 4.36,
+   "error": null
   }
  ],
  "picks": {
@@ -5377,7 +5404,14 @@
   "D:audio": [
    "s15-a02"
   ],
-  "E:audio": []
+  "E:audio": [],
+  "M:image": [
+   "s15-i07",
+   "s15-i03"
+  ],
+  "M:audio": [
+   "s15-a02"
+  ]
  },
  "cost": {
   "usd": 0,
@@ -5387,5 +5421,25 @@
   "provider_waits": 3,
   "downloaded_bytes": 419883015
  },
- "done": true
+ "done": true,
+ "manual_log": [
+  {
+   "key": "{\"candidate_id\": \"openverse:826229c0-2430-470c-a8db-abef9dd2d956\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "Se lee 56K",
+   "asset_id": "s15-i07"
+  },
+  {
+   "key": "{\"candidate_id\": \"wikipedia:en-bd60f5c733ef378d6294\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "La conversación entre las dos máquinas, dibujada",
+   "asset_id": "s15-i03"
+  },
+  {
+   "key": "{\"candidate_id\": \"commons:12353274\", \"explore\": null, \"in_s\": 2, \"modality\": \"audio\", \"out_s\": 27, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "La negociación completa",
+   "asset_id": "s15-a02"
+  }
+ ]
 }

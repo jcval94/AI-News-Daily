@@ -616,6 +616,39 @@
    "status": "ok",
    "count": 20,
    "seconds": 0
+  },
+  {
+   "scene_id": "s11",
+   "strategy": "M",
+   "modality": "image",
+   "provider": "openverse",
+   "query": "swimming pool tiles underwater",
+   "origin": "manual",
+   "status": "ok",
+   "count": 11,
+   "seconds": 0
+  },
+  {
+   "scene_id": "s11",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "underwater swimming pool",
+   "origin": "manual",
+   "status": "ok",
+   "count": 2,
+   "seconds": 0
+  },
+  {
+   "scene_id": "s11",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "swimming pool",
+   "origin": "manual",
+   "status": "ok",
+   "count": 20,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -5138,7 +5171,7 @@
    "media_url": "https://live.staticflickr.com/8003/7399380582_bdf017da6b_b.jpg",
    "bytes": 214584,
    "sha256": "df0daadd135c191432fc9718456cd74830270223335d7c2ea764a439429800b4",
-   "retrieved_at": "2026-12-25T09:06:36Z",
+   "retrieved_at": "2026-12-25T11:13:49Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -5148,13 +5181,14 @@
     "dhash": "f0e6e0b7afd0d4ec",
     "low_resolution": true
    },
+   "file": "media/s11-i03.jpg",
    "semantic_auto": {
     "method": "CLIP",
     "score": 0.005,
     "label": "a blue swimming pool"
    },
-   "seconds": 0.29,
-   "sheet": "sheets/s11-i03.jpg"
+   "seconds": 0.32,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s11-i04",
@@ -5617,6 +5651,14 @@
    "bytes": 175773,
    "seconds": 3.72,
    "error": null
+  },
+  {
+   "asset_id": "s11-i04",
+   "candidate_id": "openverse:df04c8bc-d6f3-4720-9360-4d834418a20f",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 214584,
+   "seconds": 0.32,
+   "error": null
   }
  ],
  "picks": {
@@ -5641,6 +5683,9 @@
   "D:audio": [],
   "E:audio": [
    "s11-a01"
+  ],
+  "M:image": [
+   "s11-i03"
   ]
  },
  "cost": {
@@ -5676,6 +5721,30 @@
    "ok": true,
    "why": "Hueco o duda después de la pasada automática",
    "found": 20
+  },
+  {
+   "key": "{\"candidate_id\": \"openverse:df04c8bc-d6f3-4720-9360-4d834418a20f\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "Alberca azul",
+   "asset_id": "s11-i03"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": \"openverse\", \"query\": \"swimming pool tiles underwater\", \"title\": \"Aquatic Spectrum\"}",
+   "ok": false,
+   "why": "Bajo el agua",
+   "error": "PermissionError: derechos: La licencia cubre la foto o el video, no el personaje o la obra que aparece"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"underwater swimming pool\", \"title\": \"RoBo doing its job\"}",
+   "ok": false,
+   "why": "Robot que limpia el fondo de una alberca",
+   "error": "PermissionError: derechos: La licencia cubre la foto o el video, no el personaje o la obra que aparece"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"swimming pool\", \"title\": \"Outdoor pool.webm\"}",
+   "ok": false,
+   "why": "Alberca al aire libre",
+   "error": "PermissionError: derechos: La licencia cubre la foto o el video, no el personaje o la obra que aparece"
   }
  ],
  "explored": [

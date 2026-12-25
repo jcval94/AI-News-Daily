@@ -527,6 +527,17 @@
    "status": "ok",
    "count": 7,
    "seconds": 0
+  },
+  {
+   "scene_id": "s08",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "supermarket",
+   "origin": "manual",
+   "status": "ok",
+   "count": 20,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -6793,7 +6804,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/30/20251222_Auchan_Miko%C5%82%C3%B3w_trolleys.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 4605706,
    "sha256": "0a672653bcc6ff59eee428146254ea159498071f76fdc943b0847b261375267d",
-   "retrieved_at": "2026-12-25T08:56:53Z",
+   "retrieved_at": "2026-12-25T11:11:50Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -6803,13 +6814,14 @@
     "dhash": "8613c991ecc84264",
     "low_resolution": false
    },
+   "file": "media/s08-i06.jpg",
    "semantic_auto": {
     "method": "CLIP",
     "score": 1.0,
     "label": "the inside of a large supermarket aisle"
    },
-   "seconds": 1.47,
-   "sheet": "sheets/s08-i06.jpg"
+   "seconds": 0.89,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s08-i07",
@@ -7162,6 +7174,74 @@
    "file": "media/s08-a02.mp3",
    "sheet": "sheets/s08-a02.png",
    "seconds": 13.62
+  },
+  {
+   "asset_id": "s08-v02",
+   "candidate_id": "commons:146664292",
+   "scene_id": "s08",
+   "modality": "video",
+   "provider": "commons",
+   "found_by": "M",
+   "query": "supermarket",
+   "origin": "manual",
+   "state": "TECHNICALLY_VALID",
+   "identity_in_text": false,
+   "title": "Auckland Costco - New Zealand's First Costco.webm",
+   "description": "02:13 - Home appliances section 02:32 - Apple products 03:13 - Clothing section(Calvin Klein, Champion,FILA, Puma, Levi’s, Adidas,Skechers, Kirkland, Tommy Hilfiger, etc.) 04:12 - Outdoor and fitness equipment section(Outdoor tent, rowing machine, bicycle, dumbbell, and chilling box, etc.) 05:38 - Meat 06:26 - Bakery(Muffins,Dinner rolls, Croissants, Cookies, Birthday cakes, Customized birthday cakes, etc.) 07:06 - Produce section 07:59 - Muffins (special recommendation, cheap and delicious) 08:14 - Seafood section 08:43 - Costco's famous rotisserie chicken 08:50 - Deli section 09:32 - Dairy 09:59 - Paper products and drink section 12:11 - Cheese and Butter 12:46 - Coffee and Frozen food 13:53 - Dry goods section(Snacks, condiments, rice, and oil, etc.) 14:30 - Pharmacy 14:59 - Optical and Eye exams 16:09 - Food court(Hot dog, Pizza, Soda,Sundae, etc.) 17:04 - Gas station.It has become o",
+   "creator": "Pretend Walker",
+   "date": "2023-04-19",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Auckland_Costco_-_New_Zealand%27s_First_Costco.webm",
+   "license_raw": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "credit": "YouTube : Auckland Costco | New Zealand's First Costco – View/save archived versions on archive.org",
+   "restrictions": "",
+   "upstream": null,
+   "declared_not_authentic": false,
+   "rights": {
+    "license": "CC BY 3.0",
+    "status": "eligible",
+    "attribution": true,
+    "reason": "CC BY attribution required"
+   },
+   "media_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/22/Auckland_Costco_-_New_Zealand%27s_First_Costco.webm/Auckland_Costco_-_New_Zealand%27s_First_Costco.webm.240p.vp9.webm",
+   "bytes": 73349544,
+   "sha256": "e4098c7d75281d37893945d61dbeb65cd4c15d108dbd224d7228f753b2253fcd",
+   "retrieved_at": "2026-12-25T11:11:53Z",
+   "technical": {
+    "ok": true,
+    "container": "matroska,webm",
+    "codec": "vp9",
+    "width": 426,
+    "height": 240,
+    "source_duration_s": 1061.49,
+    "fps": "19001/317",
+    "has_audio": true,
+    "low_resolution": true,
+    "dhash": "58d999e9c9f8b8a8"
+   },
+   "segment": {
+    "in_s": 132.69,
+    "out_s": 142.69,
+    "duration_s": 10.0,
+    "after_first_30s": true,
+    "chosen_by": "automatic"
+   },
+   "semantic_auto": {
+    "method": "CLIP",
+    "score": 1.0,
+    "whole_video": 0.971,
+    "label": "the inside of a large supermarket aisle"
+   },
+   "sheet": "sheets/s08-v02.jpg",
+   "seconds": 10.54,
+   "clip": {
+    "file": "media/s08-v02.mp4",
+    "bytes": 893114,
+    "decoded": true,
+    "black_s": 0,
+    "frozen_s": 0
+   },
+   "file": "media/s08-v02.mp4"
   }
  ],
  "acquisition": [
@@ -7252,6 +7332,22 @@
    "bytes": 3576729,
    "seconds": 13.62,
    "error": null
+  },
+  {
+   "asset_id": "s08-i08",
+   "candidate_id": "commons:180534043",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 4605706,
+   "seconds": 0.89,
+   "error": null
+  },
+  {
+   "asset_id": "s08-v02",
+   "candidate_id": "commons:146664292",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 73349544,
+   "seconds": 10.54,
+   "error": null
   }
  ],
  "picks": {
@@ -7293,7 +7389,13 @@
   "D:audio": [
    "s08-a02"
   ],
-  "E:audio": []
+  "E:audio": [],
+  "M:image": [
+   "s08-i06"
+  ],
+  "M:video": [
+   "s08-v02"
+  ]
  },
  "cost": {
   "usd": 0,
@@ -7322,6 +7424,18 @@
    "ok": true,
    "why": "Hueco o duda después de la pasada automática",
    "found": 7
+  },
+  {
+   "key": "{\"candidate_id\": \"commons:180534043\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "Interior del hipermercado",
+   "asset_id": "s08-i06"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"supermarket\", \"title\": \"Auckland Costco\"}",
+   "ok": true,
+   "why": "Hipermercado con leche y teles",
+   "asset_id": "s08-v02"
   }
  ],
  "explored": [

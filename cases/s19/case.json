@@ -599,6 +599,17 @@
    "status": "ok",
    "count": 20,
    "seconds": 0
+  },
+  {
+   "scene_id": "s19",
+   "strategy": "M",
+   "modality": "audio",
+   "provider": "openverse",
+   "query": "botanical garden people",
+   "origin": "manual",
+   "status": "ok",
+   "count": 10,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -5774,7 +5785,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Corpse_Flower_%28Amorphophallus_Titanum%29_4_of_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 12929611,
    "sha256": "fd38ca0ab923466d759df4e3be8a0b249351795d395f0b3204e19b1871e76f1f",
-   "retrieved_at": "2026-12-25T09:26:16Z",
+   "retrieved_at": "2026-12-25T11:19:22Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -5784,13 +5795,14 @@
     "dhash": "f9cded2b1b8aa792",
     "low_resolution": false
    },
+   "file": "media/s19-i08.jpg",
    "semantic_auto": {
     "method": "CLIP",
     "score": 1.0,
     "label": "a giant titan arum corpse flower in bloom in a greenhouse"
    },
-   "seconds": 1.26,
-   "sheet": "sheets/s19-i08.jpg"
+   "seconds": 1.29,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s19-i09",
@@ -5872,7 +5884,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Perry_the_Corpse_Flower_Full_Bloom_Cycle_2013.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 107717922,
    "sha256": "26622468b655ea8177fe2562e9aed6643eb7c057a6d8fddf0f9ccb512fc35c3b",
-   "retrieved_at": "2026-12-25T09:26:22Z",
+   "retrieved_at": "2026-12-25T11:18:00Z",
    "technical": {
     "ok": true,
     "container": "matroska,webm",
@@ -5886,11 +5898,11 @@
     "dhash": "0c8c0cd870646668"
    },
    "segment": {
-    "in_s": 151.02,
-    "out_s": 161.02,
-    "duration_s": 10.0,
+    "in_s": 294,
+    "out_s": 309,
+    "duration_s": 15,
     "after_first_30s": true,
-    "chosen_by": "automatic"
+    "chosen_by": "manual"
    },
    "semantic_auto": {
     "method": "CLIP",
@@ -5899,15 +5911,109 @@
     "label": "a giant titan arum corpse flower in bloom in a greenhouse"
    },
    "sheet": "sheets/s19-v01.jpg",
-   "seconds": 16.38,
+   "seconds": 16.52,
    "clip": {
     "file": "media/s19-v01.mp4",
-    "bytes": 6319198,
+    "bytes": 10506919,
     "decoded": true,
     "black_s": 0,
     "frozen_s": 0
    },
-   "file": "media/s19-v01.mp4"
+   "file": "media/s19-v01.mp4",
+   "rescued_by": "manual"
+  },
+  {
+   "asset_id": "s19-a01",
+   "candidate_id": "openverse:0fb4b161-706a-4422-9f1c-1d1f9cb6a5b9",
+   "scene_id": "s19",
+   "modality": "audio",
+   "provider": "openverse",
+   "found_by": "M",
+   "query": "botanical garden people",
+   "origin": "manual",
+   "state": "TECHNICALLY_VALID",
+   "identity_in_text": false,
+   "title": "People 02 Trompenburg 090928.wav",
+   "description": "ambiance botanical field-recording garden park people rotterdam stroll sunny talking trompenburg walking",
+   "creator": "LG",
+   "date": "",
+   "source_url": "https://freesound.org/people/LG/sounds/80710",
+   "license_raw": "by 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": null,
+   "restrictions": null,
+   "upstream": "freesound",
+   "declared_not_authentic": false,
+   "rights": {
+    "license": "CC BY 4.0",
+    "status": "eligible",
+    "attribution": true,
+    "reason": "CC BY attribution required"
+   },
+   "media_url": "https://cdn.freesound.org/previews/80/80710_36188-hq.mp3",
+   "bytes": 2288064,
+   "sha256": "4205d1be8198efee6c4e761cff04edbce1b3f956d76233be6224371048d0e149",
+   "retrieved_at": "2026-12-25T11:19:06Z",
+   "technical": {
+    "ok": true,
+    "container": "mp3",
+    "codec": "mp3",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "source_duration_s": 98.4,
+    "lufs": -36.3,
+    "lra": 2.7,
+    "true_peak_db": -13.2,
+    "flat_factor": 0.0,
+    "silence_s": 0,
+    "silent": false,
+    "clipped": false
+   },
+   "segment": {
+    "in_s": 24.69,
+    "out_s": 36.69,
+    "duration_s": 12.0,
+    "after_first_30s": false,
+    "chosen_by": "automatic"
+   },
+   "semantic_auto": {
+    "method": "CLAP + AST",
+    "score": 0.395,
+    "tags": [
+     [
+      "Speech",
+      0.561
+     ],
+     [
+      "Animal",
+      0.148
+     ],
+     [
+      "Walk, footsteps",
+      0.089
+     ],
+     [
+      "Clip-clop",
+      0.068
+     ],
+     [
+      "Horse",
+      0.062
+     ],
+     [
+      "Outside, rural or natural",
+      0.051
+     ]
+    ],
+    "expected": 0.005,
+    "clap": 0.774,
+    "speech": 0.561,
+    "music": 0.004,
+    "heard_by_human": false
+   },
+   "file": "media/s19-a01.mp3",
+   "sheet": "sheets/s19-a01.png",
+   "seconds": 46.24
   }
  ],
  "acquisition": [
@@ -5990,6 +6096,30 @@
    "bytes": 107717922,
    "seconds": 16.38,
    "error": null
+  },
+  {
+   "asset_id": "s19-v01",
+   "candidate_id": "commons:83552829",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 107717922,
+   "seconds": 16.52,
+   "error": null
+  },
+  {
+   "asset_id": "s19-a01",
+   "candidate_id": "openverse:0fb4b161-706a-4422-9f1c-1d1f9cb6a5b9",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 2288064,
+   "seconds": 46.24,
+   "error": null
+  },
+  {
+   "asset_id": "s19-i09",
+   "candidate_id": "commons:39476163",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 12929611,
+   "seconds": 1.29,
+   "error": null
   }
  ],
  "picks": {
@@ -6023,7 +6153,16 @@
   "B:audio": [],
   "C:audio": [],
   "D:audio": [],
-  "E:audio": []
+  "E:audio": [],
+  "M:video": [
+   "s19-v01"
+  ],
+  "M:audio": [
+   "s19-a01"
+  ],
+  "M:image": [
+   "s19-i08"
+  ]
  },
  "cost": {
   "usd": 0,
@@ -6070,6 +6209,30 @@
    "ok": true,
    "why": "Hueco o duda después de la pasada automática",
    "found": 20
+  },
+  {
+   "key": "{\"candidate_id\": \"commons:83552829\", \"explore\": null, \"in_s\": 294, \"modality\": \"video\", \"out_s\": 309, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "El tramo automático mostraba el capullo",
+   "asset_id": "s19-v01"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"audio\", \"out_s\": null, \"provider\": \"openverse\", \"query\": \"botanical garden people\", \"title\": \"People 02 Trompenburg\"}",
+   "ok": true,
+   "why": "Gente en un jardín botánico",
+   "asset_id": "s19-a01"
+  },
+  {
+   "key": "{\"candidate_id\": \"commons:39476163\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "Muestra la escala y la valla",
+   "asset_id": "s19-i08"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"Amorphophallus\", \"title\": null}",
+   "ok": false,
+   "why": "Hueco restante",
+   "error": "RuntimeError: API: Search is currently too busy. Please try again later."
   }
  ],
  "explored": [

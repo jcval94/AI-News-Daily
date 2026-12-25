@@ -553,6 +553,17 @@
    "status": "empty",
    "count": 0,
    "seconds": 0
+  },
+  {
+   "scene_id": "s16",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "iPhone 2007",
+   "origin": "manual",
+   "status": "ok",
+   "count": 3,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -6783,7 +6794,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/First_iPhone_Macworld_2007_DSCF1286.agr.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 1568685,
    "sha256": "07458183abfc6fe43c28a73c985c84dbccb0a5c1b87b41ab4de80b396f6b7d1a",
-   "retrieved_at": "2026-12-25T09:19:04Z",
+   "retrieved_at": "2026-12-25T11:16:03Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -6793,13 +6804,14 @@
     "dhash": "f880e0c8d0d1952c",
     "low_resolution": false
    },
+   "file": "media/s16-i03.jpg",
    "semantic_auto": {
     "method": "CLIP",
     "score": 0.023,
     "label": "a modern smartphone with a notch"
    },
-   "seconds": 0.75,
-   "sheet": "sheets/s16-i03.jpg"
+   "seconds": 0.42,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s16-i04",
@@ -6832,7 +6844,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Steve_Jobs_presents_iPhone_%28cropped%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 129355,
    "sha256": "195e01cc5ed37ecacc9f1a69eb82e421409740775f44c5f40dfd3f395a93f618",
-   "retrieved_at": "2026-12-25T09:19:05Z",
+   "retrieved_at": "2026-12-25T11:16:04Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -6842,13 +6854,14 @@
     "dhash": "1e6fc7cf0913ecac",
     "low_resolution": true
    },
+   "file": "media/s16-i04.jpg",
    "semantic_auto": {
     "method": "CLIP",
     "score": 0.978,
     "label": "Steve Jobs on stage presenting the first iPhone"
    },
-   "seconds": 0.85,
-   "sheet": "sheets/s16-i04.jpg"
+   "seconds": 0.8,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s16-i05",
@@ -7783,6 +7796,22 @@
    "bytes": 165600,
    "seconds": 3.25,
    "error": null
+  },
+  {
+   "asset_id": "s16-i09",
+   "candidate_id": "wikipedia:en-7abacb03cc73b062816d",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 1568685,
+   "seconds": 0.42,
+   "error": null
+  },
+  {
+   "asset_id": "s16-i09",
+   "candidate_id": "commons:157686052",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 129355,
+   "seconds": 0.8,
+   "error": null
   }
  ],
  "picks": {
@@ -7821,6 +7850,10 @@
   "D:audio": [],
   "E:audio": [
    "s16-a02"
+  ],
+  "M:image": [
+   "s16-i03",
+   "s16-i04"
   ]
  },
  "cost": {
@@ -7850,6 +7883,24 @@
    "ok": true,
    "why": "Hueco o duda después de la pasada automática",
    "found": 0
+  },
+  {
+   "key": "{\"candidate_id\": \"wikipedia:en-7abacb03cc73b062816d\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "El teléfono de frente",
+   "asset_id": "s16-i03"
+  },
+  {
+   "key": "{\"candidate_id\": \"commons:157686052\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "Jobs lo muestra",
+   "asset_id": "s16-i04"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"iPhone 2007\", \"title\": null}",
+   "ok": true,
+   "why": "Hueco restante",
+   "found": 3
   }
  ],
  "explored": [
@@ -9748,6 +9799,163 @@
    "query": "iPhone",
    "modality": "video",
    "rows": []
+  },
+  {
+   "provider": "commons",
+   "query": "iPhone 2007",
+   "modality": "video",
+   "rows": [
+    {
+     "provider": "commons",
+     "provider_asset_id": "15805170",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:2011-07-03-Vivat-Viadukt-5-ok.ogv",
+     "title": "2011-07-03-Vivat-Viadukt-5-ok.ogv",
+     "description": "Private video from viadukt-festival 2011 in D-33184 Altenbeken , Germany | Videos taken with iPhone 4|2011-07-03|DRG 78 468|Self-published work|Videos of steam locomotives|Videos by R. Engelhardt|Ogv videos|Video display resolution 640 x 480|Videos of 2011 from North Rhine-Westphalia|Files with coordinates missing SDC location of creation (51° N, 8° E)|Videos of Vivat Viadukt|Vivat Viadukt 2011",
+     "creator": "R-E-AL ( talk | contribs | Gallery ) (German Wikipedia)",
+     "license_raw": "CC BY-SA 3.0",
+     "date": "2011-07-03",
+     "width": 640,
+     "height": 480,
+     "duration_s": 47.41514739229025,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/2011-07-03-Vivat-Viadukt-5-ok.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 7373116,
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "credit": "This Video has been taken with a iPhone 4 .",
+     "restrictions": "",
+     "file_title": "File:2011-07-03-Vivat-Viadukt-5-ok.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1b/2011-07-03-Vivat-Viadukt-5-ok.ogv/2011-07-03-Vivat-Viadukt-5-ok.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 291192,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1b/2011-07-03-Vivat-Viadukt-5-ok.ogv/2011-07-03-Vivat-Viadukt-5-ok.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 962240,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1b/2011-07-03-Vivat-Viadukt-5-ok.ogv/2011-07-03-Vivat-Viadukt-5-ok.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 862752,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "203393664",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Todas_las_c%C3%A1maras_de_la_historia_son_la_misma_caja_oscura.webm",
+     "title": "Todas las cámaras de la historia son la misma caja oscura.webm",
+     "description": "De la primera foto de la historia a la cámara de tu celular, todas son lo mismo: una caja oscura con un agujerito 📷 🎓 Mi curso para hacer videos como este con IA: stupydoo.com.mx Lo que cambió en 200 años es lo que espera a la luz al fondo: asfalto (horas), plata (minutos), el rollo de la Kodak (una fracción de segundo), el espejo de las réflex… y el sensor, que inventó Kodak en 1975 y le pidieron no enseñar a nadie. ¿Para ti quién inventó la foto: Niépce o Daguerre? 👇 📚 Fuentes • Harry Ransom Center, Universidad de Texas. «Point de vue du Gras» (Niépce, h. 1826–1827). • Gernsheim, H. (1955). The History of Photography. Oxford University Press. • Sasson, S. (2007). Entrevista sobre la primera cámara digital (Kodak, 1975). IEEE Spectrum y The New York Times. • Rubin Observatory (2025). LSST Camera: la cámara digital más grande del mundo. rubinobservatory.org fotografia #camaras #historia ",
+     "creator": "Stupy Doo",
+     "license_raw": "Public domain",
+     "date": "2026-11-16",
+     "width": 1080,
+     "height": 1920,
+     "duration_s": 168.848,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Todas_las_c%C3%A1maras_de_la_historia_son_la_misma_caja_oscura.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 121206627,
+     "license_url": "",
+     "credit": "YouTube : Todas las cámaras de la historia son la misma caja oscura – View/save archived versions on archive.org",
+     "restrictions": "ai",
+     "file_title": "File:Todas las cámaras de la historia son la misma caja oscura.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/Todas_las_c%C3%A1maras_de_la_historia_son_la_misma_caja_oscura.webm/Todas_las_c%C3%A1maras_de_la_historia_son_la_misma_caja_oscura.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 307800,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/Todas_las_c%C3%A1maras_de_la_historia_son_la_misma_caja_oscura.webm/Todas_las_c%C3%A1maras_de_la_historia_son_la_misma_caja_oscura.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1635688,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/Todas_las_c%C3%A1maras_de_la_historia_son_la_misma_caja_oscura.webm/Todas_las_c%C3%A1maras_de_la_historia_son_la_misma_caja_oscura.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 963832,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/Todas_las_c%C3%A1maras_de_la_historia_son_la_misma_caja_oscura.webm/Todas_las_c%C3%A1maras_de_la_historia_son_la_misma_caja_oscura.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 4358392,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "109430974",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Geschichte_des_PCs_1969-2021_002_20210828.webm",
+     "title": "Geschichte des PCs 1969-2021 002 20210828.webm",
+     "description": "Teil 2 von \"Geschichte des PCs 1969-2021\". | Self-published work|Uploaded with video2commons|Science and technology timelines|Videos of history of computing|Videos created by PantheraLeo1359531",
+     "creator": "PantheraLeo1359531 😺 ( talk ) and the authors of the images used in the video",
+     "license_raw": "CC BY 4.0",
+     "date": "2021-08-26 18:44:27",
+     "width": 7680,
+     "height": 4320,
+     "duration_s": 900,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Geschichte_des_PCs_1969-2021_002_20210828.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 408935478,
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "credit": "Own work based on: Date (in the video's timeline) Images Authors 01.05.1997 Kasparov-34.jpg S.M.S.I., Inc. - Owen Williams, The Kasparov Agency 01.05.1997 Deep Blue.jpg James the photographer 21.10.1997 Grand Theft Auto logo series.svg Rock",
+     "restrictions": "",
+     "file_title": "File:Geschichte des PCs 1969-2021 002 20210828.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/88/Geschichte_des_PCs_1969-2021_002_20210828.webm/Geschichte_des_PCs_1969-2021_002_20210828.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 139568,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/88/Geschichte_des_PCs_1969-2021_002_20210828.webm/Geschichte_des_PCs_1969-2021_002_20210828.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 354008,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/88/Geschichte_des_PCs_1969-2021_002_20210828.webm/Geschichte_des_PCs_1969-2021_002_20210828.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 351928,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/88/Geschichte_des_PCs_1969-2021_002_20210828.webm/Geschichte_des_PCs_1969-2021_002_20210828.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 1051864,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    }
+   ]
   }
  ]
 }

@@ -5643,7 +5643,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Fratelli_Lumiere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 110674,
    "sha256": "22f22e3a082dad2ab180101a68b2e38d5c2f5af6db5ede6bca8307b1d1dfc257",
-   "retrieved_at": "2026-12-25T09:33:32Z",
+   "retrieved_at": "2026-12-25T11:18:28Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -5653,13 +5653,14 @@
     "dhash": "93c9ee535b0a5499",
     "low_resolution": true
    },
+   "file": "media/s21-i01.jpg",
    "semantic_auto": {
     "method": "CLIP",
     "score": 0.002,
     "label": "a portrait"
    },
-   "seconds": 0.31,
-   "sheet": "sheets/s21-i01.jpg"
+   "seconds": 0.32,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s21-i02",
@@ -6896,6 +6897,14 @@
    "bytes": 3016330,
    "seconds": 50.22,
    "error": null
+  },
+  {
+   "asset_id": "s21-i09",
+   "candidate_id": "commons:452416",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 110674,
+   "seconds": 0.32,
+   "error": null
   }
  ],
  "picks": {
@@ -6935,6 +6944,9 @@
   "D:audio": [],
   "E:audio": [
    "s21-a01"
+  ],
+  "M:image": [
+   "s21-i01"
   ]
  },
  "cost": {
@@ -6945,5 +6957,13 @@
   "provider_waits": 26,
   "downloaded_bytes": 316658245
  },
- "done": true
+ "done": true,
+ "manual_log": [
+  {
+   "key": "{\"candidate_id\": \"commons:452416\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "Los autores",
+   "asset_id": "s21-i01"
+  }
+ ]
 }

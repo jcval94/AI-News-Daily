@@ -486,6 +486,17 @@
    "status": "ok",
    "count": 4,
    "seconds": 0
+  },
+  {
+   "scene_id": "s18",
+   "strategy": "M",
+   "modality": "audio",
+   "provider": "openverse",
+   "query": "lyrebird mimic",
+   "origin": "manual",
+   "status": "ok",
+   "count": 2,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -5315,8 +5326,8 @@
    },
    "media_url": "https://live.staticflickr.com/8333/8079617147_3c385ac55c_b.jpg",
    "bytes": 297684,
-   "sha256": "ceb2ec9e7896a8ff1b37abcc10b886122d35cbeb20801399ffb5a53913dd3035",
-   "retrieved_at": "2026-12-25T09:24:42Z",
+   "sha256": "db327ca27eae0923773fcedf4767820410cf0e4e2e5dd445dcae7a68ea2c95aa",
+   "retrieved_at": "2026-12-25T11:17:29Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -5326,13 +5337,14 @@
     "dhash": "5446241918bc9309",
     "low_resolution": true
    },
+   "file": "media/s18-i04.jpg",
    "semantic_auto": {
     "method": "CLIP",
     "score": 0.986,
     "label": "a superb lyrebird with a long lyre-shaped tail"
    },
-   "seconds": 0.61,
-   "sheet": "sheets/s18-i04.jpg"
+   "seconds": 0.78,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s18-i05",
@@ -5512,7 +5524,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Australia-Stamp-1932-Lyrebird.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 59543,
    "sha256": "4ab8196481c9c6f0c148e5adf6df98c55f44af62e59fa8eb144dc728b9a58da9",
-   "retrieved_at": "2026-12-25T09:24:46Z",
+   "retrieved_at": "2026-12-25T11:17:29Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -5522,13 +5534,14 @@
     "dhash": "332b296d4d4d2b2b",
     "low_resolution": true
    },
+   "file": "media/s18-i08.jpg",
    "semantic_auto": {
     "method": "CLIP",
     "score": 0.594,
     "label": "a superb lyrebird with a long lyre-shaped tail"
    },
-   "seconds": 0.34,
-   "sheet": "sheets/s18-i08.jpg"
+   "seconds": 0.31,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s18-i09",
@@ -6270,6 +6283,99 @@
    "file": "media/s18-a06.mp3",
    "sheet": "sheets/s18-a06.png",
    "seconds": 15.54
+  },
+  {
+   "asset_id": "s18-a07",
+   "candidate_id": "openverse:9cc7a701-dc42-4bfa-88b5-2e236c5489f2",
+   "scene_id": "s18",
+   "modality": "audio",
+   "provider": "openverse",
+   "found_by": "M",
+   "query": "lyrebird mimic",
+   "origin": "manual",
+   "state": "TECHNICALLY_VALID",
+   "identity_in_text": true,
+   "title": "Lyrebird imitating sounds at Healesville Sanctuary.wav",
+   "description": "Bird-Call Camera Healesville-Sanctuary Imitating Laser Lyrebird Mimic Normalised Shutter WAV iPhone-recording",
+   "creator": "youthful_implants",
+   "date": "",
+   "source_url": "https://freesound.org/people/youthful_implants/sounds/203498",
+   "license_raw": "cc0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": null,
+   "restrictions": null,
+   "upstream": "freesound",
+   "declared_not_authentic": false,
+   "rights": {
+    "license": "CC0 1.0",
+    "status": "eligible",
+    "attribution": false,
+    "reason": "Public domain / CC0"
+   },
+   "media_url": "https://cdn.freesound.org/previews/203/203498_671757-hq.mp3",
+   "bytes": 1452288,
+   "sha256": "9aad31c9d48f806470ccd9645e8a901e36224b0c6344b6223ee96c893f855434",
+   "retrieved_at": "2026-12-25T11:17:48Z",
+   "technical": {
+    "ok": true,
+    "container": "mp3",
+    "codec": "mp3",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "source_duration_s": 77.93,
+    "lufs": -13.4,
+    "lra": 5.3,
+    "true_peak_db": -0.7,
+    "flat_factor": 0.0,
+    "silence_s": 0,
+    "silent": false,
+    "clipped": false
+   },
+   "segment": {
+    "in_s": 18.84,
+    "out_s": 30.84,
+    "duration_s": 12.0,
+    "after_first_30s": false,
+    "chosen_by": "automatic"
+   },
+   "semantic_auto": {
+    "method": "CLAP + AST",
+    "score": 0.998,
+    "tags": [
+     [
+      "Bird",
+      0.888
+     ],
+     [
+      "Chirp, tweet",
+      0.477
+     ],
+     [
+      "Bird vocalization, bird call, bird song",
+      0.464
+     ],
+     [
+      "Squawk",
+      0.113
+     ],
+     [
+      "Outside, rural or natural",
+      0.045
+     ],
+     [
+      "Rodents, rats, mice",
+      0.025
+     ]
+    ],
+    "expected": 0.888,
+    "clap": 0.996,
+    "speech": 0.005,
+    "music": 0.005,
+    "heard_by_human": false
+   },
+   "file": "media/s18-a07.mp3",
+   "sheet": "sheets/s18-a07.png",
+   "seconds": 35.46
   }
  ],
  "acquisition": [
@@ -6408,6 +6514,30 @@
    "bytes": 13797361,
    "seconds": 15.54,
    "error": null
+  },
+  {
+   "asset_id": "s18-i09",
+   "candidate_id": "openverse:d0ddc3c9-c9ed-4e32-96b0-9c96c4acc061",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 297684,
+   "seconds": 0.78,
+   "error": null
+  },
+  {
+   "asset_id": "s18-i09",
+   "candidate_id": "wikipedia:en-ac6426fef7beda746032",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 59543,
+   "seconds": 0.31,
+   "error": null
+  },
+  {
+   "asset_id": "s18-a07",
+   "candidate_id": "openverse:9cc7a701-dc42-4bfa-88b5-2e236c5489f2",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 1452288,
+   "seconds": 35.46,
+   "error": null
   }
  ],
  "picks": {
@@ -6451,7 +6581,14 @@
   "D:audio": [
    "s18-a04"
   ],
-  "E:audio": []
+  "E:audio": [],
+  "M:image": [
+   "s18-i04",
+   "s18-i08"
+  ],
+  "M:audio": [
+   "s18-a07"
+  ]
  },
  "cost": {
   "usd": 0,
@@ -6486,6 +6623,24 @@
    "ok": true,
    "why": "Hueco o duda después de la pasada automática",
    "found": 4
+  },
+  {
+   "key": "{\"candidate_id\": \"openverse:d0ddc3c9-c9ed-4e32-96b0-9c96c4acc061\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "La cola se distingue",
+   "asset_id": "s18-i04"
+  },
+  {
+   "key": "{\"candidate_id\": \"wikipedia:en-ac6426fef7beda746032\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "La cola de lira completa",
+   "asset_id": "s18-i08"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"audio\", \"out_s\": null, \"provider\": \"openverse\", \"query\": \"lyrebird mimic\", \"title\": \"Healesville\"}",
+   "ok": true,
+   "why": "Imita sonidos humanos, en cautiverio",
+   "asset_id": "s18-a07"
   }
  ],
  "explored": [
