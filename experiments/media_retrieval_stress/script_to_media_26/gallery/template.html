@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Del guion al medio · 26 casos</title>
+<style>
+:root{--bg:#0e0e10;--panel:#17171a;--line:#2b2b30;--ink:#f5f0e6;--soft:#aaa69c;--amber:#ffb021;--ok:#7fd1a0;--warn:#ffb021;--bad:#ff8c7a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--amber)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 12px}
+h1{font-size:clamp(28px,7vw,46px);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:22px;line-height:1.2;margin:0}
+h3{font-size:15px;margin:22px 0 8px;color:var(--soft);font-weight:600}
+p{margin:0 0 10px;max-width:68ch}
+.soft{color:var(--soft)}.small{font-size:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:14px}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--soft);font-weight:500}
+.scroll{overflow-x:auto;margin:12px 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar details{padding:10px 0}
+summary{cursor:pointer;min-height:28px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:10px 0;align-items:end}
+label{display:block;font-size:13px;color:var(--soft)}
+select,textarea,input[type=text]{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;font-size:16px}
+button,.btn{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:42px}
+button.main{background:var(--amber);color:#17120a;border-color:var(--amber);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+article{border-top:1px solid var(--line);padding:30px 0}
+blockquote{margin:12px 0;padding:0;font-size:18px;line-height:1.5;max-width:62ch}
+mark{background:none;color:var(--amber)}
+dl{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:6px 14px;margin:12px 0;font-size:15px}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px}
+figure{margin:0;background:var(--panel);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+figure>img,video{width:100%;max-height:420px;object-fit:contain;background:#000;display:block}
+audio{width:100%;display:block;margin:12px 0 4px}
+figcaption{padding:12px 14px 16px;font-size:14px}
+figcaption strong{font-size:15px;line-height:1.35;display:block;margin-bottom:4px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:13px;margin-right:10px}
+.tag.exact,.tag.ready{color:var(--ok)}.tag.contextual,.tag.pending{color:var(--warn)}.tag.reject,.tag.none{color:var(--bad)}.tag.generated{color:var(--soft)}
+.rate{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+fieldset{border:0;padding:0;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+legend{float:left;font-size:14px;padding:0}
+.stars{display:flex;gap:4px}
+.stars label{position:relative}
+.stars input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.stars span{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:8px;color:var(--soft);font-size:15px}
+.stars input:checked+span{background:var(--amber);color:#17120a;border-color:var(--amber);font-weight:700}
+.stars input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+.missing{list-style:none;margin:8px 0;padding:0}
+.missing li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+#summary{max-width:520px}
+#note:empty{display:none}
+#note{padding:0 0 10px;color:var(--warn)}
+@media(max-width:520px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Del guion al medio</h1>
+<p id="lead"></p>
+<div class="scroll"><table id="summary"></table></div>
+<details><summary>Comparar estrategias</summary><div class="scroll"><table id="strategies"></table></div><p class="small soft">A busca la mención literal. B resuelve antes la identidad. C elige además el proveedor. D descarga y verifica lo de B y C. E busca un sustituto rotulado.</p></details>
+</header>
+</div>
+<div class="bar"><div class="wrap"><details id="tools"><summary>Filtrar y guardar mis notas <span id="count" class="soft"></span></summary>
+<div class="filters" id="filters"></div>
+<div class="row" style="padding-bottom:10px"><button class="main" id="export">Exportar mis notas</button><label class="btn">Importar<input id="import" type="file" accept="application/json,.json" hidden></label><button id="reset">Quitar filtros</button></div>
+<div id="note" role="status"></div></details></div></div>
+<main class="wrap" id="cases"></main>
+<footer class="wrap small soft" style="padding-bottom:60px"><p>Tus notas se guardan solo en este navegador y en este archivo. Para verlas en otro dispositivo, expórtalas e impórtalas allá.</p></footer>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),KEY='s2m26-notas-v1',$=(s,r=document)=>r.querySelector(s);
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,b]of Object.entries(p)){if(b==null||b===false)continue;a==='class'?e.className=b:a.startsWith('on')?e.addEventListener(a.slice(2),b):e.setAttribute(a,b===true?'':b)}for(const x of k.flat())if(x!=null&&x!==false)e.append(x);return e};
+let notes={},stored=true;
+try{notes=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){stored=false}
+const say=t=>{$('#note').textContent=t};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(notes));stored=true}catch(e){stored=false;say('Este navegador no deja guardar. Exporta tus notas antes de cerrar.');$('#tools').open=true}};
+const CRIT=[['semantic','Corresponde'],['technical','Calidad'],['narrative','Ayuda a contar'],['segment','Segmento']];
+const M={image:'Imagen',video:'Video',audio:'Audio'},V={exact:'Exacto',contextual:'Contextual',reject:'Rechazado',generated:'Original del laboratorio'};
+const S={READY_FOR_LOCAL_EDIT:'Listo para editar',RIGHTS_PENDING:'Derechos pendientes',TECHNICALLY_VALID:'Abre bien, sin revisar',REJECTED:'Rechazado',REFERENCE_ONLY:'Solo enlace',GENERATED:'Ilustración o sonido recreado',DOWNLOADED:'Bajó, pero no abre',CANDIDATE:'No se pudo bajar'};
+const pct=r=>!r||r.of===0||r.rate==null?'—':`${r.n}/${r.of}`;
+$('#lead').textContent=D.lead;
+$('#summary').append(el('tr',{},['','Video','Audio','Imagen'].map(x=>el('th',{scope:'col'},x))),...[['target','Objetivo'],['found','Encontrados'],['downloaded','Descargados'],['valid','Válidos'],['exact','Exactos'],['editable','Editables']].map(([k,t])=>el('tr',{},el('th',{scope:'row'},t),['video','audio','image'].map(m=>el('td',{},String((D.table[m]||{})[k]??0))))));
+const st=D.strategies||{};
+$('#strategies').append(el('tr',{},['Estrategia','Consultas','Precisión en 5','Primero correcto','Archivos que abren','Archivos exactos'].map(x=>el('th',{scope:'col'},x))),...Object.entries(st).flatMap(([s,ms])=>['video','audio','image'].filter(m=>ms[m]).map(m=>{const t=ms[m];return el('tr',{},el('th',{scope:'row'},`${s} · ${M[m]}`),el('td',{},String(t.calls??'—')),el('td',{},pct(t.precision_at_5)),el('td',{},pct(t.top1_correct)),el('td',{},t.accepted!=null?String(t.accepted):pct(t.physical_recovery)),el('td',{},pct(t.exact_files)))})));
+if(!Object.keys(st).length)$('#strategies').append(el('tr',{},el('td',{},'Todavía no hay búsquedas con red.')));
+const all=D.scenes.flatMap(s=>s.assets),opts=(f)=>[...new Set(all.map(f).filter(Boolean))].sort();
+const F={scene:['Caso',D.scenes.map(s=>[s.id,`${s.number}. ${s.name}`])],modality:['Modalidad',Object.entries(M)],provider:['Proveedor',opts(a=>a.provider).map(x=>[x,x])],verdict:['Exacto o contextual',Object.entries(V)],found:['Recuperado o pendiente',[['yes','Con archivo recuperado'],['no','Pendiente']]],license:['Licencia',opts(a=>a.license).map(x=>[x,x])],quality:['Calidad',[['hd','720p o más'],['low','Menos de 720p']]],strategy:['Estrategia',['A','B','C','D','E'].map(x=>[x,x])]};
+const pick={};
+for(const[k,[t,o]]of Object.entries(F)){const s=el('select',{id:'f-'+k,onchange:e=>{pick[k]=e.target.value;draw()}},el('option',{value:''},'Todos'),o.map(([v,l])=>el('option',{value:v},l)));$('#filters').append(el('label',{},t,s))}
+$('#reset').onclick=()=>{for(const k in F){pick[k]='';$('#f-'+k).value=''}draw()};
+const passes=a=>(!pick.modality||a.modality===pick.modality)&&(!pick.provider||a.provider===pick.provider)&&(!pick.verdict||a.verdict===pick.verdict)&&(!pick.license||a.license===pick.license)&&(!pick.quality||(pick.quality==='low')===!!a.low)&&(!pick.strategy||(a.strategies||[]).includes(pick.strategy));
+const assetFilter=()=>['modality','provider','verdict','license','quality','strategy'].some(k=>pick[k]);
+const time=t=>{t=Math.round(t);return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
+function rating(a){const n=notes[a.id]||{},box=el('div',{class:'rate'});
+ for(const[k,t]of CRIT){if(k==='segment'&&a.modality==='image')continue;box.append(el('fieldset',{},el('legend',{},t),el('div',{class:'stars'},[1,2,3,4,5].map(i=>el('label',{},el('input',{type:'radio',name:a.id+k,value:i,'aria-label':`${t}: ${i} de 5`,checked:n[k]===i,onchange:()=>{(notes[a.id]??={})[k]=i;persist()}}),el('span',{'aria-hidden':'true'},String(i)))))))}
+ const area=el('textarea',{rows:2,'aria-label':'Comentario sobre '+a.title,placeholder:'Comentario',oninput:e=>{(notes[a.id]??={}).comment=e.target.value;persist()}});area.value=n.comment||'';box.append(area);return box}
+function card(a){const media=a.file?(a.modality==='image'?el('img',{src:a.file,alt:a.alt||a.title,loading:'lazy'}):a.modality==='video'?el('video',{src:a.file+(a.file.startsWith('data:')?'':'#t=0.1'),controls:true,playsinline:true,preload:'metadata'}):null):null;
+ return el('figure',{'data-asset':a.id},media,el('figcaption',{},el('strong',{},a.title),el('span',{class:'tag '+a.verdict},V[a.verdict]||'Sin revisar'),el('span',{class:'tag '+(a.status==='READY_FOR_LOCAL_EDIT'?'ready':'pending')},S[a.status]||a.status),
+ a.modality==='audio'&&a.file?el('audio',{src:a.file,controls:true,preload:'none'}):null,
+ a.phrase?el('p',{},'Para: ',el('mark',{},`«${a.phrase}»`),a.enter!=null?` · entra en ${time(a.enter)}`:''):null,
+ a.why?el('p',{},a.why):null,
+ el('p',{class:'soft'},[a.provider,a.creator,a.license,a.size,a.segment?`segmento ${time(a.segment[0])}–${time(a.segment[1])} del original`:null,a.audio,a.auto,a.cost].filter(Boolean).join(' · ')),
+ a.url?el('p',{},el('a',{href:a.url,target:'_blank',rel:'noopener noreferrer'},'Ver la fuente')):null,
+ a.sheet?el('details',{},el('summary',{},a.modality==='audio'?'Espectrograma':'Fotogramas revisados'),el('img',{src:a.sheet,alt:'Evidencia de '+a.title,loading:'lazy',style:'width:100%'})):null,
+ rating(a)))}
+function scene(s){const list=s.assets.filter(passes),refs=s.references||[];
+ return el('article',{id:s.id},el('h2',{},`${s.number}. ${s.name}`),el('blockquote',{},s.narration),
+ el('dl',{},el('dt',{},'Lo que se esperaba'),el('dd',{},s.expected),el('dt',{},'Lo que entendió'),el('dd',{},s.understood),s.fact?[el('dt',{},'Dato comprobado'),el('dd',{},s.fact)]:null,el('dt',{},'Resultado'),el('dd',{},s.result)),
+ list.length?el('div',{class:'assets'},list.map(card)):null,
+ s.missing.length&&!assetFilter()?[el('h3',{},s.searched?'Lo que falta':'Pendiente de buscar'),el('ul',{class:'missing'},s.missing.map(m=>el('li',{},`${M[m.modality]} · «${m.phrase}». ${m.reason} `,el('span',{class:'soft'},`Alternativa: ${m.alternative}.`))))]:null,
+ refs.length&&!assetFilter()?el('details',{},el('summary',{},`Solo enlaces (${refs.length})`),el('ul',{class:'missing'},refs.map(r=>el('li',{},el('a',{href:r.url,target:'_blank',rel:'noopener noreferrer'},r.title||r.url),el('span',{class:'soft'},` · ${M[r.modality]} · ${r.provider} · ${r.reason}`))))):null)}
+function draw(){const box=$('#cases');box.textContent='';let n=0,k=0;for(const s of D.scenes){if(pick.scene&&s.id!==pick.scene)continue;if(pick.found&&(pick.found==='yes')!==s.assets.some(a=>a.verdict!=='generated'))continue;if(assetFilter()&&!s.assets.some(passes))continue;n++;k+=s.assets.filter(passes).length;box.append(scene(s))}
+ $('#count').textContent=`· ${n} casos, ${k} recursos`;if(!n)box.append(el('p',{style:'padding:30px 0'},'Nada coincide con esos filtros. Quita alguno para ver más.'))}
+$('#export').onclick=()=>{const body=JSON.stringify({schema_version:1,experiment:'C-MEDIA-01',build:D.build,exported_at:new Date().toISOString(),ratings:notes},null,1),u=URL.createObjectURL(new Blob([body],{type:'application/json'}));const a=el('a',{href:u,download:'notas-s2m26.json'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);{const n=Object.keys(notes).length;say(n===1?'Exporté notas de 1 recurso.':`Exporté notas de ${n} recursos.`)}};
+$('#import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.experiment!=='C-MEDIA-01'||typeof j.ratings!=='object')throw 0;const ok=new Set(all.map(a=>a.id));let n=0;for(const[id,r]of Object.entries(j.ratings)){if(!r||typeof r!=='object')continue;const c={};for(const[k]of CRIT)if([1,2,3,4,5].includes(r[k]))c[k]=r[k];if(typeof r.comment==='string')c.comment=r.comment.slice(0,4000);notes[id]={...notes[id],...c};n++;ok.delete(id)}persist();draw();say(n===1?'Importé notas de 1 recurso.':`Importé notas de ${n} recursos.`)}catch{say('Ese archivo no es una exportación de esta galería.')}e.target.value=''};
+draw();if(!stored)say('Este navegador no deja guardar. Exporta tus notas antes de cerrar.');
+</script>
+</body>
+</html>
