@@ -1,0 +1,16 @@
+{
+ "schema_version": 1,
+ "generic_providers": {"image": ["commons", "openverse", "wikipedia", "loc"], "video": ["commons", "archive", "peertube", "nasa"], "audio": ["commons", "openverse", "archive_audio"]},
+ "max_provider_calls_per_strategy_modality": 4,
+ "results_per_call": 12,
+ "top_k": 5,
+ "acquire_max_candidates": {"image": 7, "video": 6, "audio": 6},
+ "accept": {"image": 2, "video": 2, "audio": 1},
+ "max_bytes": {"image": 40000000, "video": 220000000, "audio": 60000000},
+ "case_seconds": 1500,
+ "segment_seconds": {"video": 10.0, "audio": 12.0},
+ "clip_accept": 0.5,
+ "clap_accept": 0.5,
+ "seconds_between_requests": 1.0,
+ "archive_trusted_collections": ["prelinger", "FedFlix", "nasa", "usgs", "nationalarchives", "us_national_archives", "newsandpublicaffairs_gov", "computerhistory"]
+}
