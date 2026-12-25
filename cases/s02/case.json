@@ -5899,6 +5899,104 @@
    "seconds": 0.68,
    "rescued_by": "manual",
    "withdrawn": "La licencia pide dar crédito y la ficha no dice quién es el autor."
+  },
+  {
+   "asset_id": "s02-i09",
+   "candidate_id": "commons:69773499",
+   "scene_id": "s02",
+   "modality": "image",
+   "provider": "commons",
+   "found_by": "F",
+   "query": "Q124459542",
+   "origin": "automatic",
+   "state": "TECHNICALLY_VALID",
+   "identity_in_text": true,
+   "title": "Arbab Khizer Hayat.jpg",
+   "description": "Arbab Khizer Hayat in Shadi hall. | Male wrestlers|Self-published work",
+   "creator": "Luqman Irshad",
+   "date": "2018-01-14",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Arbab_Khizer_Hayat.jpg",
+   "license_raw": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Own work",
+   "restrictions": "",
+   "upstream": null,
+   "declared_not_authentic": false,
+   "rights": {
+    "license": "CC BY-SA 4.0",
+    "status": "eligible",
+    "attribution": true,
+    "reason": "CC BY-SA attribution/share-alike obligations"
+   },
+   "media_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Arbab_Khizer_Hayat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "bytes": 226884,
+   "sha256": "3ecdf65ad2e0ae0873d663e5b6525a618b5e1bead75d5d7a189b9d5447b02910",
+   "retrieved_at": "2026-12-25T18:28:51Z",
+   "technical": {
+    "ok": true,
+    "format": "JPEG",
+    "width": 1115,
+    "height": 2015,
+    "megapixels": 2.25,
+    "dhash": "96979b9f9d0f5737",
+    "low_resolution": false
+   },
+   "file": "media/s02-i09.jpg",
+   "semantic_auto": {
+    "method": "CLIP",
+    "score": 0.985,
+    "label": "a very large heavy bearded strongman in Pakistan"
+   },
+   "seconds": 0.41
+  },
+  {
+   "asset_id": "s02-i10",
+   "candidate_id": "openverse:873c6959-dbd2-44ba-a19d-c1a8193bf5e1",
+   "scene_id": "s02",
+   "modality": "image",
+   "provider": "openverse",
+   "found_by": "F",
+   "query": "Arbab Khizer Hayat",
+   "origin": "automatic",
+   "state": "TECHNICALLY_VALID",
+   "identity_in_text": true,
+   "title": "File:Arbab Khizer Hayat.jpg",
+   "description": "",
+   "creator": "Luqman Irshad",
+   "date": "",
+   "source_url": "https://commons.wikimedia.org/w/index.php?curid=69773499",
+   "license_raw": "by-sa 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "credit": null,
+   "restrictions": null,
+   "upstream": "wikimedia",
+   "declared_not_authentic": false,
+   "rights": {
+    "license": "CC BY-SA 4.0",
+    "status": "eligible",
+    "attribution": true,
+    "reason": "CC BY-SA attribution/share-alike obligations"
+   },
+   "media_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Arbab_Khizer_Hayat.jpg",
+   "bytes": 226884,
+   "sha256": "3ecdf65ad2e0ae0873d663e5b6525a618b5e1bead75d5d7a189b9d5447b02910",
+   "retrieved_at": "2026-12-25T18:28:52Z",
+   "technical": {
+    "ok": true,
+    "format": "JPEG",
+    "width": 1115,
+    "height": 2015,
+    "megapixels": 2.25,
+    "dhash": "96979b9f9d0f5737",
+    "low_resolution": false
+   },
+   "file": "media/s02-i10.jpg",
+   "semantic_auto": {
+    "method": "CLIP",
+    "score": 0.985,
+    "label": "a very large heavy bearded strongman in Pakistan"
+   },
+   "seconds": 0.87
   }
  ],
  "acquisition": [
@@ -6125,6 +6223,22 @@
    "bytes": 18007118,
    "seconds": 5.25,
    "error": null
+  },
+  {
+   "asset_id": "s02-i09",
+   "candidate_id": "commons:69773499",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 226884,
+   "seconds": 0.41,
+   "error": null
+  },
+  {
+   "asset_id": "s02-i10",
+   "candidate_id": "openverse:873c6959-dbd2-44ba-a19d-c1a8193bf5e1",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 226884,
+   "seconds": 0.87,
+   "error": null
   }
  ],
  "picks": {
@@ -6165,7 +6279,13 @@
   "M:video": [
    "s02-v05",
    "s02-v02"
-  ]
+  ],
+  "F:image": [
+   "s02-i09",
+   "s02-i10"
+  ],
+  "F:video": [],
+  "F:audio": []
  },
  "cost": {
   "usd": 0,
@@ -11069,5 +11189,676 @@
     }
    ]
   }
- ]
+ ],
+ "identity_round": {
+  "rule": "identidad completa",
+  "queries": [
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "wikidata",
+    "query": "Q124459542",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 1,
+    "named": 1
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "wikidata",
+    "query": "Q124459542",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 1,
+    "named": 1
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Arbab Khizer Hayat",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 1,
+    "named": 1
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Arbab Khizer Hayat",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 1,
+    "named": 1
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Khizar Hayat Khan",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 2,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Khizar Hayat Khan",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Khan Baba",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later."
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Khan Baba",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 10,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Pakistani Hulk",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Pakistani Hulk",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Hulk of Pakistan",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Hulk of Pakistan",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "ارباب خضر حیات",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "ارباب خضر حیات",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "HTTP 429"
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "wikidata",
+    "query": "Q124459542",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "wikidata",
+    "query": "Q124459542",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Arbab Khizer Hayat",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Arbab Khizer Hayat",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Khizar Hayat Khan",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Khizar Hayat Khan",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Khan Baba",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Khan Baba",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 5,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Pakistani Hulk",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Pakistani Hulk",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Hulk of Pakistan",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Hulk of Pakistan",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "ارباب خضر حیات",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "ارباب خضر حیات",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "wikidata",
+    "query": "Q124459542",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "wikidata",
+    "query": "Q124459542",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Arbab Khizer Hayat",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Arbab Khizer Hayat",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "HTTP 429"
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Arbab Khizer Hayat",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Khizar Hayat Khan",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Khizar Hayat Khan",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "HTTP 429"
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Khizar Hayat Khan",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Khan Baba",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Khan Baba",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "HTTP 429"
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Khan Baba",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Pakistani Hulk",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Pakistani Hulk",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "HTTP 429"
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Pakistani Hulk",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Hulk of Pakistan",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Hulk of Pakistan",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "HTTP 429"
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Hulk of Pakistan",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "ارباب خضر حیات",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "ارباب خضر حیات",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "HTTP 429"
+   },
+   {
+    "scene_id": "s02",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "ارباب خضر حیات",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   }
+  ],
+  "candidates": [
+   {
+    "candidate_id": "commons:69773499",
+    "modality": "image",
+    "title": "Arbab Khizer Hayat.jpg",
+    "description": "Arbab Khizer Hayat in Shadi hall. | Male wrestlers|Self-published work",
+    "creator": "Luqman Irshad",
+    "date": "2018-01-14",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Arbab_Khizer_Hayat.jpg",
+    "width": 1115,
+    "height": 2015,
+    "duration_s": null,
+    "rights": {
+     "license": "CC BY-SA 4.0",
+     "status": "eligible",
+     "attribution": true,
+     "reason": "CC BY-SA attribution/share-alike obligations"
+    },
+    "searched_with": "wikidata",
+    "query": "Q124459542"
+   },
+   {
+    "candidate_id": "openverse:873c6959-dbd2-44ba-a19d-c1a8193bf5e1",
+    "modality": "image",
+    "title": "File:Arbab Khizer Hayat.jpg",
+    "description": "",
+    "creator": "Luqman Irshad",
+    "date": "",
+    "source_url": "https://commons.wikimedia.org/w/index.php?curid=69773499",
+    "width": 1115,
+    "height": 2015,
+    "duration_s": null,
+    "rights": {
+     "license": "CC BY-SA 4.0",
+     "status": "eligible",
+     "attribution": true,
+     "reason": "CC BY-SA attribution/share-alike obligations"
+    },
+    "searched_with": "openverse",
+    "query": "Arbab Khizer Hayat"
+   }
+  ],
+  "links": [
+   {
+    "url": "https://www.youtube.com/watch?v=fLCKMS6KdiA",
+    "modality": "video",
+    "why": "Reportaje con Khan Baba en Mardan",
+    "ok": true,
+    "title": "Meet The 436-Kg Pakistani 'Hulk'",
+    "publisher": "Radio Free Europe/Radio Liberty",
+    "publisher_url": "https://www.youtube.com/@rferlonline",
+    "duration_s": null
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=Ic20JXNBdmY",
+    "modality": "video",
+    "why": "Khan Baba contra el tractor",
+    "ok": true,
+    "title": "Pakistani 'Incredible Bulk' Plays Tug-Of-War With Tractors",
+    "publisher": "Beautiful Amazing World",
+    "publisher_url": "https://www.youtube.com/@BeautifulAmazingWorld",
+    "duration_s": null
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=F8mTUcgDsoI",
+    "modality": "video",
+    "why": "Khan Baba detiene vehículos",
+    "ok": true,
+    "title": "Pakistani Hulk - Khan Baba stop moving cars.",
+    "publisher": "Utube Pakistan",
+    "publisher_url": "https://www.youtube.com/@UtubePakistan",
+    "duration_s": null
+   },
+   {
+    "url": "https://www.rferl.org/a/meet-the-paksitani-hulk/28123919.html",
+    "modality": "video",
+    "why": "El mismo reportaje en la página de su productor",
+    "ok": true,
+    "title": "Meet The 436-Kilo Pakistani 'Hulk'",
+    "publisher": "www.rferl.org",
+    "plays_here": true
+   }
+  ],
+  "wikidata": [
+   {
+    "id": "Q124459542",
+    "label": "Khan Baba",
+    "description": null,
+    "files": [
+     "Arbab Khizer Hayat.jpg"
+    ],
+    "category": null
+   },
+   {
+    "id": "Q124459542",
+    "label": "Khan Baba",
+    "description": null,
+    "files": [
+     "Arbab Khizer Hayat.jpg"
+    ],
+    "category": null
+   },
+   {
+    "id": "Q4074145",
+    "label": "Xan Babayev",
+    "description": "camera operator (1919-1967)",
+    "files": [],
+    "category": null
+   },
+   {
+    "id": "Q5886226",
+    "label": "Khan Baba Khan House",
+    "description": "mansion in Baladeh, Iranian national heritage site",
+    "files": [
+     "کوچه تکیه پائین از زاویه شمالی.jpg"
+    ],
+    "category": "Khan Baba Khan House"
+   },
+   {
+    "id": "Q6413349",
+    "label": "Khan Baba Kandi",
+    "description": "village in Iran",
+    "files": [],
+    "category": null
+   },
+   {
+    "id": "Q6400038",
+    "label": "Khan Baba Motazedi",
+    "description": "Iranian photographer",
+    "files": [],
+    "category": "Khan Baba Motazedi"
+   }
+  ]
+ }
 }
