@@ -6377,6 +6377,55 @@
    },
    "sheet": "sheets/s24-v05.jpg",
    "seconds": 2.6
+  },
+  {
+   "asset_id": "s24-i10",
+   "candidate_id": "commons:150241443",
+   "scene_id": "s24",
+   "modality": "image",
+   "provider": "commons",
+   "found_by": "B",
+   "query": "solar eclipse July 11 1991 Mexico",
+   "origin": "manual",
+   "state": "TECHNICALLY_VALID",
+   "identity_in_text": true,
+   "title": "Eclisse totale di Sole 11 luglio 1991.jpg",
+   "description": "Fase totale ripresa dall'astrofilo Claudio Lelli, località Juchitan (Messico), pellicola Perutz 100 ISO, focale 300 mm, posa 4 secondi | Solar eclipse of 1991 July 11|Self-published work|Natural phenomena in Mexico",
+   "creator": "Claudio Lelli 2",
+   "date": "2014-08-16",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Eclisse_totale_di_Sole_11_luglio_1991.jpg",
+   "license_raw": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Own work",
+   "restrictions": "",
+   "upstream": null,
+   "declared_not_authentic": false,
+   "rights": {
+    "license": "CC BY-SA 4.0",
+    "status": "eligible",
+    "attribution": true,
+    "reason": "CC BY-SA attribution/share-alike obligations"
+   },
+   "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Eclisse_totale_di_Sole_11_luglio_1991.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "bytes": 829295,
+   "sha256": "678bbfb73f602b3fc76861289641b060d24e93c009cfed35483410021faca530",
+   "retrieved_at": "2026-12-25T11:31:37Z",
+   "technical": {
+    "ok": true,
+    "format": "JPEG",
+    "width": 4668,
+    "height": 3121,
+    "megapixels": 14.57,
+    "dhash": "70f0f169e97070b0",
+    "low_resolution": false
+   },
+   "file": "media/s24-i10.jpg",
+   "semantic_auto": {
+    "method": "CLIP",
+    "score": 1.0,
+    "label": "a total solar eclipse with the corona visible"
+   },
+   "seconds": 0.74
   }
  ],
  "acquisition": [
@@ -6491,6 +6540,14 @@
    "bytes": 7291411,
    "seconds": 2.6,
    "error": null
+  },
+  {
+   "asset_id": "s24-i10",
+   "candidate_id": "commons:150241443",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 829295,
+   "seconds": 0.74,
+   "error": null
   }
  ],
  "picks": {
@@ -6530,7 +6587,10 @@
   "B:audio": [],
   "C:audio": [],
   "D:audio": [],
-  "E:audio": []
+  "E:audio": [],
+  "M:image": [
+   "s24-i10"
+  ]
  },
  "cost": {
   "usd": 0,
@@ -6589,6 +6649,12 @@
    "ok": true,
    "why": "Hueco o duda después de la pasada automática",
    "found": 12
+  },
+  {
+   "key": "{\"candidate_id\": \"commons:150241443\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "Tomada en Juchitán, México",
+   "asset_id": "s24-i10"
   }
  ],
  "explored": [

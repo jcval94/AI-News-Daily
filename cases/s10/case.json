@@ -6033,6 +6033,99 @@
     "frozen_s": 0
    },
    "file": "media/s10-v02.mp4"
+  },
+  {
+   "asset_id": "s10-a04",
+   "candidate_id": "openverse:c8e4a74d-c661-4fb7-b659-eb930ae32b6d",
+   "scene_id": "s10",
+   "modality": "audio",
+   "provider": "openverse",
+   "found_by": "C",
+   "query": "opening yogurt",
+   "origin": "manual",
+   "state": "TECHNICALLY_VALID",
+   "identity_in_text": false,
+   "title": "OBJMisc_open_aluminum_lid_of_yogurt_cup_Olympus_LS-P4.wav",
+   "description": "aluminum field-recording lid metallic",
+   "creator": "DBS_Sounds",
+   "date": "",
+   "source_url": "https://freesound.org/people/DBS_Sounds/sounds/613170",
+   "license_raw": "cc0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": null,
+   "restrictions": null,
+   "upstream": "freesound",
+   "declared_not_authentic": false,
+   "rights": {
+    "license": "CC0 1.0",
+    "status": "eligible",
+    "attribution": false,
+    "reason": "Public domain / CC0"
+   },
+   "media_url": "https://cdn.freesound.org/previews/613/613170_13589881-hq.mp3",
+   "bytes": 72816,
+   "sha256": "8de3240f6f793ad5528ec1e32fa5c36709dbb45a5b5db3227520f82033fb2be2",
+   "retrieved_at": "2026-12-25T11:28:01Z",
+   "technical": {
+    "ok": true,
+    "container": "mp3",
+    "codec": "mp3",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "source_duration_s": 2.68,
+    "lufs": -27.5,
+    "lra": 0.0,
+    "true_peak_db": -3.5,
+    "flat_factor": 0.0,
+    "silence_s": 0,
+    "silent": false,
+    "clipped": false
+   },
+   "segment": {
+    "in_s": 0.0,
+    "out_s": 2.68,
+    "duration_s": 2.68,
+    "after_first_30s": false,
+    "chosen_by": "automatic"
+   },
+   "semantic_auto": {
+    "method": "CLAP + AST",
+    "score": 0.492,
+    "tags": [
+     [
+      "Coin (dropping)",
+      0.195
+     ],
+     [
+      "Sound effect",
+      0.069
+     ],
+     [
+      "Single-lens reflex camera",
+      0.053
+     ],
+     [
+      "Music",
+      0.035
+     ],
+     [
+      "Rattle",
+      0.01
+     ],
+     [
+      "Crunch",
+      0.009
+     ]
+    ],
+    "expected": 0.001,
+    "clap": 0.981,
+    "speech": 0.009,
+    "music": 0.035,
+    "heard_by_human": false
+   },
+   "file": "media/s10-a04.mp3",
+   "sheet": "sheets/s10-a04.png",
+   "seconds": 1.96
   }
  ],
  "acquisition": [
@@ -6147,6 +6240,14 @@
    "bytes": 5239772,
    "seconds": 3.55,
    "error": null
+  },
+  {
+   "asset_id": "s10-a04",
+   "candidate_id": "openverse:c8e4a74d-c661-4fb7-b659-eb930ae32b6d",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 72816,
+   "seconds": 1.96,
+   "error": null
   }
  ],
  "picks": {
@@ -6185,6 +6286,9 @@
   "M:video": [
    "s10-v01",
    "s10-v02"
+  ],
+  "M:audio": [
+   "s10-a04"
   ]
  },
  "cost": {
@@ -6244,6 +6348,12 @@
    "ok": true,
    "why": "Fresas de verdad",
    "asset_id": "s10-v02"
+  },
+  {
+   "key": "{\"candidate_id\": \"openverse:c8e4a74d-c661-4fb7-b659-eb930ae32b6d\", \"explore\": null, \"in_s\": null, \"modality\": \"audio\", \"out_s\": null, \"provider\": null, \"query\": null, \"title\": null}",
+   "ok": true,
+   "why": "La tapa de un yogurt al abrirse",
+   "asset_id": "s10-a04"
   }
  ],
  "explored": [

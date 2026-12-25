@@ -453,6 +453,17 @@
    "status": "ok",
    "count": 7,
    "seconds": 0
+  },
+  {
+   "scene_id": "s12",
+   "strategy": "M",
+   "modality": "image",
+   "provider": "commons",
+   "query": "Mount St. Helens blowdown",
+   "origin": "manual",
+   "status": "ok",
+   "count": 7,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -7309,6 +7320,55 @@
     "label": "a green tourist landscape"
    },
    "seconds": 0.38
+  },
+  {
+   "asset_id": "s12-i11",
+   "candidate_id": "commons:72706766",
+   "scene_id": "s12",
+   "modality": "image",
+   "provider": "commons",
+   "found_by": "M",
+   "query": "Mount St. Helens blowdown",
+   "origin": "manual",
+   "state": "TECHNICALLY_VALID",
+   "identity_in_text": true,
+   "title": "800604-2-17 Blowdown, Mount St Helens, May 1980 - Hughes (21851831898).jpg",
+   "description": "800604-2-17 Blowdown, Mount St Helens, May 1980 - Hughes | Historic Photos Forest Service Pacific Northwest Region|PD US USDA FS|Flickr images reviewed by FlickreviewR 2|USFS files uploaded by Tyler de Noche|Historic Gifford Pinchot National Forest Photos|Files from the U.S. Forest Service Pacific Northwest Region Flickr stream",
+   "creator": "U.S. Forest Service- Pacific Northwest Region",
+   "date": "2007-11-26 15:26",
+   "source_url": "https://commons.wikimedia.org/wiki/File:800604-2-17_Blowdown,_Mount_St_Helens,_May_1980_-_Hughes_(21851831898).jpg",
+   "license_raw": "Public domain",
+   "license_url": "",
+   "credit": "800604-2-17 Blowdown, Mount St Helens, May 1980 - Hughes",
+   "restrictions": "",
+   "upstream": null,
+   "declared_not_authentic": false,
+   "rights": {
+    "license": "Public domain",
+    "status": "eligible",
+    "attribution": false,
+    "reason": "Public domain / CC0"
+   },
+   "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/800604-2-17_Blowdown%2C_Mount_St_Helens%2C_May_1980_-_Hughes_%2821851831898%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "bytes": 1192645,
+   "sha256": "d291d96565c979c2aa118b7a0109a371a67530666c78b6c8d11f73c26ea098f7",
+   "retrieved_at": "2026-12-25T11:30:23Z",
+   "technical": {
+    "ok": true,
+    "format": "JPEG",
+    "width": 3600,
+    "height": 2438,
+    "megapixels": 8.78,
+    "dhash": "b2bfdcd8fafefef8",
+    "low_resolution": false
+   },
+   "file": "media/s12-i11.jpg",
+   "semantic_auto": {
+    "method": "CLIP",
+    "score": 0.903,
+    "label": "flattened trees after a volcanic blast"
+   },
+   "seconds": 0.65
   }
  ],
  "acquisition": [
@@ -7527,6 +7587,14 @@
    "bytes": 106107424,
    "seconds": 159.79,
    "error": null
+  },
+  {
+   "asset_id": "s12-i11",
+   "candidate_id": "commons:72706766",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 1192645,
+   "seconds": 0.65,
+   "error": null
   }
  ],
  "picks": {
@@ -7579,7 +7647,8 @@
   "E:audio": [],
   "M:image": [
    "s12-i10",
-   "s12-i03"
+   "s12-i03",
+   "s12-i11"
   ],
   "M:video": [
    "s12-v07"
@@ -7618,6 +7687,12 @@
    "ok": true,
    "why": "Hueco restante",
    "found": 7
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"Mount St. Helens blowdown\", \"title\": \"800604-2-17 Blowdown\"}",
+   "ok": true,
+   "why": "El bosque derribado, fechado en 1980",
+   "asset_id": "s12-i11"
   }
  ],
  "explored": [

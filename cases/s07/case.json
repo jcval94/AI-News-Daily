@@ -638,6 +638,28 @@
    "status": "ok",
    "count": 20,
    "seconds": 0
+  },
+  {
+   "scene_id": "s07",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "swimming pool",
+   "origin": "manual",
+   "status": "ok",
+   "count": 20,
+   "seconds": 0
+  },
+  {
+   "scene_id": "s07",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "shower",
+   "origin": "manual",
+   "status": "ok",
+   "count": 20,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -5150,6 +5172,74 @@
    "file": "media/s07-a03.mp3",
    "sheet": "sheets/s07-a03.png",
    "seconds": 27.01
+  },
+  {
+   "asset_id": "s07-v01",
+   "candidate_id": "commons:148554429",
+   "scene_id": "s07",
+   "modality": "video",
+   "provider": "commons",
+   "found_by": "M",
+   "query": "swimming pool",
+   "origin": "manual",
+   "state": "TECHNICALLY_VALID",
+   "identity_in_text": false,
+   "title": "Some water coming out of a shower.webm",
+   "description": "A video of some water coming out of a shower at Kahilwayan Inn in Santa Barbara, Iloilo, Philippines. | Santa Barbara, Iloilo|Self-published work|Files with coordinates missing SDC location of creation|Videos of showers",
+   "creator": "Curpharar",
+   "date": "2024-05-12 11:15",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Some_water_coming_out_of_a_shower.webm",
+   "license_raw": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Own work",
+   "restrictions": "",
+   "upstream": null,
+   "declared_not_authentic": false,
+   "rights": {
+    "license": "CC BY-SA 4.0",
+    "status": "eligible",
+    "attribution": true,
+    "reason": "CC BY-SA attribution/share-alike obligations"
+   },
+   "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Some_water_coming_out_of_a_shower.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "bytes": 58296877,
+   "sha256": "df7d870d5025d75214beb4a3f44ade66311107cb6c7bcbfbc1da8af204c90d28",
+   "retrieved_at": "2026-12-25T11:27:55Z",
+   "technical": {
+    "ok": true,
+    "container": "matroska,webm",
+    "codec": "vp9",
+    "width": 1920,
+    "height": 1080,
+    "source_duration_s": 16.06,
+    "fps": "30/1",
+    "has_audio": true,
+    "low_resolution": false,
+    "dhash": "3834b8bcbcbcacc9"
+   },
+   "segment": {
+    "in_s": 3.01,
+    "out_s": 13.01,
+    "duration_s": 10.0,
+    "after_first_30s": false,
+    "chosen_by": "automatic"
+   },
+   "semantic_auto": {
+    "method": "CLIP",
+    "score": 0.901,
+    "whole_video": 0.844,
+    "label": "a shampoo bar with rosemary sprigs"
+   },
+   "sheet": "sheets/s07-v01.jpg",
+   "seconds": 12.56,
+   "clip": {
+    "file": "media/s07-v01.mp4",
+    "bytes": 8220195,
+    "decoded": true,
+    "black_s": 0,
+    "frozen_s": 0
+   },
+   "file": "media/s07-v01.mp4"
   }
  ],
  "acquisition": [
@@ -5232,6 +5322,14 @@
    "bytes": 3421824,
    "seconds": 0.82,
    "error": null
+  },
+  {
+   "asset_id": "s07-v01",
+   "candidate_id": "commons:148554429",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 58296877,
+   "seconds": 12.56,
+   "error": null
   }
  ],
  "picks": {
@@ -5260,6 +5358,9 @@
   ],
   "M:image": [
    "s07-i05"
+  ],
+  "M:video": [
+   "s07-v01"
   ]
  },
  "cost": {
@@ -5343,6 +5444,18 @@
    "ok": false,
    "why": "Hueco restante",
    "error": "RuntimeError: API: Search is currently too busy. Please try again later."
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"swimming pool\", \"title\": \"Some water coming out of a shower\"}",
+   "ok": true,
+   "why": "Agua de regadera",
+   "asset_id": "s07-v01"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"shower\", \"title\": null}",
+   "ok": true,
+   "why": "Hueco restante",
+   "found": 20
   }
  ],
  "explored": [
@@ -7274,6 +7387,927 @@
      "restrictions": "",
      "file_title": "File:Pinkfong Baby Shark Bath & Shampoo Gel, Hillegersberg, Rotterdam (2021).jpg",
      "derivatives": [],
+     "rights": {
+      "license": "CC BY-SA 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    }
+   ]
+  },
+  {
+   "provider": "commons",
+   "query": "shower",
+   "modality": "video",
+   "rows": [
+    {
+     "provider": "commons",
+     "provider_asset_id": "105822682",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:050_-_du%C5%9Dado_-_scivolemo.webm",
+     "title": "050 - duŝado - scivolemo.webm",
+     "description": "Kiam aperis la unua duŝo? Ĉu nur vi kantas en la duŝo? Kial inoj duŝas sin pli? Enkonduko al tiaj respondoj vi trovos en ĉi tiu video. En ĝi ni parolas pri la historio de tia purigado, kutimoj de duŝado, kantemo sub la akvo, tipoj de duŝoj kaj aliaj interesaj faktoj pri la temo. Spektu ĝin kaj ne hezitu komenti pri viaj duŝaj kutimoj! | Scivolemo|Media from YouTube|Showers|Files from external sources with reviewed licenses",
+     "creator": "Muziko: Stars align de The 126ers Esperanta teamo: Matheus, Siru, Stefan, Karlos’ kaj Frank Licenco: CC BY 4.0: https://creativecommons.org/licenses/by/4.0/deed.eo Videoj: Pexels & Pixelbay",
+     "license_raw": "CC BY-SA 4.0",
+     "date": "2021-05-20",
+     "width": 1280,
+     "height": 720,
+     "duration_s": 345.725,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/050_-_du%C5%9Dado_-_scivolemo.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 70048196,
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "credit": "YouTube : https://www.youtube.com/watch?v=UkshumXxPts – View/save archived versions on archive.org",
+     "restrictions": "",
+     "file_title": "File:050 - duŝado - scivolemo.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/77/050_-_du%C5%9Dado_-_scivolemo.webm/050_-_du%C5%9Dado_-_scivolemo.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 369984,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/77/050_-_du%C5%9Dado_-_scivolemo.webm/050_-_du%C5%9Dado_-_scivolemo.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 966720,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/77/050_-_du%C5%9Dado_-_scivolemo.webm/050_-_du%C5%9Dado_-_scivolemo.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1001120,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "148554429",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Some_water_coming_out_of_a_shower.webm",
+     "title": "Some water coming out of a shower.webm",
+     "description": "A video of some water coming out of a shower at Kahilwayan Inn in Santa Barbara, Iloilo, Philippines. | Santa Barbara, Iloilo|Self-published work|Files with coordinates missing SDC location of creation|Videos of showers",
+     "creator": "Curpharar",
+     "license_raw": "CC BY-SA 4.0",
+     "date": "2024-05-12 11:15",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 16.062,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Some_water_coming_out_of_a_shower.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 58296877,
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:Some water coming out of a shower.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ae/Some_water_coming_out_of_a_shower.webm/Some_water_coming_out_of_a_shower.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 392360,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ae/Some_water_coming_out_of_a_shower.webm/Some_water_coming_out_of_a_shower.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1146296,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ae/Some_water_coming_out_of_a_shower.webm/Some_water_coming_out_of_a_shower.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1068560,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ae/Some_water_coming_out_of_a_shower.webm/Some_water_coming_out_of_a_shower.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 4033328,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "14760986",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Voorjaarsbeurs_van_gebruiksvoorwerpen_in_Utrecht_Weeknummer,_60-10_-_Open_Beelden_-_59577.ogv",
+     "title": "Voorjaarsbeurs van gebruiksvoorwerpen in Utrecht Weeknummer, 60-10 - Open Beelden - 59577.ogv",
+     "description": "Newsreels in which Dutch subjects of a certain week are presented. Spring fair of appliances in the Jaarbeurs (an exhibition center) in Utrecht, with a.o. an ironing board with attached chair, a plastic mixing cup to put on a coffee grinder, a floating vacuum cleaner, a demonstration of the suction power of vacuum cleaners, a so-called bachelors button and a collapsable shower. | 1960 in film|Food processors|Showers|Jaarbeurs Utrecht|Media from Open Beelden|Videos of household appliances|Video display resolution 384 x 288|Portable automatic coffee mills|Ironing boards in the Netherlands|Vacuum cleaners in the Netherlands|Videos of technology",
+     "creator": "Polygoon-Profilti (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)",
+     "license_raw": "CC BY-SA 3.0 nl",
+     "date": "1960-03-01",
+     "width": 384,
+     "height": 288,
+     "duration_s": 81.8,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Voorjaarsbeurs_van_gebruiksvoorwerpen_in_Utrecht_Weeknummer%2C_60-10_-_Open_Beelden_-_59577.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 9869143,
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+     "credit": "30381 at Open Beelden",
+     "restrictions": "",
+     "file_title": "File:Voorjaarsbeurs van gebruiksvoorwerpen in Utrecht Weeknummer, 60-10 - Open Beelden - 59577.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/Voorjaarsbeurs_van_gebruiksvoorwerpen_in_Utrecht_Weeknummer%2C_60-10_-_Open_Beelden_-_59577.ogv/Voorjaarsbeurs_van_gebruiksvoorwerpen_in_Utrecht_Weeknummer%2C_60-10_-_Open_Beelden_-_59577.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 308376,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/Voorjaarsbeurs_van_gebruiksvoorwerpen_in_Utrecht_Weeknummer%2C_60-10_-_Open_Beelden_-_59577.ogv/Voorjaarsbeurs_van_gebruiksvoorwerpen_in_Utrecht_Weeknummer%2C_60-10_-_Open_Beelden_-_59577.ogv.360p.mpeg4.mov",
+       "height": 288,
+       "bandwidth": 968232,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 3.0 nl",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "18766874",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:WWOOFing_in_Rishpon,_Israel.ogv",
+     "title": "WWOOFing in Rishpon, Israel.ogv",
+     "description": "WWOOFing in Rishpon, Israel. | Outhouses|Bedrooms|Showers|WWOOF|Rishpon|Unidentified dogs|Files by Juandev|Videos by Juandev|Files by Juandev lacking geographic coordinates|Videos of horses|Video display resolution 480 x 360|Videos of kitchens",
+     "creator": "Juandev",
+     "license_raw": "CC BY-SA 3.0",
+     "date": "2011-08",
+     "width": 480,
+     "height": 360,
+     "duration_s": 276.6666666666667,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/WWOOFing_in_Rishpon%2C_Israel.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 90465024,
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:WWOOFing in Rishpon, Israel.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/WWOOFing_in_Rishpon%2C_Israel.ogv/WWOOFing_in_Rishpon%2C_Israel.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 413256,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/WWOOFing_in_Rishpon%2C_Israel.ogv/WWOOFing_in_Rishpon%2C_Israel.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1133544,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "157490973",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Perseid_Meteor_Shower_Time-Lapse.webm",
+     "title": "Perseid Meteor Shower Time-Lapse.webm",
+     "description": "My attempt at doing a time lapse of the Perseid Meteor Showers on 8/13/13 at around 2 AM. The meteor shower was clearly visible to the human eye, with frequent smaller meteors and some occasional much larger, brighter ones with long trails. They could be seen in all different areas of the sky, so it was difficult to find the optimal area to shoot. I decided to go with Perseus constellation, which was direction of the meteors origin according to what I read. This probably wasn't the best idea because although it did seem to be the direction where they were coming from, it seemed like they usually didn't start actually appearing until they were already pretty far away from it. I did capture some meteors in this time lapse, but I don't think I really got any of the brighter, more impressive ones. Also, I don't think a time lapse is really the best format for viewing the meteors. It probably",
+     "creator": "Andrew Daugherty",
+     "license_raw": "CC BY 3.0",
+     "date": "2013-08-14",
+     "width": 1080,
+     "height": 720,
+     "duration_s": 6.674,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Perseid_Meteor_Shower_Time-Lapse.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 2624790,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "Vimeo : Perseid Meteor Shower Time-Lapse ( view archived source )",
+     "restrictions": "",
+     "file_title": "File:Perseid Meteor Shower Time-Lapse.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0c/Perseid_Meteor_Shower_Time-Lapse.webm/Perseid_Meteor_Shower_Time-Lapse.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 176112,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0c/Perseid_Meteor_Shower_Time-Lapse.webm/Perseid_Meteor_Shower_Time-Lapse.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 854512,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0c/Perseid_Meteor_Shower_Time-Lapse.webm/Perseid_Meteor_Shower_Time-Lapse.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 708528,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "148145902",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:KSC-04-S-00391_(ksc_121304_di_comet_madeof).webm",
+     "title": "KSC-04-S-00391 (ksc 121304 di comet madeof).webm",
+     "description": "NASA's Deep Impact spacecraft will blast into space on a precisely navigated collision course for impact on July 4, 2005 with Comet Tempel 1. The two-part spacecraft will launch from Cape Canaveral Air Force Station mated to a Boeing Delta II rocket. One part of the Deep Impact spacecraft is a flyby observer loaded with cameras and sensors that will take images of the impact, the crater and the debris from the crater. Six months after launch the impactor section will be released and hurled into space on its 24 -hour, one-way journey towards the comet. At its closest distance, the flyby spacecraft maneuvers to a path as close as 300 miles from the comet that's traveling at an incredible speed of 23,000 miles per hour. Deep Impact's copper-nosed, self-directed impactor will be transmitting visible images of the comet until the final moment of impact. The collision could result in a crater ",
+     "creator": "NASA Kennedy Space Center",
+     "license_raw": "Public domain",
+     "date": "Taken on 14 December 2004",
+     "width": 320,
+     "height": 212,
+     "duration_s": 108.374,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/KSC-04-S-00391_%28ksc_121304_di_comet_madeof%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 3428375,
+     "license_url": "",
+     "credit": "This image or video was catalogued by John F. Kennedy Space Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: ksc_121304_di_comet_madeof .",
+     "restrictions": "",
+     "file_title": "File:KSC-04-S-00391 (ksc 121304 di comet madeof).webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/d/df/KSC-04-S-00391_%28ksc_121304_di_comet_madeof%29.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original",
+       "height": 212,
+       "bandwidth": 253077,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "195844316",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Low_Produces_Shower_and_Storms_Over_Florida_(CIRA_2026-07-17_-_nolabels_portrait).webm",
+     "title": "Low Produces Shower and Storms Over Florida (CIRA 2026-07-17 - nolabels portrait).webm",
+     "description": "A low off the west coast of Florida brings showers and storms to the state. | PD US NOAA|Video display resolution 1080 x 1920|Uploaded with video2commons|Animations of satellite pictures|Videos without audio|Photos by VIIRS (NOAA-21)|Photos by VIIRS (NOAA-20)|CIRA files uploaded by OptimusPrimeBot|2026 satellite pictures from CIRA|Videos taken on 2026-07-17",
+     "creator": "JPSS imagery: CSU/CIRA & NOAA/NESDIS",
+     "license_raw": "Public domain",
+     "date": "Taken on 17 July 2026, 19:20:00",
+     "width": 1080,
+     "height": 1920,
+     "duration_s": 1.867,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Low_Produces_Shower_and_Storms_Over_Florida_%28CIRA_2026-07-17_-_nolabels_portrait%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 812064,
+     "license_url": "",
+     "credit": "Low Produces Shower and Storms Over Florida",
+     "restrictions": "",
+     "file_title": "File:Low Produces Shower and Storms Over Florida (CIRA 2026-07-17 - nolabels portrait).webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c6/Low_Produces_Shower_and_Storms_Over_Florida_%28CIRA_2026-07-17_-_nolabels_portrait%29.webm/Low_Produces_Shower_and_Storms_Over_Florida_%28CIRA_2026-07-17_-_nolabels_portrait%29.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 192216,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c6/Low_Produces_Shower_and_Storms_Over_Florida_%28CIRA_2026-07-17_-_nolabels_portrait%29.webm/Low_Produces_Shower_and_Storms_Over_Florida_%28CIRA_2026-07-17_-_nolabels_portrait%29.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 378480,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c6/Low_Produces_Shower_and_Storms_Over_Florida_%28CIRA_2026-07-17_-_nolabels_portrait%29.webm/Low_Produces_Shower_and_Storms_Over_Florida_%28CIRA_2026-07-17_-_nolabels_portrait%29.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 722864,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c6/Low_Produces_Shower_and_Storms_Over_Florida_%28CIRA_2026-07-17_-_nolabels_portrait%29.webm/Low_Produces_Shower_and_Storms_Over_Florida_%28CIRA_2026-07-17_-_nolabels_portrait%29.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 2673512,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "40788605",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Draft_and_Mobilization_Activities_1917-1918.webm",
+     "title": "Draft and Mobilization Activities 1917-1918.webm",
+     "description": "American silent film. Compilation of films from the Department of Defense. Content description on the NARA record : \"Summary: Reel 1, Pres. Wilson, Vice Pres. Marshall, Sen. Saulsbury, Rep. Champ Clark, and Sec. of the Navy Daniels draw draft numbers in Washington, D.C. The numbers are posted on bulletin boards in Herald Square, New York City. Gen. Enoch H. Crowder works on a questionnaire for prospective draftees. A typical candidate fills his out. Theodore Roosevelt views a parade In New York City. Draftees arrive at a receiving station, are fed, receive bedding. Military police round up draft evaders. Reel 2, Recruits shower and take aptitude test. The Dutch steamer Amsterdam is boarded and seized in the New York City harbor. Sec. of War Baker, Senator George E. Chamberlain, Senator Francis E. Warren, and Gens. March and Crowder draw draft numbers in July 1918. German and Hungarian ci",
+     "creator": "Produced by the Department of Defense",
+     "license_raw": "Public domain",
+     "date": "Compiled in 1937",
+     "width": 480,
+     "height": 360,
+     "duration_s": 2503.07,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Draft_and_Mobilization_Activities_1917-1918.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 62784760,
+     "license_url": "",
+     "credit": "This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing .",
+     "restrictions": "",
+     "file_title": "File:Draft and Mobilization Activities 1917-1918.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/13/Draft_and_Mobilization_Activities_1917-1918.webm/Draft_and_Mobilization_Activities_1917-1918.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 170712,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/13/Draft_and_Mobilization_Activities_1917-1918.webm/Draft_and_Mobilization_Activities_1917-1918.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1000112,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "35059871",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:BBW_Bella_Artista%27s_Ice_Bucket_Challenge.webm",
+     "title": "BBW Bella Artista's Ice Bucket Challenge.webm",
+     "description": "You can donate to any charity you like. If you wish to donate to ALS... the web address is: ALSA.org. I was nominated/challenged by Pure Diamond BBW. I nominated/challenged Tanya Sue Asselin, Mysti Mountains (to see her video click here: https://www.youtube.com/watch?v=fZdgp ...) and my son, Charles Xavier. Rules are: Do (record and publish) the challenge in 24 hours and donate a small amount of money OR don't do the challenge and donate $100 or more to help find a cure for ALS. If you have questions, here are a few articles about ALS and the IBC. See how much something as simple as an Ice Bucket Challenge is helping! https://www.nytimes.com/2014/08/22/bus ... You think IBC is stupid? Here is an article for you. https://www.forbes.com/sites/matthewhe ... Rules to the IBC: http://www.mtv.com/news/1904680/ice-b ... Think the IBC is wasting water: Here are some tips to help. 1. Skip a showe",
+     "creator": "Bella Artista",
+     "license_raw": "CC BY 3.0",
+     "date": "2014-08-25",
+     "width": 640,
+     "height": 360,
+     "duration_s": 101.62,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/BBW_Bella_Artista%27s_Ice_Bucket_Challenge.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 8469591,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "YouTube : https://www.youtube.com/watch?v=JGKFV3spqeM – View/save archived versions on archive.org",
+     "restrictions": "",
+     "file_title": "File:BBW Bella Artista's Ice Bucket Challenge.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c5/BBW_Bella_Artista%27s_Ice_Bucket_Challenge.webm/BBW_Bella_Artista%27s_Ice_Bucket_Challenge.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 228848,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c5/BBW_Bella_Artista%27s_Ice_Bucket_Challenge.webm/BBW_Bella_Artista%27s_Ice_Bucket_Challenge.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1245640,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "126128334",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Was_hat_warmes_Wasser_mit_CO2_zu_tun%3F.webm",
+     "title": "Was hat warmes Wasser mit CO2 zu tun?.webm",
+     "description": "You need hot water all the time: When washing dishes, for heating and every day in the bathroom. But before you can step into the hot shower, cold water has to be heated. Some families use a solar system for this, which produces no CO2 at all. In most families in Germany, the water is heated with a gas boiler. That creates a lot of CO2. The gas comes from the earth's interior. A deep hole is drilled with a large drill. From there, the gas reaches the earth's surface. It is routed to a gas works via pipelines. And finally it arrives at your home. The gas is burned in the thermal bath and heats the cold water. You see, by the time you can hop under the warm shower, quite a bit of CO2 is produced. | Energiewende|Videos of climate change|Videos of energy|Videos of water|Hot water|Videos by ZDFtivi",
+     "creator": "ZDF/Die Klimaretter: Wer spart, gewinnt!/ Studio.TV.Film/Kurt Feyerabend",
+     "license_raw": "CC BY 4.0",
+     "date": "2022-11-30",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 52.353,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Was_hat_warmes_Wasser_mit_CO2_zu_tun%3F.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 15150163,
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "credit": "https://www.zdf.de/kinder/cc-lizenzen/videos-120.html www.energie-lexikon.info/warmwasser.html www.unendlich-viel-energie.de/mediathek/grafiken/waermeverbrauch-privater-haushalte-2013 www.bmwi-energiewende.de/EWD/Redaktion/Newsletter/2015/1",
+     "restrictions": "",
+     "file_title": "File:Was hat warmes Wasser mit CO2 zu tun?.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7b/Was_hat_warmes_Wasser_mit_CO2_zu_tun%3F.webm/Was_hat_warmes_Wasser_mit_CO2_zu_tun%3F.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 167704,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7b/Was_hat_warmes_Wasser_mit_CO2_zu_tun%3F.webm/Was_hat_warmes_Wasser_mit_CO2_zu_tun%3F.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 781856,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7b/Was_hat_warmes_Wasser_mit_CO2_zu_tun%3F.webm/Was_hat_warmes_Wasser_mit_CO2_zu_tun%3F.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 287368,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7b/Was_hat_warmes_Wasser_mit_CO2_zu_tun%3F.webm/Was_hat_warmes_Wasser_mit_CO2_zu_tun%3F.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 1120712,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "36495487",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:A_Rag_Doll_Romance_-_William_S._Campbell_-_1922,_Campbell_Comedy_Corporation_-_EYE_FLM133787_-_OB_687109.ogv",
+     "title": "A Rag Doll Romance - William S. Campbell - 1922, Campbell Comedy Corporation - EYE FLM133787 - OB 687109.ogv",
+     "description": "Title: A Rag Doll Romance Running time: 10:44 A short film with all kinds of comic complications between poor Mr. Ras, his nephew Jimmy, a monkey, a girl with a doll carriage, and a large dog. A farce in two parts. Mr. Ras and his nephew Jimmy are sleeping in a train car. The monkey, who is travelling with them, wakes them up. Mr. Ras takes a shower, while Jimmy goes out looking for food. But Jimmy has written a note saying that he has gone out looking for work. He leaves with the monkey. A girl is out for a walk with her doll carriage and a large dog, but she loses her grip on the doll carriage goes and it rolls down a hill. Jimmy manages to stop it. She takes Jimmy along with her, because he can probably work for the girl’s grandmother. The grandmother agrees, and Jimmy is given some new clothes to try on. Soon the monkey and the dog begin quarrelling over the doll, which leads to the ",
+     "creator": "William S. Campbell (1884–1972), 1922, Campbell Comedy Corporation (United States)",
+     "license_raw": "Public domain",
+     "date": "1922",
+     "width": 720,
+     "height": 404,
+     "duration_s": 644.92,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/A_Rag_Doll_Romance_-_William_S._Campbell_-_1922%2C_Campbell_Comedy_Corporation_-_EYE_FLM133787_-_OB_687109.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 141486134,
+     "license_url": "",
+     "credit": "Eye Filmmuseum",
+     "restrictions": "",
+     "file_title": "File:A Rag Doll Romance - William S. Campbell - 1922, Campbell Comedy Corporation - EYE FLM133787 - OB 687109.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/21/A_Rag_Doll_Romance_-_William_S._Campbell_-_1922%2C_Campbell_Comedy_Corporation_-_EYE_FLM133787_-_OB_687109.ogv/A_Rag_Doll_Romance_-_William_S._Campbell_-_1922%2C_Campbell_Comedy_Corporation_-_EYE_FLM133787_-_OB_687109.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 277232,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/21/A_Rag_Doll_Romance_-_William_S._Campbell_-_1922%2C_Campbell_Comedy_Corporation_-_EYE_FLM133787_-_OB_687109.ogv/A_Rag_Doll_Romance_-_William_S._Campbell_-_1922%2C_Campbell_Comedy_Corporation_-_EYE_FLM133787_-_OB_687109.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 834648,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "183930266",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_from_Slovenia_on_2024_August_13-14_-_Polarni_sij_iz_Slovenije_13.-14._avgust_2024.webm",
+     "title": "Aurora borealis from Slovenia on 2024 August 13-14 - Polarni sij iz Slovenije 13.-14. avgust 2024.webm",
+     "description": "Aurora borealis appeared for the *third* night in a row during the Perseids meteor shower maximum on 2024 August 13/14 from Medvedje Brdo, Slovenia. The video starts after moonset and covers the rest of the night. The brightest aurora from this night was detected around 01h12m UT (02:47), however, there are also other periods with auroral glow. One second in this video represents about 80 seconds in real-time. © 2024 Javor Kac Contents 00:00 – Intro 00:14 – Time-lapse starts, aurora is visible immediately 00:21 – Faint aurora is visibe 02:03 – Bright green fireball 02:33 – Faint aurora intensifies 02:46 – Red aurora now well visible 03:46 – Ending polarni sij, severni sij, avrora | Videos from YouTube|License review needed (video)|Uploaded with video2commons|Videos of 2024 from Slovenia|Videos of polar aurora in Slovenia|Videos by Skies of Slovenia",
+     "creator": "Skies of Slovenia",
+     "license_raw": "CC BY 3.0",
+     "date": "2024-09-13",
+     "width": 1824,
+     "height": 1216,
+     "duration_s": 239.568,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Aurora_borealis_from_Slovenia_on_2024_August_13-14_-_Polarni_sij_iz_Slovenije_13.-14._avgust_2024.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 80881905,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "YouTube : Aurora borealis from Slovenia on 2024 August 13/14 / Polarni sij iz Slovenije 13./14. avgust 2024 – View/save archived versions on archive.org",
+     "restrictions": "",
+     "file_title": "File:Aurora borealis from Slovenia on 2024 August 13-14 - Polarni sij iz Slovenije 13.-14. avgust 2024.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/Aurora_borealis_from_Slovenia_on_2024_August_13-14_-_Polarni_sij_iz_Slovenije_13.-14._avgust_2024.webm/Aurora_borealis_from_Slovenia_on_2024_August_13-14_-_Polarni_sij_iz_Slovenije_13.-14._avgust_2024.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 64904,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/Aurora_borealis_from_Slovenia_on_2024_August_13-14_-_Polarni_sij_iz_Slovenije_13.-14._avgust_2024.webm/Aurora_borealis_from_Slovenia_on_2024_August_13-14_-_Polarni_sij_iz_Slovenije_13.-14._avgust_2024.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 845024,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/Aurora_borealis_from_Slovenia_on_2024_August_13-14_-_Polarni_sij_iz_Slovenije_13.-14._avgust_2024.webm/Aurora_borealis_from_Slovenia_on_2024_August_13-14_-_Polarni_sij_iz_Slovenije_13.-14._avgust_2024.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 439408,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/Aurora_borealis_from_Slovenia_on_2024_August_13-14_-_Polarni_sij_iz_Slovenije_13.-14._avgust_2024.webm/Aurora_borealis_from_Slovenia_on_2024_August_13-14_-_Polarni_sij_iz_Slovenije_13.-14._avgust_2024.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 2389480,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "148194416",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Baby_shower_part_2.webm",
+     "title": "Baby shower part 2.webm",
+     "description": "Tulu Folk Culture' Baby shower part 2' | Culture of Tulu Nadu|Self-published work|License review needed (video)",
+     "creator": "Vinoda Mamatha Rai",
+     "license_raw": "CC BY-SA 4.0",
+     "date": "2024-05-09",
+     "width": 640,
+     "height": 480,
+     "duration_s": 358.455,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Baby_shower_part_2.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 145893451,
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:Baby shower part 2.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/14/Baby_shower_part_2.webm/Baby_shower_part_2.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 378840,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/14/Baby_shower_part_2.webm/Baby_shower_part_2.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1099952,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/14/Baby_shower_part_2.webm/Baby_shower_part_2.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1046080,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "166221748",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Astrophysics-_Observing_the_Universe_Vertical_Video_(SVS14799_-_Fermi_Blazar_Raindrops_Square_FINAL).webm",
+     "title": "Astrophysics- Observing the Universe Vertical Video (SVS14799 - Fermi Blazar Raindrops Square FINAL).webm",
+     "description": "00:00: The visualization plays once. White and magenta circles of varying sizes appear, expand, and fade out against a black background, in a manner reminiscent of raindrops on water. The maximum size of the circle and its color represent the energy of the gamma ray, with smaller white circles being the lowest and larger magenta ones being the highest energy. The circles are concentrated toward the center, and their cadence starts slow until there is an abrupt shower of hundreds that then trails off. 00:20: Text reads, “Each circle represents one gamma ray detected by Fermi” 00:26: Text reads, “Adding them up creates a picture of galaxy 3C279’s big flare” 00:30: The visualization plays again with a clock in the upper right corner. At the start, the clock reads, “14 Jun 2015 04:55,” and ends with “17 Jun 2015 21:25.” Throughout, a gamma-ray image from Fermi builds up in the background. At",
+     "creator": "NASA's Scientific Visualization Studio - Business Integra/Kelly Ramos, University of Maryland College Park/Sara Mitchell, University of Maryland College Park/Barb Mattson, eMITS/Scott Wiessinger, University of Maryland College Park/Jeanette",
+     "license_raw": "Public domain",
+     "date": "28 May 2025, 00:54:00 (upload date)",
+     "width": 1080,
+     "height": 1080,
+     "duration_s": 55.24,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Astrophysics-_Observing_the_Universe_Vertical_Video_%28SVS14799_-_Fermi_Blazar_Raindrops_Square_FINAL%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 22164459,
+     "license_url": "",
+     "credit": "Astrophysics: Observing the Universe Vertical Video",
+     "restrictions": "",
+     "file_title": "File:Astrophysics- Observing the Universe Vertical Video (SVS14799 - Fermi Blazar Raindrops Square FINAL).webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cc/Astrophysics-_Observing_the_Universe_Vertical_Video_%28SVS14799_-_Fermi_Blazar_Raindrops_Square_FINAL%29.webm/Astrophysics-_Observing_the_Universe_Vertical_Video_%28SVS14799_-_Fermi_Blazar_Raindrops_Square_FINAL%29.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 264128,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cc/Astrophysics-_Observing_the_Universe_Vertical_Video_%28SVS14799_-_Fermi_Blazar_Raindrops_Square_FINAL%29.webm/Astrophysics-_Observing_the_Universe_Vertical_Video_%28SVS14799_-_Fermi_Blazar_Raindrops_Square_FINAL%29.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1140072,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cc/Astrophysics-_Observing_the_Universe_Vertical_Video_%28SVS14799_-_Fermi_Blazar_Raindrops_Square_FINAL%29.webm/Astrophysics-_Observing_the_Universe_Vertical_Video_%28SVS14799_-_Fermi_Blazar_Raindrops_Square_FINAL%29.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 682944,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cc/Astrophysics-_Observing_the_Universe_Vertical_Video_%28SVS14799_-_Fermi_Blazar_Raindrops_Square_FINAL%29.webm/Astrophysics-_Observing_the_Universe_Vertical_Video_%28SVS14799_-_Fermi_Blazar_Raindrops_Square_FINAL%29.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 2330552,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "67193118",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Japan,_Iriomote-jima_-_Itajiki_river_Sawanobori_2010.webm",
+     "title": "Japan, Iriomote-jima - Itajiki river Sawanobori 2010.webm",
+     "description": "Japan, Iriomote Island : sawanobori (shower climbing) in Itajiki river, a tributary of the Urauchi River . | Climbing in Japan|Files from external sources with reviewed licenses|Sawanobori|Videos from YouTube",
+     "creator": "ContributorQ",
+     "license_raw": "CC BY 3.0",
+     "date": "2010-09-03",
+     "width": 1280,
+     "height": 720,
+     "duration_s": 17.514,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Japan%2C_Iriomote-jima_-_Itajiki_river_Sawanobori_2010.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 13195499,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "YouTube : Original version – View/save archived versions on archive.org",
+     "restrictions": "",
+     "file_title": "File:Japan, Iriomote-jima - Itajiki river Sawanobori 2010.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d5/Japan%2C_Iriomote-jima_-_Itajiki_river_Sawanobori_2010.webm/Japan%2C_Iriomote-jima_-_Itajiki_river_Sawanobori_2010.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 520072,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d5/Japan%2C_Iriomote-jima_-_Itajiki_river_Sawanobori_2010.webm/Japan%2C_Iriomote-jima_-_Itajiki_river_Sawanobori_2010.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1634120,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d5/Japan%2C_Iriomote-jima_-_Itajiki_river_Sawanobori_2010.webm/Japan%2C_Iriomote-jima_-_Itajiki_river_Sawanobori_2010.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1425312,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "51778798",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Draft_and_Mobilization_Activities,_1917-1918.webm",
+     "title": "Draft and Mobilization Activities, 1917-1918.webm",
+     "description": "Creator: Department of Defense. Department of the Army. Office of the Chief Signal Officer. (09/18/1947 - 02/28/1964) Series: Historical Films, compiled ca. 1914 - ca. 1936 Record Group 111: Records of the Office of the Chief Signal Officer, 1860 - 1985 Production Date: 1937 Scope & Content: Silent Film. Summary: Reel 1, Pres. Wilson, Vice Pres. Marshall, Sen. Saulsbury, Rep. Champ Clark, and Sec. of the Navy Daniels draw draft numbers in Washington, D.C. The numbers are posted on bulletin boards in Herald Square, New York City. Gen. Enoch H. - Crowder works on a questionnaire for prospective draftees. A typical candidate fills his out. Theodore Roosevelt views a parade In New York City. Draftees arrive at a receiving station, are fed, receive bedding. Military police round up draft evaders. Reel 2, Recruits shower and take aptitude test. The Dutch steamer Amsterdam is boarded and seized",
+     "creator": "US National Archives",
+     "license_raw": "Public domain",
+     "date": "2013-08-22",
+     "width": 640,
+     "height": 480,
+     "duration_s": 2503.16,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Draft_and_Mobilization_Activities%2C_1917-1918.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 208908247,
+     "license_url": "",
+     "credit": "YouTube : Draft and Mobilization Activities, 1917-1918 – View/save archived versions on archive.org",
+     "restrictions": "",
+     "file_title": "File:Draft and Mobilization Activities, 1917-1918.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/67/Draft_and_Mobilization_Activities%2C_1917-1918.webm/Draft_and_Mobilization_Activities%2C_1917-1918.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 176304,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/67/Draft_and_Mobilization_Activities%2C_1917-1918.webm/Draft_and_Mobilization_Activities%2C_1917-1918.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1134328,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/67/Draft_and_Mobilization_Activities%2C_1917-1918.webm/Draft_and_Mobilization_Activities%2C_1917-1918.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 490520,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "56829726",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:DaeDang_Husband_and_Wife_Fighting_Over_Shower.webm",
+     "title": "DaeDang Husband and Wife Fighting Over Shower.webm",
+     "description": "2017년 1월 09일 부부싸움에 대해 이야기하고 있는 영상 | Files from external sources with reviewed licenses|Videos from YouTube|Videos by Yumdaeng, 2017",
+     "creator": "윰댕(yum-cast)",
+     "license_raw": "CC BY 3.0",
+     "date": "2017-01-09",
+     "width": 640,
+     "height": 360,
+     "duration_s": 185.627,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/DaeDang_Husband_and_Wife_Fighting_Over_Shower.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 13937662,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "《 샤워 때문에 유치하게 싸운 대댕부부 》 (유튜브). 2017‎년 ‎03‎월 ‎06‎일에 원본 문서 에서 보존된 문서. 2017년 ‎03‎월 ‎06‎일에 확인함.",
+     "restrictions": "",
+     "file_title": "File:DaeDang Husband and Wife Fighting Over Shower.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/71/DaeDang_Husband_and_Wife_Fighting_Over_Shower.webm/DaeDang_Husband_and_Wife_Fighting_Over_Shower.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 227984,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/71/DaeDang_Husband_and_Wife_Fighting_Over_Shower.webm/DaeDang_Husband_and_Wife_Fighting_Over_Shower.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 967736,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "51515142",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:AscertainingTheGalileanThermometer.webm",
+     "title": "AscertainingTheGalileanThermometer.webm",
+     "description": "Neo burlesque performer and plaintiff Anne McDonald attempts to ascertain what one of her bridal shower gifts is blindfolded at a rented makerspace in Boise, Idaho. Portions of this activity on stage at establishments serving liquor might be construed as a simulated sex act under Idaho statute 23-614 as currently written. | Boise, Idaho|Free speech activists|Blindfolds|Hackerspaces|English-language profanity|Burlesque artists|Freedom of expression|Self-published work|Law of Idaho|Boise, Idaho in the 2010s|Videos of Do It Yourself (DIY)|Videos of law|Videos of scientific instruments",
+     "creator": "Kencf0618",
+     "license_raw": "CC BY-SA 4.0",
+     "date": "2016-09-14",
+     "width": 608,
+     "height": 1080,
+     "duration_s": 23.982,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/AscertainingTheGalileanThermometer.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 5023063,
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:AscertainingTheGalileanThermometer.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9c/AscertainingTheGalileanThermometer.webm/AscertainingTheGalileanThermometer.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 215896,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9c/AscertainingTheGalileanThermometer.webm/AscertainingTheGalileanThermometer.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 937272,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9c/AscertainingTheGalileanThermometer.webm/AscertainingTheGalileanThermometer.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 455736,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9c/AscertainingTheGalileanThermometer.webm/AscertainingTheGalileanThermometer.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 1435848,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "69254688",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Hawaii_Mount_Kilauea%27s_eruption_opens_new_lava_vent.webm",
+     "title": "Hawaii Mount Kilauea's eruption opens new lava vent.webm",
+     "description": "Officials in Hawaii have called for more evacuations after an 18th fissure spewing lava from the Kilauea volcano was discovered Sunday on the Big Island. Experts say there is a continuing threat that the lava could drop below the water table. If that happens, water could pour onto the hot lava and produce enough steam to explode from the summit in a shower of ash and debris. Rocks \"the size of cows\" could be hurled as far as 800 meters from the site of the blast, according to one expert who spoke to local media. Read more: https://www.voanews.com/a/…/4392618.html | Media from YouTube|Files from external sources with reviewed licenses|PD VOA|CC-PD-Mark|Uploaded with video2commons|Voice of America videos in English|Eruptive vents of Kilauea|Kilauea 2018 eruptions (May 14)|Opening of new eruptive vents|Videos of Kilauea 2018 eruptions",
+     "creator": "VOA News",
+     "license_raw": "Public domain",
+     "date": "2018-05-14",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 76.861,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Hawaii_Mount_Kilauea%27s_eruption_opens_new_lava_vent.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 82343259,
+     "license_url": "",
+     "credit": "YouTube : Hawaii Mount Kilauea's eruption opens new lava vent – View/save archived versions on archive.org",
+     "restrictions": "",
+     "file_title": "File:Hawaii Mount Kilauea's eruption opens new lava vent.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3a/Hawaii_Mount_Kilauea%27s_eruption_opens_new_lava_vent.webm/Hawaii_Mount_Kilauea%27s_eruption_opens_new_lava_vent.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 316704,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3a/Hawaii_Mount_Kilauea%27s_eruption_opens_new_lava_vent.webm/Hawaii_Mount_Kilauea%27s_eruption_opens_new_lava_vent.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 936288,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3a/Hawaii_Mount_Kilauea%27s_eruption_opens_new_lava_vent.webm/Hawaii_Mount_Kilauea%27s_eruption_opens_new_lava_vent.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 864040,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3a/Hawaii_Mount_Kilauea%27s_eruption_opens_new_lava_vent.webm/Hawaii_Mount_Kilauea%27s_eruption_opens_new_lava_vent.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 3191640,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "63295816",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:How_to_use_Emergency_Showerr.ogv",
+     "title": "How to use Emergency Showerr.ogv",
+     "description": "How to use Emergency Shower.. | Safety showers|Self-published work",
+     "creator": "Korn966",
+     "license_raw": "CC BY-SA 4.0",
+     "date": "2017-10-10",
+     "width": 720,
+     "height": 1280,
+     "duration_s": 7.825124716553288,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/How_to_use_Emergency_Showerr.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 4326333,
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:How to use Emergency Showerr.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/36/How_to_use_Emergency_Showerr.ogv/How_to_use_Emergency_Showerr.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 132456,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/36/How_to_use_Emergency_Showerr.ogv/How_to_use_Emergency_Showerr.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 809832,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/36/How_to_use_Emergency_Showerr.ogv/How_to_use_Emergency_Showerr.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 294264,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
      "rights": {
       "license": "CC BY-SA 4.0",
       "status": "eligible",

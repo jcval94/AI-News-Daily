@@ -563,6 +563,17 @@
    "status": "ok",
    "count": 20,
    "seconds": 0
+  },
+  {
+   "scene_id": "s05",
+   "strategy": "M",
+   "modality": "image",
+   "provider": "commons",
+   "query": "Alaska location map",
+   "origin": "manual",
+   "status": "ok",
+   "count": 20,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -10085,6 +10096,55 @@
     "frozen_s": 0
    },
    "file": "media/s05-v10.mp4"
+  },
+  {
+   "asset_id": "s05-i10",
+   "candidate_id": "commons:1526820",
+   "scene_id": "s05",
+   "modality": "image",
+   "provider": "commons",
+   "found_by": "M",
+   "query": "Alaska location map",
+   "origin": "manual",
+   "state": "TECHNICALLY_VALID",
+   "identity_in_text": true,
+   "title": "Alaska locator.png",
+   "description": "| GFDL|Files with no machine-readable author|Files with no machine-readable source|License migration completed|Media missing infobox template|Locator maps of Alaska",
+   "creator": "",
+   "date": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Alaska_locator.png",
+   "license_raw": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "credit": "",
+   "restrictions": "",
+   "upstream": null,
+   "declared_not_authentic": false,
+   "rights": {
+    "license": "CC BY-SA 3.0",
+    "status": "eligible",
+    "attribution": true,
+    "reason": "CC BY-SA attribution/share-alike obligations"
+   },
+   "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Alaska_locator.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "bytes": 44528,
+   "sha256": "eb34bc8e9d2531171b943150f1e4a8e3c9427019969b3b7e0a9866a3176fe6df",
+   "retrieved_at": "2026-12-25T11:29:39Z",
+   "technical": {
+    "ok": true,
+    "format": "PNG",
+    "width": 286,
+    "height": 276,
+    "megapixels": 0.08,
+    "dhash": "080e266746039b9b",
+    "low_resolution": true
+   },
+   "file": "media/s05-i10.jpg",
+   "semantic_auto": {
+    "method": "CLIP",
+    "score": 1.0,
+    "label": "a map of Alaska"
+   },
+   "seconds": 0.43
   }
  ],
  "acquisition": [
@@ -10311,6 +10371,14 @@
    "bytes": 26025652,
    "seconds": 26.99,
    "error": null
+  },
+  {
+   "asset_id": "s05-i10",
+   "candidate_id": "commons:1526820",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 44528,
+   "seconds": 0.43,
+   "error": null
   }
  ],
  "picks": {
@@ -10359,7 +10427,8 @@
   ],
   "E:audio": [],
   "M:image": [
-   "s05-i05"
+   "s05-i05",
+   "s05-i10"
   ],
   "M:video": [
    "s05-v09",
@@ -10468,6 +10537,12 @@
    "ok": true,
    "why": "Hueco restante",
    "found": 20
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"Alaska location map\", \"title\": \"Alaska locator\"}",
+   "ok": true,
+   "why": "Ubica Alaska",
+   "asset_id": "s05-i10"
   }
  ],
  "explored": [

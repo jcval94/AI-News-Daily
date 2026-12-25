@@ -514,6 +514,28 @@
    "status": "ok",
    "count": 11,
    "seconds": 0
+  },
+  {
+   "scene_id": "s25",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "dekatron",
+   "origin": "manual",
+   "status": "ok",
+   "count": 2,
+   "seconds": 0
+  },
+  {
+   "scene_id": "s25",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "dekatron",
+   "origin": "manual",
+   "status": "ok",
+   "count": 2,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -6680,7 +6702,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Harwell_Dekatron_Computer_in_action_at_The_National_Museum_Of_Computing.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 26490898,
    "sha256": "1324765fd5b98da65bebf77bd7684fd47144632c75317d051d4d28b439f9c2e4",
-   "retrieved_at": "2026-12-25T09:39:27Z",
+   "retrieved_at": "2026-12-25T11:33:40Z",
    "technical": {
     "ok": true,
     "container": "matroska,webm",
@@ -6707,15 +6729,16 @@
     "label": "racks of an early computer in a museum"
    },
    "sheet": "sheets/s25-v03.jpg",
-   "seconds": 7.56,
+   "seconds": 10.32,
    "clip": {
     "file": "media/s25-v03.mp4",
-    "bytes": 6047915,
+    "bytes": 6047274,
     "decoded": true,
     "black_s": 0,
     "frozen_s": 0
    },
-   "file": "media/s25-v03.mp4"
+   "file": "media/s25-v03.mp4",
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s25-v04",
@@ -7435,6 +7458,14 @@
    "bytes": 120949,
    "seconds": 2.93,
    "error": null
+  },
+  {
+   "asset_id": "s25-v04",
+   "candidate_id": "commons:50344141",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 26490898,
+   "seconds": 10.32,
+   "error": null
   }
  ],
  "picks": {
@@ -7479,6 +7510,9 @@
   "D:audio": [],
   "E:audio": [
    "s25-a04"
+  ],
+  "M:video": [
+   "s25-v03"
   ]
  },
  "cost": {
@@ -7514,6 +7548,18 @@
    "ok": true,
    "why": "Hueco o duda después de la pasada automática",
    "found": 11
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"dekatron\", \"title\": null}",
+   "ok": true,
+   "why": "Hueco o duda después de la pasada automática",
+   "found": 2
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"dekatron\", \"title\": \"dekatron\"}",
+   "ok": true,
+   "why": "Un dekatron de cerca",
+   "asset_id": "s25-v03"
   }
  ],
  "explored": [
@@ -8112,6 +8158,111 @@
       "status": "eligible",
       "attribution": true,
       "reason": "CC BY attribution required"
+     }
+    }
+   ]
+  },
+  {
+   "provider": "commons",
+   "query": "dekatron",
+   "modality": "video",
+   "rows": [
+    {
+     "provider": "commons",
+     "provider_asset_id": "50344141",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Harwell_Dekatron_Computer_in_action_at_The_National_Museum_Of_Computing.webm",
+     "title": "Harwell Dekatron Computer in action at The National Museum Of Computing.webm",
+     "description": "The Harwell Dekatron Computer (the \"WITCH\") built in 1951. It has been restored and is in action at The National Museum of Computing . It does arithmetic at approximately human speed, but with more accuracy and endurance. Watching the blinking lights allows you to follow the instructions and the changing data, as it runs the Squares program displayed on the panels. Permission for use granted by TMNOC. | WebM videos|Harwell computer|Self-published work|Video display resolution 1920 x 1080|Blinkenlights",
+     "creator": "Nealmcb",
+     "license_raw": "CC BY-SA 4.0",
+     "date": "2016-07-21",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 52.851,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Harwell_Dekatron_Computer_in_action_at_The_National_Museum_Of_Computing.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 26490898,
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:Harwell Dekatron Computer in action at The National Museum Of Computing.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/Harwell_Dekatron_Computer_in_action_at_The_National_Museum_Of_Computing.webm/Harwell_Dekatron_Computer_in_action_at_The_National_Museum_Of_Computing.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 446016,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/Harwell_Dekatron_Computer_in_action_at_The_National_Museum_Of_Computing.webm/Harwell_Dekatron_Computer_in_action_at_The_National_Museum_Of_Computing.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1622400,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/Harwell_Dekatron_Computer_in_action_at_The_National_Museum_Of_Computing.webm/Harwell_Dekatron_Computer_in_action_at_The_National_Museum_Of_Computing.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1304952,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/Harwell_Dekatron_Computer_in_action_at_The_National_Museum_Of_Computing.webm/Harwell_Dekatron_Computer_in_action_at_The_National_Museum_Of_Computing.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 4800560,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "77600386",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Harwell_Dekatron_Computer.webm",
+     "title": "Harwell Dekatron Computer.webm",
+     "description": "Video of Harwell Dekatron Computerin action | Harwell computer|Self-published work",
+     "creator": "Geni",
+     "license_raw": "CC BY-SA 4.0",
+     "date": "2018-10",
+     "width": 1280,
+     "height": 720,
+     "duration_s": 10.408,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Harwell_Dekatron_Computer.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 13861445,
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "credit": "Video by User:geni",
+     "restrictions": "",
+     "file_title": "File:Harwell Dekatron Computer.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/97/Harwell_Dekatron_Computer.webm/Harwell_Dekatron_Computer.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 332496,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/97/Harwell_Dekatron_Computer.webm/Harwell_Dekatron_Computer.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1461224,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/97/Harwell_Dekatron_Computer.webm/Harwell_Dekatron_Computer.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1118152,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
      }
     }
    ]

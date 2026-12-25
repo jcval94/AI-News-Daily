@@ -591,6 +591,17 @@
    "status": "ok",
    "count": 20,
    "seconds": 0
+  },
+  {
+   "scene_id": "s13",
+   "strategy": "M",
+   "modality": "audio",
+   "provider": "openverse",
+   "query": "hammering stone",
+   "origin": "manual",
+   "status": "ok",
+   "count": 20,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -8869,6 +8880,99 @@
    "file": "media/s13-a02.mp3",
    "sheet": "sheets/s13-a02.png",
    "seconds": 5.11
+  },
+  {
+   "asset_id": "s13-a03",
+   "candidate_id": "openverse:f4f75a0a-e289-45d1-8c0b-b2e30a30fc46",
+   "scene_id": "s13",
+   "modality": "audio",
+   "provider": "openverse",
+   "found_by": "M",
+   "query": "hammering stone",
+   "origin": "manual",
+   "state": "TECHNICALLY_VALID",
+   "identity_in_text": false,
+   "title": "121120 Hammering, pounding, breaking rocks, voices, Toronto.wav",
+   "description": "construction hammering pounding rocks",
+   "creator": "TRP",
+   "date": "",
+   "source_url": "https://freesound.org/people/TRP/sounds/616812",
+   "license_raw": "cc0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": null,
+   "restrictions": null,
+   "upstream": "freesound",
+   "declared_not_authentic": false,
+   "rights": {
+    "license": "CC0 1.0",
+    "status": "eligible",
+    "attribution": false,
+    "reason": "Public domain / CC0"
+   },
+   "media_url": "https://cdn.freesound.org/previews/616/616812_97550-hq.mp3",
+   "bytes": 2167104,
+   "sha256": "12ba44403c79e11f0f3d6a6976500688573ce9ad7fee697d77ae2b9177174191",
+   "retrieved_at": "2026-12-25T11:30:42Z",
+   "technical": {
+    "ok": true,
+    "container": "mp3",
+    "codec": "mp3",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "source_duration_s": 92.14,
+    "lufs": -29.6,
+    "lra": 9.2,
+    "true_peak_db": -0.8,
+    "flat_factor": 0.0,
+    "silence_s": 0,
+    "silent": false,
+    "clipped": false
+   },
+   "segment": {
+    "in_s": 11.45,
+    "out_s": 23.45,
+    "duration_s": 12.0,
+    "after_first_30s": false,
+    "chosen_by": "automatic"
+   },
+   "semantic_auto": {
+    "method": "CLAP + AST",
+    "score": 0.526,
+    "tags": [
+     [
+      "Basketball bounce",
+      0.117
+     ],
+     [
+      "Chop",
+      0.1
+     ],
+     [
+      "Tap",
+      0.05
+     ],
+     [
+      "Glass",
+      0.046
+     ],
+     [
+      "Slam",
+      0.045
+     ],
+     [
+      "Thunk",
+      0.044
+     ]
+    ],
+    "expected": 0.016,
+    "clap": 0.998,
+    "speech": 0.018,
+    "music": 0.001,
+    "heard_by_human": false
+   },
+   "file": "media/s13-a03.mp3",
+   "sheet": "sheets/s13-a03.png",
+   "seconds": 37.23
   }
  ],
  "acquisition": [
@@ -9039,6 +9143,14 @@
    "bytes": 273872,
    "seconds": 0.34,
    "error": null
+  },
+  {
+   "asset_id": "s13-a03",
+   "candidate_id": "openverse:f4f75a0a-e289-45d1-8c0b-b2e30a30fc46",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 2167104,
+   "seconds": 37.23,
+   "error": null
   }
  ],
  "picks": {
@@ -9087,6 +9199,9 @@
   "M:image": [
    "s13-i08",
    "s13-i09"
+  ],
+  "M:audio": [
+   "s13-a03"
   ]
  },
  "cost": {
@@ -9170,6 +9285,12 @@
    "ok": true,
    "why": "Hueco restante",
    "found": 20
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"audio\", \"out_s\": null, \"provider\": \"openverse\", \"query\": \"hammering stone\", \"title\": \"121120 Hammering\"}",
+   "ok": true,
+   "why": "Golpes sobre piedra",
+   "asset_id": "s13-a03"
   }
  ],
  "explored": [
