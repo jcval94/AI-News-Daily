@@ -32,7 +32,7 @@ def status(asset: dict, review: dict | None) -> str:
         return asset["state"]
     if not review:
         return "TECHNICALLY_VALID"
-    if asset["rights"]["status"] != "eligible":
+    if asset["rights"]["status"] != "eligible" or review.get("rights_hold"):
         return "RIGHTS_PENDING"
     return "READY_FOR_LOCAL_EDIT"
 
@@ -63,8 +63,8 @@ def place(scene: dict, assets: list[dict], chosen: list[dict]) -> tuple[list[dic
     count = Counter()
     for c in chosen:
         a = by_id.get(c["asset_id"])
-        if not a or not a.get("file") or a["verdict"] not in ("exact", "contextual"):
-            raise ValueError(f"{c['asset_id']} no se puede colocar: falta el archivo o la revisión lo rechazó")
+        if not a or not a.get("file") or a["verdict"] not in ("exact", "contextual") or (a.get("review") or {}).get("rights_hold"):
+            raise ValueError(f"{c['asset_id']} no se puede colocar: falta el archivo, la revisión lo rechazó o hay duda de derechos")
         count[a["modality"]] += 1
         if count[a["modality"]] > TARGET[a["modality"]]:
             raise ValueError(f"{scene['scene_id']} pasa del objetivo de {a['modality']}")
@@ -104,9 +104,9 @@ def build(cases_dir: Path, lab: Path = HERE) -> dict:
         for a in case["assets"]:
             review = decisions.get(a["asset_id"])
             row = {**a, "folder": f"cases/{sid}", "selected_by": chosen.get(a["asset_id"]), "review": review, "verdict": (review or {}).get("verdict"), "status": status(a, review),
-                   "axes": {"physical": a["state"], "semantic": (review or {}).get("verdict", "sin revisar"), "rights": a["rights"]["status"]}}
+                   "axes": {"physical": a["state"], "semantic": (review or {}).get("verdict", "sin revisar"), "rights": "review_required" if (review or {}).get("rights_hold") else a["rights"]["status"]}}
             assets.append(row)
-            if row["selected_by"] in ("D", "E") and a["origin"] == "automatic" and row["verdict"] in ("exact", "contextual") and a.get("file"):
+            if row["selected_by"] in ("D", "E") and a["origin"] == "automatic" and row["verdict"] in ("exact", "contextual") and a.get("file") and not (review or {}).get("rights_hold"):
                 mine.append(row)
         alone = assign(scene, mine)            # solo la máquina: la revisión únicamente descarta
         machine += alone
@@ -217,7 +217,7 @@ def write(data: dict, out: Path) -> None:
         w = csv.writer(f)
         w.writerow(["recurso", "caso", "modalidad", "fuente", "autor", "licencia", "derechos", "motivo", "credito", "url", "sha256"])
         for a in data["assets"]:
-            w.writerow([a["asset_id"], a["scene_id"], a["modality"], a["provider"], a.get("creator"), a["rights"]["license"], a["rights"]["status"], a["rights"]["reason"],
+            w.writerow([a["asset_id"], a["scene_id"], a["modality"], a["provider"], a.get("creator"), a["rights"]["license"], a["axes"]["rights"], (a.get("review") or {}).get("rights_hold") or a["rights"]["reason"],
                         credit(a) if a["rights"].get("attribution") else "", a.get("source_url"), a.get("sha256")])
     with (out / "evaluation.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)

@@ -33,7 +33,7 @@ class Results(unittest.TestCase):
         decisions = {"assets": {"s17-i01": {"verdict": "exact", "why": "", "basis": "vista"}, "s17-i02": {"verdict": "reject", "why": "Serie 2", "basis": "vista"},
                                 "s17-v01": {"verdict": "exact", "why": "", "basis": "vista"}, "s17-v02": {"verdict": "contextual", "why": "", "basis": "vista"}}}
         original = B.read
-        with mock.patch.object(B, "read", lambda p, d=None: decisions if str(p).endswith("decisions.json") else {"candidates": {"s17|commons:image1": 1, "s17|commons:image2": 0}} if str(p).endswith("relevance.json") else original(p, d)):
+        with mock.patch.object(B, "read", lambda p, d=None: decisions if str(p).endswith("decisions.json") else {"candidates": {"s17|commons:image1": 1, "s17|commons:image2": 0}} if str(p).endswith("relevance.json") else {"scenes": {}} if str(p).endswith("placements.json") else original(p, d)):
             self.data = B.build(self.tmp)
 
     def test_states_never_hide_each_other(self):
@@ -66,6 +66,11 @@ class Results(unittest.TestCase):
             B.place(scene, files, [{"asset_id": f"s17-i0{i}", "moment": 1} for i in (1, 2, 3)])
         with self.assertRaises(ValueError):      # lo rechazado no se coloca
             B.place(scene, [{**asset(1, "image"), "verdict": "reject"}], [{"asset_id": "s17-i01", "moment": 1}])
+
+    def test_a_doubt_about_rights_blocks_editing(self):
+        a = {**asset(1, "video"), "rights": RIGHTS}
+        self.assertEqual(B.status(a, {"verdict": "exact"}), "READY_FOR_LOCAL_EDIT")
+        self.assertEqual(B.status(a, {"verdict": "exact", "rights_hold": "el video dice «All rights reserved»"}), "RIGHTS_PENDING")
 
     def test_sound_taken_from_a_clip_stays_dependent(self):
         import subprocess
