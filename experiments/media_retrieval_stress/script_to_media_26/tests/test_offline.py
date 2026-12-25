@@ -185,6 +185,14 @@ class IdentityRound(unittest.TestCase):
                                      ("s11", "RoBo doing its job in a pool", False), ("s26", "Epson LX-300+ printing", True), ("s18", "Superb lyrebird", False)):
             self.assertEqual(named({"title": title}, self.asks[sid]["must"]), expected, title)
 
+    def test_only_the_owner_can_license_a_protected_character(self):
+        from types import SimpleNamespace
+        from experiments.media_retrieval_stress.script_to_media_26.s2m.identity import judge
+        case, ask = SimpleNamespace(scene={"underlying_ip": True}), self.asks["s04"]
+        row = lambda creator: {"provider": "commons", "title": "Mr Bean", "license_raw": "CC BY 3.0", "creator": creator}
+        self.assertEqual(judge(case, ask, row("Tiger Aspect Productions Limited"), set())["status"], "eligible")
+        self.assertEqual(judge(case, ask, row("Alguien que fotografió la estatua"), set())["status"], "review_required")
+
     def test_each_name_is_its_own_query(self):
         names = self.asks["s02"]["names"]
         self.assertIn("Arbab Khizer Hayat", names)

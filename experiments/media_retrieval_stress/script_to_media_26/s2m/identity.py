@@ -31,6 +31,20 @@ def named(cand: dict, must: list[list[str]]) -> bool:
     return any(all(f" {norm(t)} " in text or (not norm(t).isascii() and norm(t) in text) for t in group) for group in must)
 
 
+def judge(case, ask, r, trusted) -> dict:
+    """Una licencia abierta sobre un personaje protegido vale si quien la otorga es el dueño de la obra.
+
+    La primera ronda bloqueó por igual los videos que publicó la productora de Mr Bean y las fotos de un muñeco de cera.
+    """
+    verdict = rights.assess(r, case.scene["underlying_ip"], bool(trusted & set(r.get("collections") or [])))
+    owner = next((o for o in ask.get("rights_holders", []) if norm(o) in norm(r.get("creator"))), None)
+    if owner and verdict["status"] == "review_required":
+        plain = rights.assess(r, False, False)
+        if plain["status"] == "eligible":
+            return {**plain, "reason": f"La licencia la otorga el dueño de la obra: {owner}", "granted_by_owner": True}
+    return verdict
+
+
 def commons_phrase(web, name, modality):
     words = re.findall(r"[^\W_]+", name, re.UNICODE)
     data = web.json(COMMONS, generator="search", gsrsearch=f'"{" ".join(words)}" filetype:{FILETYPE[modality]}', gsrnamespace=6, gsrlimit=20, **PROPS)
@@ -109,7 +123,7 @@ def run(case: Case, ask: dict, eyes, ears) -> None:
                 key = f"{r['provider']}:{r['provider_asset_id']}"
                 pool[modality].setdefault(key, {**r, "candidate_id": key, "query": query, "strategy": "F", "origin": "automatic", "identity_in_text": True, "searched_with": source,
                                                 "declared_not_authentic": bool(NOT_AUTHENTIC.search(r["title"])),
-                                                "rights": rights.assess(r, case.scene["underlying_ip"], bool(trusted & set(r.get("collections") or [])))})
+                                                "rights": judge(case, ask, r, trusted)})
         return hits
 
     def ask_provider(source, query, modality, call):
@@ -146,7 +160,7 @@ def run(case: Case, ask: dict, eyes, ears) -> None:
     picks = state.setdefault("picks", {})
     for m, found in pool.items():
         ranked = sorted(found.values(), key=lambda c: (c["searched_with"] != "wikidata", c["rights"]["status"] != "eligible", not named({"title": c["title"]}, ask["must"])))
-        note["candidates"] += [{k: c.get(k) for k in ("candidate_id", "modality", "title", "description", "creator", "date", "source_url", "width", "height", "duration_s", "rights", "searched_with", "query")} for c in ranked]
+        note["candidates"] += [{k: c.get(k) for k in ("candidate_id", "modality", "title", "description", "creator", "date", "source_url", "width", "height", "duration_s", "rights", "searched_with", "query", "credit")} for c in ranked]
         got = []
         for c in ranked:
             if c["rights"]["status"] == "eligible" and len(got) < KEEP[m] and (m != "video" or 2 <= (c.get("duration_s") or 60) <= 5400):
