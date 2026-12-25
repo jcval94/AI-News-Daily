@@ -16,7 +16,7 @@ import time
 import urllib.parse
 from pathlib import Path
 
-from . import av, rights
+from . import av, moment, rights
 from .adapters import COMMONS, FILETYPE, PROPS, _archive, _commons_rows, _phrase, openverse
 from .run_case import EXT, HERE, Case, check_audio, check_image, check_video, media_url, save
 from .search import NOT_AUTHENTIC, norm
@@ -36,6 +36,9 @@ def judge(case, ask, r, trusted) -> dict:
 
     La primera ronda bloqueó por igual los videos que publicó la productora de Mr Bean y las fotos de un muñeco de cera.
     """
+    shown = ask.get("evidence", {}).get(f"{r['provider']}:{r.get('provider_asset_id')}")
+    if shown:            # la ficha de Archive no declara licencia, pero la página del autor sí la aclara; se guarda dónde se leyó
+        return {"license": shown["license"], "status": "eligible", "attribution": True, "reason": shown["reason"], "evidence_url": shown["url"]}
     verdict = rights.assess(r, case.scene["underlying_ip"], bool(trusted & set(r.get("collections") or [])))
     owner = next((o for o in ask.get("rights_holders", []) if norm(o) in norm(r.get("creator"))), None)
     if owner and verdict["status"] == "review_required":
@@ -111,7 +114,8 @@ def fetch(case: Case, cand: dict, eyes, ears) -> dict:
 
 def run(case: Case, ask: dict, eyes, ears) -> None:
     web, state, trusted = case.web, case.state, set(case.config["archive_trusted_collections"])
-    note = {"rule": "identidad completa", "queries": [], "candidates": [], "links": [], "wikidata": []}
+    before = state.get("identity_round") or {"queries": [], "candidates": []}      # repetir suma: lo que un proveedor negó hoy no borra lo que dio ayer
+    note = {"rule": "identidad completa", "queries": list(before["queries"]), "candidates": [], "links": [], "wikidata": []}
     pool = {m: {} for m in ask["want"]}
 
     def add(rows, modality, source, query):
@@ -128,7 +132,7 @@ def run(case: Case, ask: dict, eyes, ears) -> None:
 
     def ask_provider(source, query, modality, call):
         entry = {"scene_id": case.scene["scene_id"], "strategy": "F", "provider": source, "query": query, "modality": modality, "origin": "automatic"}
-        for attempt in range(4):
+        for attempt in range(5):
             try:
                 rows = call()
                 entry.update(status="ok" if rows else "empty", count=len(rows), named=add(rows, modality, source, query))
@@ -137,7 +141,7 @@ def run(case: Case, ask: dict, eyes, ears) -> None:
                 entry.update(status="error", count=0, error=re.sub(r"https?://\S+", "[url]", str(error))[:160])
                 if "too busy" not in str(error):
                     break
-                time.sleep((8, 20, 40, 1)[attempt])
+                time.sleep((10, 25, 50, 90, 1)[attempt])
         note["queries"].append(entry)
 
     for name in ask["wikidata"]:
@@ -171,7 +175,8 @@ def run(case: Case, ask: dict, eyes, ears) -> None:
                     continue
                 if a["state"] == "TECHNICALLY_VALID":
                     got.append(a["asset_id"])
-        picks[f"F:{m}"] = got
+        note["candidates"] += [c for c in before["candidates"] if c["modality"] == m and c["candidate_id"] not in found]
+        picks[f"F:{m}"] = list(dict.fromkeys(picks.get(f"F:{m}", []) + got))
     for a in state["assets"]:
         raw = a.pop("_raw", None)
         if raw and Path(raw).exists():
@@ -183,6 +188,16 @@ def run(case: Case, ask: dict, eyes, ears) -> None:
             Path(raw).unlink()
     state["identity_round"] = note
     save(case.path, state)
+    if eyes and ask.get("moments"):
+        known = {f"{a['candidate_id']}": a for a in state["assets"] if a["modality"] == "video"} | pool.get("video", {})
+        for spec in ask["moments"]:
+            if any(x["phrase"] == spec["phrase"] and x["made"] for x in state.get("phrase_search", [])):
+                continue
+            made = moment.run(case, spec, known, eyes)
+            picks["F:video"] = made + picks.get("F:video", [])
+            if spec.get("stills"):
+                picks["F:image"] = [moment.still(case, v, moment.LENGTH / 2) for v in made] + picks.get("F:image", [])
+            save(case.path, state)
 
 
 def main(argv=None) -> int:

@@ -199,5 +199,42 @@ class IdentityRound(unittest.TestCase):
         self.assertFalse([n for n in names if "Khizer" in n and "Hulk" in n], "dos alias juntos vuelven a dar cero en Commons")
 
 
+class PhraseInsideVideo(unittest.TestCase):
+    """El tramo lo decide la frase, no la descripción general del caso."""
+
+    def test_the_window_lands_where_the_phrase_happens(self):
+        from experiments.media_retrieval_stress.script_to_media_26.s2m import moment as P
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=320x180:d=40:r=10", "-f", "lavfi", "-i", "color=red:s=320x180:d=20:r=10", "-f", "lavfi", "-i", "sine=440:d=60",
+                            "-filter_complex", "[1]drawbox=x=40:y=40:w=80:h=80:color=white:t=fill[r];[0][r]concat=n=2:v=1[v]", "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "ultrafast", str(d / "a.mp4")], check=True)
+
+            class RedIsTheThing:
+                def score(self, paths, positive, negative):
+                    out = []
+                    for p in paths:
+                        with av.Image.open(p) as im:
+                            r, g, b = im.convert("RGB").resize((1, 1)).getpixel((0, 0))
+                        out.append({"positive": float(r > 150 and g < 120), "label": positive[0]})
+                    return out
+
+            class FakeWeb:
+                def download(self, url, target, limit, wall=0):
+                    shutil.copy(d / "a.mp4", target)
+            for f in ("case/media", "case/sheets", "tmp"):
+                (d / f).mkdir(parents=True)
+            case = type("C", (), dict(folder=d / "case", tmp=d / "tmp", scene={"scene_id": "s99"}, web=FakeWeb(), state={"assets": []}, config={"max_bytes": {"video": 10 ** 9}}))()
+            cand = {"provider": "commons", "provider_asset_id": "1", "modality": "video", "media_url": "https://example.test/a.webm", "bytes": 1, "height": 180, "title": "t", "creator": "c", "rights": {"status": "eligible"}}
+            spec = {"moment": 1, "phrase": "rojo", "videos": ["commons:1", "commons:2"], "look_for": ["red"], "not": ["other"], "top": 1, "mute": True}
+            made = P.run(case, spec, {"commons:1": cand, "commons:2": {**cand, "rights": {"status": "unknown"}}}, RedIsTheThing())
+            self.assertEqual(made, ["s99-v01"], case.state)
+            a = case.state["assets"][0]
+            self.assertGreaterEqual(a["segment"]["in_s"], 39)
+            self.assertFalse(a["technical"]["has_audio"])
+            self.assertFalse(case.state["phrase_search"][0]["videos"][1]["ok"])      # sin licencia clara no se toca
+            image = P.still(case, "s99-v01", 2)
+            self.assertEqual((case.state["assets"][1]["asset_id"], case.state["assets"][1]["derived_from"]), (image, "s99-v01"))
+
+
 if __name__ == "__main__":
     unittest.main()
