@@ -59,8 +59,15 @@ def image_info(path: Path, web_copy: Path) -> dict:
 
 
 def frame(path: Path, t: float, out: Path, width=336) -> bool:
-    r = run(["ffmpeg", "-v", "error", "-y", *SAFE, "-ss", f"{max(0, t):.3f}", "-i", path, "-frames:v", "1", "-vf", f"scale={width}:-2", "-q:v", "3", out], 90)
+    try:
+        r = _frame(path, t, out, width)
+    except subprocess.TimeoutExpired:
+        return False
     return r.returncode == 0 and out.exists() and out.stat().st_size > 0
+
+
+def _frame(path, t, out, width):
+    return run(["ffmpeg", "-v", "error", "-y", *SAFE, "-ss", f"{max(0, t):.3f}", "-i", path, "-frames:v", "1", "-vf", f"scale={width}:-2", "-q:v", "3", out], 45)
 
 
 def luma(path: Path) -> tuple[float, float]:

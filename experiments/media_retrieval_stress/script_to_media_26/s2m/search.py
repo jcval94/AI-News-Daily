@@ -11,7 +11,7 @@ from . import adapters, rights
 
 
 # Añadido después del piloto: el primer módem que eligió la máquina se llamaba «Fake dial-up modem sound».
-NOT_AUTHENTIC = re.compile(r"\b(fake|synthesi[sz]ed|re-?creat(ed|ion)|imitat(ed|ion) by|ai[- ]generated|made with (ai|midjourney|dall)|parody|replica sound)\b", re.I)
+NOT_AUTHENTIC = re.compile(r"\b(fake|synthesi[sz]ed|re-?creat(ed|ion)|ai[- ]generated|made with (ai|midjourney|dall)|parody|replica sound)\b", re.I)
 
 
 def norm(text) -> str:

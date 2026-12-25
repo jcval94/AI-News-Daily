@@ -89,9 +89,13 @@ def check_video(raw, folder, asset, scene, eyes, config, tmp):
     n = min(36, max(8, int(duration / 2)))
     shots = []
 
+    began = time.monotonic()
+
     def look(times):
         fresh = []
         for t in times:
+            if time.monotonic() - began > config["frame_seconds"]:
+                break                                   # algunos contenedores viejos buscan muy lento
             p = tmp / f"{asset['asset_id']}-{t:09.2f}.jpg"
             if av.frame(raw, t, p):
                 light, spread = av.luma(p)
@@ -104,7 +108,8 @@ def check_video(raw, folder, asset, scene, eyes, config, tmp):
             f["value"] = 0 if f["dark"] or f["flat"] else f["score"]
         shots.extend(fresh)
 
-    look([duration * (i + .5) / n for i in range(n)])
+    order = sorted(range(n), key=lambda i: (i % 4, i))      # si se acaba el tiempo, lo visto queda repartido
+    look([duration * (i + .5) / n for i in order])
     if not shots:
         raise ValueError("no se pudo decodificar ningún fotograma")
     if duration > want * 2:
@@ -143,7 +148,10 @@ def check_audio(raw, folder, asset, scene, ears, config):
     windows = []
     if ears:
         count = max(1, min(8, int(duration / (length * .75))))
+        began = time.monotonic()
         for i in range(count):
+            if time.monotonic() - began > config["frame_seconds"]:
+                break
             r = ears.score(raw, (duration - length) * (i / max(1, count - 1)), length, scene["verify"]["clap_positive"], scene["verify"]["clap_negative"], scene["verify"]["audioset_expected"])
             if r:
                 r["value"] = round(.5 * r["clap"] + .5 * min(1, r["expected"] / .3), 3)

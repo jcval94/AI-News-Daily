@@ -1,12 +1,24 @@
 {
  "frozen_at": "2026-12-25T01:18-06:00",
- "note": "Congelado antes de la primera b\u00fasqueda.",
+ "note": "Congelado antes de la primera búsqueda.",
  "sha256": {
   "input/script.md": "990a77410b2e053a7b3aff390fc199c558db9db1eb1869c4b19513a5409ef910",
   "input/script.json": "d15295d3deaf52abc6cdd12eb8d0da5d353810b4aa08c45e1aec9ae7c39e8ad6",
   "input/media_requests.json": "0fd0f5a3beb808fb2ef1412e4007408d5a656d0badc7fb8a2010cebd10d9b68e",
   "oracle/ground_truth.json": "7f0bf1998713a7c5d6cab3f04ca72665f3e7be0d582cf8799532fed8feb7cd61",
   "oracle/constraints.json": "167a979726bdf148be01f95d87eed32f503549c184921cb7405e5fa387470db2",
-  "config.json": "9400dec6e6dbdb403b4ead8d3b2ea3d9c510dd6388e80902868da4789aed8978"
- }
+  "config.json": "a1055a69a859a338dd2acc4940918f4f4e26b18b124812a3b01ff59abffb4674"
+ },
+ "changes_after_freeze": [
+  {
+   "when": "después del piloto",
+   "what": "config.json: case_seconds de 1500 a 900 y nuevo frame_seconds de 90. Solo tiempo; umbrales, topes de consultas y criterios no cambian.",
+   "why": "Una escena del piloto se atoró extrayendo fotogramas."
+  },
+  {
+   "when": "después del piloto",
+   "what": "search.py marca lo que se declara falso, recreado o hecho con IA, y D ya no lo acepta como exacto.",
+   "why": "El primer audio elegido se llamaba «Fake dial-up modem sound»."
+  }
+ ]
 }
