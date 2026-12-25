@@ -172,5 +172,24 @@ class Physical(unittest.TestCase):
         self.assertTrue(again.state["done"])                            # se puede retomar
 
 
+class IdentityRound(unittest.TestCase):
+    """La queja de JC sobre la primera ronda: piezas sueltas en vez de la cosa."""
+
+    def setUp(self):
+        self.asks = {s["scene_id"]: s for s in json.loads((LAB / "input/identity_requests.json").read_text("utf-8"))["scenes"]}
+
+    def test_parts_of_a_thing_never_pass_as_the_thing(self):
+        from experiments.media_retrieval_stress.script_to_media_26.s2m.identity import named
+        for sid, title, expected in (("s09", "Roulette wheel", False), ("s09", "Antique pocket watch", False), ("s09", "Time Wizard Yu-Gi-Oh! card", True),
+                                     ("s02", "Bacha Khan Chowk, Mardan", False), ("s02", "Tractor pulling", False), ("s02", "Ghani Khan Baba", False), ("s02", "Arbab Khizer Hayat.jpg", True),
+                                     ("s11", "RoBo doing its job in a pool", False), ("s26", "Epson LX-300+ printing", True), ("s18", "Superb lyrebird", False)):
+            self.assertEqual(named({"title": title}, self.asks[sid]["must"]), expected, title)
+
+    def test_each_name_is_its_own_query(self):
+        names = self.asks["s02"]["names"]
+        self.assertIn("Arbab Khizer Hayat", names)
+        self.assertFalse([n for n in names if "Khizer" in n and "Hulk" in n], "dos alias juntos vuelven a dar cero en Commons")
+
+
 if __name__ == "__main__":
     unittest.main()

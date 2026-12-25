@@ -10,7 +10,7 @@ import urllib.request
 from pathlib import Path
 
 UA = "AILabs-script-to-media/1.0 (https://github.com/jcval94/AI-News-Daily; laboratorio experimental)"
-API_HOSTS = ("commons.wikimedia.org", "api.openverse.org", "archive.org", "images-api.nasa.gov")
+API_HOSTS = ("commons.wikimedia.org", "api.openverse.org", "archive.org", "images-api.nasa.gov", "www.wikidata.org", "www.youtube.com", "vimeo.com", "db.ygoprodeck.com")      # YouTube y Vimeo: solo su ficha pública (oEmbed)
 MEDIA_HOSTS = ("upload.wikimedia.org", "archive.org", "staticflickr.com", "cdn.freesound.org", "images-assets.nasa.gov",
                "loc.gov", "images.metmuseum.org", "www.artic.edu")
 
