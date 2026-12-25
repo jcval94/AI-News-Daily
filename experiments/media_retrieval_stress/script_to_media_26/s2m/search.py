@@ -52,7 +52,7 @@ def _cached(web, provider, query, modality, limit, trusted):
             return rows, False
         except Exception as error:
             busy = "too busy" in str(error)          # Commons limita así las búsquedas desde direcciones compartidas
-            if attempt == (4 if busy else 2) or not (busy or re.search(r"429|rate|50\d", str(error), re.I)):
+            if attempt == (4 if busy else 2) or not (busy or re.search(r"50\d", str(error))):
                 raise
             web.waits = getattr(web, "waits", 0) + 1
             time.sleep((8, 16, 30, 45)[attempt] if busy else 6 * (attempt + 1))
@@ -75,8 +75,8 @@ def run_strategy(web, scene, strategy, modality, config, log):
             entry.update(status="ok" if rows else "empty", count=len(rows), cached=hit, raw_hits=web.raw_hits)
         except Exception as error:
             rows = []
-            if "red:" in str(error):
-                web.down[family] = web.down.get(family, 0) + 1      # dos cortes seguidos: ese proveedor se da por caído en este caso
+            if "red:" in str(error) or type(error).__name__ == "Limited":
+                web.down[family] = web.down.get(family, 0) + (2 if type(error).__name__ == "Limited" else 1)      # dos cortes seguidos: ese proveedor se da por caído en este caso
             entry.update(status="error", count=0, cached=False, error=re.sub(r"https?://\S+", "[url]", f"{type(error).__name__}: {error}")[:200])
         entry["seconds"] = round(time.monotonic() - started, 2)
         log.append(entry)

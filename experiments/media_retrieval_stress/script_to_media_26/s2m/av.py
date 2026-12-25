@@ -18,13 +18,13 @@ def run(args, timeout=300):
 
 
 def probe(path: Path) -> dict:
-    r = run(["ffprobe", "-v", "error", *SAFE, "-show_entries", "format=duration,format_name,bit_rate:stream=codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels,duration",
+    r = run(["ffprobe", "-v", "error", *SAFE, "-show_entries", "format=duration,format_name,bit_rate:stream=codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels,duration:stream_disposition=attached_pic",
              "-of", "json", path], 60)
     if r.returncode:
         raise ValueError("ffprobe no pudo abrirlo")
     data = json.loads(r.stdout)
     streams = data.get("streams", [])
-    v = next((s for s in streams if s["codec_type"] == "video" and s.get("avg_frame_rate") not in (None, "0/0")), None)
+    v = next((s for s in streams if s["codec_type"] == "video" and not (s.get("disposition") or {}).get("attached_pic") and s.get("codec_name") not in ("mjpeg", "png", "gif")), None)
     a = next((s for s in streams if s["codec_type"] == "audio"), None)
     duration = float((data.get("format") or {}).get("duration") or (v or a or {}).get("duration") or 0)
     return {"container": data["format"].get("format_name"), "duration_s": round(duration, 3), "video": v, "audio": a}

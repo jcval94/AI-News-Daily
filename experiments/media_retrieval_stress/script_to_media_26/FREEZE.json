@@ -29,6 +29,11 @@
    "when": "después de la primera pasada de los 26",
    "what": "Un proveedor que corta la conexión dos veces seguidas se salta en ese caso; una descarga espera 240 s en vez de 420.",
    "why": "Openverse tardó 6 minutos en fallar por consulta en s03 y s24, y el tope de 40 minutos los dejó sin descargas."
+  },
+  {
+   "when": "después de la segunda pasada",
+   "what": "Se aceptan videos .ogv que no declaran cuadros por segundo. Un 429 detiene a ese proveedor en el caso.",
+   "why": "Error propio: 5 videos válidos se descartaron. Y s03 gastó media hora esperando a Openverse."
   }
  ]
 }

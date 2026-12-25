@@ -63,8 +63,10 @@ class Web:
             except urllib.error.HTTPError as error:
                 if error.code in (429, 500, 502, 503, 504) and attempt + 1 < tries:
                     wait = error.headers.get("Retry-After", "")
-                    time.sleep(min(60, int(wait) if wait.isdigit() else 5 * 3 ** attempt))
-                    continue
+                    pause = int(wait) if wait.isdigit() else 5 * 3 ** attempt
+                    if pause <= 60:                          # si pide más, se respeta y se deja de insistir
+                        time.sleep(pause)
+                        continue
                 if error.code in (401, 403, 429):
                     raise Limited(f"HTTP {error.code}") from None
                 raise RuntimeError(f"HTTP {error.code}") from None
