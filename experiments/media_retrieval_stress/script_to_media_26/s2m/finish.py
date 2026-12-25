@@ -6,17 +6,19 @@ Lee review/manual.json. Cada entrada trae scene_id, modality, why y una de dos f
   candidate_id                     algo que el buscador ya había encontrado
   provider + query + title         una búsqueda nueva, hecha por una persona o por Claude
   provider + query + explore       solo anota qué hay, sin bajar nada
+  derive_from (audio)              saca el sonido de un clip de video ya recuperado; queda como dependiente, no como otra fuente
   candidate_id + restore           repone un archivo que se perdió por un fallo mío; no cuenta como elección manual
 in_s y out_s son opcionales: si faltan, el segmento lo elige la máquina.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
 from . import av, rights
-from .run_case import HERE, Case, save
+from .run_case import HERE, Case, check_audio, save
 from .search import NOT_AUTHENTIC, _cached, lexical
 from .web import Web
 
@@ -40,6 +42,25 @@ def find(case: Case, entry: dict) -> dict:
             "declared_not_authentic": bool(NOT_AUTHENTIC.search(hit["title"]))}
 
 
+def derive(case: Case, entry: dict, ears) -> dict:
+    """El sonido propio de un clip recuperado. Hereda autor, licencia y derechos del video."""
+    video = next(x for x in case.state["assets"] if x["asset_id"] == entry["derive_from"])
+    number = max([int(x["asset_id"][-2:]) for x in case.state["assets"] if x["modality"] == "audio"] or [0]) + 1
+    asset = {**{k: video.get(k) for k in ("candidate_id", "scene_id", "provider", "identity_in_text", "title", "description", "creator", "date", "source_url", "license_raw", "license_url", "credit", "restrictions",
+                                          "rights", "media_url")},
+             "asset_id": f"{entry['scene_id']}-a{number:02d}", "modality": "audio", "found_by": "M", "query": None, "origin": "manual", "derived_from": video["asset_id"], "state": "CANDIDATE", "seconds": 0}
+    check_audio(case.folder / video["file"], case.folder, asset, case.scene, ears, case.config)
+    seg, start = asset["segment"], video["segment"]["in_s"]
+    seg.update(in_s=round(start + seg["in_s"], 2), out_s=round(start + seg["out_s"], 2), chosen_by="manual")
+    seg["after_first_30s"] = seg["in_s"] > 30
+    if asset["technical"]["silent"]:
+        raise ValueError("el clip no trae sonido aprovechable")
+    asset.update(state="TECHNICALLY_VALID", bytes=0, sha256=hashlib.sha256((case.folder / asset["file"]).read_bytes()).hexdigest())
+    case.state["assets"].append(asset)
+    case.state["picks"].setdefault("M:audio", []).append(asset["asset_id"])
+    return asset
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--scenes", required=True)
@@ -58,7 +79,7 @@ def main(argv=None) -> int:
         case = Case(scenes[sid], config, a.out, web, False)
         log = case.state.setdefault("manual_log", [])
         for entry in [e for e in wanted if e["scene_id"] == sid]:
-            key = json.dumps({k: entry.get(k) for k in ("candidate_id", "title", "modality", "provider", "query", "explore", "in_s", "out_s", "restore")}, sort_keys=True)
+            key = json.dumps({k: entry.get(k) for k in ("candidate_id", "title", "modality", "provider", "query", "explore", "in_s", "out_s", "restore", "derive_from")}, sort_keys=True)
             if any(x["key"] == key and x["ok"] for x in log):
                 continue
             note = {"key": key, "ok": False, "why": entry["why"]}
@@ -72,6 +93,11 @@ def main(argv=None) -> int:
                     case.state["queries"].append({"scene_id": sid, "strategy": "M", "modality": entry["modality"], "provider": entry["provider"], "query": entry["query"], "origin": "manual",
                                                   "status": "ok" if rows else "empty", "count": len(rows), "seconds": 0})
                     note.update(ok=True, found=len(rows))
+                    log.append(note)
+                    save(case.path, case.state)
+                    continue
+                if entry.get("derive_from"):
+                    note.update(ok=True, asset_id=derive(case, entry, ears)["asset_id"])
                     log.append(note)
                     save(case.path, case.state)
                     continue
