@@ -682,6 +682,94 @@
    "status": "ok",
    "count": 8,
    "seconds": 0
+  },
+  {
+   "scene_id": "s09",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "roulette",
+   "origin": "manual",
+   "status": "ok",
+   "count": 5,
+   "seconds": 0
+  },
+  {
+   "scene_id": "s09",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "roulette wheel",
+   "origin": "manual",
+   "status": "ok",
+   "count": 1,
+   "seconds": 0
+  },
+  {
+   "scene_id": "s09",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "clock ticking",
+   "origin": "manual",
+   "status": "ok",
+   "count": 8,
+   "seconds": 0
+  },
+  {
+   "scene_id": "s09",
+   "strategy": "M",
+   "modality": "image",
+   "provider": "openverse",
+   "query": "antique pocket watch",
+   "origin": "manual",
+   "status": "ok",
+   "count": 20,
+   "seconds": 0
+  },
+  {
+   "scene_id": "s09",
+   "strategy": "M",
+   "modality": "audio",
+   "provider": "openverse",
+   "query": "clock ticking",
+   "origin": "manual",
+   "status": "ok",
+   "count": 20,
+   "seconds": 0
+  },
+  {
+   "scene_id": "s09",
+   "strategy": "M",
+   "modality": "audio",
+   "provider": "openverse",
+   "query": "prize wheel",
+   "origin": "manual",
+   "status": "ok",
+   "count": 3,
+   "seconds": 0
+  },
+  {
+   "scene_id": "s09",
+   "strategy": "M",
+   "modality": "audio",
+   "provider": "openverse",
+   "query": "prize wheel",
+   "origin": "manual",
+   "status": "ok",
+   "count": 3,
+   "seconds": 0
+  },
+  {
+   "scene_id": "s09",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "clock ticking",
+   "origin": "manual",
+   "status": "ok",
+   "count": 8,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -4932,7 +5020,7 @@
    "media_url": "https://live.staticflickr.com/7505/15731994527_73816aef2c_b.jpg",
    "bytes": 200133,
    "sha256": "505eb1343d8553a3d48b010bf90f9f948772314abb611bb1b6e3395ac4c6bad8",
-   "retrieved_at": "2026-12-25T11:12:04Z",
+   "retrieved_at": "2026-12-25T11:52:42Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -4948,7 +5036,7 @@
     "score": 0.004,
     "label": "an antique clock"
    },
-   "seconds": 0.35,
+   "seconds": 0.32,
    "rescued_by": "manual"
   },
   {
@@ -5310,7 +5398,7 @@
    "media_url": "https://cdn.freesound.org/previews/274/274007_4993416-hq.mp3",
    "bytes": 947399,
    "sha256": "1289903777c86fd42939be1a3037e1dfaf44cfda3f77bff18d6573a0cb868a52",
-   "retrieved_at": "2026-12-25T11:28:18Z",
+   "retrieved_at": "2026-12-25T11:52:55Z",
    "technical": {
     "ok": true,
     "container": "mp3",
@@ -5335,7 +5423,7 @@
    },
    "semantic_auto": {
     "method": "CLAP + AST",
-    "score": 0.599,
+    "score": 0.603,
     "tags": [
      [
       "Mechanisms",
@@ -5363,14 +5451,15 @@
      ]
     ],
     "expected": 0.063,
-    "clap": 0.987,
+    "clap": 0.996,
     "speech": 0.002,
     "music": 0.006,
     "heard_by_human": false
    },
    "file": "media/s09-a04.mp3",
    "sheet": "sheets/s09-a04.png",
-   "seconds": 20.1
+   "seconds": 20.7,
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s09-v01",
@@ -5403,7 +5492,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5c/Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm/Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm.1080p.vp9.webm",
    "bytes": 1714195,
    "sha256": "3c1ce9f36eaaaca388b0ac34d5d71e10104662aec64a59ef6029afafbbb3123e",
-   "retrieved_at": "2026-12-25T11:28:25Z",
+   "retrieved_at": "2026-12-25T11:53:04Z",
    "technical": {
     "ok": true,
     "container": "matroska,webm",
@@ -5430,15 +5519,16 @@
     "label": "an antique clock"
    },
    "sheet": "sheets/s09-v01.jpg",
-   "seconds": 2.53,
+   "seconds": 2.74,
    "clip": {
     "file": "media/s09-v01.mp4",
-    "bytes": 1300965,
+    "bytes": 1299968,
     "decoded": true,
     "black_s": 0,
     "frozen_s": 0
    },
-   "file": "media/s09-v01.mp4"
+   "file": "media/s09-v01.mp4",
+   "rescued_by": "manual"
   }
  ],
  "acquisition": [
@@ -5528,6 +5618,30 @@
    "state": "TECHNICALLY_VALID",
    "bytes": 1714195,
    "seconds": 2.53,
+   "error": null
+  },
+  {
+   "asset_id": "s09-i06",
+   "candidate_id": "openverse:7cf03356-5c95-4945-8bd4-0513c1396686",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 200133,
+   "seconds": 0.32,
+   "error": null
+  },
+  {
+   "asset_id": "s09-a05",
+   "candidate_id": "openverse:e4cac7b9-12ff-4caf-8853-560a4fc83d22",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 947399,
+   "seconds": 20.7,
+   "error": null
+  },
+  {
+   "asset_id": "s09-v02",
+   "candidate_id": "commons:185818578",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 1714195,
+   "seconds": 2.74,
    "error": null
   }
  ],
@@ -5637,9 +5751,1805 @@
    "ok": true,
    "why": "Reloj en marcha",
    "asset_id": "s09-v01"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"roulette\", \"restore\": null, \"title\": null}",
+   "ok": true,
+   "why": "Hueco o duda después de la pasada automática",
+   "found": 5
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"roulette wheel\", \"restore\": null, \"title\": null}",
+   "ok": true,
+   "why": "Hueco o duda después de la pasada automática",
+   "found": 1
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"clock ticking\", \"restore\": null, \"title\": null}",
+   "ok": true,
+   "why": "Hueco o duda después de la pasada automática",
+   "found": 8
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": \"openverse\", \"query\": \"antique pocket watch\", \"restore\": null, \"title\": null}",
+   "ok": true,
+   "why": "Hueco o duda después de la pasada automática",
+   "found": 20
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"audio\", \"out_s\": null, \"provider\": \"openverse\", \"query\": \"clock ticking\", \"restore\": null, \"title\": null}",
+   "ok": true,
+   "why": "Hueco o duda después de la pasada automática",
+   "found": 20
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"audio\", \"out_s\": null, \"provider\": \"openverse\", \"query\": \"prize wheel\", \"restore\": null, \"title\": null}",
+   "ok": true,
+   "why": "Hueco o duda después de la pasada automática",
+   "found": 3
+  },
+  {
+   "key": "{\"candidate_id\": \"openverse:7cf03356-5c95-4945-8bd4-0513c1396686\", \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"restore\": null, \"title\": null}",
+   "ok": true,
+   "why": "Ruleta completa",
+   "asset_id": "s09-i04"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"audio\", \"out_s\": null, \"provider\": \"openverse\", \"query\": \"prize wheel\", \"restore\": null, \"title\": \"prize wheel\"}",
+   "ok": true,
+   "why": "Rueda con topes",
+   "asset_id": "s09-a04"
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": null, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"clock ticking\", \"restore\": null, \"title\": \"Andreas Huber clock ticking\"}",
+   "ok": true,
+   "why": "Reloj en marcha",
+   "asset_id": "s09-v01"
   }
  ],
  "explored": [
+  {
+   "provider": "commons",
+   "query": "roulette",
+   "modality": "video",
+   "rows": [
+    {
+     "provider": "commons",
+     "provider_asset_id": "35109199",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Lustrumviering_van_de_vrouwelijke_studenten-523507.ogv",
+     "title": "Lustrumviering van de vrouwelijke studenten-523507.ogv",
+     "description": "Newsreels in which Dutch subjects of a certain week are presented.; The Vereniging van Vrouwelijke Studenten in Leiden (Association of Female Students in Ledien, VVSL) celebrates its tenth lustrum. SHOTS: - a torchlight procession moves through the streets in the evening; - male and female students enter a building thrthrough a revolving door (association's building along the Rapenburg?) and all get a paper kiss on their cheek by the welcoming committee; -people crowd around the roulette table; - a girl tries to move the shuffle disks on the sjoelbak (shuffleboard) with a paddle. | LSV Minerva|Artworks without Wikidata item|Unsupported object|Artworks with known accession number|Media from Open Beelden|Videos from Leiden|GWToolset Batch Upload|Polygoonjournaal in 1950|SVupload82014|Video display resolution 384 x 288|VVSL Leiden|Sjoelen",
+     "creator": "Polygoon-Profilti (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)",
+     "license_raw": "CC BY-SA 3.0 nl",
+     "date": "26 January 1950 date QS:P571,+1950-01-26T00:00:00Z/11",
+     "width": 384,
+     "height": 288,
+     "duration_s": 76.72163265306122,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Lustrumviering_van_de_vrouwelijke_studenten-523507.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 7391845,
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+     "credit": "This media file is from the Open Images project , an initiative from the Netherlands Institute for Sound and Vision and Kennisland .",
+     "restrictions": "",
+     "file_title": "File:Lustrumviering van de vrouwelijke studenten-523507.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/83/Lustrumviering_van_de_vrouwelijke_studenten-523507.ogv/Lustrumviering_van_de_vrouwelijke_studenten-523507.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 337016,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/83/Lustrumviering_van_de_vrouwelijke_studenten-523507.ogv/Lustrumviering_van_de_vrouwelijke_studenten-523507.ogv.360p.mpeg4.mov",
+       "height": 288,
+       "bandwidth": 964640,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 3.0 nl",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "68892632",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Detective_film_Doctor_and_Dancer_Kidburg_May_5_2018.ogv",
+     "title": "Detective film Doctor and Dancer Kidburg May 5 2018.ogv",
+     "description": "Professions of a doctor, dancer and painter in Kidburg, the city of children. Saint-Petersburg , Russia, 2018. | Taken with Samsung Galaxy S4 Zoom|Self-published work|Media of the day|Photos by Andrew Krizhanovsky|Kidburg in Saint-Petersburg",
+     "creator": "English: Andrew Krizhanovsky Русский: Андрей Крижановский",
+     "license_raw": "CC BY 4.0",
+     "date": "2018-05-05",
+     "width": 1280,
+     "height": 720,
+     "duration_s": 142.47764172335602,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Detective_film_Doctor_and_Dancer_Kidburg_May_5_2018.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 99586612,
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:Detective film Doctor and Dancer Kidburg May 5 2018.ogv",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/Detective_film_Doctor_and_Dancer_Kidburg_May_5_2018.ogv/Detective_film_Doctor_and_Dancer_Kidburg_May_5_2018.ogv.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 367912,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/Detective_film_Doctor_and_Dancer_Kidburg_May_5_2018.ogv/Detective_film_Doctor_and_Dancer_Kidburg_May_5_2018.ogv.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1135072,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/Detective_film_Doctor_and_Dancer_Kidburg_May_5_2018.ogv/Detective_film_Doctor_and_Dancer_Kidburg_May_5_2018.ogv.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1026688,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "166436294",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Teufelsrad_Off-Ride_Footage,_Oktoberfest_Human_Roulette_Wheel_2021.webm",
+     "title": "Teufelsrad Off-Ride Footage, Oktoberfest Human Roulette Wheel 2021.webm",
+     "description": "Teufelsrad Off-Ride Footage, Oktoberfest Human Roulette Wheel | Personality rights warning|Devil's wheel (ride)|License review needed (video)",
+     "creator": "Canobie Coaster",
+     "license_raw": "CC BY 3.0",
+     "date": "2021-03-23",
+     "width": 1280,
+     "height": 720,
+     "duration_s": 117.71900000000001,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Teufelsrad_Off-Ride_Footage%2C_Oktoberfest_Human_Roulette_Wheel_2021.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 43256482,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "Teufelsrad Off-Ride Footage, Oktoberfest Human Roulette Wheel Non-Copyright",
+     "restrictions": "personality",
+     "file_title": "File:Teufelsrad Off-Ride Footage, Oktoberfest Human Roulette Wheel 2021.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1e/Teufelsrad_Off-Ride_Footage%2C_Oktoberfest_Human_Roulette_Wheel_2021.webm/Teufelsrad_Off-Ride_Footage%2C_Oktoberfest_Human_Roulette_Wheel_2021.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 382592,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1e/Teufelsrad_Off-Ride_Footage%2C_Oktoberfest_Human_Roulette_Wheel_2021.webm/Teufelsrad_Off-Ride_Footage%2C_Oktoberfest_Human_Roulette_Wheel_2021.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1133528,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1e/Teufelsrad_Off-Ride_Footage%2C_Oktoberfest_Human_Roulette_Wheel_2021.webm/Teufelsrad_Off-Ride_Footage%2C_Oktoberfest_Human_Roulette_Wheel_2021.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1074664,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "99517795",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Stuart_Vyse_%E2%80%93_Do_Superstitions_Work.webm",
+     "title": "Stuart Vyse – Do Superstitions Work.webm",
+     "description": "Despite the absence of any magical effect, superstitions are remarkably popular. Many people feel better exercising a superstition than not, but do their superstitions have practical value. When directed at events that are not under the user’s control (at the roulette table or in an effort to bring good weather on your vacation) they cannot possibly affect the outcome, but when you exercise a superstition prior to a skilled activity, such as an athletic competition or a job interview, might they improve your performance? Psychological enhancements of performance have always been a possibility, but until recently, there has been very little research to shed light on the question. This talk will summarize what is known at the moment, and offer some thoughts on the psychology of superstition more generally. | Self-published work|Videos of skepticism|Videos of superstitions",
+     "creator": "Sgerbic",
+     "license_raw": "CC BY-SA 4.0",
+     "date": "2021-01-02",
+     "width": 854,
+     "height": 480,
+     "duration_s": 1736.52,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Stuart_Vyse_%E2%80%93_Do_Superstitions_Work.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 226218419,
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:Stuart Vyse – Do Superstitions Work.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/77/Stuart_Vyse_%E2%80%93_Do_Superstitions_Work.webm/Stuart_Vyse_%E2%80%93_Do_Superstitions_Work.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 141992,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/77/Stuart_Vyse_%E2%80%93_Do_Superstitions_Work.webm/Stuart_Vyse_%E2%80%93_Do_Superstitions_Work.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 496632,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/77/Stuart_Vyse_%E2%80%93_Do_Superstitions_Work.webm/Stuart_Vyse_%E2%80%93_Do_Superstitions_Work.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 277336,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "205238733",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Ka%C5%A1elj_-_Ig_2012.webm",
+     "title": "Kašelj - Ig 2012.webm",
+     "description": "23:10 descent to Lavrica 25:50 russian roulette feline | Ig|Videos from YouTube|License review needed (video)|Creative Commons Attribution 3.0 missing SDC copyright license|Creative Commons Attribution missing SDC copyright status|Uploaded with video2commons|Videos of 2012 from Slovenia|Videos by idioterna|Videos of cycling in Ljubljana",
+     "creator": "idioterna",
+     "license_raw": "CC BY 3.0",
+     "date": "2012-10-06",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 2616.5280000000002,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Ka%C5%A1elj_-_Ig_2012.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 4760572468,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "YouTube : Kašelj - Ig – View/save archived versions on archive.org",
+     "restrictions": "",
+     "file_title": "File:Kašelj - Ig 2012.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Ka%C5%A1elj_-_Ig_2012.webm/Ka%C5%A1elj_-_Ig_2012.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 391792,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Ka%C5%A1elj_-_Ig_2012.webm/Ka%C5%A1elj_-_Ig_2012.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1132224,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Ka%C5%A1elj_-_Ig_2012.webm/Ka%C5%A1elj_-_Ig_2012.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1082712,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Ka%C5%A1elj_-_Ig_2012.webm/Ka%C5%A1elj_-_Ig_2012.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 4051080,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    }
+   ]
+  },
+  {
+   "provider": "commons",
+   "query": "roulette wheel",
+   "modality": "video",
+   "rows": [
+    {
+     "provider": "commons",
+     "provider_asset_id": "166436294",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Teufelsrad_Off-Ride_Footage,_Oktoberfest_Human_Roulette_Wheel_2021.webm",
+     "title": "Teufelsrad Off-Ride Footage, Oktoberfest Human Roulette Wheel 2021.webm",
+     "description": "Teufelsrad Off-Ride Footage, Oktoberfest Human Roulette Wheel | Personality rights warning|Devil's wheel (ride)|License review needed (video)",
+     "creator": "Canobie Coaster",
+     "license_raw": "CC BY 3.0",
+     "date": "2021-03-23",
+     "width": 1280,
+     "height": 720,
+     "duration_s": 117.71900000000001,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Teufelsrad_Off-Ride_Footage%2C_Oktoberfest_Human_Roulette_Wheel_2021.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 43256482,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "Teufelsrad Off-Ride Footage, Oktoberfest Human Roulette Wheel Non-Copyright",
+     "restrictions": "personality",
+     "file_title": "File:Teufelsrad Off-Ride Footage, Oktoberfest Human Roulette Wheel 2021.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1e/Teufelsrad_Off-Ride_Footage%2C_Oktoberfest_Human_Roulette_Wheel_2021.webm/Teufelsrad_Off-Ride_Footage%2C_Oktoberfest_Human_Roulette_Wheel_2021.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 382592,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1e/Teufelsrad_Off-Ride_Footage%2C_Oktoberfest_Human_Roulette_Wheel_2021.webm/Teufelsrad_Off-Ride_Footage%2C_Oktoberfest_Human_Roulette_Wheel_2021.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1133528,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1e/Teufelsrad_Off-Ride_Footage%2C_Oktoberfest_Human_Roulette_Wheel_2021.webm/Teufelsrad_Off-Ride_Footage%2C_Oktoberfest_Human_Roulette_Wheel_2021.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1074664,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    }
+   ]
+  },
+  {
+   "provider": "commons",
+   "query": "clock ticking",
+   "modality": "video",
+   "rows": [
+    {
+     "provider": "commons",
+     "provider_asset_id": "199971185",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Sponsor_Team_Rescue.webm",
+     "title": "Sponsor Team Rescue.webm",
+     "description": "When it comes to rescuing animals in need, every little bit helps. From the moment the RSPCA South Australia Inspectorate team receives a cruelty report, the clock is ticking. The wheels are in motion, and the battle to save an innocent life has begun. Unfortunately, the resources of inspectors are limited, and their ability to save lives fully depends on the generosity of the public. Without regular donations from everyday South Australians, the RSPCA Inspectorate team would not have been able to investigate the 4,398 cruelty reports it received during the last financial year. Because of these reports from eagle-eyed animal lovers, the organisation was able to rescue 955 animals from sad, squalid, and sometimes dangerous living conditions. For many of these animals, this was just the beginning of their journey towards a happy life with a loving family in a safe, comfortable home. Find m",
+     "creator": "RSPCA South Australia",
+     "license_raw": "CC BY 3.0",
+     "date": "2021-10-14",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 61.168,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Sponsor_Team_Rescue.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 13381343,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "YouTube : Sponsor Team Rescue – View/save archived versions on archive.org",
+     "restrictions": "",
+     "file_title": "File:Sponsor Team Rescue.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/93/Sponsor_Team_Rescue.webm/Sponsor_Team_Rescue.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 265280,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/93/Sponsor_Team_Rescue.webm/Sponsor_Team_Rescue.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 935224,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/93/Sponsor_Team_Rescue.webm/Sponsor_Team_Rescue.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 670368,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/93/Sponsor_Team_Rescue.webm/Sponsor_Team_Rescue.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 2114408,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "168273021",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Project1_Trailer.webm",
+     "title": "Project1 Trailer.webm",
+     "description": "In this trailer, each scenes shift one-by-one after the clock ticking adds to a surreal vibe. | Experimental films|Videos from YouTube|Animated films of the Philippines",
+     "creator": "Moonwriter",
+     "license_raw": "CC BY 3.0",
+     "date": "2025-06-21",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 65.031,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Project1_Trailer.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 31390135,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "YouTube : Project1 - OFFICIAL TRAILER (Time: 0:00) – View/save archived versions on archive.org",
+     "restrictions": "",
+     "file_title": "File:Project1 Trailer.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Project1_Trailer.webm/Project1_Trailer.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 128472,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Project1_Trailer.webm/Project1_Trailer.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1114448,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Project1_Trailer.webm/Project1_Trailer.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 336256,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Project1_Trailer.webm/Project1_Trailer.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 1237648,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "144640943",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Leaders_in_Lidar_(SVS14261_-_Ep2-1-25-23b_prores).webm",
+     "title": "Leaders in Lidar (SVS14261 - Ep2-1-25-23b prores).webm",
+     "description": "Chapter 2: Go Back to MarsAfter the devastating loss of Mars Observer, the Goddard team mourns and regroups to build a second MOLA instrument for the Mars Global Surveyor mission. But before they send their laser altimeter to Mars, the team seizes an opportunity to test it on the Space Shuttle.Music: \"Unanswered Questions,\" \"Chasing Lights,\" \"Curious Occasion,\" \"Time Ticking Away,\" \"Have You Seen Annie,\" \"Down to the Wire,\" \"Man Versus Clock,\" \"Everyday Stories.\" Universal Production Music.Complete transcript available.Video Descriptive Text available. | LIDAR|PD NASA|NASA videos in 2023|NASA SVS files uploaded by OptimusPrimeBot",
+     "creator": "NASA's Scientific Visualization Studio - Ryan Fitzgibbons, Chris Meaney, Susan Twardy, Alex Kekesi, Ernie Wright, Greg Shirah, Kel Elkins, James Garvin, Thomas A. Neumann, Bryan Blair, David E. Smith, James Abshire, Jan McGarry, Jay Zwally,",
+     "license_raw": "Public domain",
+     "date": "19 January 2023 (upload date)",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 558.308,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Leaders_in_Lidar_%28SVS14261_-_Ep2-1-25-23b_prores%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 76514397,
+     "license_url": "",
+     "credit": "Leaders in Lidar",
+     "restrictions": "",
+     "file_title": "File:Leaders in Lidar (SVS14261 - Ep2-1-25-23b prores).webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b3/Leaders_in_Lidar_%28SVS14261_-_Ep2-1-25-23b_prores%29.webm/Leaders_in_Lidar_%28SVS14261_-_Ep2-1-25-23b_prores%29.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 3029832,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "79301022",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:When_and_how_to_contact_OTRS_(NO_TITLES).webm",
+     "title": "When and how to contact OTRS (NO TITLES).webm",
+     "description": "When and how to contact OTRS (NO TITLES) - This version is designed to be forked into any other language, just download this video and follow the English version here as a template, and add your titles using video editing software: vimeo.com/338753121 | When and how to contact OTRS (video tutorial)|Videos of 2019|Uploaded with video2commons|Videos from Vimeo|License reviewed by YouTubeReviewBot|Videos by Victor Grigas",
+     "creator": "WikimediaFoundation",
+     "license_raw": "CC BY-SA 4.0",
+     "date": "2019-05-28",
+     "width": 3840,
+     "height": 2160,
+     "duration_s": 1196.338,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/When_and_how_to_contact_OTRS_%28NO_TITLES%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 1075210862,
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "credit": "Vimeo : When and how to contact OTRS (NO TITLES) ( view archived source )",
+     "restrictions": "",
+     "file_title": "File:When and how to contact OTRS (NO TITLES).webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3d/When_and_how_to_contact_OTRS_%28NO_TITLES%29.webm/When_and_how_to_contact_OTRS_%28NO_TITLES%29.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 275616,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3d/When_and_how_to_contact_OTRS_%28NO_TITLES%29.webm/When_and_how_to_contact_OTRS_%28NO_TITLES%29.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1636736,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3d/When_and_how_to_contact_OTRS_%28NO_TITLES%29.webm/When_and_how_to_contact_OTRS_%28NO_TITLES%29.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 685512,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3d/When_and_how_to_contact_OTRS_%28NO_TITLES%29.webm/When_and_how_to_contact_OTRS_%28NO_TITLES%29.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 2316096,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "96294443",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Data_and_Music-_What_50_Years_of_Exploring_Our_Moon_Sounds_Like_Al3CdnNsVFI.webm",
+     "title": "Data and Music- What 50 Years of Exploring Our Moon Sounds Like Al3CdnNsVFI.webm",
+     "description": "Sonification is the process of translating data into sound and music. In this musical data sonification of lunar knowledge and exploration, we can hear the progress made throughout the Apollo program to now as our understanding of the Moon expands. Listen to the percussion, which signals launches and the passage of time; the pitch of the string and brass instruments conveys the amount of scientific activity associated with the Moon over time. Here’s a breakdown of the individual instruments: Pitch of the string and brass = scientific activity Percussion instruments = passage of time Clock ticking = months Snare drum = years Bass drum = decades Cymbals = launches In the video, the blue line indicates the amount of scientific activity (the number of scientific publications, citations and patents) in each year that is related to NASA’s Apollo program. The red and yellow lines indicate the a",
+     "creator": "NASA Goddard",
+     "license_raw": "Public domain",
+     "date": "2019-06-19",
+     "width": 1920,
+     "height": 1080,
+     "duration_s": 158.781,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Data_and_Music-_What_50_Years_of_Exploring_Our_Moon_Sounds_Like_Al3CdnNsVFI.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 37291950,
+     "license_url": "",
+     "credit": "YouTube : Data and Music: What 50 Years of Exploring Our Moon Sounds Like – View/save archived versions on archive.org",
+     "restrictions": "",
+     "file_title": "File:Data and Music- What 50 Years of Exploring Our Moon Sounds Like Al3CdnNsVFI.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/Data_and_Music-_What_50_Years_of_Exploring_Our_Moon_Sounds_Like_Al3CdnNsVFI.webm/Data_and_Music-_What_50_Years_of_Exploring_Our_Moon_Sounds_Like_Al3CdnNsVFI.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 339008,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/Data_and_Music-_What_50_Years_of_Exploring_Our_Moon_Sounds_Like_Al3CdnNsVFI.webm/Data_and_Music-_What_50_Years_of_Exploring_Our_Moon_Sounds_Like_Al3CdnNsVFI.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1133392,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/Data_and_Music-_What_50_Years_of_Exploring_Our_Moon_Sounds_Like_Al3CdnNsVFI.webm/Data_and_Music-_What_50_Years_of_Exploring_Our_Moon_Sounds_Like_Al3CdnNsVFI.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 705336,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/Data_and_Music-_What_50_Years_of_Exploring_Our_Moon_Sounds_Like_Al3CdnNsVFI.webm/Data_and_Music-_What_50_Years_of_Exploring_Our_Moon_Sounds_Like_Al3CdnNsVFI.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 2041464,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "54512893",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:West_Wing_Week-_12-23-11_or_%22-40dollars%22.webm",
+     "title": "West Wing Week- 12-23-11 or \"-40dollars\".webm",
+     "description": "Welcome to the West Wing Week, your guide to everything that's happening at 1600 Pennsylvania Ave. With the holidays in full swing and the countdown clock ticking away, the President continued to press for the extension of the payroll tax cut for 160 million working Americans and unemployment insurance benefits for millions of others looking for work. The President urged House Republicans to put aside their political games and pass the bill that's garnered overwhelming, bipartisan support in the US Senate. That's December 16th to December 22nd or \"#40dollars.\" | Media from YouTube|WebM videos|Files from external sources with reviewed licenses|Executive Office of the President files|Files with closed captioning in English|Uploaded with video2commons|Video display resolution 1280 x 720|Videos of Barack Obama in 2011|West Wing Week, 2011",
+     "creator": "The White House",
+     "license_raw": "Public domain",
+     "date": "2011-12-22",
+     "width": 1280,
+     "height": 720,
+     "duration_s": 263.44100000000003,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/West_Wing_Week-_12-23-11_or_%22-40dollars%22.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 74266292,
+     "license_url": "",
+     "credit": "YouTube : West Wing Week: 12/23/11 or \"#40dollars\" – View/save archived versions on archive.org",
+     "restrictions": "",
+     "file_title": "File:West Wing Week- 12-23-11 or \"-40dollars\".webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e1/West_Wing_Week-_12-23-11_or_%22-40dollars%22.webm/West_Wing_Week-_12-23-11_or_%22-40dollars%22.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 354160,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e1/West_Wing_Week-_12-23-11_or_%22-40dollars%22.webm/West_Wing_Week-_12-23-11_or_%22-40dollars%22.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 934280,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e1/West_Wing_Week-_12-23-11_or_%22-40dollars%22.webm/West_Wing_Week-_12-23-11_or_%22-40dollars%22.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 1098328,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "Public domain",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "79325582",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:When_and_how_to_contact_OTRS.webm",
+     "title": "When and how to contact OTRS.webm",
+     "description": "When and how to contact OTRS. | Files from external sources with reviewed licenses|When and how to contact OTRS (video tutorial)|Uploaded with video2commons|Videos from Vimeo|Videos by Victor Grigas",
+     "creator": "WikimediaFoundation",
+     "license_raw": "CC BY-SA 4.0",
+     "date": "2019-05-27",
+     "width": 3840,
+     "height": 2160,
+     "duration_s": 1196.338,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/When_and_how_to_contact_OTRS.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 1276054926,
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "credit": "Vimeo : When and how to contact OTRS ( view archived source )",
+     "restrictions": "",
+     "file_title": "File:When and how to contact OTRS.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ea/When_and_how_to_contact_OTRS.webm/When_and_how_to_contact_OTRS.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 348416,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ea/When_and_how_to_contact_OTRS.webm/When_and_how_to_contact_OTRS.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1636768,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ea/When_and_how_to_contact_OTRS.webm/When_and_how_to_contact_OTRS.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 888432,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ea/When_and_how_to_contact_OTRS.webm/When_and_how_to_contact_OTRS.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 2839056,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "commons",
+     "provider_asset_id": "185818578",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm",
+     "title": "Andreas Huber clock ticking Wien Museum Uhrenmuseum Vienna 2024.webm",
+     "description": "Short video (7 seconds) of a wall clock by Andreas Huber, Kgl. Hofuhrmacher, München (Royal Court Clockmaker, Munich), ticking at the Wien Museum Uhrenmuseum (Clock Museum), Vienna. The clock face inscription reads \"Andreas Huber / Kgl. Hofuhrmacher / München\". | Clock museum, Vienna|Self-published work|Videos of clocks|Vienna photographs taken on 2024-06-22",
+     "creator": "Furkan Akkurt",
+     "license_raw": "CC BY-SA 4.0",
+     "date": "2024-06-22",
+     "width": 1440,
+     "height": 1920,
+     "duration_s": 7.048,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 2780689,
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "credit": "Own work",
+     "restrictions": "",
+     "file_title": "File:Andreas Huber clock ticking Wien Museum Uhrenmuseum Vienna 2024.webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5c/Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm/Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 169360,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5c/Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm/Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1139024,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5c/Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm/Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 502600,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5c/Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm/Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 1945736,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY-SA 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    }
+   ]
+  },
+  {
+   "provider": "openverse",
+   "query": "antique pocket watch",
+   "modality": "image",
+   "rows": [
+    {
+     "provider": "openverse",
+     "provider_asset_id": "820ceb5f-9f09-4191-a9e4-195e1cda6a3f",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/41705940@N03/5462877477",
+     "title": "Week 7 - Antique Pocket Watch",
+     "description": "antique antiquepocketwatch hand pocketwatch sepia",
+     "creator": "KimCarpenter NJ",
+     "license_raw": "by 2.0",
+     "date": "",
+     "width": 802,
+     "height": 1024,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/5053/5462877477_d486a92153_b.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "e88c2763-c420-4ec4-99b1-7f757a5f0d70",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/101592688@N07/15378921712",
+     "title": "Antique Pocket Watch Sign",
+     "description": "advertisingsign antique antiquesign clocks jewelry largepocketwatch pocketwatch vintage watches accuracy alarm clock analogue business chronometer clock countdown deadline dial gold late midnight minute number old precision time timepiece timer watch",
+     "creator": "YourCastlesDecor",
+     "license_raw": "by 2.0",
+     "date": "",
+     "width": 1024,
+     "height": 881,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/3921/15378921712_9dacb65cc7_b.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "ee51cdbd-2c8a-4a3e-911a-2d4c3253a995",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/101592688@N07/12488505493",
+     "title": "Antique Pocket Watch",
+     "description": "antiquewatch passingtime pocketwatch pocketwatchcase timeagain timepiece watch",
+     "creator": "YourCastlesDecor",
+     "license_raw": "by 2.0",
+     "date": "",
+     "width": 815,
+     "height": 1024,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/2831/12488505493_105c8319b5_b.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "60a2ffc1-027b-43b6-9456-84b21cab63a5",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/7365168@N03/14366335186",
+     "title": "Antique Pocket Watch #antique #pocketwatch #watch",
+     "description": "instagramapp iphoneography square",
+     "creator": "Hammer51012",
+     "license_raw": "by-sa 2.0",
+     "date": "",
+     "width": 500,
+     "height": 500,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/3879/14366335186_7b530585b7.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY-SA 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "0f77b0d2-59ba-426f-96e7-724a4960ed03",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/32298905@N00/15166158474",
+     "title": "To celebrate the fact that lots of people are heading into #portsmouth today for the #togetherinsolitude exhibition I've decided to put this hand painted antique pocket watch out for #freeartfriday today. It'll be sealed safely in the tin a",
+     "description": "instagramapp iphoneography square",
+     "creator": "my dog sighs",
+     "license_raw": "by-nc-sa 2.0",
+     "date": "",
+     "width": 500,
+     "height": 500,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/8579/15166158474_0cf2bf129c.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY-NC-SA 2.0",
+      "status": "ineligible",
+      "attribution": false,
+      "reason": "License is missing or incompatible with edited/public video use"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "c0986d18-e81c-4071-8454-49656ffb2956",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/32298905@N00/14935580415",
+     "title": "I've been sitting on this for a while and it's been killing me but I'm really excited to finally announce that I'll be releasing a small edition of painted antique pocket watch at my solo at @verticalgallery in September. They've properly t",
+     "description": "instagramapp iphoneography square",
+     "creator": "my dog sighs",
+     "license_raw": "by-nc-sa 2.0",
+     "date": "",
+     "width": 500,
+     "height": 500,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/3920/14935580415_36a87f76fd.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY-NC-SA 2.0",
+      "status": "ineligible",
+      "attribution": false,
+      "reason": "License is missing or incompatible with edited/public video use"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "ff814a02-e0eb-4cfd-be37-117cf0b90ec7",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/32298905@N00/15187583166",
+     "title": "We are kings amongst runaways. Antique pocket watch case in antique apocathery drawer. Available at @verticalgallery",
+     "description": "instagramapp iphoneography square",
+     "creator": "my dog sighs",
+     "license_raw": "by-nc-sa 2.0",
+     "date": "",
+     "width": 500,
+     "height": 500,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/3884/15187583166_b774bab9e1.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY-NC-SA 2.0",
+      "status": "ineligible",
+      "attribution": false,
+      "reason": "License is missing or incompatible with edited/public video use"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "fd5b504e-cdae-4482-a883-4724763676c4",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/53171632@N00/33964654",
+     "title": "antique pocket watch",
+     "description": "antique macro pocketwatch sepia watch",
+     "creator": "BitHead",
+     "license_raw": "by-nc-sa 2.0",
+     "date": "",
+     "width": 1024,
+     "height": 766,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/23/33964654_76e12d957f_b.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY-NC-SA 2.0",
+      "status": "ineligible",
+      "attribution": false,
+      "reason": "License is missing or incompatible with edited/public video use"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "fb312a28-f15c-4436-a8cc-16f8615bdbfb",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/41819661@N04/37267292004",
+     "title": "Antique Pocket Watch",
+     "description": "anandalavita antique clock pocketwatch watch",
+     "creator": "Ananda La Vita",
+     "license_raw": "by-nc-sa 2.0",
+     "date": "",
+     "width": 1024,
+     "height": 1024,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/4486/37267292004_4f75fbba4e_b.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY-NC-SA 2.0",
+      "status": "ineligible",
+      "attribution": false,
+      "reason": "License is missing or incompatible with edited/public video use"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "44644cb0-ce9e-4c83-8f6c-cb2a9c3eb5be",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/46859071@N00/4973019782",
+     "title": "Steampunk Bracelet with Railroad Antique Pocket watch Movement",
+     "description": "jewelry steampunk",
+     "creator": "Catherinette Rings Steampunk",
+     "license_raw": "by-nc-sa 2.0",
+     "date": "",
+     "width": 1024,
+     "height": 683,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/4153/4973019782_a5177ece4a_b.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY-NC-SA 2.0",
+      "status": "ineligible",
+      "attribution": false,
+      "reason": "License is missing or incompatible with edited/public video use"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "f24666ed-e8ca-4066-a5a0-b251c444e6c6",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/7365168@N03/15764653584",
+     "title": "Antique pocket watch",
+     "description": "instagramapp iphoneography square",
+     "creator": "Hammer51012",
+     "license_raw": "by-sa 2.0",
+     "date": "",
+     "width": 500,
+     "height": 500,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/7392/15764653584_43ab8834b0.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY-SA 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "25c0a1bd-0cb2-43ea-a1b2-5903de59edbb",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/46859071@N00/4973023834",
+     "title": "Steampunk Bracelet with Antique Pocket watch Movement",
+     "description": "jewelry steampunk",
+     "creator": "Catherinette Rings Steampunk",
+     "license_raw": "by-nc-sa 2.0",
+     "date": "",
+     "width": 1024,
+     "height": 683,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/4150/4973023834_1c51174ace_b.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY-NC-SA 2.0",
+      "status": "ineligible",
+      "attribution": false,
+      "reason": "License is missing or incompatible with edited/public video use"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "4ce78c22-70f6-41ba-96dd-e0ce3ac479a7",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/46859071@N00/4972407235",
+     "title": "Steampunk Bracelet with Unusual Antique Pocket watch Movement",
+     "description": "jewelry steampunk",
+     "creator": "Catherinette Rings Steampunk",
+     "license_raw": "by-nc-sa 2.0",
+     "date": "",
+     "width": 1024,
+     "height": 683,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/4126/4972407235_e14fe841e0_b.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY-NC-SA 2.0",
+      "status": "ineligible",
+      "attribution": false,
+      "reason": "License is missing or incompatible with edited/public video use"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "5feb5167-01e6-48a4-982c-c4792528e3a5",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/91994044@N00/28001665870",
+     "title": "Antique pocket watch",
+     "description": "belgien belgique belgium bru00fcssel brüssel brussels brusselstoymuseum bruxelles montredepoche pocketwatch taschenuhr",
+     "creator": "quinet",
+     "license_raw": "by 2.0",
+     "date": "",
+     "width": 1024,
+     "height": 683,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/8856/28001665870_a902f2884f_b.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "1aebf736-6155-4364-abf6-53ea608a9970",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/7365168@N03/16093269472",
+     "title": "Antique Pocket Watch",
+     "description": "instagramapp iphoneography square",
+     "creator": "Hammer51012",
+     "license_raw": "by-sa 2.0",
+     "date": "",
+     "width": 500,
+     "height": 500,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/7578/16093269472_9db550a031.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY-SA 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY-SA attribution/share-alike obligations"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "2ec22dd6-8ad1-48b6-9bbf-d56757ff965a",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/91994044@N00/27543178427",
+     "title": "Antique pocket watch with gold interior",
+     "description": "2017 208 ancien antik antique clock copenhagen danishnationalhistorymuseum denmark horloge museum uhr zealand",
+     "creator": "quinet",
+     "license_raw": "by 2.0",
+     "date": "",
+     "width": 500,
+     "height": 333,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/1728/27543178427_6a303a11fb.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "d39eeb6f-d9e9-44ae-b21f-da0decd1a8d0",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/91994044@N00/41104422740",
+     "title": "Antique pocket watch 1700",
+     "description": "2017 826 ancien antik antique england london musée museum musu00e9e unitedkingdom victoriaandalbert",
+     "creator": "quinet",
+     "license_raw": "by 2.0",
+     "date": "",
+     "width": 1024,
+     "height": 683,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/1770/41104422740_3c902fdd78_b.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "498f613d-1dfd-4344-842a-8851778bafe7",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/91994044@N00/27531896147",
+     "title": "Antique pocket watch",
+     "description": "2017 208 ancien antik antique clock copenhagen danishnationalhistorymuseum denmark horloge museum uhr zealand",
+     "creator": "quinet",
+     "license_raw": "by 2.0",
+     "date": "",
+     "width": 500,
+     "height": 333,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/1746/27531896147_a95839d2bb.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "06d25321-0678-4c47-b88e-4997e18d97cc",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/91994044@N00/28589841498",
+     "title": "Antique pocket watch in shape of a book",
+     "description": "2017 208 ancien antik antique clock copenhagen danishnationalhistorymuseum denmark horloge museum uhr zealand",
+     "creator": "quinet",
+     "license_raw": "by 2.0",
+     "date": "",
+     "width": 683,
+     "height": 1024,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/1749/28589841498_7b0a2f249c_b.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY 2.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "07752526-92fe-4fb9-a93b-35aea77bda7e",
+     "modality": "image",
+     "source_url": "https://www.flickr.com/photos/24766426@N02/8420866469",
+     "title": "'Being rich is having money; being wealthy is having time.' -Margaret Bonnano // Mike's antique pocket watch from London.",
+     "description": "hudson instagramapp iphoneography square",
+     "creator": "michelle.parker52",
+     "license_raw": "by-nc-nd 2.0",
+     "date": "",
+     "width": 500,
+     "height": 500,
+     "duration_s": null,
+     "media_url": "https://live.staticflickr.com/8071/8420866469_9e15446f3a.jpg",
+     "bytes": null,
+     "license_url": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+     "upstream": "flickr",
+     "rights": {
+      "license": "CC BY-NC-ND 2.0",
+      "status": "ineligible",
+      "attribution": false,
+      "reason": "License is missing or incompatible with edited/public video use"
+     }
+    }
+   ]
+  },
+  {
+   "provider": "openverse",
+   "query": "clock ticking",
+   "modality": "audio",
+   "rows": [
+    {
+     "provider": "openverse",
+     "provider_asset_id": "d4ea3ac7-2c73-44eb-9d80-e04d050a5d46",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/olver/sounds/130388",
+     "title": "Clock ticking",
+     "description": "Clock tic ticking toc",
+     "creator": "olver",
+     "license_raw": "cc0 1.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 5.915,
+     "media_url": "https://cdn.freesound.org/previews/130/130388_2037384-hq.mp3",
+     "bytes": 64655,
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC0 1.0",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "e145fc8d-5502-48c2-9046-4cc8431d5e12",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/BonnyOrbit/sounds/380782",
+     "title": "Clock ticks close to mic.wav",
+     "description": "Clock clock clockwork close hour kitchen tac tic tic-tac tick tick-tock ticking ticks time timepiece wall-clock",
+     "creator": "BonnyOrbit",
+     "license_raw": "cc0 1.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 60.0,
+     "media_url": "https://cdn.freesound.org/previews/380/380782_5902878-hq.mp3",
+     "bytes": 1387584,
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC0 1.0",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "68123078-ac7c-4749-934e-fa27c5619780",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/mab/sounds/57206",
+     "title": "mab-clock-tick-20080713.wav",
+     "description": "clock contact contact-microphone mechanical piezo tick ticking wind-up",
+     "creator": "mab",
+     "license_raw": "by 3.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 81.5,
+     "media_url": "https://cdn.freesound.org/previews/57/57206_127220-hq.mp3",
+     "bytes": 1955472,
+     "license_url": "https://creativecommons.org/licenses/by/3.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "df939781-adb5-4a90-9bd7-a4e377bb3a90",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/FlashTrauma/sounds/398275",
+     "title": "Clock Tick",
+     "description": "cartoon clock clockwork old tick-tock ticking ticks time",
+     "creator": "FlashTrauma",
+     "license_raw": "cc0 1.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 6.626,
+     "media_url": "https://cdn.freesound.org/previews/398/398275_2351866-hq.mp3",
+     "bytes": 164677,
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC0 1.0",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "890ef7f9-3157-4545-9528-4430d1b11434",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/florianreichelt/sounds/459998",
+     "title": "Clock Ticking",
+     "description": "18th-sentury 19th-sentury ambience clock clockwork grandfather grandfather-clock hour mechanism old pendulum second sound-museum tac tic tic-tac tick tick-tock ticking ticks time timepiece wall-clock",
+     "creator": "florianreichelt",
+     "license_raw": "cc0 1.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 8.085,
+     "media_url": "https://cdn.freesound.org/previews/459/459998_6253486-hq.mp3",
+     "bytes": 189391,
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC0 1.0",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "cf7184b8-52c1-4c22-9117-059a691ee4f1",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/unfa/sounds/154906",
+     "title": "Clock Ticking",
+     "description": "calm chronometer cinematic clock home hypntotic loop machine mechanic mechanism movie rest room serene tic-tac ticking time",
+     "creator": "unfa",
+     "license_raw": "cc0 1.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 10.014,
+     "media_url": "https://cdn.freesound.org/previews/154/154906_1038806-hq.mp3",
+     "bytes": 237696,
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC0 1.0",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "b0ebb303-551a-4c3d-93f2-726782da2b4d",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/Jagadamba/sounds/254315",
+     "title": "Clock Tick",
+     "description": "Tick ambience clock clockwork grandfather-clock tick tick-tock ticking time timepiece wall-clock",
+     "creator": "Jagadamba",
+     "license_raw": "by-nc 4.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 0.133,
+     "media_url": "https://cdn.freesound.org/previews/254/254315_4062622-hq.mp3",
+     "bytes": 4848,
+     "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC BY-NC 4.0",
+      "status": "ineligible",
+      "attribution": false,
+      "reason": "License is missing or incompatible with edited/public video use"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "b169dcdf-1050-4dda-a82f-9202fdb53d10",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/spaceemotion/sounds/209833",
+     "title": "Old Clock Tick Tock",
+     "description": "antique clock clockwork mechanical mechanism old tick-tock ticking tik time",
+     "creator": "spaceemotion",
+     "license_raw": "by 4.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 10.206,
+     "media_url": "https://cdn.freesound.org/previews/209/209833_1352630-hq.mp3",
+     "bytes": 223481,
+     "license_url": "https://creativecommons.org/licenses/by/4.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC BY 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "e495f076-8044-419b-8384-58673975d970",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/waveplaySFX/sounds/234287",
+     "title": "[FOLEY] clock tick tock sound (120 bpm)",
+     "description": "18th-sentury 19th-sentury ambience antique chime chimes clock clock-work clockwork grandfather-clock hour noise old pendulum sound sound-museum tac tic tic-tac tick tick-tock ticking ticks time time-piece timepiece tock tocking tocks wall-clock",
+     "creator": "waveplaySFX",
+     "license_raw": "by 4.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 8.0,
+     "media_url": "https://cdn.freesound.org/previews/234/234287_1676145-hq.mp3",
+     "bytes": 78240,
+     "license_url": "https://creativecommons.org/licenses/by/4.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC BY 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "86347be2-7de8-4dcb-a75c-ed7b20f73379",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/michaelkoehler/sounds/268810",
+     "title": "Wall Clock Ticking",
+     "description": "Clock Clocks Ticking Time Uhr Wall mechanical timepiece watch",
+     "creator": "michaelkoehler",
+     "license_raw": "by 4.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 16.035,
+     "media_url": "https://cdn.freesound.org/previews/268/268810_3564812-hq.mp3",
+     "bytes": 378681,
+     "license_url": "https://creativecommons.org/licenses/by/4.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC BY 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "815ccec4-47ad-432a-bde7-791709e2e5de",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/KaosMakinesi/sounds/403001",
+     "title": "Clock Tick (Tik Tak)",
+     "description": "clock tak tick tik tiktak tock",
+     "creator": "KaosMakinesi",
+     "license_raw": "cc0 1.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 2.0,
+     "media_url": "https://cdn.freesound.org/previews/403/403001_4381068-hq.mp3",
+     "bytes": 13385,
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC0 1.0",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "fdafdd22-c9e6-49a4-a443-1cb4f10301e2",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/visualasylum/sounds/329786",
+     "title": "Wall Clock Ticking Softly",
+     "description": "clock pendulum seconds softly tic tick-tock ticking timepiece toc wall wall-clock",
+     "creator": "visualasylum",
+     "license_raw": "by 4.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 10.358,
+     "media_url": "https://cdn.freesound.org/previews/329/329786_2293373-hq.mp3",
+     "bytes": 191529,
+     "license_url": "https://creativecommons.org/licenses/by/4.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC BY 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "22a18567-96a5-48fc-af58-6ca29f9d4406",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/mickfire/sounds/326412",
+     "title": "CLOCK ticking- loud metal clock (SFX).wav",
+     "description": "OWI clock clockwork loud metal tick tick-tock ticking ticks time wall-clock",
+     "creator": "mickfire",
+     "license_raw": "by-nc 4.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 24.453,
+     "media_url": "https://cdn.freesound.org/previews/326/326412_5629155-hq.mp3",
+     "bytes": 455040,
+     "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC BY-NC 4.0",
+      "status": "ineligible",
+      "attribution": false,
+      "reason": "License is missing or incompatible with edited/public video use"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "6d75cc28-d7ba-42a7-aea4-bfbfffbc581a",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/qubodup/sounds/219220",
+     "title": "Clock Tick Tack Loop",
+     "description": "battery battery-powered cheap chronos clock clockwork loop looping plastic tac tack tic tick ticking ticks tick-tock time wall-clock",
+     "creator": "qubodup",
+     "license_raw": "by 4.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 24.0,
+     "media_url": "https://cdn.freesound.org/previews/219/219220_71257-hq.mp3",
+     "bytes": 559584,
+     "license_url": "https://creativecommons.org/licenses/by/4.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC BY 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "6decc6c5-97b4-45bf-a21d-2b2fa0c99870",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/giddster/sounds/414470",
+     "title": "Kitchen wall clock ticking",
+     "description": "Clock clockwork kitchen mechanism small tick ticking time watch",
+     "creator": "giddster",
+     "license_raw": "cc0 1.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 36.8,
+     "media_url": "https://cdn.freesound.org/previews/414/414470_1738686-hq.mp3",
+     "bytes": 861792,
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC0 1.0",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "24018447-3332-482e-aaa9-35defbf37c27",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/PlayPauseAndRewind/sounds/132340",
+     "title": "Old alarm clock (ticking and ringing)",
+     "description": "alarm-clock metal old ring ringing tick-tock ticks",
+     "creator": "PlayPauseAndRewind",
+     "license_raw": "cc0 1.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 16.486,
+     "media_url": "https://cdn.freesound.org/previews/132/132340_2179193-hq.mp3",
+     "bytes": 408509,
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC0 1.0",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "6cf34031-5376-4a81-9114-7ce93de8901d",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/Pastabra/sounds/366012",
+     "title": "Clock ticking - Loopable",
+     "description": "20th-century OWI clock clockwork hour passing pocket second seconds tic tick tick-tock ticking ticks time timepiece tock wall-clock watch",
+     "creator": "Pastabra",
+     "license_raw": "by-nc 4.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 45.977,
+     "media_url": "https://cdn.freesound.org/previews/366/366012_6097925-hq.mp3",
+     "bytes": 1038048,
+     "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC BY-NC 4.0",
+      "status": "ineligible",
+      "attribution": false,
+      "reason": "License is missing or incompatible with edited/public video use"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "934a047b-2d06-4b87-947b-550cf71b8b74",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/mab/sounds/57211",
+     "title": "mab-clock-tick-1-20080713.wav",
+     "description": "clock contact contact-microphone loop mechanical piezo tick ticking wind-up",
+     "creator": "mab",
+     "license_raw": "by 3.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 0.253,
+     "media_url": "https://cdn.freesound.org/previews/57/57211_127220-hq.mp3",
+     "bytes": 7584,
+     "license_url": "https://creativecommons.org/licenses/by/3.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "a91e8b4c-9d32-46f8-9d32-39e9809afac4",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/qubodup/sounds/219222",
+     "title": "Wall Clock Ticking",
+     "description": "battery battery-powered cheap chronos clock clockwork loop looping plastic tac tack tic tick tick-tock ticking ticks time wall-clock",
+     "creator": "qubodup",
+     "license_raw": "by 4.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 12.0,
+     "media_url": "https://cdn.freesound.org/previews/219/219222_71257-hq.mp3",
+     "bytes": 290112,
+     "license_url": "https://creativecommons.org/licenses/by/4.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC BY 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "4a206fbb-7fc3-4a8a-b09b-fd55def2c266",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/rfmfilm/sounds/275132",
+     "title": "Old Clock (ticking) - Clean Sound",
+     "description": "antique clean clock hour old sound tack tick ticken ticking tick-tock time uhr wall-clock wanduhr",
+     "creator": "rfmfilm",
+     "license_raw": "by 4.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 4.533,
+     "media_url": "https://cdn.freesound.org/previews/275/275132_5229751-hq.mp3",
+     "bytes": 104839,
+     "license_url": "https://creativecommons.org/licenses/by/4.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC BY 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    }
+   ]
+  },
+  {
+   "provider": "openverse",
+   "query": "prize wheel",
+   "modality": "audio",
+   "rows": [
+    {
+     "provider": "openverse",
+     "provider_asset_id": "e4cac7b9-12ff-4caf-8853-560a4fc83d22",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/tony_bear/sounds/274007",
+     "title": "prize wheel",
+     "description": "prize spokes wheel",
+     "creator": "tony_bear",
+     "license_raw": "cc0 1.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 39.589,
+     "media_url": "https://cdn.freesound.org/previews/274/274007_4993416-hq.mp3",
+     "bytes": 947399,
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC0 1.0",
+      "status": "eligible",
+      "attribution": false,
+      "reason": "Public domain / CC0"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "0caf7396-bf1f-43e1-992c-4e8546948494",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/sonsdebarcelona/sounds/73291",
+     "title": "Barca.mp3",
+     "description": "barcelona-eixample binaural cars celebration fcbarcelona human motorbikes people sonsdebarcelona-anita sport",
+     "creator": "sonsdebarcelona",
+     "license_raw": "by-nc 3.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 371.136,
+     "media_url": "https://cdn.freesound.org/previews/73/73291_828493-hq.mp3",
+     "bytes": 9016885,
+     "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC BY-NC 3.0",
+      "status": "ineligible",
+      "attribution": false,
+      "reason": "License is missing or incompatible with edited/public video use"
+     }
+    },
+    {
+     "provider": "openverse",
+     "provider_asset_id": "0d0273e1-0faf-4e2c-99ad-5588345a43b5",
+     "modality": "audio",
+     "source_url": "https://freesound.org/people/tec_studio/sounds/442098",
+     "title": "Spin the wheel sound.wav",
+     "description": "arcade games roulette video-games",
+     "creator": "tec_studio",
+     "license_raw": "by 4.0",
+     "date": "",
+     "width": null,
+     "height": null,
+     "duration_s": 5.935,
+     "media_url": "https://cdn.freesound.org/previews/442/442098_1431924-hq.mp3",
+     "bytes": 144387,
+     "license_url": "https://creativecommons.org/licenses/by/4.0/",
+     "upstream": "freesound",
+     "rights": {
+      "license": "CC BY 4.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    }
+   ]
+  },
   {
    "provider": "commons",
    "query": "roulette",
