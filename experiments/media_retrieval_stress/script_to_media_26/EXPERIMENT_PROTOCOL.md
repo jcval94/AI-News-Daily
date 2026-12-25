@@ -47,7 +47,7 @@ Audio tiene 3 proveedores genéricos sin clave, no 4. Freesound y Xeno-canto pid
 
 `NOT_FOUND` · `REFERENCE_ONLY` · `CANDIDATE` · `DOWNLOADED` · `TECHNICALLY_VALID` · `SEMANTICALLY_VERIFIED` · `RIGHTS_PENDING` · `READY_FOR_LOCAL_EDIT` · `REJECTED`
 
-`READY_FOR_LOCAL_EDIT` pide las tres cosas. En este experimento significa que la licencia permite editar en local con su crédito; no es la aprobación editorial de JC.
+`READY_FOR_LOCAL_EDIT` pide las tres cosas y, si la licencia exige crédito, un autor. En la tabla del informe, «Editables» pide además 720 px en el lado corto, como T12. En este experimento significa que la licencia permite editar en local con su crédito; no es la aprobación editorial de JC.
 
 ## Métricas
 

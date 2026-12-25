@@ -2,7 +2,7 @@
 
     python -m experiments.media_retrieval_stress.script_to_media_26.s2m.library --cases CASOS --out results
 
-Solo imagen y video: ninguno de los dos admite audio suelto. El paquete se arma en una carpeta temporal y se descarta;
+Solo imagen y video: T12 no lee audio, y T13 se alimenta de T12. El paquete se arma en una carpeta temporal y se descarta;
 queda results/library.json con lo que respondió cada uno.
 """
 from __future__ import annotations
