@@ -1,0 +1,161 @@
+name: Script to Media · laboratorio
+
+# Se lanza a mano. Mientras el PR no esté integrado, GitHub no ofrece el botón, así que también arranca
+# al cambiar el archivo de pedido en su propia rama (mismo patrón que media-integration-staging.yml).
+on:
+  workflow_dispatch:
+    inputs:
+      code_ref:
+        description: Commit o rama con el laboratorio
+        required: true
+        default: claude/script-to-media-26
+      scenes:
+        description: Escenas separadas por coma, por ejemplo s01,s02
+        required: true
+  push:
+    branches: [claude/ci-script-to-media-26]
+    paths: [.github/script-to-media-request.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: script-to-media-lab
+  cancel-in-progress: false
+
+env:
+  LAB: experiments/media_retrieval_stress/script_to_media_26
+  MOD: experiments.media_retrieval_stress.script_to_media_26
+  DATA_BRANCH: claude/script-to-media-26-data
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      scenes: ${{ steps.read.outputs.scenes }}
+      code_ref: ${{ steps.read.outputs.code_ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: read
+        env:
+          EVENT: ${{ github.event_name }}
+          IN_REF: ${{ inputs.code_ref }}
+          IN_SCENES: ${{ inputs.scenes }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          if os.environ["EVENT"] == "workflow_dispatch":
+              d = {"code_ref": os.environ["IN_REF"], "scenes": os.environ["IN_SCENES"]}
+          else:
+              d = json.load(open(".github/script-to-media-request.json"))
+          scenes = [s.strip() for s in d["scenes"].split(",") if s.strip()]
+          assert scenes and all(re.fullmatch(r"s\d{2}", s) for s in scenes), "escenas inválidas"
+          assert re.fullmatch(r"[0-9a-f]{40}|claude/script-to-media-26", d["code_ref"]), "referencia inválida"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("scenes=" + json.dumps(scenes), file=f)
+              print("code_ref=" + d["code_ref"], file=f)
+          PY
+
+  recover:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        scene: ${{ fromJSON(needs.plan.outputs.scenes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.code_ref }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Instalar herramientas locales y gratuitas
+        run: |
+          python -m pip install -q pillow pydantic jsonschema numpy scipy "transformers==4.49.0"
+          python -m pip install -q "torch==2.6.0" "torchaudio==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: s2m-models-v1
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/s2m/cache
+          key: s2m-search-${{ matrix.scene }}-${{ github.run_id }}
+          restore-keys: s2m-search-${{ matrix.scene }}-
+      - name: Pruebas sin red
+        run: python -m unittest discover -s "$LAB/tests" -t . -v
+      - name: Quitar las respuestas antes de buscar
+        run: rm -rf "$LAB/oracle" && test ! -e "$LAB/oracle"
+      - name: Buscar, descargar y comprobar
+        env:
+          SCENE: ${{ matrix.scene }}
+        run: python -m "$MOD.s2m.run_case" --scenes "$SCENE" --out /tmp/s2m
+      - name: Resumen
+        if: always()
+        env:
+          SCENE: ${{ matrix.scene }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          from pathlib import Path
+          p = Path("/tmp/s2m") / os.environ["SCENE"] / "case.json"
+          if not p.exists():
+              print("Sin resultados"); raise SystemExit
+          d = json.loads(p.read_text())
+          print(f"### {d['scene_id']}\n\n| Recurso | Fuente | Estado | Puntaje |\n|---|---|---|---:|")
+          for a in d["assets"]:
+              title = (a.get("title") or "").replace("|", " ")[:70]
+              print(f"| {a['asset_id']} {title} | {a['provider']} | {a['state']} | {(a.get('semantic_auto') or {}).get('score', '')} |")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s2m-${{ matrix.scene }}
+          path: /tmp/s2m/${{ matrix.scene }}/
+          if-no-files-found: warn
+          retention-days: 14
+
+  publish:
+    needs: [plan, recover]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: s2m-s*
+          path: /tmp/new
+      - name: Guardar en la rama de datos
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q /tmp/data && cd /tmp/data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          basic=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          echo "::add-mask::$basic"
+          auth="AUTHORIZATION: basic $basic"
+          if git -c http.extraheader="$auth" fetch -q --depth 1 origin "$DATA_BRANCH"; then git checkout -q -b data FETCH_HEAD; else git checkout -q --orphan data; fi
+          mkdir -p cases
+          for d in /tmp/new/s2m-s[0-9][0-9]; do
+            s=$(basename "$d"); s=${s#s2m-}
+            test -f "$d/case.json" || continue
+            rm -rf "cases/$s"; cp -r "$d" "cases/$s"
+          done
+          printf '# Resultados de C-MEDIA-01\n\nSolo archivos con licencia abierta reconocida y fichas de texto. La fuente, el autor y la licencia de cada uno están en `cases/*/case.json`.\n\nEsta rama no se integra. JC puede borrarla cuando ya no la necesite.\n' > README.md
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "Resultados de la ejecución $GITHUB_RUN_ID"
+          git -c http.extraheader="$auth" push -q origin "data:refs/heads/$DATA_BRANCH"
