@@ -174,6 +174,8 @@ def accepted(asset, config) -> bool:
     t, s = asset.get("technical") or {}, asset.get("semantic_auto") or {}
     if asset["state"] != "TECHNICALLY_VALID" or t.get("silent") or asset.get("declared_not_authentic"):
         return False
+    if asset["modality"] == "video" and asset["segment"]["duration_s"] < config["min_useful_seconds"]:
+        return False
     return s.get("score", 0) >= config["clip_accept" if asset["modality"] != "audio" else "clap_accept"]
 
 
@@ -309,7 +311,7 @@ class Case:
                     a["sheet"] = f"sheets/{thumb.name}"
                 keep.unlink(missing_ok=True)
                 a.pop("file")
-        self.state["cost"] = {"usd": 0, "paid_calls": 0, "http_requests": self.web.requests, "cache_hits": self.web.cache_hits, "downloaded_bytes": sum(a.get("bytes") or 0 for a in self.state["assets"])}
+        self.state["cost"] = {"usd": 0, "paid_calls": 0, "http_requests": self.web.requests, "cache_hits": self.web.cache_hits, "provider_waits": getattr(self.web, "waits", 0), "downloaded_bytes": sum(a.get("bytes") or 0 for a in self.state["assets"])}
         self.state["done"] = True
         save(self.path, self.state)
 

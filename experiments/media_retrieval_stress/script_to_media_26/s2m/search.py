@@ -45,15 +45,17 @@ def _cached(web, provider, query, modality, limit, trusted):
     if path.exists():
         web.cache_hits += 1
         return json.loads(path.read_text("utf-8")), True
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             rows = adapters.search(web, provider, query, modality, limit, trusted)
             path.write_text(json.dumps(rows, ensure_ascii=False), "utf-8")
             return rows, False
         except Exception as error:
-            if attempt == 2 or not re.search(r"429|rate|red:|50\d|timed? ?out", str(error), re.I):
+            busy = "too busy" in str(error)          # Commons limita así las búsquedas desde direcciones compartidas
+            if attempt == (4 if busy else 2) or not (busy or re.search(r"429|rate|red:|50\d|timed? ?out", str(error), re.I)):
                 raise
-            time.sleep(6 * (attempt + 1))
+            web.waits = getattr(web, "waits", 0) + 1
+            time.sleep((8, 16, 30, 45)[attempt] if busy else 6 * (attempt + 1))
 
 
 def run_strategy(web, scene, strategy, modality, config, log):
