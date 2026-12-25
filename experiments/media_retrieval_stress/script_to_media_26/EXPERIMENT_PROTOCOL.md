@@ -65,3 +65,15 @@ Buscar, elegir o recortar algo fuera de `run_case`. Se registra con `origin: man
 ## Gasto
 
 Cero llamadas de pago. Cero claves. Los runners del laboratorio que llaman a OpenAI no se ejecutan.
+
+## Segunda ronda
+
+Agregada el 25 de diciembre de 2026, después de la revisión de JC. No reemplaza lo congelado: es otra prueba, con otra regla y sus propios números.
+
+- **Regla:** aparece la cosa misma, como archivo o como enlace comprobado, o el hueco queda vacío. No hay sustitutos.
+- **Exacto:** es lo que dice la frase. **Casi:** la misma cosa con un detalle distinto, que se escribe siempre. Son niveles por frase, no los `exact_if` de la primera ronda, así que los exactos de una y otra no se comparan directo.
+- **Un nombre por consulta**, y la ficha debe traer la identidad completa.
+- **Licencias:** una obra protegida solo pasa si la licencia la da su dueño.
+- **Enlaces:** llevan dueño, licencia, cómo usarlo y si alguien los vio. Un minuto solo se anota después de verlo, o si es un capítulo que publica la propia página.
+- **YouTube:** se consulta la ficha pública y se ve en el navegador. No se descarga nada.
+- **Quién hizo qué:** los archivos los busca el programa; los enlaces los encontró esta sesión a mano.

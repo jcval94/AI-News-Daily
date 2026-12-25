@@ -20,6 +20,12 @@
 | 05:48 a 06:37 | Reparación, repetición de s03 y últimas elecciones (7 ejecuciones) | 228 archivos coinciden con su ficha. Una ejecución falló al instalar FFmpeg; se repitió |
 | 06:38 | Retiro 4 recursos con derechos en duda de la rama de datos | Queda su ficha y el motivo. Siguen en el historial de esa rama |
 | 06:41 | Galería y ZIP probados en Chrome con los archivos reales | 106 imágenes, 36 videos y 26 audios abren. Las notas sobreviven a cerrar y abrir |
+| 12:12 | JC revisa: bien para lo general, «malísimo» para lo específico | Segunda ronda, con la regla «la cosa misma o nada» |
+| 12:22 a 13:00 | Búsqueda por identidad en 18 casos (`51828522591`, `51830187330`) | Foto de Khan Baba, videos de Mr Bean, módem de 56k |
+| 12:40 a 13:07 | Navegador: episodios oficiales de Yu-Gi-Oh!, RFE/RL y YouTube con filtro Creative Commons | Minutos de Air Neos y del Mago del Tiempo. 13 enlaces con licencia abierta |
+| 13:09 a 13:26 | Segunda pasada con la frase dentro del video (`51834190437`) | Mr Bean al volante del Mini, la nube del Santa Helena, el lago Nyos |
+| 13:30 | Retiro 3 archivos de la rama de datos: una foto de otra foto y dos fragmentos de película | Queda su ficha y el motivo. Siguen en el historial de esa rama |
+| 13:33 | Galería y ZIP probados en Chrome | Abren los 78 archivos y sus hojas de evidencia. Las notas sobreviven a cerrar y abrir |
 
 Las horas son de los registros de GitHub, en hora de la Ciudad de México.
 
@@ -56,6 +62,12 @@ s03 y s24 corrieron con el código más nuevo; los otros 24, con el anterior.
 - Escribí el guion, las respuestas y el plan. El 26 de 26 comprueba formato y coherencia, no comprensión independiente.
 - Las consultas B, C y E las propuse yo, no un planificador automático.
 - Los veredictos, la segunda pasada y la colocación son míos. En audio decidí por ficha, etiquetas y espectrograma, sin escuchar.
+
+## Lo que corregí tras la revisión de JC
+
+- El informe decía que para los personajes no había nada que buscar. Era falso: el error estaba en mis consultas.
+- La primera ronda premiaba llenar huecos. Ahora un hueco vacío es un resultado válido.
+- `finish` y `run_case` no cambiaron. Lo nuevo vive en `identity`, `moment` y `second`, para que los números de la primera ronda se puedan repetir.
 
 ## Correcciones a los casos
 

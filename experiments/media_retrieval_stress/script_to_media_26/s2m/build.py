@@ -118,7 +118,7 @@ def build(cases_dir: Path, lab: Path = HERE) -> dict:
         mine = []
         for a in case["assets"]:
             review = decisions.get(a["asset_id"])
-            row = {**a, "folder": f"cases/{sid}", "selected_by": chosen.get(a["asset_id"]), "review": review, "verdict": (review or {}).get("verdict"), "status": status(a, review),
+            row = {**a, "folder": f"cases/{sid}", "round": 2 if a["found_by"] == "F" else 1, "selected_by": chosen.get(a["asset_id"]), "review": review, "verdict": (review or {}).get("verdict"), "status": status(a, review),
                    "axes": {"physical": a["state"], "semantic": (review or {}).get("verdict", "sin revisar"), "rights": "review_required" if hold(a, review) else a["rights"]["status"]}}
             assets.append(row)
             if row["selected_by"] in ("D", "E") and a["origin"] == "automatic" and row["verdict"] in ("exact", "contextual") and a.get("file") and not hold(a, review):
@@ -141,9 +141,11 @@ def build(cases_dir: Path, lab: Path = HERE) -> dict:
                       "sin_derechos_claros" if not any(c["rights"]["status"] == "eligible" for c in named) else
                       "descarga_o_decodificacion" if tried and not any(a["state"] == "TECHNICALLY_VALID" for a in tried) else "no_paso_la_verificacion")
             failures.append({**{k: n[k] for k in ("scene_id", "moment_id", "phrase", "modality", "alternative")}, "reason": reason, "candidates": len(pool), "named": len(named)})
+        first = [a for a in case["assets"] if a["found_by"] != "F"]
         per_case.append({"scene_id": sid, "searched": True, "generated": len(own), **{m: Counter(x["coverage"] for x in here if x["modality"] == m) for m in MODALITIES},
-                         "seconds": round(sum(a.get("seconds") or 0 for a in case["assets"]) + sum(q["seconds"] for q in case["queries"]), 1), "cost": case.get("cost", {})})
-    metrics = measure(queries, candidates, assets, needs, per_case, relevance, placed, machine, cases_dir)
+                         "seconds": round(sum(a.get("seconds") or 0 for a in first) + sum(q["seconds"] for q in case["queries"]), 1), "cost": case.get("cost", {})})
+    metrics = measure(queries, candidates, [a for a in assets if a["round"] == 1], needs,      # la segunda ronda se cuenta en second.py
+                       per_case, relevance, placed, machine, cases_dir)
     metrics["pending_scenes"] = pending
     metrics["generated_locally"] = Counter(g["modality"] for g in generated)
     return {"queries": queries, "candidates": candidates, "acquisition": acquisition, "assets": assets, "needs": needs, "placements": placed, "failures": failures, "metrics": metrics, "generated": generated}

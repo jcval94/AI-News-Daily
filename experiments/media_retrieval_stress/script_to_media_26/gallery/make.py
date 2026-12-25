@@ -1,12 +1,13 @@
 """Arma la galería. Con --embed queda un solo archivo que se abre en el teléfono.
 
-    python -m experiments.media_retrieval_stress.script_to_media_26.gallery.make --cases CASOS --generated CARPETA --out SALIDA [--embed]
+    python -m experiments.media_retrieval_stress.script_to_media_26.gallery.make --cases CASOS --out SALIDA [--embed]
 """
 from __future__ import annotations
 
 import argparse
 import base64
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -16,10 +17,8 @@ from pathlib import Path
 from PIL import Image
 
 from ..s2m.build import HERE, build, credit, read, small
+from ..s2m.second import second
 
-WHY = {"sin_candidatos": "Ningún proveedor devolvió candidatos.", "ninguno_nombra_la_identidad": "Hubo resultados, pero ninguno nombra lo que pide la escena.",
-       "sin_derechos_claros": "Existe, pero sin una licencia abierta comprobada.", "descarga_o_decodificacion": "Se encontró, pero no se pudo bajar o abrir.",
-       "no_paso_la_verificacion": "Lo descargado no corresponde a la frase."}
 READ = """DEL GUION AL MEDIO · 26 casos
 
 1. Descomprime la carpeta completa en una computadora.
@@ -28,7 +27,7 @@ READ = """DEL GUION AL MEDIO · 26 casos
 
 CREDITOS.csv trae el autor, la licencia y el enlace de cada archivo. Las licencias CC BY y CC BY-SA piden dar crédito,
 y CC BY-SA pide además compartir la obra derivada con la misma licencia.
-Los archivos de "originales" son ilustraciones y sonidos hechos en el laboratorio, no material de archivo.
+ENLACES.csv trae lo que solo existe en línea: el minuto, el dueño y cómo pedirlo. Nada de eso viene descargado.
 Ningún audio ha sido escuchado por una persona todavía.
 """
 READS = {"sola": "Se entiende sin explicación.", "rotulo": "Necesita un rótulo o contexto."}
@@ -57,70 +56,50 @@ def light(source: Path, folder: Path) -> Path:
 
 def describe(a: dict, need: dict | None, picks: dict, view: dict | None) -> dict:
     t, s = a.get("technical") or {}, a.get("semantic_auto") or {}
+    why = re.split(r"(?<=[a-záéíóúñ0-9»)]{3})\.\s+(?=[A-ZÁÉÍÓÚÑ¿«])", (a.get("review") or {}).get("why") or "")
+    why = [x for x in why if x]
     size = f"{t['width']}×{t['height']}" if t.get("width") else None
     audio = f"{t.get('sample_rate_hz', 0) / 1000:g} kHz, {t.get('channels')} canal{'es' if (t.get('channels') or 0) > 1 else ''}, {t.get('lufs')} LUFS, sin escucha humana" if a["modality"] == "audio" else None
-    return {"id": a["asset_id"], "modality": a["modality"], "title": a.get("title") or "Sin título", "verdict": (need or {}).get("coverage") or a["verdict"], "status": a["status"], "provider": a["provider"], "creator": a.get("creator"),
+    return {"id": a["asset_id"], "modality": a["modality"], "title": why[0].rstrip(".") if why else a.get("title") or "Sin título", "file_title": (a.get("title") or "").removeprefix("File:"), "verdict": need["level"], "detail": need.get("detail"), "new": need["new"], "muted": a.get("muted"), "status": a["status"], "provider": a["provider"], "creator": a.get("creator"),
             "license": a["rights"]["license"], "url": a.get("source_url"), "file": f"{a['folder']}/{a['file']}", "sheet": f"{a['folder']}/{a['sheet']}" if a.get("sheet") else None,
             "segment": [a["segment"]["in_s"], a["segment"]["out_s"]] if a.get("segment") else None, "size": size, "audio": audio, "low": small(a),
-            "auto": f"puntaje automático {s['score']:.2f}" if s.get("score") is not None else None, "cost": f"{a.get('seconds', 0):.0f} s, $0" + (", elegido a mano" if a["origin"] == "manual" or a["selected_by"] not in ("D", "E") else ", elegido por la máquina"),
-            "derived": a.get("derived_from"), "why": (a.get("review") or {}).get("why"), "view": f"{READS[view['reads']]} {view['note']}" if view else None, "phrase": (need or {}).get("phrase"), "enter": (need or {}).get("enter_s"), "strategies": [k[0] for k, v in picks.items() if a["asset_id"] in v]}
+            "auto": f"puntaje automático {s['score']:.2f}" if s.get("score") is not None else None, "cost": "encontrado por el programa" if need["found_by_name"] or a["origin"] == "automatic" and a["selected_by"] in ("D", "E") else "elegido a mano",
+            "derived": a.get("derived_from"), "why": None if need.get("detail") else ". ".join(why[1:]) or None, "view": f"{READS[view['reads']]} {view['note']}" if view else None, "phrase": (need or {}).get("phrase"), "enter": (need or {}).get("enter_s"), "strategies": [k[0] for k, v in picks.items() if a["asset_id"] in v]}
 
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--cases", type=Path, required=True)
-    p.add_argument("--generated", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--embed", action="store_true")
     p.add_argument("--zip", type=Path, help="además, un ZIP con la galería, los medios y los créditos")
     a = p.parse_args(argv)
     data = build(a.cases)
     script = {s["id"].split(":")[1]: s for s in read(HERE / "input/script.json")["scenes"]}
-    plans = {s["scene_id"]: s for s in read(HERE / "input/media_requests.json")["scenes"]}
     rules = {s["scene_id"]: s for s in read(HERE / "oracle/constraints.json")["scenes"]}
     views = read(HERE / "review/first_viewer.json", {"assets": {}})["assets"]
     small_copies = Path(tempfile.mkdtemp()) if a.embed else None
-    generated = read(a.generated / "manifest.json", {"assets": []})["assets"]
     a.out.mkdir(parents=True, exist_ok=True)
-    scenes, needs = [], {n["asset_id"]: n for n in data["placements"]}
-    for i, (sid, plan) in enumerate(plans.items(), 1):
-        case = read(a.cases / sid / "case.json") or {"picks": {}, "candidates": {}}
-        searched = bool(case["candidates"])
-        mine = [describe(x, needs.get(x["asset_id"]), case["picks"], views.get(x["asset_id"])) for x in data["assets"] if x["scene_id"] == sid and x["asset_id"] in needs]
-        mine.sort(key=lambda x: (x["enter"] is None, x["enter"] or 0, x["verdict"] != "exact"))
-        for g in generated:
-            if g["scene_id"] == sid:
-                mine.append({"id": g["asset_id"], "modality": g["modality"], "title": g["title"], "verdict": "generated", "status": "GENERATED", "provider": "generado aquí", "creator": None, "license": g["license"],
-                             "url": None, "file": f"originales/{g['file']}", "why": g["note"], "strategies": ["E"]})
-        wrong = [{"title": x["title"], "url": x.get("source_url"), "modality": x["modality"], "provider": x["provider"], "reason": x["review"]["why"]} for x in data["assets"]
-                 if x["scene_id"] == sid and x["selected_by"] in ("D", "E") and x["origin"] == "automatic" and x["verdict"] == "reject"]
-        gaps = [f for f in data["failures"] if f["scene_id"] == sid] if searched else [n for n in data["needs"] if n["scene_id"] == sid]
-        refs, seen = [], set()
-        for rows in case["candidates"].values():
-            for c in rows:
-                if c["identity_in_text"] and c["rights"]["status"] != "eligible" and c["candidate_id"] not in seen and len(refs) < 8:
-                    seen.add(c["candidate_id"])
-                    refs.append({"title": c["title"], "url": c["source_url"], "modality": c["modality"], "provider": c["provider"], "reason": c["rights"]["reason"]})
-        real = [x for x in mine if x["verdict"] != "generated"]
-        exact = sum(x["verdict"] == "exact" for x in real)
-        result = "Todavía no se ha buscado." if not searched else f"{len(real)} de 5 recursos útiles, {exact} exactos." if real else "Nada útil con licencia abierta."
+    final, scenes = second(a.cases, data=data), []
+    needs, by_id = {f["asset_id"]: f for s in final["scenes"] for f in s["files"]}, {x["asset_id"]: x for x in data["assets"]}
+    for i, s in enumerate(final["scenes"], 1):
+        sid, picks = s["scene_id"], read(a.cases / s["scene_id"] / "case.json")["picks"]
+        mine = [describe(by_id[f["asset_id"]], f, picks, views.get(f["asset_id"])) for f in s["files"]]
+        mine.sort(key=lambda x: (x["enter"], x["verdict"] != "exacto"))
         rule = rules[sid]
-        scenes.append({"id": sid, "number": i, "name": rule["jc_name"], "narration": script[sid]["narration"], "expected": rule["exact_if"]["image"] + " " + rule["exact_if"]["video"], "understood": plan["planner"]["interpretation"],
-                       "fact": rule["factual_note"], "result": result, "searched": searched, "assets": mine, "references": refs, "wrong": wrong,
-                       "missing": [{"modality": m["modality"], "phrase": m["phrase"], "alternative": m["alternative"].rstrip("."), "reason": WHY.get(m.get("reason"), "")} for m in gaps]})
-    done = sum(s["searched"] for s in scenes)
-    lead = (f"{done} de 26 casos buscados con red. " if done else "Todavía sin búsquedas con red: los 26 casos están pendientes. ") + "Aquí puedes ver, escuchar y calificar cada recurso. Ningún audio ha sido escuchado por una persona: esa parte te toca a ti."
+        scenes.append({"id": sid, "number": i, "name": rule["jc_name"], "narration": script[sid]["narration"], "fact": None if "cases/" in (rule["factual_note"] or "") else rule["factual_note"], "assets": mine, "links": s["links"], "empty": s["empty"], "advice": s["advice"],
+                       "removed": [by_id[x]["title"].removeprefix("File:") for x in s["removed"]]})
+    lead = ("Segunda ronda, con otra regla: aparece la cosa misma, como archivo o como enlace con su minuto, o el hueco queda vacío. Quité los sustitutos. "
+            "Ningún audio ha sido escuchado por una persona: esa parte te toca a ti.")
     if a.embed:
         lead += " Esta versión de un solo archivo trae copias reducidas; el ZIP lleva las completas."
-    if generated:
-        lead += f" Hay {len(generated)} originales hechos en el laboratorio; no cuentan como recuperados."
-    payload = {"build": read(HERE / "FREEZE.json")["sha256"]["input/script.json"][:12], "lead": lead, "table": data["metrics"]["by_modality"], "strategies": data["metrics"]["by_strategy"] if done else {}, "scenes": scenes}
+    payload = {"build": read(HERE / "FREEZE.json")["sha256"]["input/script.json"][:12], "lead": lead, "table": final["by_modality"], "scenes": scenes}
     for s in scenes:
         for x in s["assets"]:
             for key in ("file", "sheet"):
                 if not x.get(key):
                     continue
-                source = a.generated / x[key].split("/", 1)[1] if x[key].startswith("originales/") else a.cases / x[key].split("/", 1)[1]
+                source = a.cases / x[key].split("/", 1)[1]
                 if a.embed:
                     source = light(source, small_copies)
                     x[key] = f"data:{MIME[source.suffix]};base64," + base64.b64encode(source.read_bytes()).decode()
@@ -135,8 +114,14 @@ def main(argv=None) -> int:
         lines = ["recurso,caso,uso,credito"]
         for x in data["assets"]:
             if x["asset_id"] in shown:
-                need = needs.get(x["asset_id"])
-                lines.append(",".join('"' + str(v).replace('"', "'") + '"' for v in (x["asset_id"], x["scene_id"], x["verdict"] + (f" para «{need['phrase']}»" if need else ""), credit(x))))
+                need = needs[x["asset_id"]]
+                lines.append(",".join('"' + str(v).replace('"', "'") + '"' for v in (x["asset_id"], x["scene_id"], f"{need['level']} para «{need['phrase']}»", credit(x))))
+        web = ["caso,modalidad,frase,nivel,que es,minuto,dueño,licencia,como usarlo,lo vi,enlace"]
+        for s in scenes:
+            for x in s["links"]:
+                at = "; ".join(f"{t // 60}:{t % 60:02d} {what}" for t, what in x.get("minutes", []))
+                web.append(",".join('"' + str(v).replace('"', "'") + '"' for v in (s["name"], x["modality"], x["phrase"], x["level"], x["what"], at, x["owner"], x["license"], x["how"], x["seen"] or "no", x["url"])))
+        (a.out / "ENLACES.csv").write_text("\n".join(web) + "\n", "utf-8-sig")
         (a.out / "CREDITOS.csv").write_text("\n".join(lines) + "\n", "utf-8-sig")
         (a.out / "LEEME.txt").write_text(READ, "utf-8")
         a.zip.unlink(missing_ok=True)

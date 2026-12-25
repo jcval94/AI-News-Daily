@@ -90,5 +90,31 @@ class Results(unittest.TestCase):
         self.assertEqual(got["rights"], video["rights"])
 
 
+class SecondRound(unittest.TestCase):
+    """La cosa misma o nada: lo que se entrega en la segunda ronda."""
+
+    def setUp(self):
+        self.lab = Path(B.HERE)
+        self.review = json.loads((self.lab / "review/second_round.json").read_text("utf-8"))["scenes"]
+
+    def test_no_loose_piece_survives(self):
+        decisions = json.loads((self.lab / "review/decisions.json").read_text("utf-8"))["assets"]
+        self.assertEqual(len(self.review), 26)
+        for sid, s in self.review.items():
+            for f in s["files"]:
+                self.assertNotEqual(decisions[f["asset_id"]]["verdict"], "reject")
+                self.assertTrue(f["level"] == "exacto" or f.get("detail"), f["asset_id"])      # «casi» siempre dice qué cambia
+        for sid in ("s01", "s07", "s09", "s11"):                                               # ni barajas, ni ruletas, ni albercas
+            self.assertEqual(self.review[sid]["files"], [])
+            self.assertTrue(self.review[sid]["links"])
+
+    def test_every_link_says_who_owns_it_and_what_to_do(self):
+        for s in self.review.values():
+            for x in s["links"]:
+                self.assertTrue(x["url"].startswith("https://") and x["owner"] and x["license"] and x["how"], x["url"])
+                self.assertIn(x["use"], ("libre", "permiso", "compra", "duda"))
+                self.assertTrue(x["seen"] or not x["minutes"] or "Capítulo" in x["minutes"][0][1], x["url"])      # no hay minuto sin haberlo visto, salvo los capítulos que publica la propia página
+
+
 if __name__ == "__main__":
     unittest.main()

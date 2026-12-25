@@ -19,6 +19,7 @@ from pipeline.editing_library import build_library
 from pipeline.export_video_contract import export
 
 from .build import HERE, build, read
+from .second import second
 
 
 def episode(data: dict, cases: Path, folder: Path) -> tuple[Path, Path]:
@@ -56,9 +57,15 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--cases", type=Path, required=True)
     p.add_argument("--out", type=Path, default=HERE / "results")
+    p.add_argument("--second", action="store_true", help="usa lo entregado en la segunda ronda y escribe library_second.json")
     a = p.parse_args(argv)
+    data = build(a.cases)
+    if a.second:
+        moments = {s["scene_id"]: [m["moment_id"] for m in s["moments"]] for s in read(HERE / "input/media_requests.json")["scenes"]}
+        data["placements"] = [{"scene_id": s["scene_id"], "asset_id": f["asset_id"], "modality": f["modality"], "moment_id": moments[s["scene_id"]][f["moment"] - 1], "coverage": "exact" if f["level"] == "exacto" else "contextual"}
+                              for s in second(a.cases, data=data)["scenes"] for f in s["files"]]
     with tempfile.TemporaryDirectory() as tmp:
-        ep, script = episode(build(a.cases), a.cases, Path(tmp))
+        ep, script = episode(data, a.cases, Path(tmp))
         library = build_library(ep)
         report = export(ep, script, Path(tmp) / "paquete")      # sin archivo de decisiones: nadie ha dado permiso
         out = {"schema_version": 1, "note": "T12 y T13 de producción, sin cambios. Nadie ha autorizado ningún recurso, así que T13 no entrega ninguno como listo.",
@@ -66,7 +73,7 @@ def main(argv=None) -> int:
                "t13": {"package_valid": True, "status": Counter(c["status"] for c in report["cues"]), "problems": Counter(x for c in report["cues"] for x in c["problems"]), "script_sha256": hashlib.sha256(script.read_bytes()).hexdigest()},
                "cues": [{"asset_id": c["cue_id"].split(":")[1], "t12": c["status"], "problems": c["problems"]} for c in library["cues"]]}
     a.out.mkdir(parents=True, exist_ok=True)
-    (a.out / "library.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    (a.out / ("library_second.json" if a.second else "library.json")).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", "utf-8")
     print(json.dumps({k: out[k] for k in ("t12", "t13")}, ensure_ascii=False, indent=1))
     return 0
 

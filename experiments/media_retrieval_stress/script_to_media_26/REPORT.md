@@ -2,6 +2,66 @@
 
 25 de diciembre de 2026. De un guion de 26 escenas a archivos que se abren, corresponden a una frase y tienen licencia.
 
+## Segunda ronda, la vigente
+
+JC revisó la primera entrega. Le sirvió para temas generales y falló en los casos específicos: a falta de Khan Baba le di la plaza de su ciudad, y a falta del Mago del Tiempo, una ruleta de casino. Repetí las pruebas con otra regla: **aparece la cosa misma, como archivo o como enlace comprobado, o el hueco queda vacío**.
+
+| | Lugares | Archivos | Exactos | Casi | Editables | Enlaces | Casos con archivo | Casos con archivo o enlace |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Videos | 52 | 22 | 19 | 3 | 14 | 21 | 15 de 26 | 25 de 26 |
+| Audios | 26 | 13 | 12 | 1 | 13 | 2 | 13 de 26 | 14 de 26 |
+| Imágenes | 52 | 43 | 37 | 6 | 33 | 3 | 22 de 26 | 24 de 26 |
+
+- **Exacto** es lo que dice la frase. **Casi** es la misma cosa con un detalle distinto, y el detalle se dice: «Es la LX-300+, una versión posterior».
+- Quité 39 de los 106 recursos de la primera ronda y entraron 11 nuevos. Quedan 78.
+- De los 26 enlaces, 13 declaran licencia abierta, 10 piden permiso, 1 se compra y 2 tienen los derechos en duda. Los 26 existen. Solo pude ver 8; de los demás conozco la ficha, el autor y a veces la miniatura.
+- Ningún audio ha sido escuchado.
+
+### Los casos que fallaron
+
+| Caso | Primera ronda | Ahora |
+|---|---|---|
+| Khan Baba | Una plaza y tractores ajenos | Su foto, con licencia. Dos videos suyos con licencia abierta y un reportaje con minutos |
+| El mago del tiempo | Ruletas y un reloj | El episodio oficial, minuto 16:11: la ruleta girando. La carta |
+| Air Neos | Torneos de otros juegos | El episodio oficial, 17:23 la fusión y 17:42 Air Neos de cuerpo entero. La carta |
+| Mr Bean | Un Mini cualquiera | Él mismo al volante de su Mini verde limón, en 1080p, con licencia de la productora |
+| Zima Blue | Albercas | Un fragmento de 41 segundos. Pide permiso |
+| Concorde | Un clip de 2002 | Además, los últimos aterrizajes grabados ese día, con licencia abierta |
+| E-Type, LX-300 | Ningún video | Un E-Type de 1966 en arranque frío y una LX-300 imprimiendo, con licencia abierta |
+
+Siguen sin aparecer: el derrumbe del Santa Helena, video de Berlín esa noche con derechos claros, un ave lira con motosierra y un shampoo de romero.
+
+### Por qué falló la primera vez
+
+El primer informe decía de los personajes: «No es un problema de búsqueda: no hay licencia abierta». **Era falso.** Fallé yo, de cinco maneras:
+
+1. **Junté todos los nombres en una consulta.** Commons exige que aparezcan todas las palabras: «Arbab Khizer Hayat Khan Baba Pakistani Hulk» da cero, y «Arbab Khizer Hayat» da su foto.
+2. **Solo busqué en catálogos de licencia abierta.** No miré Wikidata, ni páginas oficiales, ni YouTube filtrado por Creative Commons, donde estaban los 13 enlaces libres.
+3. **Partí la identidad en piezas.** Una ruleta no es el Mago del Tiempo.
+4. **Mi regla de derechos bloqueó al dueño.** Trató igual una foto de un muñeco de cera que los episodios que publica la productora de Mr Bean.
+5. **Elegí el tramo con la descripción del caso, no con la frase.** Del Santa Helena tomé la montaña antes de la erupción.
+
+### Estrategia F: identidad completa
+
+Un nombre por consulta, un filtro que exige la identidad entera, los archivos que Wikidata asocia a la persona o cosa, y la frase buscada dentro de cada video. No llena huecos con sustitutos.
+
+- **El programa** encontró la foto de Khan Baba, los videos de Mr Bean, el módem de 56k en imagen y sonido, y un iPhone mejor. Los nombres, y quién es el dueño de Mr Bean, se los di yo.
+- **Buscó la frase dentro del video.** Recorrió 4,312 fotogramas de siete videos con «Maneja un Mini de color verde limón» y dio con la escena en el segundo 6. Yo quité el arranque sobrante y elegí los cuadros fijos.
+- **Los 26 enlaces los encontré yo**, con búsqueda web y el navegador. El programa solo comprobó que existen y quién los publica.
+- **Algunas consultas siguen sin respuesta** porque el proveedor estaba saturado: 10 de 324 en la última pasada, en seis casos.
+
+### Qué cambia en la recomendación
+
+Para lo específico, el orden correcto es: Wikidata → el nombre a secas en Commons y Openverse → YouTube con filtro Creative Commons → la página oficial → pedir permiso o grabarlo. Para lo general, la primera ronda sigue valiendo.
+
+El paso de YouTube hoy es a mano. Automatizarlo pide una clave gratuita de YouTube Data API, que solo JC puede crear. La clave sirve para encontrar, no para descargar: YouTube no permite bajar los videos, así que hay que pedir el archivo al autor aunque la licencia sea abierta.
+
+---
+
+# Primera ronda
+
+Lo que sigue es el informe original. Sus números no cambiaron; sus conclusiones sobre personajes y casos específicos quedan corregidas arriba.
+
 | Modalidad | Objetivo | Encontrados | Descargados | Válidos | Exactos | Editables |
 |---|---:|---:|---:|---:|---:|---:|
 | Videos | 52 | 301 | 104 | 103 | 15 | 21 |
@@ -105,7 +165,7 @@ De los 130 huecos del plan, 52 quedaron cubiertos con algo exacto y 41 con algo 
 ## Los fallos que importan
 
 1. **La máquina confunde el tema con la cosa.** Aceptó un desfile en la *Place de la Concorde* como el avión, el discurso de Reagan de 1987 como la caída del Muro y la erupción de julio como la de mayo.
-2. **Personajes y obras: 0 exactos** en Air Neos, Mr Bean, El mago del tiempo y Zima Blue. No es un problema de búsqueda: no hay licencia abierta.
+2. **Personajes y obras: 0 exactos** en Air Neos, Mr Bean, El mago del tiempo y Zima Blue. ~~No es un problema de búsqueda: no hay licencia abierta.~~ Falso; ver la segunda ronda.
 3. **Cinco casos sin ningún video** (Mr Bean, shampoo, iPhone, E-Type, Epson) y 20 de 52 lugares vacíos.
 4. **Los sonidos muy específicos no aparecieron:** ave lira con motosierra, LX-300, ni un módem cuya ficha confirme 56k.
 5. **Una licencia que se contradice.** El Concorde en Helsinki dice CC BY 3.0 en su ficha y «All rights reserved» en la imagen. Solo se ve mirándolo. Lo retiré junto con otros dos archivos sin autor.
