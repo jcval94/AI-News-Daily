@@ -7,11 +7,11 @@
 | 01:05 | Estado de los PR | #115 ya estaba integrado. #117 `df41ecad` en borrador, #120 `3ab46fc3` abierto, #133 `2d0ca716` en borrador, #138 `05469ae0` abierto, harness-video #31 `e61acea7` abierto |
 | 01:06 | Salida a Commons, Archive, Openverse, NASA, LoC, Freesound y otros 7 | Rechazada por la red del entorno. GitHub y PyPI sí responden |
 | 01:07 | `harness.selftest` y `candidate_selftest` del laboratorio | Pasan |
-| 01:10 | Inicio registrado en DataCollectionMov #65 | Hecho |
-| 01:15 | Comprobación de hechos dudosos, 6 búsquedas web | Correcciones en `oracle/constraints.json` |
-| 01:45 | Guion, plan, respuestas y protocolo congelados | Commit `e9d0c5b` |
-| 01:50 | Crear el workflow manual en GitHub Actions | **Bloqueado** por el modo automático («acceso no autorizado»). No se creó nada y no se buscó otra vía |
-| después | Métricas, galería y originales | Pruebas en verde. Las notas sobreviven a cerrar y abrir Chrome |
+| 01:07 | Inicio registrado en DataCollectionMov #65 | Hecho |
+| 01:08 | Comprobación de hechos dudosos, 6 búsquedas web | Correcciones en `oracle/constraints.json` |
+| 01:18 | Guion, plan, respuestas y protocolo congelados | Commit `e9d0c5b` |
+| 01:19 | Crear el workflow manual en GitHub Actions | **Bloqueado** por el modo automático («acceso no autorizado»). No se creó nada y no se buscó otra vía |
+| 01:26 | Métricas, galería y originales | Pruebas en verde. Las notas sobreviven a cerrar y abrir Chrome |
 
 ## Capacidades aplicadas, en orden
 
