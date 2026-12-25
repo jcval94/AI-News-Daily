@@ -5643,7 +5643,7 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Fratelli_Lumiere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 110674,
    "sha256": "22f22e3a082dad2ab180101a68b2e38d5c2f5af6db5ede6bca8307b1d1dfc257",
-   "retrieved_at": "2026-12-25T11:18:28Z",
+   "retrieved_at": "2026-12-25T12:06:59Z",
    "technical": {
     "ok": true,
     "format": "JPEG",
@@ -5659,7 +5659,7 @@
     "score": 0.002,
     "label": "a portrait"
    },
-   "seconds": 0.32,
+   "seconds": 0.26,
    "rescued_by": "manual"
   },
   {
@@ -6123,7 +6123,7 @@
    "found_by": "C",
    "query": "L'Arrivée d'un train en gare de La Ciotat",
    "origin": "automatic",
-   "state": "DOWNLOADED",
+   "state": "TECHNICALLY_VALID",
    "identity_in_text": true,
    "title": "1895. Прибытие поезда на вокзал Ля-Сьота ( L'Arrivee d'un train en gare de la Ciotat).ogv",
    "description": "Прибытие поезда на вокзал Ля-Сьота | L'Arrivée d'un train en gare de La Ciotat|PD-old-70-expired|CC-PD-Mark|PD-old missing SDC copyright status|Videos of 1896 from France|Silent films videos of trains",
@@ -6145,9 +6145,43 @@
    "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/1895._%D0%9F%D1%80%D0%B8%D0%B1%D1%8B%D1%82%D0%B8%D0%B5_%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%B0_%D0%BD%D0%B0_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D0%9B%D1%8F-%D0%A1%D1%8C%D0%BE%D1%82%D0%B0_%28_L%27Arrivee_d%27un_train_en_gare_de_la_Ciotat%29.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "bytes": 10610818,
    "sha256": "15e7fda9607cf180fb99c5609de6613016c7bfacb93ecb2276e9ba646dec6e09",
-   "retrieved_at": "2026-12-25T09:33:59Z",
-   "error": "ValueError: no trae imagen en movimiento",
-   "seconds": 0.55
+   "retrieved_at": "2026-12-25T12:07:00Z",
+   "technical": {
+    "ok": true,
+    "container": "ogg",
+    "codec": "theora",
+    "width": 1280,
+    "height": 720,
+    "source_duration_s": 41.27,
+    "fps": "0/0",
+    "has_audio": false,
+    "low_resolution": false,
+    "dhash": "e8e0e4d8888ec0f0"
+   },
+   "segment": {
+    "in_s": 1.03,
+    "out_s": 11.03,
+    "duration_s": 10.0,
+    "after_first_30s": false,
+    "chosen_by": "automatic"
+   },
+   "semantic_auto": {
+    "method": "CLIP",
+    "score": 1.0,
+    "whole_video": 0.957,
+    "label": "a black and white 1890s film of a steam train arriving at a station platform"
+   },
+   "sheet": "sheets/s21-v02.jpg",
+   "seconds": 5.32,
+   "clip": {
+    "file": "media/s21-v02.mp4",
+    "bytes": 2245078,
+    "decoded": true,
+    "black_s": 0,
+    "frozen_s": 0
+   },
+   "file": "media/s21-v02.mp4",
+   "rescued_by": "manual"
   },
   {
    "asset_id": "s21-v03",
@@ -6905,6 +6939,22 @@
    "bytes": 110674,
    "seconds": 0.32,
    "error": null
+  },
+  {
+   "asset_id": "s21-i10",
+   "candidate_id": "commons:452416",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 110674,
+   "seconds": 0.26,
+   "error": null
+  },
+  {
+   "asset_id": "s21-v08",
+   "candidate_id": "commons:39167380",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 10610818,
+   "seconds": 5.32,
+   "error": null
   }
  ],
  "picks": {
@@ -6947,6 +6997,9 @@
   ],
   "M:image": [
    "s21-i01"
+  ],
+  "M:video": [
+   "s21-v02"
   ]
  },
  "cost": {
@@ -6964,6 +7017,18 @@
    "ok": true,
    "why": "Los autores",
    "asset_id": "s21-i01"
+  },
+  {
+   "key": "{\"candidate_id\": \"commons:452416\", \"derive_from\": null, \"explore\": null, \"in_s\": null, \"modality\": \"image\", \"out_s\": null, \"provider\": null, \"query\": null, \"restore\": null, \"title\": null}",
+   "ok": true,
+   "why": "Los autores",
+   "asset_id": "s21-i01"
+  },
+  {
+   "key": "{\"candidate_id\": \"commons:39167380\", \"derive_from\": null, \"explore\": null, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": null, \"query\": null, \"restore\": null, \"title\": null}",
+   "ok": true,
+   "why": "Otra copia de la película; mismo fallo de fps",
+   "asset_id": "s21-v02"
   }
  ]
 }
