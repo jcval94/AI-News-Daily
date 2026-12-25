@@ -572,6 +572,28 @@
    "cached": true,
    "raw_hits": null,
    "seconds": 0.0
+  },
+  {
+   "scene_id": "s01",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "card shuffling",
+   "origin": "manual",
+   "status": "empty",
+   "count": 0,
+   "seconds": 0
+  },
+  {
+   "scene_id": "s01",
+   "strategy": "M",
+   "modality": "video",
+   "provider": "commons",
+   "query": "trading cards",
+   "origin": "manual",
+   "status": "ok",
+   "count": 1,
+   "seconds": 0
   }
  ],
  "candidates": {
@@ -5737,5 +5759,92 @@
   "provider_waits": 6,
   "downloaded_bytes": 59388561
  },
- "done": true
+ "done": true,
+ "manual_log": [
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"playing cards\", \"title\": null}",
+   "ok": false,
+   "why": "Hueco o duda después de la pasada automática",
+   "error": "RuntimeError: API: Search is currently too busy. Please try again later."
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"card shuffling\", \"title\": null}",
+   "ok": true,
+   "why": "Hueco o duda después de la pasada automática",
+   "found": 0
+  },
+  {
+   "key": "{\"candidate_id\": null, \"explore\": true, \"in_s\": null, \"modality\": \"video\", \"out_s\": null, \"provider\": \"commons\", \"query\": \"trading cards\", \"title\": null}",
+   "ok": true,
+   "why": "Hueco o duda después de la pasada automática",
+   "found": 1
+  }
+ ],
+ "explored": [
+  {
+   "provider": "commons",
+   "query": "card shuffling",
+   "modality": "video",
+   "rows": []
+  },
+  {
+   "provider": "commons",
+   "query": "trading cards",
+   "modality": "video",
+   "rows": [
+    {
+     "provider": "commons",
+     "provider_asset_id": "153322900",
+     "modality": "video",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Design_a_Trading_Card_Game_using_Invoke_AI_(Stable_Diffusion).webm",
+     "title": "Design a Trading Card Game using Invoke AI (Stable Diffusion).webm",
+     "description": "Use the power of AI to design TCG Cards with InvokeAI and Photoshop. InvokeAI is a powerful AI based generative design tool, it is capable of producing stunning and unique designs that are both useful and creative. InokeAI is a web ui for Stable Diffusion, I'm using the unified canvas feature which makes you create, outpaint and inpaint in one go. | Screencast videos|Card games|Adobe Photoshop|Files from external sources with reviewed licenses|Game design|Stable Diffusion|Videos from YouTube|Media of the day|Videos of 2023|Uploaded with video2commons|Videos without audio|Video tutorials|Generative AI for game design|Videos about artificial intelligence in English|Videos uploaded by Prototyperspective",
+     "creator": "Video: Mostafa Lamey",
+     "license_raw": "CC BY 3.0",
+     "date": "2023-01-05",
+     "width": 2560,
+     "height": 1440,
+     "duration_s": 613.816,
+     "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Design_a_Trading_Card_Game_using_Invoke_AI_%28Stable_Diffusion%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "bytes": 211786411,
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "credit": "YouTube : Next Level Ai Art Generator - Design a Trading Card using Invoke AI",
+     "restrictions": "",
+     "file_title": "File:Design a Trading Card Game using Invoke AI (Stable Diffusion).webm",
+     "derivatives": [
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/95/Design_a_Trading_Card_Game_using_Invoke_AI_%28Stable_Diffusion%29.webm/Design_a_Trading_Card_Game_using_Invoke_AI_%28Stable_Diffusion%29.webm.240p.vp9.webm",
+       "height": 240,
+       "bandwidth": 165472,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/95/Design_a_Trading_Card_Game_using_Invoke_AI_%28Stable_Diffusion%29.webm/Design_a_Trading_Card_Game_using_Invoke_AI_%28Stable_Diffusion%29.webm.360p.mpeg4.mov",
+       "height": 360,
+       "bandwidth": 1135280,
+       "type": "video/quicktime; codecs=\"mp4v\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/95/Design_a_Trading_Card_Game_using_Invoke_AI_%28Stable_Diffusion%29.webm/Design_a_Trading_Card_Game_using_Invoke_AI_%28Stable_Diffusion%29.webm.480p.vp9.webm",
+       "height": 480,
+       "bandwidth": 634368,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      },
+      {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/95/Design_a_Trading_Card_Game_using_Invoke_AI_%28Stable_Diffusion%29.webm/Design_a_Trading_Card_Game_using_Invoke_AI_%28Stable_Diffusion%29.webm.1080p.vp9.webm",
+       "height": 1080,
+       "bandwidth": 2965352,
+       "type": "video/webm; codecs=\"vp9, opus\""
+      }
+     ],
+     "rights": {
+      "license": "CC BY 3.0",
+      "status": "eligible",
+      "attribution": true,
+      "reason": "CC BY attribution required"
+     }
+    }
+   ]
+  }
+ ]
 }
