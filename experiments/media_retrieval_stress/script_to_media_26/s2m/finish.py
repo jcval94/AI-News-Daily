@@ -6,6 +6,7 @@ Lee review/manual.json. Cada entrada trae scene_id, modality, why y una de dos f
   candidate_id                     algo que el buscador ya había encontrado
   provider + query + title         una búsqueda nueva, hecha por una persona o por Claude
   provider + query + explore       solo anota qué hay, sin bajar nada
+  candidate_id + restore           repone un archivo que se perdió por un fallo mío; no cuenta como elección manual
 in_s y out_s son opcionales: si faltan, el segmento lo elige la máquina.
 """
 from __future__ import annotations
@@ -57,7 +58,7 @@ def main(argv=None) -> int:
         case = Case(scenes[sid], config, a.out, web, False)
         log = case.state.setdefault("manual_log", [])
         for entry in [e for e in wanted if e["scene_id"] == sid]:
-            key = json.dumps({k: entry.get(k) for k in ("candidate_id", "title", "modality", "provider", "query", "explore", "in_s", "out_s")}, sort_keys=True)
+            key = json.dumps({k: entry.get(k) for k in ("candidate_id", "title", "modality", "provider", "query", "explore", "in_s", "out_s", "restore")}, sort_keys=True)
             if any(x["key"] == key and x["ok"] for x in log):
                 continue
             note = {"key": key, "ok": False, "why": entry["why"]}
@@ -109,13 +110,17 @@ def main(argv=None) -> int:
                     asset["file"] = asset["clip"]["file"]
                 Path(raw).unlink(missing_ok=True)
                 if same:                       # ya lo había bajado la máquina: conserva su identificador y su origen, y se anota quién lo rescató
-                    asset.update({k: same[k] for k in ("found_by", "query", "origin")}, rescued_by="manual")
+                    asset.update({k: same[k] for k in ("found_by", "query", "origin")})
+                    if not entry.get("restore"):
+                        asset["rescued_by"] = "manual"
+                    elif same.get("rescued_by"):
+                        asset["rescued_by"] = same["rescued_by"]
                     case.state["assets"] = [asset if x is same else x for x in order]
                 else:
                     asset["origin"] = "manual"
                     case.state["assets"] = order + [asset]
                 picked = case.state["picks"].setdefault(f"M:{cand['modality']}", [])
-                if asset["asset_id"] not in picked:
+                if asset["asset_id"] not in picked and not entry.get("restore"):
                     picked.append(asset["asset_id"])
                 note.update(ok=True, asset_id=asset["asset_id"])
             except Exception as error:
