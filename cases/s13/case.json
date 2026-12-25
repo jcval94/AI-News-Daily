@@ -8973,6 +8973,55 @@
    "file": "media/s13-a03.mp3",
    "sheet": "sheets/s13-a03.png",
    "seconds": 37.23
+  },
+  {
+   "asset_id": "s13-i10",
+   "candidate_id": "commons:138633876",
+   "scene_id": "s13",
+   "modality": "image",
+   "provider": "commons",
+   "found_by": "F",
+   "query": "Fall of the Berlin Wall 1989",
+   "origin": "automatic",
+   "state": "TECHNICALLY_VALID",
+   "identity_in_text": true,
+   "title": "West and East Germans at the Brandenburg Gate in 1989 (cropped).jpg",
+   "description": "The Fall of the Berlin Wall, 1989. The photo shows a part of a public photo documentation wall at the Brandenburg Gate, Berlin. The photo documentation is permanently placed in the public. | Fall and demolition of the Berlin Wall|GFDL|CC-BY-SA-3.0,2.5,2.0,1.0|License migration redundant|Self-published work|Extracted images|FoP-Germany|Brandenburg Gate in November 1989|Berlin Wall at the Brandenburg Gate",
+   "creator": "Unknown photographer, Reproduction by Lear 21 at English Wikipedia .",
+   "date": "Photo taken 9 November 1989",
+   "source_url": "https://commons.wikimedia.org/wiki/File:West_and_East_Germans_at_the_Brandenburg_Gate_in_1989_(cropped).jpg",
+   "license_raw": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "credit": "Original photo by unknown author. Reproduction from public documentation/memorial by Lear 21 at English Wikipedia .",
+   "restrictions": "",
+   "upstream": null,
+   "declared_not_authentic": false,
+   "rights": {
+    "license": "CC BY-SA 3.0",
+    "status": "eligible",
+    "attribution": true,
+    "reason": "CC BY-SA attribution/share-alike obligations"
+   },
+   "media_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/West_and_East_Germans_at_the_Brandenburg_Gate_in_1989_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "bytes": 75111,
+   "sha256": "ee7a5a5acb941f462c73138dcc3fc25b14757de7c655768b2643fd47968b63a7",
+   "retrieved_at": "2026-12-25T18:54:45Z",
+   "technical": {
+    "ok": true,
+    "format": "JPEG",
+    "width": 661,
+    "height": 372,
+    "megapixels": 0.25,
+    "dhash": "e8ecc37b5b46664e",
+    "low_resolution": true
+   },
+   "file": "media/s13-i10.jpg",
+   "semantic_auto": {
+    "method": "CLIP",
+    "score": 1.0,
+    "label": "a crowd of people standing on the Berlin Wall in 1989"
+   },
+   "seconds": 0.31
   }
  ],
  "acquisition": [
@@ -9151,6 +9200,14 @@
    "bytes": 2167104,
    "seconds": 37.23,
    "error": null
+  },
+  {
+   "asset_id": "s13-i10",
+   "candidate_id": "commons:138633876",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 75111,
+   "seconds": 0.31,
+   "error": null
   }
  ],
  "picks": {
@@ -9202,7 +9259,12 @@
   ],
   "M:audio": [
    "s13-a03"
-  ]
+  ],
+  "F:image": [
+   "s13-i10"
+  ],
+  "F:video": [],
+  "F:audio": []
  },
  "cost": {
   "usd": 0,
@@ -12305,5 +12367,515 @@
     }
    ]
   }
- ]
+ ],
+ "identity_round": {
+  "rule": "identidad completa",
+  "queries": [
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Mauerfall 1989",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 20,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Mauerfall 1989",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 20,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Fall of the Berlin Wall 1989",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 4,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 1
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Fall of the Berlin Wall 1989",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 20,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Berlin Wall November 1989",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 4,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Berlin Wall November 1989",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 20,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Grenzöffnung 1989",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later."
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Grenzöffnung 1989",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 5,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Bornholmer Straße 1989",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Bornholmer Straße 1989",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Brandenburger Tor 10. November 1989",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later."
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Brandenburger Tor 10. November 1989",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Mauerfall 1989",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Mauerfall 1989",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Fall of the Berlin Wall 1989",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Fall of the Berlin Wall 1989",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 1,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Berlin Wall November 1989",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later."
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Berlin Wall November 1989",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Grenzöffnung 1989",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later."
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Grenzöffnung 1989",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Bornholmer Straße 1989",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later."
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Bornholmer Straße 1989",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Brandenburger Tor 10. November 1989",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Brandenburger Tor 10. November 1989",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Mauerfall 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Mauerfall 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Mauerfall 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Fall of the Berlin Wall 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later."
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Fall of the Berlin Wall 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Fall of the Berlin Wall 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 2,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Berlin Wall November 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later."
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Berlin Wall November 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Berlin Wall November 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Grenzöffnung 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later."
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Grenzöffnung 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Grenzöffnung 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Bornholmer Straße 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Bornholmer Straße 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "HTTP 429"
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Bornholmer Straße 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Brandenburger Tor 10. November 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Brandenburger Tor 10. November 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "HTTP 429"
+   },
+   {
+    "scene_id": "s13",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Brandenburger Tor 10. November 1989",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   }
+  ],
+  "candidates": [
+   {
+    "candidate_id": "commons:138633876",
+    "modality": "image",
+    "title": "West and East Germans at the Brandenburg Gate in 1989 (cropped).jpg",
+    "description": "The Fall of the Berlin Wall, 1989. The photo shows a part of a public photo documentation wall at the Brandenburg Gate, Berlin. The photo documentation is permanently placed in the public. | Fall and demolition of the Berlin Wall|GFDL|CC-BY-SA-3.0,2.5,2.0,1.0|License migration redundant|Self-published work|Extracted images|FoP-Germany|Brandenburg Gate in November 1989|Berlin Wall at the Brandenburg Gate",
+    "creator": "Unknown photographer, Reproduction by Lear 21 at English Wikipedia .",
+    "date": "Photo taken 9 November 1989",
+    "source_url": "https://commons.wikimedia.org/wiki/File:West_and_East_Germans_at_the_Brandenburg_Gate_in_1989_(cropped).jpg",
+    "width": 661,
+    "height": 372,
+    "duration_s": null,
+    "rights": {
+     "license": "CC BY-SA 3.0",
+     "status": "eligible",
+     "attribution": true,
+     "reason": "CC BY-SA attribution/share-alike obligations"
+    },
+    "searched_with": "commons",
+    "query": "Fall of the Berlin Wall 1989",
+    "credit": "Original photo by unknown author. Reproduction from public documentation/memorial by Lear 21 at English Wikipedia ."
+   }
+  ],
+  "links": [],
+  "wikidata": [
+   {
+    "id": "Q69163529",
+    "label": "fall of the Berlin Wall",
+    "description": "historical event in November 1989 where the Berlin Wall was opened and demolished",
+    "files": [
+     "BerlinWall-BrandenburgGate.jpg",
+     "West and East Germans at the Brandenburg Gate in 1989.jpg"
+    ],
+    "category": "Fall and demolition of the Berlin Wall"
+   }
+  ]
+ }
 }

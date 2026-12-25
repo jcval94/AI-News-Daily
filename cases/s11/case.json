@@ -6173,7 +6173,10 @@
   "M:video": [
    "s11-v02",
    "s11-v03"
-  ]
+  ],
+  "F:image": [],
+  "F:video": [],
+  "F:audio": []
  },
  "cost": {
   "usd": 0,
@@ -12031,5 +12034,174 @@
     }
    ]
   }
- ]
+ ],
+ "identity_round": {
+  "rule": "identidad completa",
+  "queries": [
+   {
+    "scene_id": "s11",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Zima Blue",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later."
+   },
+   {
+    "scene_id": "s11",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Zima Blue",
+    "modality": "image",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 5,
+    "named": 1
+   },
+   {
+    "scene_id": "s11",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Zima Blue",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later."
+   },
+   {
+    "scene_id": "s11",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Zima Blue",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s11",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "Zima Blue",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s11",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "Zima Blue",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s11",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "Zima Blue",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   }
+  ],
+  "candidates": [
+   {
+    "candidate_id": "openverse:8d2f9689-8936-4c47-bed3-d05905b1fde0",
+    "modality": "image",
+    "title": "Zima Blue - Alastair Reynolds",
+    "description": "sciencefiction",
+    "creator": "RA.AZ",
+    "date": "",
+    "source_url": "https://www.flickr.com/photos/30455994@N03/14103297011",
+    "width": 662,
+    "height": 1024,
+    "duration_s": null,
+    "rights": {
+     "license": "CC BY-NC-SA 2.0",
+     "status": "ineligible",
+     "attribution": false,
+     "reason": "License is missing or incompatible with edited/public video use"
+    },
+    "searched_with": "openverse",
+    "query": "Zima Blue",
+    "credit": null
+   }
+  ],
+  "links": [
+   {
+    "url": "https://vimeo.com/458406927",
+    "modality": "video",
+    "why": "Publicado por el estudio que lo animó",
+    "ok": true,
+    "title": "Love, Death and Robots - Zima Blue // Passion Pictures",
+    "publisher": "Unlisted",
+    "publisher_url": "https://vimeo.com/unlistedartists",
+    "duration_s": 41
+   },
+   {
+    "url": "https://www.artstation.com/artwork/mq6RZZ",
+    "modality": "image",
+    "why": "Fondos del episodio, publicados por su artista",
+    "ok": false,
+    "error": "Limited: HTTP 403"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=XfgqAFdBZUw",
+    "modality": "video",
+    "why": "Fragmento del episodio",
+    "ok": false,
+    "error": "RuntimeError: HTTP 404"
+   }
+  ],
+  "wikidata": [
+   {
+    "id": "Q63105591",
+    "label": "Zima Blue",
+    "description": "short story by Alastair Reynolds, collected in Postscripts and an eponymous reader, and made into a television episode",
+    "files": [],
+    "category": null
+   },
+   {
+    "id": "Q65034716",
+    "label": "Zima Blue",
+    "description": "episode of Love, Death & Robots (S1 E14)",
+    "files": [],
+    "category": null
+   },
+   {
+    "id": "Q65034853",
+    "label": "Zima blue",
+    "description": "shade of blue with significance in an eponymous science fiction story",
+    "files": [],
+    "category": null
+   },
+   {
+    "id": "Q81943168",
+    "label": "Zima Blue and Other Stories",
+    "description": "special author-signed edition of Q8071952 with extra story \"Digital to Analogue\"",
+    "files": [],
+    "category": null
+   },
+   {
+    "id": "Q86645209",
+    "label": "Zima Blue and Other Stories",
+    "description": "first trade edition of Q8071952 (ISBN-13 978-1-59780-058-7); unlike special edition Q81943168, does not have story Q86125066",
+    "files": [],
+    "category": null
+   }
+  ]
+ }
 }

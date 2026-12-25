@@ -4875,7 +4875,7 @@
    },
    "semantic_auto": {
     "method": "CLAP + AST",
-    "score": 0.584,
+    "score": 0.56,
     "tags": [
      [
       "Music",
@@ -4903,13 +4903,14 @@
      ]
     ],
     "expected": 0.135,
-    "clap": 0.717,
+    "clap": 0.671,
     "speech": 0.002,
     "music": 0.693,
     "heard_by_human": false
    },
    "sheet": "sheets/s15-a03.png",
-   "seconds": 79.43
+   "seconds": 79.43,
+   "file": "media/s15-a03.mp3"
   },
   {
    "asset_id": "s15-a04",
@@ -5188,6 +5189,167 @@
    "file": "media/s15-a06.mp3",
    "sheet": "sheets/s15-a06.png",
    "seconds": 9.7
+  },
+  {
+   "asset_id": "s15-v05",
+   "candidate_id": "commons:114874660",
+   "scene_id": "s15",
+   "modality": "video",
+   "provider": "commons",
+   "found_by": "F",
+   "query": "56k modem",
+   "origin": "automatic",
+   "state": "TECHNICALLY_VALID",
+   "identity_in_text": true,
+   "title": "56k-modem-dial-in-server.webm",
+   "description": "56k modem accepting incoming call | Modems|Self-published work|Blinkenlights",
+   "creator": "ZOKIDIN100",
+   "date": "2022-02-01",
+   "source_url": "https://commons.wikimedia.org/wiki/File:56k-modem-dial-in-server.webm",
+   "license_raw": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Own work",
+   "restrictions": "",
+   "upstream": null,
+   "declared_not_authentic": false,
+   "rights": {
+    "license": "CC BY-SA 4.0",
+    "status": "eligible",
+    "attribution": true,
+    "reason": "CC BY-SA attribution/share-alike obligations"
+   },
+   "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/56k-modem-dial-in-server.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "bytes": 34489893,
+   "sha256": "35e15b38b361b8df2491e273ed37b67c4eca79bb2a3319b4c26735244e849c08",
+   "retrieved_at": "2026-12-25T18:48:11Z",
+   "technical": {
+    "ok": true,
+    "container": "matroska,webm",
+    "codec": "vp9",
+    "width": 1280,
+    "height": 720,
+    "source_duration_s": 83.72,
+    "fps": "30000/1001",
+    "has_audio": true,
+    "low_resolution": false,
+    "dhash": "4088a2e162c0e0d4"
+   },
+   "segment": {
+    "in_s": 38.37,
+    "out_s": 48.37,
+    "duration_s": 10.0,
+    "after_first_30s": true,
+    "chosen_by": "automatic"
+   },
+   "semantic_auto": {
+    "method": "CLIP",
+    "score": 0.923,
+    "whole_video": 0.759,
+    "label": "an external dial-up telephone modem with status lights"
+   },
+   "sheet": "sheets/s15-v05.jpg",
+   "seconds": 8.41,
+   "clip": {
+    "file": "media/s15-v05.mp4",
+    "bytes": 1331526,
+    "decoded": true,
+    "black_s": 0,
+    "frozen_s": 0
+   },
+   "file": "media/s15-v05.mp4"
+  },
+  {
+   "asset_id": "s15-a07",
+   "candidate_id": "openverse:7ec4a667-4744-41a1-a1be-e32448f7f410",
+   "scene_id": "s15",
+   "modality": "audio",
+   "provider": "openverse",
+   "found_by": "F",
+   "query": "56k modem",
+   "origin": "automatic",
+   "state": "TECHNICALLY_VALID",
+   "identity_in_text": true,
+   "title": "56kmodem take04 edit clean m44.wav",
+   "description": "56k computer connection internet modem noise",
+   "creator": "theTone",
+   "date": "",
+   "source_url": "https://freesound.org/people/theTone/sounds/209687",
+   "license_raw": "by 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": null,
+   "restrictions": null,
+   "upstream": "freesound",
+   "declared_not_authentic": false,
+   "rights": {
+    "license": "CC BY 4.0",
+    "status": "eligible",
+    "attribution": true,
+    "reason": "CC BY attribution required"
+   },
+   "media_url": "https://cdn.freesound.org/previews/209/209687_758226-hq.mp3",
+   "bytes": 688298,
+   "sha256": "c7c6f5c58f65e9d013ee927fcf6bd4d2f5b512f693f6bf0fcebebcaad4fbfcc1",
+   "retrieved_at": "2026-12-25T18:49:47Z",
+   "technical": {
+    "ok": true,
+    "container": "mp3",
+    "codec": "mp3",
+    "sample_rate_hz": 44100,
+    "channels": 1,
+    "source_duration_s": 30.52,
+    "lufs": -21.6,
+    "lra": 20.0,
+    "true_peak_db": -0.8,
+    "flat_factor": 0.0,
+    "silence_s": 3.53,
+    "silent": false,
+    "clipped": false
+   },
+   "segment": {
+    "in_s": 0.0,
+    "out_s": 12.0,
+    "duration_s": 12.0,
+    "after_first_30s": false,
+    "chosen_by": "automatic"
+   },
+   "semantic_auto": {
+    "method": "CLAP + AST",
+    "score": 1.0,
+    "tags": [
+     [
+      "Dial tone",
+      0.591
+     ],
+     [
+      "Telephone dialing, DTMF",
+      0.412
+     ],
+     [
+      "Busy signal",
+      0.309
+     ],
+     [
+      "Telephone",
+      0.12
+     ],
+     [
+      "Inside, small room",
+      0.013
+     ],
+     [
+      "Beep, bleep",
+      0.007
+     ]
+    ],
+    "expected": 0.591,
+    "clap": 1.0,
+    "speech": 0.007,
+    "music": 0.005,
+    "heard_by_human": false
+   },
+   "file": "media/s15-a07.mp3",
+   "sheet": "sheets/s15-a07.png",
+   "seconds": 11.91
   }
  ],
  "acquisition": [
@@ -5398,6 +5560,22 @@
    "bytes": 488426,
    "seconds": 9.7,
    "error": null
+  },
+  {
+   "asset_id": "s15-v05",
+   "candidate_id": "commons:114874660",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 34489893,
+   "seconds": 8.41,
+   "error": null
+  },
+  {
+   "asset_id": "s15-a07",
+   "candidate_id": "openverse:7ec4a667-4744-41a1-a1be-e32448f7f410",
+   "state": "TECHNICALLY_VALID",
+   "bytes": 688298,
+   "seconds": 11.91,
+   "error": null
   }
  ],
  "picks": {
@@ -5444,6 +5622,13 @@
   ],
   "M:audio": [
    "s15-a02"
+  ],
+  "F:video": [
+   "s15-v05"
+  ],
+  "F:audio": [
+   "s15-a03",
+   "s15-a07"
   ]
  },
  "cost": {
@@ -5498,5 +5683,420 @@
    "why": "Repone el archivo que pisó el choque de nombres",
    "asset_id": "s15-a06"
   }
- ]
+ ],
+ "identity_round": {
+  "rule": "identidad completa",
+  "queries": [
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "56k modem",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 2,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 1
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "56k modem",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 2,
+    "named": 2
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "56k dial-up modem",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "56k dial-up modem",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "V.90 modem",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "error",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later."
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "V.90 modem",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "V.92 modem",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "V.92 modem",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "56K modem handshake",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "56K modem handshake",
+    "modality": "video",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "56k modem",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 12,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "56k modem",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 4,
+    "named": 3
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "56k modem",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "56k dial-up modem",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "56k dial-up modem",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "56k dial-up modem",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "V.90 modem",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "V.90 modem",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "V.90 modem",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "V.92 modem",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "V.92 modem",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "ok",
+    "count": 1,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "V.92 modem",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "commons",
+    "query": "56K modem handshake",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "error": "API: Search is currently too busy. Please try again later.",
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "openverse",
+    "query": "56K modem handshake",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   },
+   {
+    "scene_id": "s15",
+    "strategy": "F",
+    "provider": "archive",
+    "query": "56K modem handshake",
+    "modality": "audio",
+    "origin": "automatic",
+    "status": "empty",
+    "count": 0,
+    "named": 0
+   }
+  ],
+  "candidates": [
+   {
+    "candidate_id": "commons:114874660",
+    "modality": "video",
+    "title": "56k-modem-dial-in-server.webm",
+    "description": "56k modem accepting incoming call | Modems|Self-published work|Blinkenlights",
+    "creator": "ZOKIDIN100",
+    "date": "2022-02-01",
+    "source_url": "https://commons.wikimedia.org/wiki/File:56k-modem-dial-in-server.webm",
+    "width": 1280,
+    "height": 720,
+    "duration_s": 83.724,
+    "rights": {
+     "license": "CC BY-SA 4.0",
+     "status": "eligible",
+     "attribution": true,
+     "reason": "CC BY-SA attribution/share-alike obligations"
+    },
+    "searched_with": "commons",
+    "query": "56k modem",
+    "credit": "Own work"
+   },
+   {
+    "candidate_id": "archive:TheKINProductionsTheNattoPerspectiveDec200556kmodem",
+    "modality": "video",
+    "title": "The Natto Perspective Dec. 2005 (56k modem)",
+    "description": "Public awareness has led to public finance from the US Senate. http://khalidnatto.tripod.com",
+    "creator": "The KIN Productions",
+    "date": "",
+    "source_url": "https://archive.org/details/TheKINProductionsTheNattoPerspectiveDec200556kmodem",
+    "width": null,
+    "height": null,
+    "duration_s": null,
+    "rights": {
+     "license": "CC BY-NC-ND 2.5",
+     "status": "ineligible",
+     "attribution": false,
+     "reason": "License is missing or incompatible with edited/public video use"
+    },
+    "searched_with": "archive",
+    "query": "56k modem",
+    "credit": null
+   },
+   {
+    "candidate_id": "archive:my-56k-modem",
+    "modality": "video",
+    "title": "My 56k Modem",
+    "description": "\"My 56k modem\"",
+    "creator": "Pamperchu",
+    "date": "2011-02-25T00:00:00Z",
+    "source_url": "https://archive.org/details/my-56k-modem",
+    "width": null,
+    "height": null,
+    "duration_s": null,
+    "rights": {
+     "license": "unknown",
+     "status": "unknown",
+     "attribution": false,
+     "reason": "La fuente no declara licencia"
+    },
+    "searched_with": "archive",
+    "query": "56k modem",
+    "credit": null
+   },
+   {
+    "candidate_id": "openverse:a8b99f55-610b-4ef9-930c-7b97071c1283",
+    "modality": "audio",
+    "title": "spooky 56k modem aohell.flac",
+    "description": "56k-modem aol background-sound dial-up ghost haunted matrix-encoded quadraphonic soundscape spooky",
+    "creator": "tc630",
+    "date": "",
+    "source_url": "https://freesound.org/people/tc630/sounds/370790",
+    "width": null,
+    "height": null,
+    "duration_s": 232.393,
+    "rights": {
+     "license": "CC BY 4.0",
+     "status": "eligible",
+     "attribution": true,
+     "reason": "CC BY attribution required"
+    },
+    "searched_with": "openverse",
+    "query": "56k modem",
+    "credit": null
+   },
+   {
+    "candidate_id": "openverse:7ec4a667-4744-41a1-a1be-e32448f7f410",
+    "modality": "audio",
+    "title": "56kmodem take04 edit clean m44.wav",
+    "description": "56k computer connection internet modem noise",
+    "creator": "theTone",
+    "date": "",
+    "source_url": "https://freesound.org/people/theTone/sounds/209687",
+    "width": null,
+    "height": null,
+    "duration_s": 30.517,
+    "rights": {
+     "license": "CC BY 4.0",
+     "status": "eligible",
+     "attribution": true,
+     "reason": "CC BY attribution required"
+    },
+    "searched_with": "openverse",
+    "query": "56k modem",
+    "credit": null
+   },
+   {
+    "candidate_id": "openverse:8cce0cb2-378b-43ab-b372-864cb9ff10e9",
+    "modality": "audio",
+    "title": "56k Modem.mp3",
+    "description": "56k modem mp3",
+    "creator": "BlueNeon",
+    "date": "",
+    "source_url": "https://freesound.org/people/BlueNeon/sounds/203512",
+    "width": null,
+    "height": null,
+    "duration_s": 30.026,
+    "rights": {
+     "license": "CC BY-NC 3.0",
+     "status": "ineligible",
+     "attribution": false,
+     "reason": "License is missing or incompatible with edited/public video use"
+    },
+    "searched_with": "openverse",
+    "query": "56k modem",
+    "credit": null
+   }
+  ],
+  "links": [],
+  "wikidata": []
+ }
 }
