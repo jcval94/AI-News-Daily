@@ -12,6 +12,11 @@ on:
       scenes:
         description: Escenas separadas por coma, por ejemplo s01,s02
         required: true
+      mode:
+        description: auto busca desde cero; finish baja lo elegido en review/manual.json
+        type: choice
+        options: [auto, finish]
+        default: auto
   push:
     branches: [claude/ci-script-to-media-26]
     paths: [.github/script-to-media-request.json]
@@ -35,6 +40,7 @@ jobs:
     outputs:
       scenes: ${{ steps.read.outputs.scenes }}
       code_ref: ${{ steps.read.outputs.code_ref }}
+      mode: ${{ steps.read.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,17 +50,21 @@ jobs:
           EVENT: ${{ github.event_name }}
           IN_REF: ${{ inputs.code_ref }}
           IN_SCENES: ${{ inputs.scenes }}
+          IN_MODE: ${{ inputs.mode }}
         run: |
           python3 - <<'PY'
           import json, os, re
           if os.environ["EVENT"] == "workflow_dispatch":
-              d = {"code_ref": os.environ["IN_REF"], "scenes": os.environ["IN_SCENES"]}
+              d = {"code_ref": os.environ["IN_REF"], "scenes": os.environ["IN_SCENES"], "mode": os.environ["IN_MODE"]}
           else:
               d = json.load(open(".github/script-to-media-request.json"))
           scenes = [s.strip() for s in d["scenes"].split(",") if s.strip()]
           assert scenes and all(re.fullmatch(r"s\d{2}", s) for s in scenes), "escenas inválidas"
           assert re.fullmatch(r"[0-9a-f]{40}|claude/script-to-media-26", d["code_ref"]), "referencia inválida"
+          mode = d.get("mode", "auto")
+          assert mode in ("auto", "finish"), "modo inválido"
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("mode=" + mode, file=f)
               print("scenes=" + json.dumps(scenes), file=f)
               print("code_ref=" + d["code_ref"], file=f)
           PY
@@ -62,7 +72,7 @@ jobs:
   recover:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -94,10 +104,21 @@ jobs:
         run: python -m unittest discover -s "$LAB/tests" -t . -v
       - name: Quitar las respuestas antes de buscar
         run: rm -rf "$LAB/oracle" && test ! -e "$LAB/oracle"
+      - name: Traer lo ya recuperado
+        if: needs.plan.outputs.mode == 'finish'
+        env:
+          SCENE: ${{ matrix.scene }}
+        run: |
+          git init -q /tmp/prev && cd /tmp/prev
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" "$DATA_BRANCH" && git checkout -q FETCH_HEAD
+          mkdir -p /tmp/s2m && cp -r "cases/$SCENE" "/tmp/s2m/$SCENE"
       - name: Buscar, descargar y comprobar
         env:
           SCENE: ${{ matrix.scene }}
-        run: python -m "$MOD.s2m.run_case" --scenes "$SCENE" --out /tmp/s2m
+          MODE: ${{ needs.plan.outputs.mode }}
+        run: |
+          if [ "$MODE" = finish ]; then python -m "$MOD.s2m.finish" --scenes "$SCENE" --out /tmp/s2m
+          else python -m "$MOD.s2m.run_case" --scenes "$SCENE" --out /tmp/s2m; fi
       - name: Resumen
         if: always()
         env:
