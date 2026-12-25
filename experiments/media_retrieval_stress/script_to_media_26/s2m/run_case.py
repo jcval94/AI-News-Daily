@@ -190,6 +190,7 @@ class Case:
         self.tmp = out.parent / (out.name + "-tmp") / scene["scene_id"]
         self.tmp.mkdir(parents=True, exist_ok=True)
         self.deadline, self.keep_raw = time.monotonic() + config["case_seconds"], False
+        self.reserved = []         # identificadores que no se pueden reutilizar
 
     def search(self, strategy):
         for m in MODALITIES:
@@ -203,7 +204,7 @@ class Case:
         if known:
             return known
         m = cand["modality"]
-        n = sum(a["modality"] == m for a in self.state["assets"]) + 1
+        n = max([int(a["asset_id"][-2:]) for a in self.state["assets"] + self.reserved if a["modality"] == m] or [0]) + 1
         asset = {"asset_id": f"{self.scene['scene_id']}-{m[0]}{n:02d}", "candidate_id": cand["candidate_id"], "scene_id": self.scene["scene_id"], "modality": m, "provider": cand["provider"],
                  "found_by": cand["strategy"], "query": cand["query"], "origin": cand.get("origin", "automatic"), "state": "CANDIDATE", "identity_in_text": cand["identity_in_text"],
                  **{k: cand.get(k) for k in ("title", "description", "creator", "date", "source_url", "license_raw", "license_url", "credit", "restrictions", "upstream", "declared_not_authentic")}, "rights": cand["rights"]}

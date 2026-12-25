@@ -81,7 +81,7 @@ def main(argv=None) -> int:
                 order = list(case.state["assets"])
                 if same:
                     case.state["assets"].remove(same)
-                case.keep_raw = True
+                case.keep_raw, case.reserved = True, order
                 asset = case.acquire(cand, eyes, ears)
                 case.state["assets"].remove(asset)
                 raw, temporary = asset.pop("_raw", None), asset["asset_id"]
