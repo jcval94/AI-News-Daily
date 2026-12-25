@@ -13,9 +13,9 @@ on:
         description: Escenas separadas por coma, por ejemplo s01,s02
         required: true
       mode:
-        description: auto busca desde cero; finish baja lo elegido en review/manual.json
+        description: auto busca desde cero; finish baja lo elegido en review/manual.json; identity busca solo la identidad completa
         type: choice
-        options: [auto, finish]
+        options: [auto, finish, identity]
         default: auto
   push:
     branches: [claude/ci-script-to-media-26]
@@ -62,7 +62,7 @@ jobs:
           assert scenes and all(re.fullmatch(r"s\d{2}", s) for s in scenes), "escenas inválidas"
           assert re.fullmatch(r"[0-9a-f]{40}|claude/script-to-media-26", d["code_ref"]), "referencia inválida"
           mode = d.get("mode", "auto")
-          assert mode in ("auto", "finish"), "modo inválido"
+          assert mode in ("auto", "finish", "identity"), "modo inválido"
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               print("mode=" + mode, file=f)
               print("scenes=" + json.dumps(scenes), file=f)
@@ -112,7 +112,7 @@ jobs:
       - name: Quitar las respuestas antes de buscar
         run: rm -rf "$LAB/oracle" && test ! -e "$LAB/oracle"
       - name: Traer lo ya recuperado
-        if: needs.plan.outputs.mode == 'finish'
+        if: needs.plan.outputs.mode != 'auto'
         env:
           SCENE: ${{ matrix.scene }}
         run: |
@@ -125,6 +125,7 @@ jobs:
           MODE: ${{ needs.plan.outputs.mode }}
         run: |
           if [ "$MODE" = finish ]; then python -m "$MOD.s2m.finish" --scenes "$SCENE" --out /tmp/s2m
+          elif [ "$MODE" = identity ]; then python -m "$MOD.s2m.identity" --scenes "$SCENE" --out /tmp/s2m
           else python -m "$MOD.s2m.run_case" --scenes "$SCENE" --out /tmp/s2m; fi
       - name: Resumen
         if: always()
