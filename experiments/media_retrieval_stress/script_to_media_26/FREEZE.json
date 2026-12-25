@@ -1,0 +1,49 @@
+{
+ "frozen_at": "2026-12-25T01:18-06:00",
+ "note": "Congelado antes de la primera búsqueda.",
+ "sha256": {
+  "input/script.md": "990a77410b2e053a7b3aff390fc199c558db9db1eb1869c4b19513a5409ef910",
+  "input/script.json": "d15295d3deaf52abc6cdd12eb8d0da5d353810b4aa08c45e1aec9ae7c39e8ad6",
+  "input/media_requests.json": "0fd0f5a3beb808fb2ef1412e4007408d5a656d0badc7fb8a2010cebd10d9b68e",
+  "oracle/ground_truth.json": "7f0bf1998713a7c5d6cab3f04ca72665f3e7be0d582cf8799532fed8feb7cd61",
+  "oracle/constraints.json": "167a979726bdf148be01f95d87eed32f503549c184921cb7405e5fa387470db2",
+  "config.json": "e2039a084b1388628d3c4f887caf6ed6494bd52a4fe88be07789dffb54cfc0be"
+ },
+ "changes_after_freeze": [
+  {
+   "when": "después del piloto",
+   "what": "config.json: case_seconds de 1500 a 900 y nuevo frame_seconds de 90. Solo tiempo; umbrales, topes de consultas y criterios no cambian.",
+   "why": "Una escena del piloto se atoró extrayendo fotogramas."
+  },
+  {
+   "when": "después del piloto",
+   "what": "search.py marca lo que se declara falso, recreado o hecho con IA, y D ya no lo acepta como exacto.",
+   "why": "El primer audio elegido se llamaba «Fake dial-up modem sound»."
+  },
+  {
+   "when": "después del piloto",
+   "what": "Hasta 4 esperas cuando Commons responde «too busy», y min_useful_seconds de 4 para aceptar un clip.",
+   "why": "Cerca de la mitad de las consultas a Commons fallaban por carga del servicio, y se aceptaban clips de 2.8 s."
+  },
+  {
+   "when": "después de la primera pasada de los 26",
+   "what": "Un proveedor que corta la conexión dos veces seguidas se salta en ese caso; una descarga espera 240 s en vez de 420.",
+   "why": "Openverse tardó 6 minutos en fallar por consulta en s03 y s24, y el tope de 40 minutos los dejó sin descargas."
+  },
+  {
+   "when": "después de la segunda pasada",
+   "what": "Se aceptan videos .ogv que no declaran cuadros por segundo. Un 429 detiene a ese proveedor en el caso.",
+   "why": "Error propio: 5 videos válidos se descartaron. Y s03 gastó media hora esperando a Openverse."
+  },
+  {
+   "when": "en la revisión final",
+   "what": "Una licencia que pide crédito exige que la ficha diga el autor, y «Editables» pide 720 px en el lado corto, como T12.",
+   "why": "Ambas reglas son más estrictas que las congeladas: bajan el resultado, no lo suben."
+  },
+  {
+   "when": "segunda ronda, tras la revisión de JC",
+   "what": "Se agregan input/identity_requests.json, s2m/identity.py, s2m/moment.py, s2m/second.py y review/second_round.json. Los archivos congelados no cambian.",
+   "why": "La primera ronda entregaba piezas sueltas en los casos específicos."
+  }
+ ]
+}
