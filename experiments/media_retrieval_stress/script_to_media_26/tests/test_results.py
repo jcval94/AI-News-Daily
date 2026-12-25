@@ -56,6 +56,31 @@ class Results(unittest.TestCase):
         self.assertEqual({(f["modality"], f["reason"]) for f in self.data["failures"]}, {("image", "no_paso_la_verificacion"), ("audio", "sin_candidatos")})
         self.assertFalse(any(g["counts_as_recovered"] for g in self.data["generated"]))
 
+    def test_editorial_placement_is_reported_apart_from_the_machine(self):
+        scene = {"scene_id": "s17", "moments": [{"moment_id": f"s17-m{i}", "phrase": f"f{i}", "enter_s": i, "duration_s": 4, "modalities": x, "need_kind": "exact", "editorial_alternative": ""} for i, x in ((1, ["image"]), (2, ["audio"]))]}
+        files = [{**asset(i, "image"), "verdict": "exact"} for i in (1, 2, 3)]
+        needs, placed = B.place(scene, files, [{"asset_id": "s17-i01", "moment": 1}, {"asset_id": "s17-i02", "moment": 2, "coverage": "contextual"}])
+        self.assertEqual([(n["moment_id"], n["asset_id"], n["coverage"]) for n in needs], [("s17-m1", "s17-i01", "exact"), ("s17-m2", None, "none")])
+        self.assertEqual([p["coverage"] for p in placed], ["exact", "contextual"])
+        with self.assertRaises(ValueError):      # no se rellena por encima del objetivo
+            B.place(scene, files, [{"asset_id": f"s17-i0{i}", "moment": 1} for i in (1, 2, 3)])
+        with self.assertRaises(ValueError):      # lo rechazado no se coloca
+            B.place(scene, [{**asset(1, "image"), "verdict": "reject"}], [{"asset_id": "s17-i01", "moment": 1}])
+
+    def test_sound_taken_from_a_clip_stays_dependent(self):
+        import subprocess
+        from experiments.media_retrieval_stress.script_to_media_26.s2m import finish as F
+        folder = self.tmp / "s17"
+        for d in ("media", "sheets"):
+            (folder / d).mkdir(exist_ok=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=red:s=64x64:d=5", "-f", "lavfi", "-i", "sine=440:d=5", "-shortest", str(folder / "media/s17-v01.mp4")], check=True)
+        video = {**asset(1, "video"), "file": "media/s17-v01.mp4", "segment": {"in_s": 40.0, "out_s": 45.0}}
+        case = mock.Mock(folder=folder, scene={}, config={"segment_seconds": {"audio": 12.0}, "frame_seconds": 5}, state={"assets": [video], "picks": {}})
+        got = F.derive(case, {"scene_id": "s17", "derive_from": "s17-v01"}, None)
+        self.assertEqual((got["asset_id"], got["derived_from"], got["origin"]), ("s17-a01", "s17-v01", "manual"))
+        self.assertEqual((got["segment"]["in_s"], got["segment"]["after_first_30s"]), (40.0, True))
+        self.assertEqual(got["rights"], video["rights"])
+
 
 if __name__ == "__main__":
     unittest.main()

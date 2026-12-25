@@ -109,6 +109,7 @@ function card(a){const media=a.file?(a.modality==='image'?el('img',{src:a.file,a
  return el('figure',{'data-asset':a.id},media,el('figcaption',{},el('strong',{},a.title),el('span',{class:'tag '+a.verdict},V[a.verdict]||'Sin revisar'),el('span',{class:'tag '+(a.status==='READY_FOR_LOCAL_EDIT'?'ready':'pending')},S[a.status]||a.status),
  a.modality==='audio'&&a.file?el('audio',{src:a.file,controls:true,preload:'none'}):null,
  a.phrase?el('p',{},'Para: ',el('mark',{},`«${a.phrase}»`),a.enter!=null?` · entra en ${time(a.enter)}`:''):null,
+ a.derived?el('p',{},`Sale del video ${a.derived}; no es una fuente aparte.`):null,
  a.why?el('p',{},a.why):null,
  el('p',{class:'soft'},[a.provider,a.creator,a.license,a.size,a.segment?`segmento ${time(a.segment[0])}–${time(a.segment[1])} del original`:null,a.audio,a.auto,a.cost].filter(Boolean).join(' · ')),
  a.url?el('p',{},el('a',{href:a.url,target:'_blank',rel:'noopener noreferrer'},'Ver la fuente')):null,
@@ -119,6 +120,7 @@ function scene(s){const list=s.assets.filter(passes),refs=s.references||[];
  el('dl',{},el('dt',{},'Lo que se esperaba'),el('dd',{},s.expected),el('dt',{},'Lo que entendió'),el('dd',{},s.understood),s.fact?[el('dt',{},'Dato comprobado'),el('dd',{},s.fact)]:null,el('dt',{},'Resultado'),el('dd',{},s.result)),
  list.length?el('div',{class:'assets'},list.map(card)):null,
  s.missing.length&&!assetFilter()?[el('h3',{},s.searched?'Lo que falta':'Pendiente de buscar'),el('ul',{class:'missing'},s.missing.map(m=>el('li',{},`${M[m.modality]} · «${m.phrase}». ${m.reason} `,el('span',{class:'soft'},`Alternativa: ${m.alternative}.`))))]:null,
+ (s.wrong||[]).length&&!assetFilter()?el('details',{},el('summary',{},`Lo que la máquina aceptó por error (${s.wrong.length})`),el('ul',{class:'missing'},s.wrong.map(r=>el('li',{},el('a',{href:r.url,target:'_blank',rel:'noopener noreferrer'},r.title),el('span',{class:'soft'},` · ${M[r.modality]} · ${r.reason}`))))):null,
  refs.length&&!assetFilter()?el('details',{},el('summary',{},`Solo enlaces (${refs.length})`),el('ul',{class:'missing'},refs.map(r=>el('li',{},el('a',{href:r.url,target:'_blank',rel:'noopener noreferrer'},r.title||r.url),el('span',{class:'soft'},` · ${M[r.modality]} · ${r.provider} · ${r.reason}`))))):null)}
 function draw(){const box=$('#cases');box.textContent='';let n=0,k=0;for(const s of D.scenes){if(pick.scene&&s.id!==pick.scene)continue;if(pick.found&&(pick.found==='yes')!==s.assets.some(a=>a.verdict!=='generated'))continue;if(assetFilter()&&!s.assets.some(passes))continue;n++;k+=s.assets.filter(passes).length;box.append(scene(s))}
  $('#count').textContent=`· ${n} casos, ${k} recursos`;if(!n)box.append(el('p',{style:'padding:30px 0'},'Nada coincide con esos filtros. Quita alguno para ver más.'))}

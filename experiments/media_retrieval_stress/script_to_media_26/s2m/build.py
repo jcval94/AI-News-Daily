@@ -54,12 +54,36 @@ def assign(scene: dict, assets: list[dict]) -> list[dict]:
     return needs
 
 
+def place(scene: dict, assets: list[dict], chosen: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Aplica el emparejamiento editorial de review/placements.json. Devuelve los huecos del plan y todo lo colocado.
+
+    Un recurso puede ir a un momento que no lo pedía; entonces cuenta como recurso del caso, pero no cubre ese hueco.
+    """
+    needs, by_id, placed = assign(scene, []), {a["asset_id"]: a for a in assets}, []
+    count = Counter()
+    for c in chosen:
+        a = by_id.get(c["asset_id"])
+        if not a or not a.get("file") or a["verdict"] not in ("exact", "contextual"):
+            raise ValueError(f"{c['asset_id']} no se puede colocar: falta el archivo o la revisión lo rechazó")
+        count[a["modality"]] += 1
+        if count[a["modality"]] > TARGET[a["modality"]]:
+            raise ValueError(f"{scene['scene_id']} pasa del objetivo de {a['modality']}")
+        moment = scene["moments"][c["moment"] - 1]
+        coverage = c.get("coverage") or a["verdict"]
+        placed.append({"scene_id": scene["scene_id"], "asset_id": a["asset_id"], "modality": a["modality"], "moment_id": moment["moment_id"], "phrase": moment["phrase"], "enter_s": moment["enter_s"], "coverage": coverage})
+        slot = next((n for n in needs if n["moment_id"] == moment["moment_id"] and n["modality"] == a["modality"] and not n["asset_id"]), None)
+        if slot:
+            slot.update(asset_id=a["asset_id"], coverage=coverage)
+    return needs, placed
+
+
 def build(cases_dir: Path, lab: Path = HERE) -> dict:
     scenes = read(lab / "input/media_requests.json")["scenes"]
     decisions = read(lab / "review/decisions.json", {"assets": {}})["assets"]
     relevance = read(lab / "review/relevance.json", {"candidates": {}})["candidates"]
     generated = read(lab / "generated/manifest.json", {"assets": []})["assets"]
-    queries, candidates, acquisition, assets, needs, failures, per_case = [], [], [], [], [], [], []
+    editorial = read(lab / "review/placements.json", {"scenes": {}})["scenes"]
+    queries, candidates, acquisition, assets, needs, failures, per_case, placed, machine = [], [], [], [], [], [], [], [], []
     pending = []
     for scene in scenes:
         sid = scene["scene_id"]
@@ -82,9 +106,15 @@ def build(cases_dir: Path, lab: Path = HERE) -> dict:
             row = {**a, "folder": f"cases/{sid}", "selected_by": chosen.get(a["asset_id"]), "review": review, "verdict": (review or {}).get("verdict"), "status": status(a, review),
                    "axes": {"physical": a["state"], "semantic": (review or {}).get("verdict", "sin revisar"), "rights": a["rights"]["status"]}}
             assets.append(row)
-            if row["selected_by"] and row["verdict"] in ("exact", "contextual") and a.get("file"):
+            if row["selected_by"] in ("D", "E") and a["origin"] == "automatic" and row["verdict"] in ("exact", "contextual") and a.get("file"):
                 mine.append(row)
-        filled = assign(scene, mine)
+        alone = assign(scene, mine)            # solo la máquina: la revisión únicamente descarta
+        machine += alone
+        if sid in editorial:
+            filled, here = place(scene, [a for a in assets if a["scene_id"] == sid], editorial[sid])
+        else:
+            filled, here = alone, [{k: n[k] for k in ("scene_id", "asset_id", "modality", "moment_id", "phrase", "enter_s", "coverage")} for n in alone if n["asset_id"]]
+        placed += here
         needs += filled
         for n in filled:
             if n["asset_id"]:
@@ -96,27 +126,31 @@ def build(cases_dir: Path, lab: Path = HERE) -> dict:
                       "sin_derechos_claros" if not any(c["rights"]["status"] == "eligible" for c in named) else
                       "descarga_o_decodificacion" if tried and not any(a["state"] == "TECHNICALLY_VALID" for a in tried) else "no_paso_la_verificacion")
             failures.append({**{k: n[k] for k in ("scene_id", "moment_id", "phrase", "modality", "alternative")}, "reason": reason, "candidates": len(pool), "named": len(named)})
-        per_case.append({"scene_id": sid, "searched": True, "generated": len(own), **{m: Counter(x["verdict"] for x in mine if x["modality"] == m) for m in MODALITIES},
+        per_case.append({"scene_id": sid, "searched": True, "generated": len(own), **{m: Counter(x["coverage"] for x in here if x["modality"] == m) for m in MODALITIES},
                          "seconds": round(sum(a.get("seconds") or 0 for a in case["assets"]) + sum(q["seconds"] for q in case["queries"]), 1), "cost": case.get("cost", {})})
-    metrics = measure(queries, candidates, assets, needs, per_case, relevance, decisions, cases_dir, scenes)
+    metrics = measure(queries, candidates, assets, needs, per_case, relevance, placed, machine, cases_dir)
     metrics["pending_scenes"] = pending
     metrics["generated_locally"] = Counter(g["modality"] for g in generated)
-    return {"queries": queries, "candidates": candidates, "acquisition": acquisition, "assets": assets, "needs": needs, "failures": failures, "metrics": metrics, "generated": generated}
+    return {"queries": queries, "candidates": candidates, "acquisition": acquisition, "assets": assets, "needs": needs, "placements": placed, "failures": failures, "metrics": metrics, "generated": generated}
 
 
-def measure(queries, candidates, assets, needs, per_case, relevance, decisions, cases_dir, scenes):
+def measure(queries, candidates, assets, needs, per_case, relevance, placed, machine, cases_dir):
     by_id = {a["asset_id"]: a for a in assets}
     searched = [p["scene_id"] for p in per_case if p["searched"]]
     out = {"schema_version": 1, "scenes_searched": len(searched), "scenes_total": len(per_case)}
     table = {}
     for m in MODALITIES:
         rows = [a for a in assets if a["modality"] == m]
-        used = [by_id[n["asset_id"]] for n in needs if n["modality"] == m and n["asset_id"]]
+        used = [by_id[n["asset_id"]] for n in placed if n["modality"] == m]
+        level = Counter(n["coverage"] for n in placed if n["modality"] == m)
+        alone = [n for n in machine if n["modality"] == m and n["asset_id"]]
         table[m] = {"target": TARGET[m] * 26, "found": len({c["candidate_id"] for c in candidates if c["modality"] == m and c["identity_in_text"]}),
-                    "downloaded": sum(a.get("sha256") is not None for a in rows), "valid": sum(a["state"] == "TECHNICALLY_VALID" for a in rows),
-                    "delivered": len(used), "exact": sum(a["verdict"] == "exact" for a in used), "contextual": sum(a["verdict"] == "contextual" for a in used),
+                    "downloaded": sum(a.get("sha256") is not None and not a.get("derived_from") for a in rows), "valid": sum(a["state"] == "TECHNICALLY_VALID" and not a.get("derived_from") for a in rows),
+                    "delivered": len(used), "exact": level["exact"], "contextual": level["contextual"],
                     "editable": sum(a["status"] == "READY_FOR_LOCAL_EDIT" for a in used),
-                    "scenes_with_useful": rate(len({a["scene_id"] for a in used}), len(searched)), "scenes_with_exact": rate(len({a["scene_id"] for a in used if a["verdict"] == "exact"}), len(searched))}
+                    "scenes_with_useful": rate(len({a["scene_id"] for a in used}), len(searched)), "scenes_with_exact": rate(len({n["scene_id"] for n in placed if n["modality"] == m and n["coverage"] == "exact"}), len(searched)),
+                    "machine_alone": {"delivered": len(alone), "exact": sum(n["coverage"] == "exact" for n in alone), "scenes_with_useful": rate(len({n["scene_id"] for n in alone}), len(searched))},
+                    "delivered_by_origin": Counter("derived" if a.get("derived_from") else "machine" if a["origin"] == "automatic" and a["selected_by"] in ("D", "E") else "hand" for a in used)}
     out["by_modality"] = table
     strategies = {}
     for s in "ABC":
@@ -155,13 +189,13 @@ def measure(queries, candidates, assets, needs, per_case, relevance, decisions, 
     cover = lambda kind: rate(round(sum(n["duration_s"] for n in needs if n["coverage"] == kind), 1), round(spoken, 1))
     out["coverage"] = {"needs_exact": rate(sum(n["coverage"] == "exact" for n in needs), len(needs)), "needs_contextual": rate(sum(n["coverage"] == "contextual" for n in needs), len(needs)),
                        "seconds_exact": cover("exact"), "seconds_contextual": cover("contextual")}
-    delivered = [by_id[n["asset_id"]] for n in needs if n["asset_id"]]
+    delivered = [by_id[n["asset_id"]] for n in placed]
     total = max(1, len(delivered))
     out["efficiency"] = {"useful_assets": len(delivered), "calls_per_useful": round(len(queries) / total, 2), "seconds_per_useful": round(sum(p.get("seconds", 0) for p in per_case) / total, 1),
                          "megabytes_per_useful": round(sum(a.get("bytes") or 0 for a in assets) / 1e6 / total, 1), "duplicates": sum(bool(a.get("duplicate")) for a in assets),
-                         "manual_interventions": sum(a["origin"] == "manual" or a.get("rescued_by") == "manual" or bool((a.get("review") or {}).get("use")) for a in assets), "cost_usd": 0, "paid_ai_calls": 0}
+                         "files_added_by_hand": sum(a["origin"] == "manual" for a in assets), "machine_files_rescued_by_hand": sum(a.get("rescued_by") == "manual" for a in assets), "cost_usd": 0, "paid_ai_calls": 0}
     exact_auto = [a for a in assets if a["selected_by"] == "D" and a["verdict"]]
-    has = lambda m: table[m]["scenes_with_useful"]["rate"]
+    has = lambda m: {"machine_alone": table[m]["machine_alone"]["scenes_with_useful"], "after_hand": table[m]["scenes_with_useful"]}
     out["goals"] = {"identification": {"goal": .95, "got": None, "note": "Mide el plan contra el contrato; el mismo autor escribió ambos, así que no demuestra comprensión."},
                     "accepted_precision": {"goal": .9, "got": rate(sum(a["verdict"] != "reject" for a in exact_auto), len(exact_auto))},
                     "video": {"goal": .7, "got": has("video")}, "audio": {"goal": .6, "got": has("audio")}, "image": {"goal": .85, "got": has("image")},
@@ -175,7 +209,7 @@ def write(data: dict, out: Path) -> None:
     for name, key in (("queries.jsonl", "queries"), ("candidates.jsonl", "candidates"), ("acquisition_log.jsonl", "acquisition")):
         (out / name).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in data[key]), "utf-8")
     dump = lambda name, value: (out / name).write_text(json.dumps(value, ensure_ascii=False, indent=1) + "\n", "utf-8")
-    dump("media_manifest.json", {"schema_version": 1, "assets": data["assets"], "generated_locally": data["generated"], "needs": data["needs"]})
+    dump("media_manifest.json", {"schema_version": 1, "assets": data["assets"], "generated_locally": data["generated"], "placements": data["placements"], "needs": data["needs"]})
     dump("failures.json", {"schema_version": 1, "failures": data["failures"]})
     dump("metrics.json", data["metrics"])
     with (out / "rights_report.csv").open("w", newline="", encoding="utf-8") as f:

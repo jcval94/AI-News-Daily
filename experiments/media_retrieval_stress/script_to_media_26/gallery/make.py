@@ -34,11 +34,11 @@ def describe(a: dict, need: dict | None, picks: dict) -> dict:
     t, s = a.get("technical") or {}, a.get("semantic_auto") or {}
     size = f"{t['width']}×{t['height']}" if t.get("width") else None
     audio = f"{t.get('sample_rate_hz', 0) / 1000:g} kHz, {t.get('channels')} canal{'es' if (t.get('channels') or 0) > 1 else ''}, {t.get('lufs')} LUFS, sin escucha humana" if a["modality"] == "audio" else None
-    return {"id": a["asset_id"], "modality": a["modality"], "title": a.get("title") or "Sin título", "verdict": a["verdict"], "status": a["status"], "provider": a["provider"], "creator": a.get("creator"),
+    return {"id": a["asset_id"], "modality": a["modality"], "title": a.get("title") or "Sin título", "verdict": (need or {}).get("coverage") or a["verdict"], "status": a["status"], "provider": a["provider"], "creator": a.get("creator"),
             "license": a["rights"]["license"], "url": a.get("source_url"), "file": f"{a['folder']}/{a['file']}", "sheet": f"{a['folder']}/{a['sheet']}" if a.get("sheet") else None,
             "segment": [a["segment"]["in_s"], a["segment"]["out_s"]] if a.get("segment") else None, "size": size, "audio": audio, "low": bool(t.get("low_resolution")),
-            "auto": f"puntaje automático {s['score']:.2f}" if s.get("score") is not None else None, "cost": f"{a.get('seconds', 0):.0f} s, $0" + (", elegido a mano" if a["origin"] == "manual" else ""),
-            "why": (a.get("review") or {}).get("why"), "phrase": (need or {}).get("phrase"), "enter": (need or {}).get("enter_s"), "strategies": [k[0] for k, v in picks.items() if a["asset_id"] in v]}
+            "auto": f"puntaje automático {s['score']:.2f}" if s.get("score") is not None else None, "cost": f"{a.get('seconds', 0):.0f} s, $0" + (", elegido a mano" if a["origin"] == "manual" or a["selected_by"] not in ("D", "E") else ", elegido por la máquina"),
+            "derived": a.get("derived_from"), "why": (a.get("review") or {}).get("why"), "phrase": (need or {}).get("phrase"), "enter": (need or {}).get("enter_s"), "strategies": [k[0] for k, v in picks.items() if a["asset_id"] in v]}
 
 
 def main(argv=None) -> int:
@@ -55,16 +55,18 @@ def main(argv=None) -> int:
     rules = {s["scene_id"]: s for s in read(HERE / "oracle/constraints.json")["scenes"]}
     generated = read(a.generated / "manifest.json", {"assets": []})["assets"]
     a.out.mkdir(parents=True, exist_ok=True)
-    scenes, needs = [], {n["asset_id"]: n for n in data["needs"] if n["asset_id"]}
+    scenes, needs = [], {n["asset_id"]: n for n in data["placements"]}
     for i, (sid, plan) in enumerate(plans.items(), 1):
         case = read(a.cases / sid / "case.json") or {"picks": {}, "candidates": {}}
         searched = bool(case["candidates"])
-        mine = [describe(x, needs.get(x["asset_id"]), case["picks"]) for x in data["assets"] if x["scene_id"] == sid and x.get("file") and x["selected_by"] and x["verdict"] != "reject"]
+        mine = [describe(x, needs.get(x["asset_id"]), case["picks"]) for x in data["assets"] if x["scene_id"] == sid and x["asset_id"] in needs]
         mine.sort(key=lambda x: (x["enter"] is None, x["enter"] or 0, x["verdict"] != "exact"))
         for g in generated:
             if g["scene_id"] == sid:
                 mine.append({"id": g["asset_id"], "modality": g["modality"], "title": g["title"], "verdict": "generated", "status": "GENERATED", "provider": "generado aquí", "creator": None, "license": g["license"],
                              "url": None, "file": f"originales/{g['file']}", "why": g["note"], "strategies": ["E"]})
+        wrong = [{"title": x["title"], "url": x.get("source_url"), "modality": x["modality"], "provider": x["provider"], "reason": x["review"]["why"]} for x in data["assets"]
+                 if x["scene_id"] == sid and x["selected_by"] in ("D", "E") and x["origin"] == "automatic" and x["verdict"] == "reject"]
         gaps = [f for f in data["failures"] if f["scene_id"] == sid] if searched else [n for n in data["needs"] if n["scene_id"] == sid]
         refs, seen = [], set()
         for rows in case["candidates"].values():
@@ -77,7 +79,7 @@ def main(argv=None) -> int:
         result = "Todavía no se ha buscado." if not searched else f"{len(real)} de 5 recursos útiles, {exact} exactos." if real else "Nada útil con licencia abierta."
         rule = rules[sid]
         scenes.append({"id": sid, "number": i, "name": rule["jc_name"], "narration": script[sid]["narration"], "expected": rule["exact_if"]["image"] + " " + rule["exact_if"]["video"], "understood": plan["planner"]["interpretation"],
-                       "fact": rule["factual_note"], "result": result, "searched": searched, "assets": mine, "references": refs,
+                       "fact": rule["factual_note"], "result": result, "searched": searched, "assets": mine, "references": refs, "wrong": wrong,
                        "missing": [{"modality": m["modality"], "phrase": m["phrase"], "alternative": m["alternative"].rstrip("."), "reason": WHY.get(m.get("reason"), "")} for m in gaps]})
     done = sum(s["searched"] for s in scenes)
     lead = (f"{done} de 26 casos buscados con red. " if done else "Todavía sin búsquedas con red: los 26 casos están pendientes. ") + "Aquí puedes ver, escuchar y calificar cada recurso."
