@@ -142,7 +142,7 @@ def check_audio(raw, folder, asset, scene, ears, config):
     length = min(want, duration)
     windows = []
     if ears:
-        count = max(1, min(14, int(duration / (length * .75))))
+        count = max(1, min(8, int(duration / (length * .75))))
         for i in range(count):
             r = ears.score(raw, (duration - length) * (i / max(1, count - 1)), length, scene["verify"]["clap_positive"], scene["verify"]["clap_negative"], scene["verify"]["audioset_expected"])
             if r:
@@ -164,7 +164,7 @@ def check_audio(raw, folder, asset, scene, ears, config):
 
 def accepted(asset, config) -> bool:
     t, s = asset.get("technical") or {}, asset.get("semantic_auto") or {}
-    if asset["state"] != "TECHNICALLY_VALID" or t.get("silent"):
+    if asset["state"] != "TECHNICALLY_VALID" or t.get("silent") or asset.get("declared_not_authentic"):
         return False
     return s.get("score", 0) >= config["clip_accept" if asset["modality"] != "audio" else "clap_accept"]
 
@@ -196,7 +196,7 @@ class Case:
         n = sum(a["modality"] == m for a in self.state["assets"]) + 1
         asset = {"asset_id": f"{self.scene['scene_id']}-{m[0]}{n:02d}", "candidate_id": cand["candidate_id"], "scene_id": self.scene["scene_id"], "modality": m, "provider": cand["provider"],
                  "found_by": cand["strategy"], "query": cand["query"], "origin": cand.get("origin", "automatic"), "state": "CANDIDATE", "identity_in_text": cand["identity_in_text"],
-                 **{k: cand.get(k) for k in ("title", "description", "creator", "date", "source_url", "license_raw", "license_url", "credit", "restrictions", "upstream")}, "rights": cand["rights"]}
+                 **{k: cand.get(k) for k in ("title", "description", "creator", "date", "source_url", "license_raw", "license_url", "credit", "restrictions", "upstream", "declared_not_authentic")}, "rights": cand["rights"]}
         started, raw = time.monotonic(), self.tmp / f"{cand['modality']}-{len(self.state['assets'])}{EXT[m]}"
         log = {"asset_id": asset["asset_id"], "candidate_id": cand["candidate_id"]}
         try:
@@ -274,6 +274,9 @@ class Case:
                 picks[key] = [a["asset_id"] for a in self.dedupe(extra)[:want - len(good)]]
             save(self.path, self.state)
         chosen = {i for k, v in picks.items() if k[0] in "DE" for i in v}
+        # El sonido pesa poco: se guardan también los tres mejores, para que la revisión pueda cambiar la elección.
+        heard = [a for a in self.state["assets"] if a["modality"] == "audio" and a["state"] == "TECHNICALLY_VALID" and not a["technical"].get("silent")]
+        spare = {a["asset_id"] for a in sorted(heard, key=lambda a: -a["semantic_auto"]["score"])[:3]}
         for a in self.state["assets"]:
             raw = a.pop("_raw", None)
             if raw and Path(raw).exists():
@@ -286,6 +289,8 @@ class Case:
                     except Exception as error:
                         a["clip"] = {"error": str(error)[:200]}
                 Path(raw).unlink()
+            if a["modality"] == "audio" and a["asset_id"] in spare:
+                continue
             if a["modality"] != "video" and a["asset_id"] not in chosen and a.get("file"):
                 keep = self.folder / a["file"]
                 if a["modality"] == "image" and keep.exists():

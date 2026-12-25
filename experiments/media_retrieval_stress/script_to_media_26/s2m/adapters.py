@@ -57,6 +57,7 @@ def commons(web, query, modality, limit):
     words = re.findall(r"[^\W_]+", query, re.UNICODE)
     data = web.json(COMMONS, generator="search", gsrsearch=" ".join(f'"{w}"' for w in words) + f" filetype:{FILETYPE[modality]}",
                     gsrnamespace=6, gsrlimit=limit, **PROPS)
+    web.raw_hits = len((data.get("query") or {}).get("pages", []))
     return _commons_rows(data, modality, "commons")
 
 

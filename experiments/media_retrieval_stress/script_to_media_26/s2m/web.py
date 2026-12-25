@@ -43,6 +43,7 @@ class Web:
         self.cache, self.pause, self.last = Path(cache), pause, {}
         self.cache.mkdir(parents=True, exist_ok=True)
         self.requests = self.cache_hits = self.bytes = 0
+        self.raw_hits = None      # lo que devolvió el proveedor antes de filtrar por tipo de archivo
 
     def _wait(self, host):
         gap = self.pause - (time.monotonic() - self.last.get(host, 0))
@@ -73,7 +74,7 @@ class Web:
 
     def json(self, base: str, **params) -> dict:
         url = base + ("?" + urllib.parse.urlencode(params, doseq=True) if params else "")
-        path = self.cache / (hashlib.sha256(url.encode()).hexdigest()[:32] + ".json")
+        path = self.cache / (hashlib.sha256(url.encode()).hexdigest()[:32] + ".v2.json")
         if path.exists():
             self.cache_hits += 1
             return json.loads(path.read_text("utf-8"))
@@ -82,6 +83,9 @@ class Web:
         if len(raw) > 12_000_000:
             raise RuntimeError("respuesta demasiado grande")
         data = json.loads(raw)
+        if isinstance(data, dict) and data.get("error"):
+            detail = data["error"]
+            raise RuntimeError("API: " + str(detail.get("info") or detail.get("code") if isinstance(detail, dict) else detail)[:160])
         path.write_text(json.dumps(data, ensure_ascii=False), "utf-8")
         return data
 

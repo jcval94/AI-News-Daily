@@ -10,6 +10,10 @@ import unicodedata
 from . import adapters, rights
 
 
+# Añadido después del piloto: el primer módem que eligió la máquina se llamaba «Fake dial-up modem sound».
+NOT_AUTHENTIC = re.compile(r"\b(fake|synthesi[sz]ed|re-?creat(ed|ion)|imitat(ed|ion) by|ai[- ]generated|made with (ai|midjourney|dall)|parody|replica sound)\b", re.I)
+
+
 def norm(text) -> str:
     text = unicodedata.normalize("NFKD", str(text or "").casefold())
     return " ".join(re.findall(r"[^\W_]+", "".join(c for c in text if not unicodedata.combining(c))))
@@ -37,7 +41,7 @@ def queries(scene: dict, strategy: str, modality: str, config: dict) -> list[tup
 def _cached(web, provider, query, modality, limit, trusted):
     """Los adaptadores productivos no tienen caché; se guarda su respuesta completa, errores aparte."""
     key = hashlib.sha256(f"{provider}|{query}|{modality}|{limit}".encode()).hexdigest()[:32]
-    path = web.cache / f"q-{key}.json"
+    path = web.cache / f"q2-{key}.json"
     if path.exists():
         web.cache_hits += 1
         return json.loads(path.read_text("utf-8")), True
@@ -56,9 +60,10 @@ def run_strategy(web, scene, strategy, modality, config, log):
     pools = []
     for provider, query in queries(scene, strategy, modality, config):
         started, entry = time.monotonic(), {"scene_id": scene["scene_id"], "strategy": strategy, "modality": modality, "provider": provider, "query": query, "origin": "automatic"}
+        web.raw_hits = None
         try:
             rows, hit = _cached(web, provider, query, modality, config["results_per_call"], config["archive_trusted_collections"])
-            entry.update(status="ok" if rows else "empty", count=len(rows), cached=hit)
+            entry.update(status="ok" if rows else "empty", count=len(rows), cached=hit, raw_hits=web.raw_hits)
         except Exception as error:
             rows = []
             entry.update(status="error", count=0, cached=False, error=re.sub(r"https?://\S+", "[url]", f"{type(error).__name__}: {error}")[:200])
@@ -76,6 +81,7 @@ def run_strategy(web, scene, strategy, modality, config, log):
                     merged.append(r)
     trusted = set(config["archive_trusted_collections"])
     for r in merged:
+        r["declared_not_authentic"] = bool(NOT_AUTHENTIC.search(f"{r['title']} {r['description']}"))
         r["identity_in_text"], r["lexical_score"] = lexical(scene, r)
         r["rights"] = rights.assess(r, scene["underlying_ip"] and strategy != "E", bool(trusted & set(r.get("collections") or [])) or "radio-aporee-maps" in (r.get("collections") or []))
     if strategy in ("B", "C"):
