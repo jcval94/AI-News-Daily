@@ -24,6 +24,21 @@ def rate(n, d):
     return {"n": n, "of": d, "rate": round(n / d, 3) if d else None}
 
 
+def hold(asset: dict, review: dict | None) -> str | None:
+    """Motivo para no usar un archivo aunque su licencia sea abierta."""
+    if (review or {}).get("rights_hold"):
+        return review["rights_hold"]
+    if asset["rights"]["status"] == "eligible" and asset["rights"].get("attribution") and not (asset.get("creator") or "").strip():
+        return "La licencia pide dar crédito y la ficha no dice quién es el autor."
+    return None
+
+
+def small(asset: dict) -> bool:
+    """La biblioteca de producción (T12) pide 720 px en el lado corto."""
+    t = asset.get("technical") or {}
+    return asset["modality"] != "audio" and min(t.get("width") or 0, t.get("height") or 0) < 720
+
+
 def status(asset: dict, review: dict | None) -> str:
     """Un resumen legible. Los tres ejes se guardan aparte y nunca se pierden."""
     if review and review["verdict"] == "reject":
@@ -32,7 +47,7 @@ def status(asset: dict, review: dict | None) -> str:
         return asset["state"]
     if not review:
         return "TECHNICALLY_VALID"
-    if asset["rights"]["status"] != "eligible" or review.get("rights_hold"):
+    if asset["rights"]["status"] != "eligible" or hold(asset, review):
         return "RIGHTS_PENDING"
     return "READY_FOR_LOCAL_EDIT"
 
@@ -63,7 +78,7 @@ def place(scene: dict, assets: list[dict], chosen: list[dict]) -> tuple[list[dic
     count = Counter()
     for c in chosen:
         a = by_id.get(c["asset_id"])
-        if not a or not a.get("file") or a["verdict"] not in ("exact", "contextual") or (a.get("review") or {}).get("rights_hold"):
+        if not a or not a.get("file") or a["verdict"] not in ("exact", "contextual") or hold(a, a.get("review")):
             raise ValueError(f"{c['asset_id']} no se puede colocar: falta el archivo, la revisión lo rechazó o hay duda de derechos")
         count[a["modality"]] += 1
         if count[a["modality"]] > TARGET[a["modality"]]:
@@ -104,9 +119,9 @@ def build(cases_dir: Path, lab: Path = HERE) -> dict:
         for a in case["assets"]:
             review = decisions.get(a["asset_id"])
             row = {**a, "folder": f"cases/{sid}", "selected_by": chosen.get(a["asset_id"]), "review": review, "verdict": (review or {}).get("verdict"), "status": status(a, review),
-                   "axes": {"physical": a["state"], "semantic": (review or {}).get("verdict", "sin revisar"), "rights": "review_required" if (review or {}).get("rights_hold") else a["rights"]["status"]}}
+                   "axes": {"physical": a["state"], "semantic": (review or {}).get("verdict", "sin revisar"), "rights": "review_required" if hold(a, review) else a["rights"]["status"]}}
             assets.append(row)
-            if row["selected_by"] in ("D", "E") and a["origin"] == "automatic" and row["verdict"] in ("exact", "contextual") and a.get("file") and not (review or {}).get("rights_hold"):
+            if row["selected_by"] in ("D", "E") and a["origin"] == "automatic" and row["verdict"] in ("exact", "contextual") and a.get("file") and not hold(a, review):
                 mine.append(row)
         alone = assign(scene, mine)            # solo la máquina: la revisión únicamente descarta
         machine += alone
@@ -147,7 +162,7 @@ def measure(queries, candidates, assets, needs, per_case, relevance, placed, mac
         table[m] = {"target": TARGET[m] * 26, "found": len({c["candidate_id"] for c in candidates if c["modality"] == m and c["identity_in_text"]}),
                     "downloaded": sum(a.get("sha256") is not None and not a.get("derived_from") for a in rows), "valid": sum(a["state"] == "TECHNICALLY_VALID" and not a.get("derived_from") for a in rows),
                     "delivered": len(used), "exact": level["exact"], "contextual": level["contextual"],
-                    "editable": sum(a["status"] == "READY_FOR_LOCAL_EDIT" for a in used),
+                    "usable": sum(a["status"] == "READY_FOR_LOCAL_EDIT" for a in used), "editable": sum(a["status"] == "READY_FOR_LOCAL_EDIT" and not small(a) for a in used),
                     "scenes_with_useful": rate(len({a["scene_id"] for a in used}), len(searched)), "scenes_with_exact": rate(len({n["scene_id"] for n in placed if n["modality"] == m and n["coverage"] == "exact"}), len(searched)),
                     "machine_alone": {"delivered": len(alone), "exact": sum(n["coverage"] == "exact" for n in alone), "scenes_with_useful": rate(len({n["scene_id"] for n in alone}), len(searched))},
                     "delivered_by_origin": Counter("derived" if a.get("derived_from") else "machine" if a["origin"] == "automatic" and a["selected_by"] in ("D", "E") else "hand" for a in used)}
@@ -217,7 +232,7 @@ def write(data: dict, out: Path) -> None:
         w = csv.writer(f)
         w.writerow(["recurso", "caso", "modalidad", "fuente", "autor", "licencia", "derechos", "motivo", "credito", "url", "sha256"])
         for a in data["assets"]:
-            w.writerow([a["asset_id"], a["scene_id"], a["modality"], a["provider"], a.get("creator"), a["rights"]["license"], a["axes"]["rights"], (a.get("review") or {}).get("rights_hold") or a["rights"]["reason"],
+            w.writerow([a["asset_id"], a["scene_id"], a["modality"], a["provider"], a.get("creator"), a["rights"]["license"], a["axes"]["rights"], hold(a, a.get("review")) or a["rights"]["reason"],
                         credit(a) if a["rights"].get("attribution") else "", a.get("source_url"), a.get("sha256")])
     with (out / "evaluation.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)

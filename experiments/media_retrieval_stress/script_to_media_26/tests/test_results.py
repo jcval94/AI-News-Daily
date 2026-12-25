@@ -72,6 +72,9 @@ class Results(unittest.TestCase):
         self.assertEqual(B.status(a, {"verdict": "exact"}), "READY_FOR_LOCAL_EDIT")
         self.assertEqual(B.status(a, {"verdict": "exact", "rights_hold": "el video dice «All rights reserved»"}), "RIGHTS_PENDING")
 
+        self.assertEqual(B.status({**a, "creator": ""}, {"verdict": "exact"}), "RIGHTS_PENDING")      # CC BY sin autor: no hay a quién dar crédito
+        self.assertEqual(B.status({**a, "creator": "", "rights": {**RIGHTS, "attribution": False}}, {"verdict": "exact"}), "READY_FOR_LOCAL_EDIT")
+
     def test_sound_taken_from_a_clip_stays_dependent(self):
         import subprocess
         from experiments.media_retrieval_stress.script_to_media_26.s2m import finish as F

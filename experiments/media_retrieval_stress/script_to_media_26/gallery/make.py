@@ -11,7 +11,7 @@ import shutil
 import zipfile
 from pathlib import Path
 
-from ..s2m.build import HERE, build, credit, read
+from ..s2m.build import HERE, build, credit, read, small
 
 WHY = {"sin_candidatos": "Ningún proveedor devolvió candidatos.", "ninguno_nombra_la_identidad": "Hubo resultados, pero ninguno nombra lo que pide la escena.",
        "sin_derechos_claros": "Existe, pero sin una licencia abierta comprobada.", "descarga_o_decodificacion": "Se encontró, pero no se pudo bajar o abrir.",
@@ -36,7 +36,7 @@ def describe(a: dict, need: dict | None, picks: dict) -> dict:
     audio = f"{t.get('sample_rate_hz', 0) / 1000:g} kHz, {t.get('channels')} canal{'es' if (t.get('channels') or 0) > 1 else ''}, {t.get('lufs')} LUFS, sin escucha humana" if a["modality"] == "audio" else None
     return {"id": a["asset_id"], "modality": a["modality"], "title": a.get("title") or "Sin título", "verdict": (need or {}).get("coverage") or a["verdict"], "status": a["status"], "provider": a["provider"], "creator": a.get("creator"),
             "license": a["rights"]["license"], "url": a.get("source_url"), "file": f"{a['folder']}/{a['file']}", "sheet": f"{a['folder']}/{a['sheet']}" if a.get("sheet") else None,
-            "segment": [a["segment"]["in_s"], a["segment"]["out_s"]] if a.get("segment") else None, "size": size, "audio": audio, "low": bool(t.get("low_resolution")),
+            "segment": [a["segment"]["in_s"], a["segment"]["out_s"]] if a.get("segment") else None, "size": size, "audio": audio, "low": small(a),
             "auto": f"puntaje automático {s['score']:.2f}" if s.get("score") is not None else None, "cost": f"{a.get('seconds', 0):.0f} s, $0" + (", elegido a mano" if a["origin"] == "manual" or a["selected_by"] not in ("D", "E") else ", elegido por la máquina"),
             "derived": a.get("derived_from"), "why": (a.get("review") or {}).get("why"), "phrase": (need or {}).get("phrase"), "enter": (need or {}).get("enter_s"), "strategies": [k[0] for k, v in picks.items() if a["asset_id"] in v]}
 
