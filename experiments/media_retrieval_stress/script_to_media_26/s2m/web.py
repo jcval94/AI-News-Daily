@@ -43,6 +43,7 @@ class Web:
         self.cache, self.pause, self.last = Path(cache), pause, {}
         self.cache.mkdir(parents=True, exist_ok=True)
         self.requests = self.cache_hits = self.bytes = 0
+        self.down = {}
         self.raw_hits = None      # lo que devolvió el proveedor antes de filtrar por tipo de archivo
 
     def _wait(self, host):
@@ -51,7 +52,7 @@ class Web:
             time.sleep(gap)
         self.last[host] = time.monotonic()
 
-    def _open(self, url, hosts, timeout, tries=3):
+    def _open(self, url, hosts, timeout, tries=2):
         host = urllib.parse.urlsplit(url).hostname
         for attempt in range(tries):
             self._wait(host)
@@ -89,7 +90,7 @@ class Web:
         path.write_text(json.dumps(data, ensure_ascii=False), "utf-8")
         return data
 
-    def download(self, url: str, target: Path, limit: int, wall: float = 420) -> dict:
+    def download(self, url: str, target: Path, limit: int, wall: float = 240) -> dict:
         started, digest, size = time.monotonic(), hashlib.sha256(), 0
         partial = target.with_name(target.name + ".part")
         with self._open(url, MEDIA_HOSTS, 60) as response, partial.open("wb") as out:

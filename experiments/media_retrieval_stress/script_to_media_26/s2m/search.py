@@ -52,7 +52,7 @@ def _cached(web, provider, query, modality, limit, trusted):
             return rows, False
         except Exception as error:
             busy = "too busy" in str(error)          # Commons limita así las búsquedas desde direcciones compartidas
-            if attempt == (4 if busy else 2) or not (busy or re.search(r"429|rate|red:|50\d|timed? ?out", str(error), re.I)):
+            if attempt == (4 if busy else 2) or not (busy or re.search(r"429|rate|50\d", str(error), re.I)):
                 raise
             web.waits = getattr(web, "waits", 0) + 1
             time.sleep((8, 16, 30, 45)[attempt] if busy else 6 * (attempt + 1))
@@ -63,11 +63,20 @@ def run_strategy(web, scene, strategy, modality, config, log):
     for provider, query in queries(scene, strategy, modality, config):
         started, entry = time.monotonic(), {"scene_id": scene["scene_id"], "strategy": strategy, "modality": modality, "provider": provider, "query": query, "origin": "automatic"}
         web.raw_hits = None
+        family = provider.split("_")[0]
+        if web.down.get(family, 0) >= 2:
+            entry.update(status="skipped_provider_down", count=0, cached=False, seconds=0)
+            log.append(entry)
+            pools.append([])
+            continue
         try:
             rows, hit = _cached(web, provider, query, modality, config["results_per_call"], config["archive_trusted_collections"])
+            web.down[family] = 0
             entry.update(status="ok" if rows else "empty", count=len(rows), cached=hit, raw_hits=web.raw_hits)
         except Exception as error:
             rows = []
+            if "red:" in str(error):
+                web.down[family] = web.down.get(family, 0) + 1      # dos cortes seguidos: ese proveedor se da por caído en este caso
             entry.update(status="error", count=0, cached=False, error=re.sub(r"https?://\S+", "[url]", f"{type(error).__name__}: {error}")[:200])
         entry["seconds"] = round(time.monotonic() - started, 2)
         log.append(entry)
