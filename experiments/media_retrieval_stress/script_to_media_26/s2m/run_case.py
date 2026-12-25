@@ -189,7 +189,7 @@ class Case:
         self.state = json.loads(self.path.read_text("utf-8")) if self.path.exists() else {"scene_id": scene["scene_id"], "queries": [], "candidates": {}, "assets": [], "acquisition": []}
         self.tmp = out.parent / (out.name + "-tmp") / scene["scene_id"]
         self.tmp.mkdir(parents=True, exist_ok=True)
-        self.deadline = time.monotonic() + config["case_seconds"]
+        self.deadline, self.keep_raw = time.monotonic() + config["case_seconds"], False
 
     def search(self, strategy):
         for m in MODALITIES:
@@ -220,7 +220,7 @@ class Case:
         except Exception as error:
             asset["error"] = re.sub(r"https?://\S+", "[url]", f"{type(error).__name__}: {error}")[:220]
         asset["seconds"] = round(time.monotonic() - started, 2)
-        if m == "video" and asset["state"] == "TECHNICALLY_VALID":
+        if (m == "video" or self.keep_raw) and asset["state"] == "TECHNICALLY_VALID":
             asset["_raw"] = str(raw)
         else:
             raw.unlink(missing_ok=True)

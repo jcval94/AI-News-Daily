@@ -77,31 +77,46 @@ def main(argv=None) -> int:
                 cand = find(case, entry)
                 if cand["rights"]["status"] != "eligible":
                     raise PermissionError("derechos: " + cand["rights"]["reason"])
-                case.state["assets"], before = [x for x in case.state["assets"] if x["candidate_id"] != cand["candidate_id"] or x["modality"] != cand["modality"] or x.get("file")], case.state["assets"]
                 same = next((x for x in case.state["assets"] if x["candidate_id"] == cand["candidate_id"] and x["modality"] == cand["modality"]), None)
+                order = list(case.state["assets"])
                 if same:
                     case.state["assets"].remove(same)
-                number = max([int(x["asset_id"][-2:]) for x in before if x["modality"] == cand["modality"]] or [0]) + 1
+                case.keep_raw = True
                 asset = case.acquire(cand, eyes, ears)
-                asset["asset_id"], old = f"{sid}-{cand['modality'][0]}{number:02d}", asset["asset_id"]
+                case.state["assets"].remove(asset)
+                raw, temporary = asset.pop("_raw", None), asset["asset_id"]
+                if asset["state"] != "TECHNICALLY_VALID":
+                    case.state["assets"] = order
+                    raise RuntimeError(asset.get("error") or asset["state"])
+                number = max([int(x["asset_id"][-2:]) for x in order if x["modality"] == cand["modality"]] or [0]) + 1
+                asset["asset_id"] = same["asset_id"] if same else f"{sid}-{cand['modality'][0]}{number:02d}"
                 for field in ("file", "sheet"):
                     if asset.get(field):
                         path = case.folder / asset[field]
-                        path = path.rename(path.with_name(path.name.replace(old, asset["asset_id"])))
+                        path = path.replace(path.with_name(path.name.replace(temporary, asset["asset_id"])))
                         asset[field] = f"{path.parent.name}/{path.name}"
-                if asset["state"] != "TECHNICALLY_VALID":
-                    raise RuntimeError(asset.get("error") or asset["state"])
-                raw = asset.pop("_raw", None)
-                if raw:
-                    if entry.get("in_s") is not None:
-                        asset["segment"] = {"in_s": entry["in_s"], "out_s": entry["out_s"], "duration_s": round(entry["out_s"] - entry["in_s"], 2), "after_first_30s": entry["in_s"] > 30, "chosen_by": "manual"}
+                if entry.get("in_s") is not None and asset["modality"] != "image":
+                    asset["segment"] = {"in_s": entry["in_s"], "out_s": entry["out_s"], "duration_s": round(entry["out_s"] - entry["in_s"], 2), "after_first_30s": entry["in_s"] > 30, "chosen_by": "manual"}
+                    if asset["modality"] == "audio":
+                        av.export_audio(Path(raw), entry["in_s"], asset["segment"]["duration_s"], case.folder / asset["file"])
+                        level = av.loudness(case.folder / asset["file"])
+                        asset["technical"].update({k: level[k] for k in ("lufs", "lra", "true_peak_db", "flat_factor", "silence_s")})
+                        av.spectrogram(case.folder / asset["file"], case.folder / asset["sheet"])
+                if asset["modality"] == "video":
                     clip = case.folder / "media" / f"{asset['asset_id']}.mp4"
                     av.export_clip(Path(raw), asset["segment"]["in_s"], asset["segment"]["duration_s"], clip)
                     asset["clip"] = {"file": f"media/{clip.name}", "bytes": clip.stat().st_size, **av.decode_clip(clip)}
                     asset["file"] = asset["clip"]["file"]
-                    Path(raw).unlink()
-                asset["origin"] = "manual"
-                case.state["picks"].setdefault(f"M:{cand['modality']}", []).append(asset["asset_id"])
+                Path(raw).unlink(missing_ok=True)
+                if same:                       # ya lo había bajado la máquina: conserva su identificador y su origen, y se anota quién lo rescató
+                    asset.update({k: same[k] for k in ("found_by", "query", "origin")}, rescued_by="manual")
+                    case.state["assets"] = [asset if x is same else x for x in order]
+                else:
+                    asset["origin"] = "manual"
+                    case.state["assets"] = order + [asset]
+                picked = case.state["picks"].setdefault(f"M:{cand['modality']}", [])
+                if asset["asset_id"] not in picked:
+                    picked.append(asset["asset_id"])
                 note.update(ok=True, asset_id=asset["asset_id"])
             except Exception as error:
                 note["error"] = f"{type(error).__name__}: {error}"[:500]

@@ -159,7 +159,7 @@ def measure(queries, candidates, assets, needs, per_case, relevance, decisions, 
     total = max(1, len(delivered))
     out["efficiency"] = {"useful_assets": len(delivered), "calls_per_useful": round(len(queries) / total, 2), "seconds_per_useful": round(sum(p.get("seconds", 0) for p in per_case) / total, 1),
                          "megabytes_per_useful": round(sum(a.get("bytes") or 0 for a in assets) / 1e6 / total, 1), "duplicates": sum(bool(a.get("duplicate")) for a in assets),
-                         "manual_interventions": sum(a["origin"] == "manual" for a in assets), "cost_usd": 0, "paid_ai_calls": 0}
+                         "manual_interventions": sum(a["origin"] == "manual" or a.get("rescued_by") == "manual" or bool((a.get("review") or {}).get("use")) for a in assets), "cost_usd": 0, "paid_ai_calls": 0}
     exact_auto = [a for a in assets if a["selected_by"] == "D" and a["verdict"]]
     has = lambda m: table[m]["scenes_with_useful"]["rate"]
     out["goals"] = {"identification": {"goal": .95, "got": None, "note": "Mide el plan contra el contrato; el mismo autor escribió ambos, así que no demuestra comprensión."},
