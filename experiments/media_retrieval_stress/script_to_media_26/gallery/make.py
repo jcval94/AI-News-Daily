@@ -8,13 +8,25 @@ import argparse
 import base64
 import json
 import shutil
+import zipfile
 from pathlib import Path
 
-from ..s2m.build import HERE, build, read
+from ..s2m.build import HERE, build, credit, read
 
 WHY = {"sin_candidatos": "Ningún proveedor devolvió candidatos.", "ninguno_nombra_la_identidad": "Hubo resultados, pero ninguno nombra lo que pide la escena.",
        "sin_derechos_claros": "Existe, pero sin una licencia abierta comprobada.", "descarga_o_decodificacion": "Se encontró, pero no se pudo bajar o abrir.",
        "no_paso_la_verificacion": "Lo descargado no corresponde a la frase."}
+READ = """DEL GUION AL MEDIO · 26 casos
+
+1. Descomprime la carpeta completa en una computadora.
+2. Abre index.html con Chrome, Edge, Firefox o Safari.
+3. Califica. Tus notas se guardan en ese navegador; usa Exportar para llevártelas.
+
+CREDITOS.csv trae el autor, la licencia y el enlace de cada archivo. Las licencias CC BY y CC BY-SA piden dar crédito,
+y CC BY-SA pide además compartir la obra derivada con la misma licencia.
+Los archivos de "originales" son ilustraciones y sonidos hechos en el laboratorio, no material de archivo.
+Ningún audio ha sido escuchado por una persona todavía.
+"""
 MIME = {".jpg": "image/jpeg", ".png": "image/png", ".mp4": "video/mp4", ".mp3": "audio/mpeg"}
 
 
@@ -35,6 +47,7 @@ def main(argv=None) -> int:
     p.add_argument("--generated", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--embed", action="store_true")
+    p.add_argument("--zip", type=Path, help="además, un ZIP con la galería, los medios y los créditos")
     a = p.parse_args(argv)
     data = build(a.cases)
     script = {s["id"].split(":")[1]: s for s in read(HERE / "input/script.json")["scenes"]}
@@ -85,6 +98,20 @@ def main(argv=None) -> int:
                     shutil.copy(source, target)
     text = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     (a.out / "index.html").write_text((HERE / "gallery/template.html").read_text("utf-8").replace("/*DATA*/", text), "utf-8")
+    if a.zip:
+        shown = {x["id"] for s in scenes for x in s["assets"]}
+        lines = ["recurso,caso,uso,credito"]
+        for x in data["assets"]:
+            if x["asset_id"] in shown:
+                need = needs.get(x["asset_id"])
+                lines.append(",".join('"' + str(v).replace('"', "'") + '"' for v in (x["asset_id"], x["scene_id"], x["verdict"] + (f" para «{need['phrase']}»" if need else ""), credit(x))))
+        (a.out / "CREDITOS.csv").write_text("\n".join(lines) + "\n", "utf-8-sig")
+        (a.out / "LEEME.txt").write_text(READ, "utf-8")
+        a.zip.unlink(missing_ok=True)
+        with zipfile.ZipFile(a.zip, "w", zipfile.ZIP_STORED) as z:
+            for f in sorted(a.out.rglob("*")):
+                if f.is_file():
+                    z.write(f, "Del guion al medio/" + f.relative_to(a.out).as_posix())
     print(f"galería con {sum(len(s['assets']) for s in scenes)} recursos en {a.out}")
     return 0
 
