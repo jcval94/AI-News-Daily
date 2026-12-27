@@ -19,7 +19,7 @@ class EditorialLanguageContractTests(unittest.TestCase):
 
     def test_historical_context_is_curated_and_source_backed(self) -> None:
         discourse = Path("editorial/discourse_profile.md").read_text(encoding="utf-8").lower()
-        self.assertIn("apertura: tensión/escena → misterio → evidencia temprana", discourse)
+        self.assertIn("apertura: personas con nombre → decisión abierta → evidencia temprana", discourse)
         self.assertIn('placement="narrative_turn"', discourse)
         self.assertIn("referentes históricos curados", discourse)
         self.assertIn("plato.stanford.edu", discourse)
@@ -35,16 +35,16 @@ class EditorialLanguageContractTests(unittest.TestCase):
         self.assertIn("fact, interpretation, hypothesis, and uncertainty", agent)
         self.assertIn("punzadura", agent)  # explicit negative example, not target vocabulary
 
-    def test_essay_is_primary_and_news_is_evidence(self) -> None:
+    def test_story_is_primary_and_news_is_evidence(self) -> None:
         voice = Path("editorial/voice_profile.md").read_text(encoding="utf-8").lower()
         discourse = Path("editorial/discourse_profile.md").read_text(encoding="utf-8").lower()
         agent = Path("app/agent.py").read_text(encoding="utf-8").lower()
 
         self.assertIn("la noticia no es el producto", voice)
         self.assertIn("la noticia es evidencia", voice)
-        self.assertIn("tensión humana o escena concreta → misterio → evidencia actual fuerte → narrative memory como giro/reencuadre → tesis evolucionada", discourse)
+        self.assertIn("personas con nombre ante una decisión → misterio → evidencia actual fuerte → narrative memory como giro/reencuadre → lo que ahora sabemos → cómo termina la historia del inicio", discourse)
         self.assertIn("news is supporting evidence, never the product itself", agent)
-        self.assertIn("the essay is the product. the news is evidence", agent)
+        self.assertIn("the story is the product. the news is evidence", agent)
         self.assertIn("do not write a news recap", agent)
         self.assertIn("narrative memory as a reframe/turn", agent)
         self.assertIn("prefer 1-2 strong pieces of evidence", agent)

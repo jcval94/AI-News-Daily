@@ -1057,7 +1057,7 @@ async def build(
         for writer_attempt in range(1, 3):
             if writer_attempt == 1:
                 writer_prompt = (
-                    "Write the finished 7-20 minute Spanish reflective AI essay."
+                    "Write the finished 7-20 minute Spanish YouTube video script (a story with people, not an essay)."
                     + writer_structured_contract(episode_plan)
                 )
             else:

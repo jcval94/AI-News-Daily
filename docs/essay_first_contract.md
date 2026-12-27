@@ -1,12 +1,18 @@
-# Essay-first editorial contract
+# Story-first editorial contract (formerly essay-first)
 
-This document makes the essay-first principle explicit and reviewable.
+> Since 27 Dec 2026 the product is a **YouTube video, not an essay**. José Carlos, 24 Dec 2026: «no quiero
+> ensayos ni tesis, quiero un video llamativo». The file keeps its name so existing links and tests keep working.
+> The opening is people with names facing a decision, cut before they decide; the closing resolves that story with
+> its cost, gives the narrator's view, asks at most one question and ends with an informal line that comes out of
+> the story (never a subscribe formula). The voice rules live in `editorial/discourse_profile.md`.
+
+This document makes the story-first principle explicit and reviewable.
 
 The episode is not organized around headlines. The episode is organized around an idea **that changes while we investigate it**.
 
 The north star remains:
 
-> The essay is the product. The news is evidence.
+> The story is the product. The news is evidence.
 
 ## Required planning sequence
 

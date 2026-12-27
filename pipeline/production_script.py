@@ -23,6 +23,8 @@ CTA_MARKERS = (
     "sigueme",
     "compártelo",
     "compartelo",
+    "cuéntame",
+    "cuentame",
 )
 
 
@@ -93,17 +95,23 @@ def extract_or_build_cta(script: str, closing_question: str) -> tuple[str, str, 
     if configured:
         return script.strip(), configured, True
 
-    if closing_question.strip():
-        cta = (
-            "Si este ensayo te sirvió para pensar la IA más allá del titular, suscríbete y "
-            "cuéntame en los comentarios cómo responderías la pregunta con la que cerramos. "
-            "Te leo y nos vemos en el siguiente."
-        )
+    # Fallback only: the writer is asked to close with its own informal line that comes out
+    # of the story. No "si este video te sirvió, suscríbete" formula (José Carlos, 23 dic 2026).
+    question = closing_question.strip()
+    def _norm(value: str) -> str:
+        return re.sub(r"[^\wáéíóúüñ ]+", "", value.lower()).strip()
+
+    if question and _norm(question) and _norm(question) in _norm(" ".join(units[-2:])):
+        # The script already ends on that question: do not say it twice.
+        cta = "Te leo en los comentarios."
+    elif question:
+        if not question.endswith("?"):
+            question = question.rstrip(".") + "?"
+        if not question.startswith("¿"):
+            question = "¿" + question
+        cta = f"{question} Te leo en los comentarios."
     else:
-        cta = (
-            "Si este ensayo te sirvió para pensar la IA más allá del titular, suscríbete y "
-            "cuéntame en los comentarios qué parte te dejó pensando. Nos vemos en el siguiente."
-        )
+        cta = "¿Tú qué habrías hecho? Te leo en los comentarios."
     return script.strip(), cta, True
 
 
@@ -363,8 +371,8 @@ def build_production_payload(
     cta_duration = estimate_seconds(cta_text, words_per_second)
     cta_section = {
         "kind": "cta",
-        "title": "CTA — conversación y suscripción",
-        "purpose": "Invitar a continuar la conversación sin romper el tono del ensayo.",
+        "title": "CTA — la pregunta para los comentarios",
+        "purpose": "Invitar a seguir la conversación con una pregunta que sale de la historia, sin fórmula.",
         "argument_role": "cta",
         "source_evidence": "",
         "spoken_text": cta_text,
@@ -373,7 +381,7 @@ def build_production_payload(
         "end_seconds": cta_start + cta_duration,
         "duration_seconds": cta_duration,
         "multimedia": [],
-        "visual_direction": "Presenter a cámara; cerrar con end card discreta y llamada a suscripción/comentarios.",
+        "visual_direction": "Presenter a cámara; una sola pregunta para los comentarios, sin fórmula; end card discreta.",
     }
     sections.append(cta_section)
 

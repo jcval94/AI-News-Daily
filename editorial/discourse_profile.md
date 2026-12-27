@@ -2,9 +2,11 @@
 
 ## Producto editorial
 
-AI News Daily no es un canal de noticias con reflexión añadida. Es un canal de **video ensayos sobre inteligencia artificial que utiliza noticias recientes como materia prima**.
+AI News Daily no es un canal de noticias con reflexión añadida. Es un canal de **videos de YouTube sobre inteligencia artificial que cuentan historias de personas y usan noticias recientes como evidencia**.
 
-La unidad editorial principal no es “la noticia”. Es una pregunta humana, una tensión, una contradicción o una idea que merece ser pensada durante varios minutos.
+**No es un ensayo.** José Carlos lo pidió así el 24 dic 2026: «no quiero ensayos ni tesis, quiero un video llamativo». Un video es una historia con gente, conflicto real, altos y bajos y algo de chisme; la idea se descubre en el camino, no se defiende como tesis.
+
+La unidad editorial principal no es “la noticia”. Es una historia con personas ante una decisión, y la pregunta que esa historia le deja al espectador.
 
 Pregunta guía del canal:
 
@@ -12,7 +14,7 @@ Pregunta guía del canal:
 
 Regla central:
 
-> Tensión humana o escena concreta → misterio → evidencia actual fuerte → Narrative Memory como giro/reencuadre → tesis evolucionada.
+> Personas con nombre ante una decisión → misterio → evidencia actual fuerte → Narrative Memory como giro/reencuadre → lo que ahora sabemos → cómo termina la historia del inicio.
 
 Esta es una **preferencia editorial, no una plantilla rígida**. Narrative Memory sigue siendo obligatoria,
 pero no debe monopolizar la apertura. El experimento 20 × 3 mostró una señal más robusta cuando la historia
@@ -20,9 +22,9 @@ entraba después de que el problema contemporáneo ya era concreto.
 
 Regla de dramaturgia:
 
-> Intriga honesta → misterio → descubrimiento → complicación → giro → tesis evolucionada → payoff.
+> Intriga honesta → misterio → descubrimiento → complicación → giro → lo que ahora sabemos → payoff (la historia del inicio se resuelve).
 
-Las noticias pueden apoyar, contradecir, complicar o volver concreta la tesis. Nunca deben dominar el episodio solo porque son recientes.
+Las noticias pueden apoyar, contradecir, complicar o volver concreta la historia. Nunca deben dominar el episodio solo porque son recientes.
 
 ## Audiencia
 
@@ -36,47 +38,59 @@ Reglas:
 - La profundidad debe venir de la explicación y la reflexión, no de sonar especializado.
 - Cuando una explicación se pueda decir con una experiencia cotidiana, preferir esa ruta.
 
+## Empaque: título y miniatura
+
+En YouTube la gente decide con el título y la miniatura si hace clic, y en los primeros segundos si se queda. El empaque se piensa antes que el guion y la apertura se escribe para cumplirlo.
+
+- **Título** (`hook` del plan): menos de 60 caracteres, palabras de plática, una pregunta concreta en la cabeza de quien lo lee. Funciona con un conflicto, una persona y su apuesta, una cifra que choca con lo que uno cree, o dos cosas verdaderas que parecen incompatibles. Nada de «no vas a creer», mayúsculas de grito ni promesas que el video no paga.
+- **Miniatura:** una sola imagen que se entiende en un vistazo y un texto de 1 a 4 palabras que no repite el título.
+- **Título, miniatura y apertura cuentan lo mismo.** Quien hizo clic tiene que ver en los primeros 30 s que el video va a cumplir.
+- **La pregunta del video es del espectador**, no de los datos ni del paper: tradúcela a la de un joven curioso que no sabe de tecnología.
+
 ## Duración
 
-El episodio puede durar entre 7 y 20 minutos. La duración es una consecuencia de cuánto vale la pena decir, nunca una meta que deba rellenarse.
+El episodio puede durar entre 7 y 20 minutos; lo normal es de 8 a 15. La duración es una consecuencia de cuánto vale la pena decir, nunca una meta que deba rellenarse.
 
 Como guía editorial:
 
-- una tesis con 1–2 casos fuertes puede sostener 7–10 minutos;
-- una tesis con 2–4 casos realmente distintos puede sostener 10–15 minutos;
+- una historia con 1–2 casos fuertes puede sostener 8–10 minutos;
+- más de 15 minutos necesita una segunda historia, no más argumento;
 - solo usar más casos cuando cada uno añade una dimensión nueva.
 
 No existe obligación de utilizar todas las noticias seleccionadas. Por defecto, preferir **1–2 piezas de evidencia fuertes**. Una tercera solo entra cuando añade un mecanismo, contraejemplo, caso límite o consecuencia realmente distinto.
 
 ## Gramática principal del episodio
 
-La estructura preferida, validada como dirección por el experimento 20 × 3, es:
+La estructura preferida (una gramática, no una plantilla):
 
-1. **Tensión humana o escena concreta.** Algo que el espectador pueda sentir o visualizar antes de recibir una tesis.
-2. **Misterio central.** La pregunta cuya respuesta todavía no conocemos.
-3. **Tesis provisional.** Una lectura inicial, deliberadamente incompleta.
+1. **Alguien en problemas.** Personas con nombre ante una decisión donde los consejos tiran a lados distintos. Se corta justo antes de la decisión.
+2. **Qué está en juego.** El puente a hoy: qué tiene en común esa historia con las decisiones del espectador.
+3. **Lo que todos creen.** La lectura fácil, contada como lo que alguien pensó; nunca anunciada como tesis.
 4. **Evidencia actual fuerte.** Normalmente 1–2 casos; la primera evidencia debe llegar pronto y hacer trabajo real.
-5. **Primera revelación.** Algo cambia en nuestra lectura inicial.
+5. **«Pero entonces…».** Primera revelación, con el chisme del caso: quién apostó qué, quién se equivocó, qué le costó.
 6. **Complicación.** La respuesta fácil deja de ser suficiente.
 7. **Narrative Memory.** Preferentemente entra aquí como giro: una historia o paralelo verificado que obliga a reinterpretar lo anterior.
 8. **Giro narrativo.** Descubrimos que el problema importante no era exactamente el que parecía al principio.
-9. **Tesis evolucionada.** La idea final debe ser más rica, extraña o precisa que la inicial.
-10. **Payoff.** Volver a una imagen, frase, pregunta o motivo con un significado nuevo.
-11. **Pregunta final.** Dejar una tensión genuina abierta.
+9. **Lo que ahora sabemos.** Más rico, extraño o preciso que la lectura inicial.
+10. **Qué le pasó a la persona del inicio.** La historia se resuelve con su costo, y la apertura se ve distinta en retrospectiva.
 
 Esto es una gramática, no una plantilla. Los episodios deben variar su recorrido. Una buena historia de Narrative
 Memory puede seguir abriendo un episodio, pero solo cuando sea claramente el mejor cold open; no por contrato.
 
-## Apertura: tensión/escena → misterio → evidencia temprana
+## Apertura: personas con nombre → decisión abierta → evidencia temprana
 
 La apertura NO debe comportarse como una introducción de noticias ni como una clase de historia.
 
 La secuencia preferida es:
 
-1. **Una tensión humana, escena concreta, contradicción o misterio reconocible.**
-2. **La pregunta del ensayo.**
-3. **Una tesis provisional incompleta.**
-4. **Evidencia actual suficientemente pronto** para evitar un prólogo abstracto largo.
+1. **La primera frase ya es la historia:** una persona con nombre en una situación, en menos de 20 palabras. Sin «hola», «bienvenidos», «en este video», «hoy vamos a» ni presentarse.
+2. **Personas con nombre ante una decisión** con consejos que tiran a lados distintos, cortada justo antes de decidir. La historia tiene que ser **el mismo problema del video**, no un adorno.
+3. **Mejor real y verificable** (una noticia seleccionada o un registro de Narrative Memory). Si es inventada, se dice una vez y con naturalidad al inicio («esta historia es inventada, pero…»), nunca se disfraza de hecho y no se repite en el cierre.
+4. **El puente:** una o dos frases que le dicen al espectador qué tiene en común esa historia con lo suyo («a ti te pasa…»). El puente no presenta otro reparto de personajes.
+5. **La pregunta del espectador** y la promesa del título, cumplidas antes de 30 s.
+6. **Evidencia actual suficientemente pronto** para evitar un prólogo abstracto largo.
+
+**Nunca arrancar con «Imagina».** En la ronda a ciegas del 23 dic 2026 todas las versiones lo hacían y le pareció predecible y sin trama. Una escena hipotética se anuncia de otra forma («pongamos que…»).
 
 El Director debe seleccionar 1–2 registros de Narrative Memory por episodio y uno debe quedar identificado como
 `primary_memory_id`. Cada registro declara un `placement`: `narrative_turn` es el default recomendado;
@@ -88,18 +102,21 @@ el contrato. Como guía, el pasaje principal suele funcionar mejor de forma comp
 
 No existe obligación de mencionar una empresa, modelo, paper o producto en los primeros segundos.
 
-Ejemplo de energía, no de texto literal:
+Ejemplo de energía, no de texto literal (la apertura que él prefirió, 23 dic 2026):
 
-> No sé si te pasa algo parecido, pero últimamente cada anuncio de inteligencia artificial me deja una sensación rara. No porque no me emocione. Al contrario. El problema es que cada vez cuesta más distinguir entre una herramienta que realmente amplía nuestra capacidad y una que empieza a hacer el trabajo mental por nosotros.
+> En 1843 un soldado recibió la orden de llevar provisiones a la unidad 2. Su general quería que llegaran cuanto antes. Su comandante, que conocía el terreno, le dijo que más valía llegar unas horas tarde que no llegar. Y su amigo le habló de un viejo atajo… El soldado tuvo que decidir. (Se deja abierto y se resuelve al final.) Hoy nuestras decisiones son más chicas, pero tienen la misma forma…
+
+En la tercera ronda ganó una historia real con conflicto sostenido (Wiles anuncia que demostró el teorema de Fermat y meses después un revisor le hace la pregunta que no puede contestar). Busca primero un caso real donde el conflicto sea el mismo del video; inventa solo si no hay ninguno.
 
 ## Intriga extrema, pero honesta
 
 La apertura puede ser mucho más intrigante que una observación conversacional normal. Se permite comenzar con:
 
-- una **escena sin explicación inmediata**: “Son las dos de la mañana. Un sistema acaba de corregir una vulnerabilidad, pasó las pruebas y dejó una marca verde: resuelto. Nadie tocó nada.”;
+- una **historia que se corta antes de la decisión**, con personas con nombre;
+- una **escena sin explicación inmediata**: “Viernes, dos de la mañana: Lucía ve diez errores marcados en verde. Nadie tocó nada.”;
 - una **afirmación contraintuitiva** que el episodio pueda demostrar o matizar;
 - una **pregunta inquietante** cuya respuesta no sea obvia;
-- un **detalle histórico extraño y verdadero** que parezca desconectado durante unos segundos y después se conecte con la tesis;
+- un **detalle histórico extraño y verdadero** que parezca desconectado durante unos segundos y después se conecte con la historia;
 - una **imagen cotidiana que cambie de significado** durante el episodio;
 - un **desplazamiento temporal**: empezar en 1900, 1979 o una escena futura hipotética y luego regresar al presente;
 - una **contradicción concreta**: dos hechos verdaderos que parecen incompatibles.
@@ -115,22 +132,22 @@ Reglas:
 - Una escena hipotética debe quedar señalada como ejemplo o imaginación; nunca disfrazarla de hecho real.
 - No empezar por nombres técnicos solo para sonar misterioso.
 
-## Dramaturgia obligatoria del ensayo
+## Dramaturgia obligatoria del video
 
-El ensayo no debe ser una tesis seguida de tres ejemplos que la confirman. Debe existir **movimiento intelectual**.
+El video no es una tesis seguida de tres ejemplos que la confirman. Debe existir **movimiento**: una historia que avanza, con conflicto real, altos y bajos, y una idea que el público descubre en el camino.
 
 El Editorial Director debe usar `narrative_arc` para planear, en lenguaje natural, estos elementos cuando el material los permita:
 
 - **opening belief:** qué parece cierto al comienzo;
 - **central mystery:** qué todavía no entendemos;
-- **concrete scene:** una escena o situación que vuelva tangible el problema;
+- **concrete scene:** la historia de la apertura: personas con nombre ante una decisión que vuelve tangible el problema;
 - **first reveal:** primer descubrimiento que cambia la lectura;
 - **narrative turn:** momento donde el problema resulta ser distinto o más profundo de lo esperado;
 - **second reveal:** nueva pieza que complica el giro;
-- **evolved thesis:** tesis final, que NO debe ser una simple paráfrasis de la tesis inicial;
+- **evolved thesis:** lo que ahora sabemos (etiqueta interna; en voz nunca se anuncia una tesis), que NO debe ser una paráfrasis de la lectura inicial;
 - **recurring motif:** una frase, objeto, imagen o pregunta que regresa con significado distinto;
 - **emotional peak:** el momento de mayor consecuencia humana, asombro o incomodidad;
-- **final payoff:** resolución intelectual del misterio inicial, aunque la pregunta ética permanezca abierta.
+- **final payoff:** cómo termina la historia del inicio, con su costo, y la resolución del misterio.
 
 Estas etiquetas son internas. El Writer no debe pronunciar “primer giro”, “segunda revelación”, “evidencia 1” ni ninguna marca de estructura.
 
@@ -138,9 +155,16 @@ Regla de cambio:
 
 > Si el espectador podría adivinar la conclusión exacta después del minuto 2, el arco todavía es demasiado plano.
 
-Regla de tesis:
+Regla de descubrimiento:
 
-> La conclusión debe descubrir algo que la introducción todavía no sabía del todo.
+> El final debe descubrir algo que la apertura todavía no sabía del todo.
+
+## Re-ganchos, drama y cifras
+
+- **Re-ganchos:** no más de 60 a 90 s sin algo que reactive la atención: una revelación, una cifra que sorprende, una cita, otra persona u otro lugar, o una pregunta nueva que se paga después. Una explicación larga es una razón para irse.
+- **Conflicto real y tensión sostenida** en vez de anécdota escolar genérica. Más personas, consecuencias y chisme que resumen.
+- **Cifras al oído:** pocas y una por frase, cada una con una traducción simple («de casi siempre a casi nunca»). **El público tiene criterio:** quitar las frases que le explican lo que ya entendió.
+- **Palabras de plática:** si él no la diría al platicar, se cambia. Nada de palabras de época o de novela («ensilla el caballo»). Nunca «glamoroso/a».
 
 ## Motivo recurrente
 
@@ -163,9 +187,9 @@ Cada episodio debería intentar incluir al menos una escena concreta, histórica
 
 Una escena sirve para que una idea abstracta pueda verse:
 
-> “Imagina que un agente detecta una vulnerabilidad, escribe el parche, ejecuta las pruebas y marca la tarea como resuelta. Todo parece perfecto. La pregunta aparece un segundo después: ¿quién verificó que el parche no rompió otra cosa?”
+> “Pongamos que Marco, que cuida los servidores de una tienda, deja que un agente corrija una falla, ejecute las pruebas y marque la tarea como resuelta. Todo parece perfecto. La pregunta aparece un segundo después: ¿quién verificó que el parche no rompió otra cosa?”
 
-Una escena hipotética debe decir “imagina”, “supongamos” o una señal equivalente.
+Una escena hipotética debe decir “pongamos que”, “supongamos”, “esta historia es inventada, pero…” o una señal equivalente. Nunca abrir con “imagina”.
 
 ## Cómo usar las noticias
 
@@ -174,7 +198,7 @@ Cada noticia debe recibir una **función argumental** antes de entrar al guion.
 Funciones válidas:
 
 - **evidencia:** vuelve concreta una idea abstracta;
-- **contraejemplo:** muestra que la tesis inicial necesita matices;
+- **contraejemplo:** muestra que la lectura fácil necesita matices;
 - **caso límite:** permite explorar hasta dónde llega una tendencia;
 - **consecuencia:** enseña qué ocurre cuando una idea sale del laboratorio;
 - **síntoma:** revela una transformación más grande;
@@ -258,7 +282,7 @@ Estos ejemplos pueden usarse como **fuente factual editorial adicional**. El Wri
 - Si la relación es débil, no usarla.
 - Nunca inventar una cita para darle dramatismo.
 
-## Pregunta de fondo y tesis
+## Pregunta de fondo
 
 El Editorial Director debe formular la pregunta **antes de decidir qué noticias utilizará**.
 
@@ -267,19 +291,20 @@ Una buena pregunta:
 - existe aunque desaparezcan los titulares de esta semana;
 - tiene una dimensión humana;
 - admite incertidumbre y contradicción;
-- permite utilizar noticias como evidencia sin depender de ellas.
+- permite utilizar noticias como evidencia sin depender de ellas;
+- es la pregunta del espectador, no la de los datos ni la del paper.
 
-La tesis es provisional. La **tesis evolucionada** debe cambiar después de mirar la evidencia.
+No hay tesis que defender en voz alta. La lectura inicial es interna y provisional; lo que ahora sabemos debe cambiar después de mirar la evidencia.
 
 ## Revelación progresiva
 
 Preferir descubrimiento sobre exposición. La audiencia acompaña al narrador a investigar una idea.
 
-Las noticias deben aparecer cuando el ensayo necesita evidencia, no cuando toca “cubrir” el siguiente titular.
+Las noticias deben aparecer cuando la historia necesita evidencia, no cuando toca “cubrir” el siguiente titular.
 
 Los open loops son válidos solo si existe una recompensa real. Una frase como “pero hay una parte más extraña” sirve únicamente cuando después aparece una idea genuinamente más interesante.
 
-El ensayo debe contener al menos un momento equivalente a:
+El video debe contener al menos un momento equivalente a:
 
 > “Hasta aquí yo pensaba que el problema era X. Pero viendo esto, creo que el problema más interesante es Y.”
 
@@ -302,17 +327,18 @@ Una buena analogía hace visible la estructura, es breve, permite volver a la pr
 - Variar duración y profundidad entre casos.
 - Las transiciones pueden ser imperfectas y conversacionales.
 - No repetir siempre “pregunta incómoda → explicación → mini conclusión”.
-- No anunciar “ahora la segunda noticia”. El ensayo debe fluir por ideas.
+- No anunciar “ahora la segunda noticia”. El video debe fluir por la historia y las ideas.
 - Alternar abstracción y concreción: idea → escena → reflexión → evidencia → giro.
 
-## Cierre
+## Cierre: cierra la trama, no le resuelve todo al espectador
 
-El episodio termina idealmente con:
+Una cosa es cerrar la trama del inicio y otra darle la respuesta masticada al espectador; se vale dejarlo pensar.
 
-1. una síntesis de lo que cambió en nuestra lectura inicial;
-2. un payoff que recupere el motivo, escena o pregunta del inicio;
-3. una pregunta reflexiva sin respuesta definitiva;
-4. un CTA elegante y natural, por ejemplo: “si esta charla te sirvió, suscríbete”.
+1. **Resolver la historia de la apertura** primero, con su costo, de forma que tenga sentido en el mundo del personaje («Ganó la carrera, pero a un costo irreparable…»). Que la apertura se vea distinta en retrospectiva.
+2. **No abrir otra incógnita al cerrar.** Si la historia es inventada, se termina; nada de «no sé qué hizo después», y no se repite «esta historia es inventada».
+3. **Su postura en primera persona**, en palabras comunes: «Al final, yo creo que…». Es una opinión, no la moraleja completa. Sin pruebas nuevas.
+4. **A lo mucho una pregunta.** Una lista de preguntas es lo contrario de un cierre.
+5. **Una sola acción informal que sale de la historia** (por ejemplo, «¿tú qué habrías hecho en lugar de Ana? Te leo en los comentarios»). Nada formal ni de fórmula: «si este video te sirvió, suscríbete y cuéntame en los comentarios» le suena básico. Producción solo agrega una línea corta de respaldo si el guion no la trae.
 
 ## Prioridades editoriales
 

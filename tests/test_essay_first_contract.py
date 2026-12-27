@@ -23,8 +23,8 @@ class EssayFirstContractTests(unittest.TestCase):
     def test_writer_rejects_news_desk_opening(self) -> None:
         agent = Path("app/agent.py").read_text(encoding="utf-8")
 
-        self.assertIn("The essay is the product. The news is evidence.", agent)
-        self.assertIn("HUMAN TENSION FIRST, HISTORY ONLY WHEN IT EARNS THE COLD OPEN", agent)
+        self.assertIn("The story is the product. The news is evidence.", agent)
+        self.assertIn("NAMED PEOPLE AND A DECISION FIRST, HISTORY ONLY WHEN IT EARNS THE COLD OPEN", agent)
         self.assertIn("episode_plan.primary_memory_id", agent)
         self.assertIn("Do NOT default to “hoy salió una noticia”", agent)
         self.assertIn("Never announce “la segunda noticia”", agent)
@@ -34,16 +34,16 @@ class EssayFirstContractTests(unittest.TestCase):
         discourse = Path("editorial/discourse_profile.md").read_text(encoding="utf-8").lower()
         voice = Path("editorial/voice_profile.md").read_text(encoding="utf-8").lower()
 
-        self.assertIn("tensión humana o escena concreta → misterio → evidencia actual fuerte → narrative memory como giro/reencuadre → tesis evolucionada", discourse)
+        self.assertIn("personas con nombre ante una decisión → misterio → evidencia actual fuerte → narrative memory como giro/reencuadre → lo que ahora sabemos → cómo termina la historia del inicio", discourse)
         self.assertIn("la noticia no es el producto", voice)
-        self.assertIn("el ensayo es el producto", voice)
+        self.assertIn("la historia es el producto", voice)
         self.assertIn("40% información y 60% reflexión", voice)
         self.assertIn("no organizar el episodio como “noticia 1, noticia 2, noticia 3”", voice)
 
     def test_follow_up_contract_document_exists(self) -> None:
         contract = Path("docs/essay_first_contract.md").read_text(encoding="utf-8").lower()
 
-        self.assertIn("the essay is the product. the news is evidence.", contract)
+        self.assertIn("the story is the product. the news is evidence.", contract)
         self.assertIn("narrative memory selection", contract)
         self.assertIn("primary_memory_id", contract)
         self.assertIn("human tension", contract)
@@ -56,7 +56,7 @@ class EssayFirstContractTests(unittest.TestCase):
         contract = Path("docs/essay_first_contract.md").read_text(encoding="utf-8").lower()
 
         self.assertIn("intriga extrema, pero honesta", discourse)
-        self.assertIn("dramaturgia obligatoria del ensayo", discourse)
+        self.assertIn("dramaturgia obligatoria del video", discourse)
         self.assertIn("central mystery", discourse)
         self.assertIn("narrative turn", discourse)
         self.assertIn("evolved thesis", discourse)
