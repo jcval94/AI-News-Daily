@@ -94,7 +94,9 @@ class ProductionScriptTests(unittest.TestCase):
         self.assertEqual(payload["sections"][0]["kind"], "opening")
         self.assertEqual(payload["sections"][-1]["kind"], "cta")
         self.assertGreaterEqual(len(payload["sections"]), 5)
-        self.assertIn("suscríbete", payload["cta_text"].lower())
+        self.assertIn("comentarios", payload["cta_text"].lower())
+        self.assertNotIn("suscr", payload["cta_text"].lower())
+        self.assertNotIn("ensayo", payload["cta_text"].lower())
         self.assertLess(
             payload["sections"][0]["start_seconds"],
             payload["sections"][-1]["end_seconds"],
@@ -108,7 +110,7 @@ class ProductionScriptTests(unittest.TestCase):
         self.assertIn("## Capítulos / timecodes", markdown)
         self.assertIn("### Narración", markdown)
         self.assertIn("### Multimedia / B-roll", markdown)
-        self.assertIn("CTA — conversación y suscripción", markdown)
+        self.assertIn("CTA — la pregunta para los comentarios", markdown)
         self.assertIn("Búsqueda visual", markdown)
 
     def test_existing_cta_is_detected_not_duplicated(self) -> None:

@@ -10,7 +10,7 @@ Principio editorial central:
 
 Y una segunda regla igual de importante:
 
-> La noticia no es el producto. El ensayo es el producto; la noticia es evidencia.
+> La noticia no es el producto. La historia es el producto; la noticia es evidencia. El formato es un video de YouTube, no un ensayo.
 
 ## Personalidad
 
@@ -47,6 +47,7 @@ El público es curioso, no técnico. El narrador sabe de IA; la audiencia no tie
 - Preferir palabras comunes, precisas y conversacionales.
 - Evitar vocabulario rebuscado cuando existe una alternativa sencilla.
 - No usar términos raros o artificiales como “punzadura” salvo que sean estrictamente necesarios y se expliquen.
+- Nunca usar “glamoroso/a”. Si una palabra suena a traducción, a revista o a novela de época, buscar la que él diría al platicar.
 - No convertir el guion en una demostración de vocabulario: la sofisticación debe estar en las ideas, no en las palabras.
 - Una frase clara y sencilla puede contener una idea profunda.
 
@@ -125,4 +126,4 @@ También evitar:
 
 ## Regla sagrada
 
-Nunca sacrificar rigor intelectual y claridad conceptual por retención de audiencia. Y nunca sacrificar la idea del ensayo por cubrir más noticias.
+Nunca sacrificar rigor intelectual y claridad conceptual por retención de audiencia. Y nunca sacrificar la idea del video por cubrir más noticias.
