@@ -1,0 +1,130 @@
+{
+  "central_question": "Cuando una IA/servicio hace algo durante horas o en segundo plano, ¿cómo sabemos que existe un freno real—y que funciona justo en el caso raro—en vez de que sólo tengamos señales bonitas o auditorías que dejan puntos ciegos?",
+  "provisional_thesis": "Mi lectura provisional es que el problema no es que la IA no sepa hacer tareas; el problema es que la corrección depende de “señales” (avisos, logs, revisiones) que no transportan el estado correcto al momento correcto. Cuando el freno se prueba mal o se audita con métricas que ocultan una clase entera de errores, la responsabilidad se vuelve difícil de rastrear y la reparación llega tarde.",
+  "evolved_thesis": "Con la evidencia en la mesa, creo que el corazón del asunto es de “observabilidad y canal”: el sistema puede tener un mecanismo de aviso o monitoreo, pero si no es perceptible/accionable para quien queda fuera del círculo (terceros) o si la auditoría concentra cobertura en casos “obvios”, entonces el freno no se activa donde hace falta. El resultado es que la reparación no llega con el mismo estado en el que ocurrió el daño, y una clase rara queda sin protección.",
+  "core_ideas": [
+    "Un freno no es sólo “tener” un control: es que el control sea perceptible, accionable y eficaz en el momento del daño.",
+    "Los puntos ciegos aparecen cuando la protección depende de señales que no llegan a quien importa (terceros) o cuando la auditoría usa métricas que agregan y ocultan clases raras.",
+    "Preservar memoria operativa de fallos raros y diseñar rutas de recuperación/rollback “probadas en excepción” cambia la probabilidad de reparar a tiempo."
+  ],
+  "motif": "Una luz de “alto” que en la práctica no se ve (o no cubre la clase rara) hasta que ya pasó lo peor.",
+  "pillars": [
+    "Observabilidad: qué estado llega realmente al decisor y cuándo",
+    "Canales de corrección: quién puede accionar el freno y con qué tiempos",
+    "Auditoría sin punto ciego: cobertura deliberada para clases raras"
+  ],
+  "epic_candidates": [
+    {
+      "memory_id": "apollo-12-sce-aux-obscure-recovery",
+      "epicity": 9.2,
+      "relevance": 7.5,
+      "reason": "Fuerte para el tema de recuperar observabilidad con una ruta auxiliar poco usada; encaja con “señal/estado” pero el caso es más de diagnóstico técnico que de “canal para terceros” o de auditoría."
+    },
+    {
+      "memory_id": "teton-dam-first-fill-internal-erosion",
+      "epicity": 9.0,
+      "relevance": 8.2,
+      "reason": "El primer “cargado real” revela una ruta interna que pruebas previas no activaron; útil para hablar de por qué el freno falla en el caso raro. Aunque no conecta tan directo con avisos/terceros."
+    },
+    {
+      "memory_id": "apollo-13-oxygen-tank-lifecycle-mismatch",
+      "epicity": 9.4,
+      "relevance": 7.2,
+      "reason": "Maravilloso para “linaje/estado” que cambia por historial y modifica interfaces; sin embargo, la historia ya es sobre configuración humana en ingeniería, menos sobre auditoría/canal de corrección."
+    },
+    {
+      "memory_id": "galveston-cuban-forecast-authority-filter",
+      "epicity": 9.1,
+      "relevance": 8.8,
+      "reason": "Muy alineado con “canal”: una autoridad decide qué modelo se distribuye por telégrafo; si el canal bloquea la señal correcta, el sistema aguas abajo decide tarde. Es potente para la tesis de observabilidad/canal."
+    },
+    {
+      "memory_id": "mizuho-jcom-order-cancel-path-failure",
+      "epicity": 9.6,
+      "relevance": 8.4,
+      "reason": "Caso de “freno” que debería cancelar pero falla justo en el estado excepcional; encaja con corrección en la excepción. Ideal si quisiéramos énfasis en rollbacks/kill switches, pero el conflicto es financiero y no se apoya en los news ancla del plan."
+    },
+    {
+      "memory_id": "coal-mine-rock-dust-propagation-barrier",
+      "epicity": 9.5,
+      "relevance": 8.0,
+      "reason": "Control que sólo funciona si conserva una propiedad física bajo condiciones reales; es una metáfora excelente para “el freno debe conservar su función”. Conecta bien, pero el episodio actual pide evidencias específicas sobre aviso/terceros y auditoría de clases raras."
+    }
+  ],
+  "selected_memory_id": "galveston-cuban-forecast-authority-filter",
+  "protagonist": "Los meteorólogos del Observatorio de Belén (Canal local de información) que emiten un pronóstico regional, pero no logran que su señal compita en el canal dominante.",
+  "opposing_force": "El Weather Bureau (autoridad institucional) que determina que sólo su pronóstico circule por telégrafo desde Cuba, estrechando el canal de distribución justo cuando faltan observaciones y comunicaciones alternativas.",
+  "conflict": "Aunque el pronóstico local apunta a un giro distinto, la regla de canal hace que la costa aguas abajo reciba una sola versión; la señal correcta queda “fuera del broadcast” y la advertencia llega tarde y con poca capacidad de preparación.",
+  "setup_claim_indices": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "payoff_claim_indices": [
+    6,
+    7,
+    8
+  ],
+  "unresolved_question": "En sistemas de IA y servicios conectados, ¿qué parte del “freno” estamos suponiendo que existe—el control técnico, el aviso perceptible, o el canal de reparación—y cómo comprobamos que funciona para quien queda fuera del bucle (terceros) y para la clase rara (no sólo el promedio)?",
+  "bridge_to_present": "En el caso de Ámsterdam, el tribunal consideró insuficientes las salvaguardas para terceros, lo que sugiere que un aviso o una limitación puede no proteger cuando no es verdaderamente accionable o perceptible para quienes no participaron. Y en auditoría, un enfoque que mejora métricas agregadas puede dejar sin revisión una clase entera de infracciones: el freno existe “en promedio”, pero falla justo donde la reparación importa más.",
+  "analogy_limits": "En Galveston la trayectoria atmosférica y el canal telegráfico son físicos e institucionales con incertidumbre, pero no equivalen a un sistema de IA con logs, métricas y mecanismos de borrado/rollback. El paralelo sólo ilumina la estructura de ‘canal + señal correcta que no llega a la decisión a tiempo’; no prueba que cualquier arquitectura de IA tenga el mismo comportamiento ni que toda señal ‘minoritaria’ sea correcta por el hecho de ser minoritaria.",
+  "ledger": [
+    {
+      "evidence_id": "meta-glasses-ams-notice-repair",
+      "news_id": "n_f4b473efd538f38b",
+      "supported_facts": [
+        "El Tribunal de Distrito de Ámsterdam anunció, mediante medidas provisionales cautelares, una prohibición de ofrecer las gafas de Meta en Países Bajos.",
+        "Las medidas provisionales incluyeron restricciones al tratamiento de grabaciones identificables de residentes.",
+        "El tribunal consideró insuficientes las salvaguardas para terceros.",
+        "Se trata de medidas provisionales de alcance neerlandés, no una prohibición europea ni una sentencia definitiva sobre el fondo."
+      ],
+      "allowed_interpretations": [
+        "La insuficiencia de las salvaguardas para terceros sugiere que el mecanismo de protección puede no funcionar bien en condiciones reales de uso cotidiano.",
+        "El problema central puede estar relacionado con cómo se limita o se avisa el alcance de la captura/uso de datos, y no sólo con el modelo en abstracto."
+      ],
+      "hypotheses": [
+        "Es posible que, aun con controles y avisos, terceros no perciban el aviso o no puedan ejercer reparación a tiempo, lo que vuelve insuficiente la protección en la práctica."
+      ],
+      "uncertainties": [
+        "El texto resumido no aporta tasas de percepción del aviso ni detalles operativos del sistema de grabación/aviso en escenarios cotidianos.",
+        "No establece el mecanismo exacto por el que las salvaguardas fallaron (por ejemplo, percepción, tiempos de borrado, trazabilidad, etc.)."
+      ],
+      "prohibited_claims": [
+        "No afirmar que todos los avisos o salvaguardas de Meta son ineficaces en general; sólo que el tribunal las consideró insuficientes para terceros en ese contexto.",
+        "No afirmar que el dispositivo necesariamente captura siempre más de lo permitido en todos los usos; sólo lo que se desprende de la decisión cautelar y sus restricciones."
+      ],
+      "source_limitations": [
+        "La evidencia proviene de un resumen/nota asociada a una decisión del tribunal; el detalle fino de la prueba y configuración no está incluido en el insumo provisto."
+      ]
+    },
+    {
+      "evidence_id": "agent-audit-rare-class-blindspot",
+      "news_id": "n_accdf26ee6e05f68",
+      "supported_facts": [
+        "El preprint compara asignación de revisiones humanas limitadas en tres entornos con dos modelos y 10,800 decisiones etiquetadas.",
+        "Al priorizar casos mediante puntajes de alerta, se detectó una clase de infracción con menor frecuencia que con muestreo aleatorio, en la evaluación reportada.",
+        "El resultado depende de los entornos y monitores probados.",
+        "Incluso cuando una métrica agregada puede ocultar diferencias, puede persistir un punto ciego para una clase entera."
+      ],
+      "allowed_interpretations": [
+        "La auditoría basada en alertas puede sesgar la cobertura hacia casos ‘obvios’, dejando sin revisión un tipo raro.",
+        "Las métricas agregadas pueden no reflejar justicia o protección para las minorías de casos."
+      ],
+      "hypotheses": [
+        "Una fracción destinada a muestreo independiente podría reducir el punto ciego para clases raras, limitando daños en el caso raro."
+      ],
+      "uncertainties": [
+        "No se establece la frecuencia real del problema en despliegues en producción; es evidencia de evaluación controlada.",
+        "No se sabe cuánta cobertura exacta alcanzan alertas en sistemas concretos fuera de los entornos del preprint."
+      ],
+      "prohibited_claims": [
+        "No afirmar que toda auditoría con puntajes de alerta siempre empeora la detección de la clase rara; el preprint reporta resultados dependientes del entorno y evaluación específica.",
+        "No extrapolar que cualquier métrica agregada siempre oculta puntos ciegos; sólo que en ese estudio pudo hacerlo."
+      ],
+      "source_limitations": [
+        "La evidencia es de un preprint: resultados reportados, pero sin garantía de generalización a otros entornos/sistemas."
+      ]
+    }
+  ]
+}

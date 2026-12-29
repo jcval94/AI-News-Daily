@@ -1,0 +1,109 @@
+{
+  "sections": [
+    {
+      "id": "step10_reconexion",
+      "text": "Y ahora regresamos: si una tormenta de 1900 dependía del cable y de quién tenía permiso para transmitir, ¿qué pasa cuando el “cable” ya no es telégrafo sino un sistema de alertas, permisos y auditorías? La tentación es creer que el freno es el mecanismo técnico: cancelar, corregir, detener. Pero cuando el freno depende de señales —y esas señales llegan tarde, o llegan incompletas—, el problema deja de ser “saber” y se vuelve “ver” y “poder actuar”.",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "bucle de una luz roja que aparece fuera del cuadro y luego ya pasó el impacto",
+        "diagrama simple: señal → canal → decisor → reparación"
+      ]
+    },
+    {
+      "id": "hook_problema",
+      "text": "El problema humano no es que la IA “no sepa” hacer tareas. Es que la corrección, cuando toca, se apoya en avisos y verificaciones que no siempre conservan el estado correcto… justo en el caso raro. Y si el raro no está cubierto por el canal de reparación —o por la forma en que auditas—, la luz de “alto” existe… pero no funciona donde duele.",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "persona viendo un panel de alertas donde la señal correcta no se resalta",
+        "mano que intenta activar un botón, pero el sistema lo bloquea para terceros"
+      ]
+    },
+    {
+      "id": "hook_cita",
+      "text": "Mira qué suena a paradoja: en una evaluación de auditoría de agentes, priorizar por puntajes de alerta detectó una clase de infracción con menor frecuencia que el muestreo aleatorio. O sea: puedes “revisar más” y aun así perderte una clase entera si tu canal de revisión está sesgado.",
+      "evidence_ids": [
+        "agent-audit-rare-class-blindspot"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "tarjeta con la frase “revisar más ≠ cubrir el raro”",
+        "gráfico que muestra que la media mejora, pero una categoría cae"
+      ]
+    },
+    {
+      "id": "idea_A",
+      "text": "Voy con una idea que me parece incómoda, pero útil: un freno no es sólo “tener un control”. Es que el control sea perceptible, accionable y eficaz en el momento del daño.\n\nEn sistemas conectados, eso significa al menos tres cosas distintas que se suelen confundir. La primera es el freno técnico: algo que puede detener, corregir o bloquear una acción. La segunda es la señal: la información que llega a quien decide qué hacer. Y la tercera es el canal: el mecanismo (permisos, rutas de comunicación, alcance legal o operativo) que hace que esa señal realmente llegue a los ojos y manos correctas.\n\nAhora, aquí está el giro: mucha gente habla del freno como si fuera un botón universal. Pero en la práctica hay “fricción de canal”. Una advertencia puede existir en algún registro, en alguna interfaz, en algún correo… pero si el diseño asume que la persona afectada o el tercero con capacidad real de corregir “estará dentro del círculo”, el freno funciona como luz de emergencia que nadie ve.\n\nY esto no es un problema de maldad; es un problema de diseño de observabilidad. Si lo que se registra no corresponde al estado real en el momento del daño —si el aviso no refleja lo ocurrido, o si llega después— entonces el freno se prueba “cuando ya no sirve”. En otras palabras, se parece a apagar un incendio con la intención correcta, pero con el agua que llega a otra hora o a otro cuarto.\n\nEn el paralelismo con el cielo de 1900, la trayectoria y el cable eran físicos, sí. Pero el patrón conceptual se repite: la información puede estar disponible para quien la formuló, sin estar disponible para quien necesita actuar. Y cuando la señal correcta no cruza el canal adecuado, el daño se vuelve inercial: ya ocurrió; ya cambió el estado del mundo; ya se cerró la ventana de reparación.",
+      "evidence_ids": [
+        "meta-glasses-ams-notice-repair"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "mismo semáforo: existe la luz roja, pero alguien está fuera del alcance visual",
+        "líneas que conectan “estado interno” con “quién puede actuar”"
+      ]
+    },
+    {
+      "id": "dato_1",
+      "text": "En una medida provisional, el tribunal de Distrito de Ámsterdam impuso restricciones a la venta de las gafas de Meta en Países Bajos y consideró insuficientes las salvaguardas para terceros.",
+      "evidence_ids": [
+        "meta-glasses-ams-notice-repair"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "título: “medida provisional” y un sello “terceros”",
+        "resaltar “insuficientes para terceros”"
+      ]
+    },
+    {
+      "id": "idea_B_explica",
+      "text": "Ahora metamos el segundo pilar: incluso si el sistema tiene “señales” y “revisiones”, la forma de auditoría puede crear un punto ciego para la clase rara.\n\nPiensa en cómo suelen operar las revisiones humanas: son caras y tienen cuota. Entonces aparece la tentación de decidir qué revisar con señales tipo “alerta”, “riesgo”, “puntaje”. Y eso puede ser bueno… hasta que no lo es. Porque si la señal que usas para decidir revisiones no correlaciona bien con la clase rara, tu cobertura se vuelve selectiva aunque la auditoría se vea activa.\n\nEn el mundo de agentes (sistemas que hacen pasos y toman acciones), la auditoría suele ser una cadena: el agente produce algo, el sistema lo etiqueta con una probabilidad de problema y humanos revisan una fracción limitada. Si el etiquetado o el criterio de priorización “favorece” lo que ya parece obvio, el raro queda bajo el umbral.\n\nLo importante para nuestra pregunta es el puente entre “métrica” y “estado dañino”. Puedes tener una métrica agregada que parezca decente y aun así que una categoría completa, con otro tipo de infracción, reciba menos revisiones.\n\nEsto encaja con mi tesis evolutiva: el freno se prueba mal cuando el sistema no comunica (o no preserva) la clase rara en el canal de corrección. No basta con tener un mecanismo; necesitas asegurar que el mecanismo sea perceptible y eficaz justamente para la excepción.\n\nY ojo con el matiz: no estoy diciendo que toda auditoría basada en alertas sea mala. En algunos entornos puede funcionar muy bien. Lo que sí estamos viendo en la evidencia actual es una posibilidad documentada: la misma estructura que mejora lo “promedio” puede ocultar una clase entera.",
+      "evidence_ids": [
+        "agent-audit-rare-class-blindspot"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "pipeline: agente → puntaje de alerta → cola de revisiones → “¿quién queda fuera?”",
+        "dos barras: total revisado sube, pero una categoría cae"
+      ]
+    },
+    {
+      "id": "idea_B_desafio",
+      "text": "Entonces, hagamos el microexperimento mental que nos obliga a no autoengañarnos. Supongamos que tú eres responsable de auditoría y te dan 10 revisiones por día. El sistema te ofrece dos opciones.\n\nOpción A: revisas las que tienen puntaje de alerta más alto, porque “seguramente ahí está el daño”.\n\nOpción B: haces muestreo aleatorio dentro de todo lo que pasó, para no depender de que el puntaje capture el caso raro.\n\nSi tu clase rara aparece con menos frecuencia que la obvia, es fácil que A la ignore con mayor probabilidad. Y si tu métrica agregada te dice “detectamos más infracciones en total” pero tu clase rara baja, entonces A te deja satisfecho… mientras el daño raro sigue ocurriendo.\n\nEl desafío, entonces, no es elegir entre “auditar mucho” o “auditar poco”. Es preguntarte qué parte de la cuota le estás regalando sin querer al sesgo: ¿le estás dando cobertura real al caso que casi no ocurre pero cuando ocurre sí importa?",
+      "evidence_ids": [
+        "agent-audit-rare-class-blindspot"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "dos carriles para las 10 revisiones: ‘alerta’ vs ‘aleatorio’",
+        "comparar cobertura por categoría, no sólo total"
+      ]
+    },
+    {
+      "id": "dato_2",
+      "text": "En un preprint, con 10,800 decisiones etiquetadas, priorizar revisiones por puntajes de alerta detectó una clase de infracción con menor frecuencia que muestreo aleatorio, aunque la métrica agregada pudiera ocultar la diferencia; los resultados dependen de los entornos probados.",
+      "evidence_ids": [
+        "agent-audit-rare-class-blindspot"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "“10,800 decisiones” como cifra breve en pantalla",
+        "sección resaltada: ‘dependiente del entorno’"
+      ]
+    },
+    {
+      "id": "idea_C",
+      "text": "Y aquí conecto el tercer pilar con la imagen que nos trajo la historia: una luz de “alto” que en la práctica no se ve (o no cubre la clase rara) hasta que ya pasó lo peor.\n\nSi aceptamos que el problema puede ser canal + observabilidad, entonces la transformación no es un “parche de optimismo”. Es diseñar rutas de recuperación que mantengan memoria operativa del fallo raro y que no dependan sólo de la revisión promedio.\n\nTraducción humana: ¿qué harías para que el sistema no repita el mismo error cuando aparece una excepción? No basta con “tener logs”. Los logs que no se traducen en decisiones accionables para quien repara, no son freno: son nostalgia técnica. Necesitas que exista un mecanismo de recuperación que esté probado precisamente en condiciones raras, o al menos que el sistema preserve el estado relevante para entender qué pasó cuando alguien entra tarde.\n\nTambién entra un tema de terceros. En el caso de Ámsterdam, el tribunal consideró insuficientes salvaguardas para terceros en una medida provisional. Sin asumir el detalle operativo, el mensaje conceptual es fuerte: si la protección no alcanza a quien no participó en el diseño, entonces el “aviso” no cumple su función de canal de reparación.\n\nY en auditoría, el preprint nos recuerda que aun con revisión humana limitada, tu forma de priorizar puede dejar fuera una clase entera. Entonces la corrección —el freno— no sólo necesita existir; necesita ser capaz de alcanzar el caso que el sistema “aprende a ignorar” por cómo decide.\n\nSi quieres una regla editorial que yo me quedo: cuando el riesgo real está en el caso raro, la estrategia de supervisión tiene que incluir cobertura deliberada para excepción. Lo demás —la métrica agregada, el “cumplimos el proceso”, la interfaz brillante— puede ser un teatro bastante convincente, hasta que llega la noche en que la luz de alto no se ve.\n\nClaro: todo esto viene con límites de analogía. Galveston y el telégrafo eran instituciones y trayectorias físicas con su propio contexto; no prueban que cada sistema de IA vaya a comportarse igual. Pero sí iluminan la estructura: señal + canal + momento. Y cuando esa combinación falla, la reparación llega tarde y con el estado equivocado.\n\nPor eso, si me preguntas “¿cuál es el verdadero freno?”, mi respuesta evoluciona: el freno real no está únicamente en el control técnico. Está donde se decide qué señal cuenta, quién la percibe, quién puede accionar, y si tu auditoría está diseñada para que la clase rara no quede fuera del broadcast.",
+      "evidence_ids": [
+        "meta-glasses-ams-notice-repair",
+        "agent-audit-rare-class-blindspot"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "diagrama: ‘estado correcto en el momento correcto’ vs ‘señales bonitas pero tarde’",
+        "escena simbólica: un aviso llega, pero el tercero no puede actuar"
+      ]
+    }
+  ]
+}
