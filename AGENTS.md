@@ -256,6 +256,26 @@ Current dense production policy:
 
 Review Hub should reuse canonical production multimedia when it exists and satisfies the gate. If it rebuilds legacy/sparse media for review, that output must not be labeled as production provenance.
 
+### When an original cannot be used (JC's rule, 29 Dec 2026)
+
+This applies when Jake (ChatGPT agent), Duet (Claude) or any agent or person gathers media by hand for an episode. It does not change the automated producer, its license policy or its validators.
+
+If an original asset the script needs cannot be used (no license or permission, the holder does not grant it, the source does not open, or it cannot be verified), first exhaust legitimate routes and log what was tried. Do not bypass blocks with mirrors, caches or unauthorized extraction; do not contact rights holders or pay without JC's yes. Then do not leave the gap empty. Try, in order:
+
+1. An AI-generated recreation very similar to the original (same composition, motifs, palette, light and mood), generated from our own description, never using the original as a base image.
+2. Fan art of the original, only if its license or the author's permission allows the use (e.g. CC0, CC BY, CC BY-SA). Otherwise it is reference only.
+3. Other options: code-made illustration or animation, licensed authentic context footage, charts from real data, title cards, JC's own material, relevant licensed B-roll.
+
+Rules that still hold:
+
+- Visible label: «Recreación con IA · no es material de archivo» or «Fan art de ‹autor› · no es la obra original» with credit and license. Never present an alternative as the authentic work, documentary reproduction or evidence; contextual use only.
+- Do not invent facts in synthetic media.
+- The manifest records type, the original ID it replaces, tool/model and prompt (AI) or author, source URL, license and access date (fan art), SHA-256 and publishability.
+- Anything resembling a real person, or near-identical to a protected work, is marked not publishable and stays for private review until JC decides with a rights review. A fan art license covers its author's work, not the original holder's rights.
+- No cloned or imitated real voices. No paid generation without JC's yes. Media binaries stay out of Git.
+
+The fuller version of this rule lives in DataCollectionMov `discovery_labs/shared/multimedia/OBTENCION.md`.
+
 ## Validation before merging
 
 Run at minimum:
