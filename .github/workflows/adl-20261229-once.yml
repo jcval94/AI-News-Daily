@@ -1,0 +1,75 @@
+name: "AI News • ADL pilot • Dec 29 • single run"
+on:
+  push:
+    branches: ['jake/test-adl-20261229-01aa4ed']
+    paths: ['.github/workflows/adl-20261229-once.yml']
+permissions:
+  contents: read
+jobs:
+  single-pilot:
+    if: github.event.before == '01aa4edecb81adcf084f2922bfb55ac2bff44098' && github.run_attempt == 1
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    env:
+      NEWS_SOURCE_MODE: scheduled_window
+      NEWS_LOOKBACK_DAYS: '4'
+      OPENAI_MODEL: 'gpt-5.4-nano'
+      DOWNLOAD_MULTIMEDIA: 'false'
+      TARGET_DATE: '2026-12-29'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '01aa4edecb81adcf084f2922bfb55ac2bff44098'
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jcval94/DataCollectionMov
+          ref: '4dcf06a0b7be7bc537499f9c99a11e57c7a5c3ff'
+          path: .adl-pilot
+          persist-credentials: false
+          sparse-checkout: |
+            discovery_labs/packages/guion
+            discovery_labs/episodes/bob-ross/storytelling/fec01
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -c requirements.lock .
+      - name: Verify inputs and contracts without model
+        env:
+          TEST_ADL_ROOT: .adl-pilot
+        run: |
+          python -m unittest discover -s tests -p 'test_adl_pilot.py'
+          mkdir -p result/scripts/$TARGET_DATE
+          python -m pipeline.source_coverage --target-date "$TARGET_DATE" --news-dir news --output result/source_coverage.json --state-out result/scripts/$TARGET_DATE/run_state.json
+      - name: Run one isolated ADL script and its reviews
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          NEWS_ADL_ROOT: ${{ github.workspace }}/.adl-pilot
+        run: |
+          test -n "$OPENAI_API_KEY"
+          python -m pipeline.production_preflight --target-date "$TARGET_DATE" --output result/production_preflight.json
+          python - --target-date "$TARGET_DATE" --scripts-dir result/scripts --multimedia-dir result/multimedia --history-scripts-dir scripts --editorial-dir editorial --max-media-downloads 0 --no-download-multimedia <<'PY'
+          from pathlib import Path
+          from pipeline import run_hardened
+          from pipeline.adl import Discovery, Draft
+
+          # Keep only the typed copy for diagnosis even if the validator rejects it.
+          # No extra calls, unchanged checks, no promotion or API credentials in the artifact.
+          original_check = Discovery.check
+          def observe(self, draft):
+              candidate = Draft.model_validate(draft)
+              path = Path("result") / f"candidate-{len(list(Path('result').glob('candidate-*.json'))) + 1}.json"
+              path.write_text(candidate.model_dump_json(indent=2), encoding="utf-8")
+              return original_check(self, draft)
+          Discovery.check = observe
+          run_hardened.main()
+          PY
+      - name: Save only isolated episode diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adl-news-20261229-${{ github.run_id }}
+          path: result/
+          retention-days: 7
+          if-no-files-found: warn
