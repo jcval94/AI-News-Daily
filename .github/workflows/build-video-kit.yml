@@ -6,6 +6,10 @@ on:
     - cron: "0 15 * * 5" # Friday 09:00 America/Mexico_City
   workflow_dispatch:
     inputs:
+      discovery_pilot:
+        description: "Discovery Labs writer (manual, paid model, no promotion)"
+        default: false
+        type: boolean
       target_date:
         description: "Episode date (YYYY-MM-DD). Empty = today in Mexico City. Any date works with recent_window; scheduled_window requires Tuesday/Friday."
         required: false
@@ -58,6 +62,18 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Load pinned Discovery Labs package for manual pilot
+        if: github.event_name == 'workflow_dispatch' && inputs.discovery_pilot
+        uses: actions/checkout@v4
+        with:
+          repository: jcval94/DataCollectionMov
+          ref: 4dcf06a0b7be7bc537499f9c99a11e57c7a5c3ff
+          path: .adl-pilot
+          persist-credentials: false
+          sparse-checkout: |
+            discovery_labs/packages/guion
+            discovery_labs/episodes/bob-ross/storytelling/fec01
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -113,6 +129,7 @@ jobs:
           MANUAL_SOURCE_MODE: ${{ inputs.source_mode }}
           MANUAL_LOOKBACK_DAYS: ${{ inputs.lookback_days }}
           MANUAL_DOWNLOAD_MULTIMEDIA: ${{ inputs.download_multimedia }}
+          DISCOVERY_PILOT: ${{ inputs.discovery_pilot }}
           MANUAL_PROMOTE_APPROVED: ${{ inputs.promote_approved }}
           DEFAULT_DOWNLOAD_MULTIMEDIA: ${{ vars.DOWNLOAD_MULTIMEDIA || 'true' }}
         run: |
@@ -128,6 +145,10 @@ jobs:
             PROMOTE_APPROVED="true"
           fi
 
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$DISCOVERY_PILOT" = "true" ]; then
+            PROMOTE_APPROVED=false
+            DOWNLOAD_MULTIMEDIA=false
+          fi
           echo "source_mode=$SOURCE_MODE" >> "$GITHUB_OUTPUT"
           echo "lookback_days=$LOOKBACK_DAYS" >> "$GITHUB_OUTPUT"
           echo "download_multimedia=$DOWNLOAD_MULTIMEDIA" >> "$GITHUB_OUTPUT"
@@ -238,6 +259,9 @@ jobs:
           NEWS_LOOKBACK_DAYS: ${{ steps.runtime_options.outputs.lookback_days }}
           RUN_ROOT: ${{ steps.workspace.outputs.run_root }}
         run: |
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.discovery_pilot }}" = "true" ]; then
+            export NEWS_ADL_ROOT="$GITHUB_WORKSPACE/.adl-pilot"
+          fi
           python -m pipeline.run_hardened \
             --target-date "${{ steps.script_date.outputs.target_date }}" \
             --scripts-dir "$RUN_ROOT/scripts" \
@@ -377,7 +401,7 @@ jobs:
 
       - name: Discover real footage on YouTube
         id: footage
-        if: always() && steps.episode_outcome.outputs.status == 'approved'
+        if: always() && steps.episode_outcome.outputs.status == 'approved' && !inputs.discovery_pilot
         continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}

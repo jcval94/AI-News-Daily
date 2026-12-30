@@ -292,3 +292,10 @@ For changes to model orchestration, provider integration, production workflows, 
 ## Dependency discipline
 
 The project intentionally pins Google ADK to the tested minor release line. Upgrade intentionally, run deterministic CI, then run an E2E before widening the range.
+
+## Piloto de guion con Discovery Labs · diciembre 2026
+
+Para la migración de la escritura automática, seguir [el puente ADL](docs/adl_news_pilot.md).
+La fuente canónica vigente es DataCollectionMov/discovery_labs/packages/guion; la copia
+histórica no alimenta el piloto. Un solo escritor por corrida. No cambiar el cron ni retirar
+la ruta previa hasta verificar una edición completa con el proveedor y la revisión de JC.
