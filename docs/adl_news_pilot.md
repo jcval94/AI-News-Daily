@@ -89,3 +89,41 @@ de JC, dirigir el único cron a ADL, manteniendo descarga y promoción bajo sus 
 habituales, y retirar la ruta vieja de producción. Hasta entonces revertir el ensayo es
 simplemente no seleccionar discovery_pilot y no definir NEWS_ADL_ROOT. No se modifican
 ingesta diaria, archivos canónicos, pagos, tareas de Ross ni publicación de YouTube.
+
+## Prueba única con proveedor · 30 dic 2026 · NO migrar todavía
+
+[Corrida 52837954234](https://github.com/jcval94/AI-News-Daily/actions/runs/52837954234)
+sobre 01aa4ed, con la ventana del 25 al 28 de diciembre. El piloto se lanzó en una rama
+aislada con permisos de lectura y sin promoción. El [diagnóstico de siete días](https://github.com/jcval94/AI-News-Daily/actions/runs/52837954234/artifacts/18275549791)
+registró selección, plan y escritor ADL. Estas tres etapas registraron 100 946 tokens de entrada y
+4 926 de salida. Con config/cost_rates.json: USD 0.02635 estimados antes de caché, sin
+la sonda de disponibilidad ni confirmación de factura. No se repitió la generación.
+
+El modelo eligió comentarios de IA sobre ensayos, no las gafas del piloto local. Las dos versiones no
+son una comparación ciega. El escritor devolvió cinco escenas de desarrollo y cierre; la escena
+inicial absorbió el arranque y faltó el campo opening. ValueError: missing scene. Duración estimada
+del texto devuelto: 404 s, por debajo de 420. El plan decía Ana, la voz Lucía. No llegó a los jueces:
+no hay nota, multimedia, aprobación ni publicación.
+
+Problema independiente: evidence y claim_ledger coincidían entre sí en el índice 4, pero la
+fuente seleccionada 4 era [auditoría de agentes](https://arxiv.org/abs/2612.41276) y el dato
+216/808 corresponde a la [selección 1, ensayos](https://arxiv.org/abs/2612.40355).
+No sustituir el vínculo automáticamente ni afirmar que el estudio midió perjuicios en notas.
+
+### Corrección de esta rama, solo validada sin consumo
+
+- Cada respuesta de escritura tiene propiedades obligatorias (opening, beat_1 … beat_N y
+  synthesis) generadas desde el plan. Las posiciones se vinculan en Python con los IDs de News,
+  no con IDs reproducidos por el modelo. La salida de los refinadores no cambia. No se rellena
+  una apertura ausente a partir de otra escena.
+- Antes de escribir, se contrastan cantidades enteras de tres o más cifras en supported_facts
+  contra título, resumen y fecha de la fuente seleccionada. No se consulta el comentario
+  editorial como evidencia. Inconsistencia = detener, no reasignar. Este filtro no prueba
+  significado, cantidades escritas en letras ni que las unidades o atribuciones sean correctas.
+- Reproducción con el diagnóstico: el índice 4 quedó bloqueado por 216 y 808; el control con
+  índice 1 superó ese filtro. Sin opening se rechazó el objeto, como se esperaba. Las pruebas
+  incluyen un caso mínimo independiente del ZIP. Permanecen pendientes identidad narrativa,
+  longitud y desempeño ante el proveedor. La prueba sintética de jueces negativos sigue siendo
+  una prueba de aislamiento, no una revisión editorial del guion real.
+- No volver a llamar al proveedor ni integrar por inercia: actualizar el PR principal puede
+  activar otra regresión de pago del proceso anterior. La ruta programada no cambia.

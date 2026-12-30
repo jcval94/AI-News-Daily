@@ -9,7 +9,8 @@ from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
-from pipeline.adl import Discovery, Draft, Scene, compose
+from pipeline.adl import (Discovery, Draft, Scene, compose, bind_slots, writer_schema,
+                          slots, check_source_numbers)
 from pipeline.adl_replay import inputs, replay
 from pipeline.production_script import build_production_payload
 
@@ -37,6 +38,36 @@ class Contracts(unittest.TestCase):
         return build_production_payload(target_date="2026-12-29", script=self.spoken,
             episode_plan=self.plan, selected_news={"items": self.selected}, media_plan={},
             words_per_second=2.5, script_alignment=alignment)
+
+    def test_mandatory_slots_not_count_only(self):
+        form = writer_schema(self.ids)
+        required = form.model_json_schema()["required"]
+        self.assertEqual(required, ["title", "thumbnail", *slots(self.ids)])
+        data = {name: {"text": scene.text, "visual": scene.visual}
+                for name, scene in zip(slots(self.ids), self.scenes, strict=True)}
+        data.update(title="Una prueba", thumbnail="¿Qué falta?")
+        self.assertEqual(bind_slots(self.ids, data).scenes, self.scenes)
+        for name in slots(self.ids):
+            with self.assertRaisesRegex(ValueError, name):
+                bind_slots(self.ids, {k: v for k, v in data.items() if k != name})
+        with self.assertRaises(ValueError):
+            bind_slots(self.ids, dict(data, beat_7=data["opening"]))
+
+    def test_essay_count_does_not_belong_to_agent_audit(self):
+        sources = [dict(title="Ensayos", summary="216 registros de 808 entregas.",
+                        news_id="essay", date="2026-12-24"),
+                   dict(title="Auditoría", summary="10 800 decisiones.",
+                        news_id="audit", date="2026-12-24")]
+        claim = dict(evidence_id="essays", selected_news_index=2,
+                     supported_facts=["En 808 entregas aparecieron 216 registros."])
+        with self.assertRaisesRegex(ValueError, "216.*808.*audit"):
+            check_source_numbers([claim], sources)
+        check_source_numbers([dict(claim, selected_news_index=1)], sources)
+        check_source_numbers([dict(claim, supported_facts=["10,800 decisiones."])], sources)
+
+    def test_missing_opening_from_live_pilot_cannot_be_inferred(self):
+        with self.assertRaisesRegex(ValueError, "missing scene: .*opening"):
+            compose(self.plan, self.ids, 5, self.scenes[1:])
 
     def test_wrong_alignment_still_rejected(self):
         wrong = copy.deepcopy(self.align)
@@ -94,7 +125,11 @@ class Integration(unittest.TestCase):
                 result = episode
             elif name == "adl_write_script":
                 self.assertIn("Escena 8 de 8", prompt)
-                result = candidate
+                ids = [s["id"] for s in candidate["scenes"]]
+                result = {name: {k: s[k] for k in ("text", "visual")}
+                          for name, s in zip(slots(ids), candidate["scenes"], strict=True)}
+                result.update(title=candidate["title"], thumbnail=candidate["thumbnail"])
+                result = agent.output_schema.model_validate(result).model_dump()
             elif name == "adl_refine_factual":
                 result = {"changes": [dict(id="opening", text=candidate["scenes"][0]["text"] + " Ojo.")]}
             elif agent is run.reviewer_agent:

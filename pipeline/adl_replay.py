@@ -22,7 +22,7 @@ def inputs():
         actual = next((n for n in parse_news_file(Path("news") / name) if n.news_id == item["news_id"]), None)
         if not actual or actual.url != item["url"] or actual.source_locator != item["source_locator"]:
             raise ValueError("source mismatch: " + name)
-        item.update(title=actual.title, source=actual.source)
+        item.update(title=actual.title, source=actual.source, summary=actual.summary, date=actual.date)
     return data["episode"], selected, [x for x in mem if x["id"] in data["memory_ids"]], draft
 
 
