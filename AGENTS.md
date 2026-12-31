@@ -58,7 +58,8 @@ For every lane:
 ## Guiones fuera del pipeline: skill `guion`
 
 `.claude/skills/guion/` es una copia fijada (ver su `ORIGEN.md`) de la skill de guion del canal, cuya fuente de verdad
-está en jcval94/harness-video. Úsala cuando una persona pida escribir, potenciar o revisar un guion a mano, o revisar
+está ahora en jcval94/DataCollectionMov, `discovery_labs/packages/guion` (ver [MOVIDO.md](MOVIDO.md)); no la edites aquí. Los
+episodios de AI Discovery Labs se escriben allá. Usa esta copia cuando una persona pida escribir, potenciar o revisar un guion a mano, o revisar
 lo que produjo el pipeline. No reemplaza al escritor, a los jueces ni a los gates deterministas de este repo, y aquí la
 voz vigente es `editorial/voice_profile.md` + `editorial/discourse_profile.md` (la skill lo dice).
 
@@ -69,8 +70,8 @@ python .claude/skills/guion/scripts/guion.py exportar /tmp/guion.md -o /tmp/scri
 python .claude/skills/guion/scripts/guion.py prompt /tmp/guion.md --tarea revisar        # pedido para cualquier modelo
 ```
 
-`revisar` no decide nada del episodio: es un informe para una persona. No la edites aquí; se actualiza con
-`copiar.py` desde harness-video.
+`revisar` no decide nada del episodio: es un informe para una persona. La copia está sellada: `scripts/movido.py`
+detiene los cambios y dice a dónde ir.
 
 ## Narrative Memory contract
 

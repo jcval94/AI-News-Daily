@@ -1,7 +1,8 @@
 # Copia de la skill de guion
 
 Copiada de jcval94/harness-video, `.claude/skills/guion/`, commit 190065052455a7101f1ab0c2d13db43a527813a0.
-No la edites aquí: cámbiala en harness-video y vuelve a copiarla con `scripts/copiar.py`.
+**La fuente se mudó** a jcval94/DataCollectionMov, `discovery_labs/packages/guion`. No la edites aquí ni la copies de nuevo desde harness-video.
+Para actualizarla usa `sincronizar.py --exportar` de ese paquete. Ver `MOVIDO.md` en la raíz.
 
 | Archivo | sha256 |
 |---|---|
