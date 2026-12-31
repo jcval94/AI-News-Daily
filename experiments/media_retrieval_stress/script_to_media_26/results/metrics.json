@@ -1,0 +1,1392 @@
+{
+ "schema_version": 1,
+ "scenes_searched": 26,
+ "scenes_total": 26,
+ "by_modality": {
+  "image": {
+   "target": 52,
+   "found": 850,
+   "downloaded": 211,
+   "valid": 208,
+   "delivered": 50,
+   "exact": 33,
+   "contextual": 17,
+   "usable": 50,
+   "editable": 36,
+   "scenes_with_useful": {
+    "n": 26,
+    "of": 26,
+    "rate": 1.0
+   },
+   "scenes_with_exact": {
+    "n": 19,
+    "of": 26,
+    "rate": 0.731
+   },
+   "machine_alone": {
+    "delivered": 44,
+    "exact": 24,
+    "scenes_with_useful": {
+     "n": 24,
+     "of": 26,
+     "rate": 0.923
+    }
+   },
+   "delivered_by_origin": {
+    "machine": 24,
+    "hand": 26
+   }
+  },
+  "video": {
+   "target": 52,
+   "found": 301,
+   "downloaded": 104,
+   "valid": 103,
+   "delivered": 32,
+   "exact": 15,
+   "contextual": 17,
+   "usable": 32,
+   "editable": 21,
+   "scenes_with_useful": {
+    "n": 21,
+    "of": 26,
+    "rate": 0.808
+   },
+   "scenes_with_exact": {
+    "n": 10,
+    "of": 26,
+    "rate": 0.385
+   },
+   "machine_alone": {
+    "delivered": 26,
+    "exact": 14,
+    "scenes_with_useful": {
+     "n": 15,
+     "of": 26,
+     "rate": 0.577
+    }
+   },
+   "delivered_by_origin": {
+    "hand": 16,
+    "machine": 16
+   }
+  },
+  "audio": {
+   "target": 26,
+   "found": 190,
+   "downloaded": 108,
+   "valid": 107,
+   "delivered": 24,
+   "exact": 8,
+   "contextual": 16,
+   "usable": 24,
+   "editable": 24,
+   "scenes_with_useful": {
+    "n": 24,
+    "of": 26,
+    "rate": 0.923
+   },
+   "scenes_with_exact": {
+    "n": 8,
+    "of": 26,
+    "rate": 0.308
+   },
+   "machine_alone": {
+    "delivered": 20,
+    "exact": 5,
+    "scenes_with_useful": {
+     "n": 20,
+     "of": 26,
+     "rate": 0.769
+    }
+   },
+   "delivered_by_origin": {
+    "hand": 15,
+    "machine": 7,
+    "derived": 2
+   }
+  }
+ },
+ "by_strategy": {
+  "A": {
+   "image": {
+    "calls": 104,
+    "errors": 8,
+    "scenes_with_results": {
+     "n": 25,
+     "of": 26,
+     "rate": 0.962
+    },
+    "precision_at_5": {
+     "n": 19,
+     "of": 125,
+     "rate": 0.152
+    },
+    "top1_correct": {
+     "n": 3,
+     "of": 25,
+     "rate": 0.12
+    },
+    "physical_recovery": {
+     "n": 39,
+     "of": 52,
+     "rate": 0.75
+    },
+    "exact_files": {
+     "n": 6,
+     "of": 42,
+     "rate": 0.143
+    },
+    "rejected_files": {
+     "n": 27,
+     "of": 42,
+     "rate": 0.643
+    },
+    "seconds": 1313.2
+   },
+   "video": {
+    "calls": 104,
+    "errors": 3,
+    "scenes_with_results": {
+     "n": 16,
+     "of": 26,
+     "rate": 0.615
+    },
+    "precision_at_5": {
+     "n": 8,
+     "of": 61,
+     "rate": 0.131
+    },
+    "top1_correct": {
+     "n": 4,
+     "of": 16,
+     "rate": 0.25
+    },
+    "physical_recovery": {
+     "n": 16,
+     "of": 52,
+     "rate": 0.308
+    },
+    "exact_files": {
+     "n": 1,
+     "of": 16,
+     "rate": 0.062
+    },
+    "rejected_files": {
+     "n": 12,
+     "of": 16,
+     "rate": 0.75
+    },
+    "seconds": 881.6
+   },
+   "audio": {
+    "calls": 78,
+    "errors": 3,
+    "scenes_with_results": {
+     "n": 12,
+     "of": 26,
+     "rate": 0.462
+    },
+    "precision_at_5": {
+     "n": 5,
+     "of": 49,
+     "rate": 0.102
+    },
+    "top1_correct": {
+     "n": 1,
+     "of": 12,
+     "rate": 0.083
+    },
+    "physical_recovery": {
+     "n": 9,
+     "of": 26,
+     "rate": 0.346
+    },
+    "exact_files": {
+     "n": 1,
+     "of": 10,
+     "rate": 0.1
+    },
+    "rejected_files": {
+     "n": 7,
+     "of": 10,
+     "rate": 0.7
+    },
+    "seconds": 850.1
+   }
+  },
+  "B": {
+   "image": {
+    "calls": 104,
+    "errors": 8,
+    "scenes_with_results": {
+     "n": 25,
+     "of": 26,
+     "rate": 0.962
+    },
+    "precision_at_5": {
+     "n": 51,
+     "of": 121,
+     "rate": 0.421
+    },
+    "top1_correct": {
+     "n": 11,
+     "of": 25,
+     "rate": 0.44
+    },
+    "physical_recovery": {
+     "n": 40,
+     "of": 52,
+     "rate": 0.769
+    },
+    "exact_files": {
+     "n": 19,
+     "of": 40,
+     "rate": 0.475
+    },
+    "rejected_files": {
+     "n": 2,
+     "of": 40,
+     "rate": 0.05
+    },
+    "seconds": 1171.3
+   },
+   "video": {
+    "calls": 104,
+    "errors": 3,
+    "scenes_with_results": {
+     "n": 14,
+     "of": 26,
+     "rate": 0.538
+    },
+    "precision_at_5": {
+     "n": 20,
+     "of": 36,
+     "rate": 0.556
+    },
+    "top1_correct": {
+     "n": 12,
+     "of": 14,
+     "rate": 0.857
+    },
+    "physical_recovery": {
+     "n": 13,
+     "of": 52,
+     "rate": 0.25
+    },
+    "exact_files": {
+     "n": 8,
+     "of": 13,
+     "rate": 0.615
+    },
+    "rejected_files": {
+     "n": 3,
+     "of": 13,
+     "rate": 0.231
+    },
+    "seconds": 783.4
+   },
+   "audio": {
+    "calls": 78,
+    "errors": 3,
+    "scenes_with_results": {
+     "n": 16,
+     "of": 26,
+     "rate": 0.615
+    },
+    "precision_at_5": {
+     "n": 6,
+     "of": 70,
+     "rate": 0.086
+    },
+    "top1_correct": {
+     "n": 2,
+     "of": 16,
+     "rate": 0.125
+    },
+    "physical_recovery": {
+     "n": 6,
+     "of": 26,
+     "rate": 0.231
+    },
+    "exact_files": {
+     "n": 1,
+     "of": 6,
+     "rate": 0.167
+    },
+    "rejected_files": {
+     "n": 1,
+     "of": 6,
+     "rate": 0.167
+    },
+    "seconds": 606.3
+   }
+  },
+  "C": {
+   "image": {
+    "calls": 104,
+    "errors": 3,
+    "scenes_with_results": {
+     "n": 26,
+     "of": 26,
+     "rate": 1.0
+    },
+    "precision_at_5": {
+     "n": 60,
+     "of": 130,
+     "rate": 0.462
+    },
+    "top1_correct": {
+     "n": 12,
+     "of": 26,
+     "rate": 0.462
+    },
+    "physical_recovery": {
+     "n": 40,
+     "of": 52,
+     "rate": 0.769
+    },
+    "exact_files": {
+     "n": 22,
+     "of": 40,
+     "rate": 0.55
+    },
+    "rejected_files": {
+     "n": 4,
+     "of": 40,
+     "rate": 0.1
+    },
+    "seconds": 867.1
+   },
+   "video": {
+    "calls": 104,
+    "errors": 6,
+    "scenes_with_results": {
+     "n": 26,
+     "of": 26,
+     "rate": 1.0
+    },
+    "precision_at_5": {
+     "n": 36,
+     "of": 109,
+     "rate": 0.33
+    },
+    "top1_correct": {
+     "n": 10,
+     "of": 26,
+     "rate": 0.385
+    },
+    "physical_recovery": {
+     "n": 24,
+     "of": 52,
+     "rate": 0.462
+    },
+    "exact_files": {
+     "n": 11,
+     "of": 25,
+     "rate": 0.44
+    },
+    "rejected_files": {
+     "n": 3,
+     "of": 25,
+     "rate": 0.12
+    },
+    "seconds": 1030.2
+   },
+   "audio": {
+    "calls": 92,
+    "errors": 2,
+    "scenes_with_results": {
+     "n": 26,
+     "of": 26,
+     "rate": 1.0
+    },
+    "precision_at_5": {
+     "n": 13,
+     "of": 130,
+     "rate": 0.1
+    },
+    "top1_correct": {
+     "n": 3,
+     "of": 26,
+     "rate": 0.115
+    },
+    "physical_recovery": {
+     "n": 9,
+     "of": 26,
+     "rate": 0.346
+    },
+    "exact_files": {
+     "n": 2,
+     "of": 9,
+     "rate": 0.222
+    },
+    "rejected_files": {
+     "n": 4,
+     "of": 9,
+     "rate": 0.444
+    },
+    "seconds": 756.9
+   }
+  },
+  "D": {
+   "image": {
+    "accepted": 40,
+    "exact_files": {
+     "n": 24,
+     "of": 40,
+     "rate": 0.6
+    },
+    "useful_files": {
+     "n": 39,
+     "of": 40,
+     "rate": 0.975
+    },
+    "false_positives": {
+     "n": 1,
+     "of": 40,
+     "rate": 0.025
+    }
+   },
+   "video": {
+    "accepted": 27,
+    "exact_files": {
+     "n": 14,
+     "of": 27,
+     "rate": 0.519
+    },
+    "useful_files": {
+     "n": 23,
+     "of": 27,
+     "rate": 0.852
+    },
+    "false_positives": {
+     "n": 4,
+     "of": 27,
+     "rate": 0.148
+    }
+   },
+   "audio": {
+    "accepted": 7,
+    "exact_files": {
+     "n": 5,
+     "of": 7,
+     "rate": 0.714
+    },
+    "useful_files": {
+     "n": 7,
+     "of": 7,
+     "rate": 1.0
+    },
+    "false_positives": {
+     "n": 0,
+     "of": 7,
+     "rate": 0.0
+    }
+   }
+  },
+  "E": {
+   "image": {
+    "accepted": 12,
+    "exact_files": {
+     "n": 0,
+     "of": 12,
+     "rate": 0.0
+    },
+    "useful_files": {
+     "n": 5,
+     "of": 12,
+     "rate": 0.417
+    },
+    "false_positives": {
+     "n": 7,
+     "of": 12,
+     "rate": 0.583
+    }
+   },
+   "video": {
+    "accepted": 8,
+    "exact_files": {
+     "n": 0,
+     "of": 8,
+     "rate": 0.0
+    },
+    "useful_files": {
+     "n": 4,
+     "of": 8,
+     "rate": 0.5
+    },
+    "false_positives": {
+     "n": 4,
+     "of": 8,
+     "rate": 0.5
+    }
+   },
+   "audio": {
+    "accepted": 15,
+    "exact_files": {
+     "n": 0,
+     "of": 15,
+     "rate": 0.0
+    },
+    "useful_files": {
+     "n": 13,
+     "of": 15,
+     "rate": 0.867
+    },
+    "false_positives": {
+     "n": 2,
+     "of": 15,
+     "rate": 0.133
+    }
+   }
+  }
+ },
+ "by_provider": {
+  "archive": {
+   "calls": 89,
+   "errors": 0,
+   "empty": 47,
+   "files": 0,
+   "valid": 0,
+   "useful": {
+    "n": 0,
+    "of": 0,
+    "rate": null
+   }
+  },
+  "archive_audio": {
+   "calls": 78,
+   "errors": 0,
+   "empty": 58,
+   "files": 0,
+   "valid": 0,
+   "useful": {
+    "n": 0,
+    "of": 0,
+    "rate": null
+   }
+  },
+  "archive_field": {
+   "calls": 27,
+   "errors": 0,
+   "empty": 5,
+   "files": 8,
+   "valid": 8,
+   "useful": {
+    "n": 8,
+    "of": 8,
+    "rate": 1.0
+   }
+  },
+  "archive_trusted": {
+   "calls": 13,
+   "errors": 0,
+   "empty": 4,
+   "files": 4,
+   "valid": 3,
+   "useful": {
+    "n": 3,
+    "of": 3,
+    "rate": 1.0
+   }
+  },
+  "commons": {
+   "calls": 491,
+   "errors": 40,
+   "empty": 119,
+   "files": 215,
+   "valid": 214,
+   "useful": {
+    "n": 146,
+    "of": 214,
+    "rate": 0.682
+   }
+  },
+  "commons_category": {
+   "calls": 71,
+   "errors": 0,
+   "empty": 30,
+   "files": 0,
+   "valid": 0,
+   "useful": {
+    "n": 0,
+    "of": 0,
+    "rate": null
+   }
+  },
+  "loc": {
+   "calls": 60,
+   "errors": 4,
+   "empty": 56,
+   "files": 0,
+   "valid": 0,
+   "useful": {
+    "n": 0,
+    "of": 0,
+    "rate": null
+   }
+  },
+  "nasa": {
+   "calls": 72,
+   "errors": 0,
+   "empty": 62,
+   "files": 14,
+   "valid": 13,
+   "useful": {
+    "n": 11,
+    "of": 13,
+    "rate": 0.846
+   }
+  },
+  "nasa_image": {
+   "calls": 4,
+   "errors": 0,
+   "empty": 1,
+   "files": 0,
+   "valid": 0,
+   "useful": {
+    "n": 0,
+    "of": 0,
+    "rate": null
+   }
+  },
+  "openverse": {
+   "calls": 263,
+   "errors": 0,
+   "empty": 51,
+   "files": 131,
+   "valid": 126,
+   "useful": {
+    "n": 102,
+    "of": 126,
+    "rate": 0.81
+   }
+  },
+  "peertube": {
+   "calls": 83,
+   "errors": 0,
+   "empty": 53,
+   "files": 0,
+   "valid": 0,
+   "useful": {
+    "n": 0,
+    "of": 0,
+    "rate": null
+   }
+  },
+  "wikipedia": {
+   "calls": 68,
+   "errors": 3,
+   "empty": 4,
+   "files": 57,
+   "valid": 57,
+   "useful": {
+    "n": 37,
+    "of": 57,
+    "rate": 0.649
+   }
+  }
+ },
+ "coverage": {
+  "needs_exact": {
+   "n": 52,
+   "of": 130,
+   "rate": 0.4
+  },
+  "needs_contextual": {
+   "n": 41,
+   "of": 130,
+   "rate": 0.315
+  },
+  "seconds_exact": {
+   "n": 256.9,
+   "of": 655.1,
+   "rate": 0.392
+  },
+  "seconds_contextual": {
+   "n": 228.2,
+   "of": 655.1,
+   "rate": 0.348
+  }
+ },
+ "efficiency": {
+  "useful_assets": 106,
+  "calls_per_useful": 12.44,
+  "seconds_per_useful": 132.1,
+  "megabytes_per_useful": 53.2,
+  "duplicates": 14,
+  "files_added_by_hand": 37,
+  "machine_files_rescued_by_hand": 60,
+  "cost_usd": 0,
+  "paid_ai_calls": 0
+ },
+ "goals": {
+  "identification": {
+   "goal": 0.95,
+   "got": null,
+   "note": "Mide el plan contra el contrato; el mismo autor escribió ambos, así que no demuestra comprensión."
+  },
+  "accepted_precision": {
+   "goal": 0.9,
+   "got": {
+    "n": 69,
+    "of": 74,
+    "rate": 0.932
+   },
+   "exact_only": {
+    "n": 43,
+    "of": 74,
+    "rate": 0.581
+   }
+  },
+  "video": {
+   "goal": 0.7,
+   "got": {
+    "machine_alone": {
+     "n": 15,
+     "of": 26,
+     "rate": 0.577
+    },
+    "after_hand": {
+     "n": 21,
+     "of": 26,
+     "rate": 0.808
+    }
+   }
+  },
+  "audio": {
+   "goal": 0.6,
+   "got": {
+    "machine_alone": {
+     "n": 20,
+     "of": 26,
+     "rate": 0.769
+    },
+    "after_hand": {
+     "n": 24,
+     "of": 26,
+     "rate": 0.923
+    }
+   }
+  },
+  "image": {
+   "goal": 0.85,
+   "got": {
+    "machine_alone": {
+     "n": 24,
+     "of": 26,
+     "rate": 0.923
+    },
+    "after_hand": {
+     "n": 26,
+     "of": 26,
+     "rate": 1.0
+    }
+   }
+  },
+  "contextual_passed_as_exact_by_the_machine": {
+   "goal": 0,
+   "got": 26,
+   "of": 74
+  }
+ },
+ "per_case": [
+  {
+   "scene_id": "s01",
+   "searched": true,
+   "generated": 1,
+   "image": {
+    "contextual": 2
+   },
+   "video": {
+    "contextual": 1
+   },
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 160.9,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 17,
+    "cache_hits": 41,
+    "provider_waits": 6,
+    "downloaded_bytes": 59388561
+   }
+  },
+  {
+   "scene_id": "s02",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "contextual": 1
+   },
+   "video": {
+    "contextual": 2
+   },
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 424.0,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 36,
+    "cache_hits": 37,
+    "provider_waits": 13,
+    "downloaded_bytes": 162504913
+   }
+  },
+  {
+   "scene_id": "s03",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 2
+   },
+   "video": {
+    "exact": 2
+   },
+   "audio": {},
+   "seconds": 112.8,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 25,
+    "cache_hits": 27,
+    "provider_waits": 2,
+    "downloaded_bytes": 88912203
+   }
+  },
+  {
+   "scene_id": "s04",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "contextual": 1
+   },
+   "video": {},
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 490.7,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 50,
+    "cache_hits": 3,
+    "provider_waits": 19,
+    "downloaded_bytes": 65660625
+   }
+  },
+  {
+   "scene_id": "s05",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 1,
+    "contextual": 1
+   },
+   "video": {
+    "contextual": 1,
+    "exact": 1
+   },
+   "audio": {
+    "exact": 1
+   },
+   "seconds": 1051.4,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 68,
+    "cache_hits": 1,
+    "provider_waits": 13,
+    "downloaded_bytes": 512310316
+   }
+  },
+  {
+   "scene_id": "s06",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 2
+   },
+   "video": {
+    "exact": 2
+   },
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 628.4,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 30,
+    "cache_hits": 32,
+    "provider_waits": 9,
+    "downloaded_bytes": 64008401
+   }
+  },
+  {
+   "scene_id": "s07",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "contextual": 2
+   },
+   "video": {},
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 239.7,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 27,
+    "cache_hits": 37,
+    "provider_waits": 11,
+    "downloaded_bytes": 26382007
+   }
+  },
+  {
+   "scene_id": "s08",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 2
+   },
+   "video": {
+    "contextual": 1
+   },
+   "audio": {
+    "exact": 1
+   },
+   "seconds": 589.8,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 55,
+    "cache_hits": 5,
+    "provider_waits": 24,
+    "downloaded_bytes": 38725634
+   }
+  },
+  {
+   "scene_id": "s09",
+   "searched": true,
+   "generated": 2,
+   "image": {
+    "contextual": 2
+   },
+   "video": {
+    "contextual": 1
+   },
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 881.7,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 67,
+    "cache_hits": 0,
+    "provider_waits": 33,
+    "downloaded_bytes": 905000
+   }
+  },
+  {
+   "scene_id": "s10",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 2
+   },
+   "video": {
+    "contextual": 2
+   },
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 853.9,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 66,
+    "cache_hits": 1,
+    "provider_waits": 30,
+    "downloaded_bytes": 13971078
+   }
+  },
+  {
+   "scene_id": "s11",
+   "searched": true,
+   "generated": 1,
+   "image": {
+    "contextual": 2
+   },
+   "video": {
+    "contextual": 1
+   },
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 699.0,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 61,
+    "cache_hits": 3,
+    "provider_waits": 28,
+    "downloaded_bytes": 25011567
+   }
+  },
+  {
+   "scene_id": "s12",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 2
+   },
+   "video": {
+    "contextual": 2
+   },
+   "audio": {
+    "exact": 1
+   },
+   "seconds": 777.8,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 63,
+    "cache_hits": 1,
+    "provider_waits": 13,
+    "downloaded_bytes": 607450759
+   }
+  },
+  {
+   "scene_id": "s13",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "contextual": 2
+   },
+   "video": {
+    "contextual": 1
+   },
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 831.4,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 76,
+    "cache_hits": 1,
+    "provider_waits": 32,
+    "downloaded_bytes": 752169008
+   }
+  },
+  {
+   "scene_id": "s14",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 1,
+    "contextual": 1
+   },
+   "video": {
+    "contextual": 1
+   },
+   "audio": {},
+   "seconds": 267.2,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 56,
+    "cache_hits": 0,
+    "provider_waits": 9,
+    "downloaded_bytes": 245632358
+   }
+  },
+  {
+   "scene_id": "s15",
+   "searched": true,
+   "generated": 1,
+   "image": {
+    "exact": 1,
+    "contextual": 1
+   },
+   "video": {
+    "exact": 1
+   },
+   "audio": {
+    "exact": 1
+   },
+   "seconds": 207.1,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 25,
+    "cache_hits": 35,
+    "provider_waits": 3,
+    "downloaded_bytes": 419883015
+   }
+  },
+  {
+   "scene_id": "s16",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 2
+   },
+   "video": {},
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 396.3,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 58,
+    "cache_hits": 1,
+    "provider_waits": 17,
+    "downloaded_bytes": 223264216
+   }
+  },
+  {
+   "scene_id": "s17",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 2
+   },
+   "video": {},
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 402.2,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 49,
+    "cache_hits": 7,
+    "provider_waits": 11,
+    "downloaded_bytes": 357267965
+   }
+  },
+  {
+   "scene_id": "s18",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 2
+   },
+   "video": {
+    "exact": 1
+   },
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 480.8,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 55,
+    "cache_hits": 1,
+    "provider_waits": 15,
+    "downloaded_bytes": 62807206
+   }
+  },
+  {
+   "scene_id": "s19",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 2
+   },
+   "video": {
+    "exact": 1
+   },
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 538.0,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 60,
+    "cache_hits": 0,
+    "provider_waits": 22,
+    "downloaded_bytes": 161238353
+   }
+  },
+  {
+   "scene_id": "s20",
+   "searched": true,
+   "generated": 1,
+   "image": {
+    "exact": 2
+   },
+   "video": {
+    "contextual": 1
+   },
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 440.2,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 62,
+    "cache_hits": 1,
+    "provider_waits": 20,
+    "downloaded_bytes": 2691509
+   }
+  },
+  {
+   "scene_id": "s21",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 1,
+    "contextual": 1
+   },
+   "video": {
+    "exact": 2
+   },
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 758.9,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 67,
+    "cache_hits": 1,
+    "provider_waits": 26,
+    "downloaded_bytes": 316658245
+   }
+  },
+  {
+   "scene_id": "s22",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "contextual": 1,
+    "exact": 1
+   },
+   "video": {
+    "contextual": 2
+   },
+   "audio": {
+    "exact": 1
+   },
+   "seconds": 659.0,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 71,
+    "cache_hits": 3,
+    "provider_waits": 25,
+    "downloaded_bytes": 224559680
+   }
+  },
+  {
+   "scene_id": "s23",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 2
+   },
+   "video": {
+    "exact": 2
+   },
+   "audio": {
+    "exact": 1
+   },
+   "seconds": 720.8,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 61,
+    "cache_hits": 1,
+    "provider_waits": 16,
+    "downloaded_bytes": 139200740
+   }
+  },
+  {
+   "scene_id": "s24",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 2
+   },
+   "video": {
+    "contextual": 1,
+    "exact": 1
+   },
+   "audio": {
+    "exact": 1
+   },
+   "seconds": 352.6,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 58,
+    "cache_hits": 1,
+    "provider_waits": 16,
+    "downloaded_bytes": 106187610
+   }
+  },
+  {
+   "scene_id": "s25",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 2
+   },
+   "video": {
+    "exact": 2
+   },
+   "audio": {
+    "exact": 1
+   },
+   "seconds": 584.0,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 71,
+    "cache_hits": 2,
+    "provider_waits": 25,
+    "downloaded_bytes": 141381278
+   }
+  },
+  {
+   "scene_id": "s26",
+   "searched": true,
+   "generated": 0,
+   "image": {
+    "exact": 2
+   },
+   "video": {},
+   "audio": {
+    "contextual": 1
+   },
+   "seconds": 451.4,
+   "cost": {
+    "usd": 0,
+    "paid_calls": 0,
+    "http_requests": 49,
+    "cache_hits": 6,
+    "provider_waits": 17,
+    "downloaded_bytes": 26655549
+   }
+  }
+ ],
+ "pending_scenes": [],
+ "generated_locally": {
+  "video": 4,
+  "audio": 2
+ }
+}

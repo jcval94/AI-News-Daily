@@ -1,0 +1,6342 @@
+{
+ "schema_version": 1,
+ "derived_from": "input/script.json",
+ "planner": "Claude Opus 5.6, razonamiento de la sesión, sin llamadas a API",
+ "note": "planner cumple contracts/planner_output.schema.json; lo demás es la extensión para audio, momentos y verificación local.",
+ "scenes": [
+  {
+   "scene_id": "s01",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_01_air_neos",
+    "decision": "search",
+    "surface_mention": "Air Neos",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Carta de fusión de Yu-Gi-Oh! que une a Elemental HERO Neos con Neo-Spacian Air Hummingbird.",
+    "resolved_entity": {
+     "canonical_name": "Elemental HERO Air Neos",
+     "entity_type": "franchise_object",
+     "identity_anchors": [
+      "Air Neos",
+      "Elemental HERO",
+      "Yu-Gi-Oh"
+     ],
+     "qualifiers": [
+      "Neos + Air Hummingbird"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Yu-Gi-Oh Elemental HERO Air Neos card",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Air Neos",
+       "Elemental HERO",
+       "Yu-Gi-Oh"
+      ]
+     },
+     {
+      "query": "Yu-Gi-Oh Air Neos duel",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Air Neos",
+       "Elemental HERO",
+       "Yu-Gi-Oh"
+      ]
+     }
+    ],
+    "exclusions": [
+     "Neos sin fusionar",
+     "otras fusiones de Neos"
+    ],
+    "risk_flags": [
+     "obra protegida"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s01-m1",
+     "phrase": "había una carta que nadie prestaba",
+     "enter_s": 2.4,
+     "duration_s": 5.4,
+     "narrative_intention": "ambiente",
+     "main_entity": "apoyo contextual",
+     "action": "cartas en la mesa",
+     "place": "patio de escuela",
+     "period": "años 2000",
+     "restrictions": [
+      "la carta Air Neos: todavía no se nombra"
+     ],
+     "modalities": [
+      "video",
+      "audio"
+     ],
+     "must_show": [
+      "cartas de un juego coleccionable"
+     ],
+     "must_exclude": [
+      "la carta Air Neos: todavía no se nombra"
+     ],
+     "editorial_alternative": "Manos barajando cartas",
+     "need_kind": "contextual"
+    },
+    {
+     "moment_id": "s01-m2",
+     "phrase": "Era el que salía cuando lo juntabas",
+     "enter_s": 7.6,
+     "duration_s": 5.8,
+     "narrative_intention": "mostrar la fusión",
+     "main_entity": "Elemental HERO Air Neos",
+     "action": "la carta entra en juego",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "Neos solo"
+     ],
+     "modalities": [
+      "video"
+     ],
+     "must_show": [
+      "Neos con alas"
+     ],
+     "must_exclude": [
+      "Neos solo"
+     ],
+     "editorial_alternative": "Dibujo propio de dos cartas que se unen",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s01-m3",
+     "phrase": "Le decían Air Neos",
+     "enter_s": 14.0,
+     "duration_s": 4.6,
+     "narrative_intention": "revelar el nombre",
+     "main_entity": "Elemental HERO Air Neos",
+     "action": "carta a cuadro",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "Marine Neos",
+      "Flare Neos"
+     ],
+     "modalities": [
+      "image",
+      "image"
+     ],
+     "must_show": [
+      "Elemental HERO Air Neos"
+     ],
+     "must_exclude": [
+      "Marine Neos",
+      "Flare Neos"
+     ],
+     "editorial_alternative": "Tarjeta con el nombre, sin la ilustración",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "air neos"
+    ]
+   ],
+   "underlying_ip": true,
+   "search": {
+    "A": {
+     "image": "Air Neos",
+     "video": "Air Neos",
+     "audio": "Air Neos"
+    },
+    "B": {
+     "image": "Yu-Gi-Oh Elemental HERO Air Neos card",
+     "video": "Yu-Gi-Oh Air Neos duel",
+     "audio": "Yu-Gi-Oh card duel"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Yu-Gi-Oh! Trading Card Game"
+      },
+      {
+       "provider": "commons",
+       "query": "Yu-Gi-Oh cards"
+      },
+      {
+       "provider": "openverse",
+       "query": "Elemental HERO Air Neos"
+      },
+      {
+       "provider": "wikipedia",
+       "query": "Elemental HERO"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons_category",
+       "query": "Yu-Gi-Oh!"
+      },
+      {
+       "provider": "peertube",
+       "query": "Elemental HERO Neos"
+      },
+      {
+       "provider": "archive",
+       "query": "Elemental HERO Neos"
+      },
+      {
+       "provider": "commons",
+       "query": "Yu-Gi-Oh"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "openverse",
+       "query": "card shuffle"
+      },
+      {
+       "provider": "commons",
+       "query": "shuffling cards"
+      },
+      {
+       "provider": "archive_field",
+       "query": "cards"
+      }
+     ]
+    },
+    "E": {
+     "image": "trading card game tournament players",
+     "video": "trading card game",
+     "audio": "shuffling cards"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a Yu-Gi-Oh Elemental HERO Air Neos trading card",
+     "a winged superhero on a trading card"
+    ],
+    "clip_negative": [
+     "a different anime character",
+     "people playing cards at a table",
+     "a poker card deck",
+     "a book cover"
+    ],
+    "clap_positive": [
+     "shuffling a deck of cards"
+    ],
+    "clap_negative": [
+     "music",
+     "people talking",
+     "a bird"
+    ],
+    "audioset_expected": [
+     "Shuffling cards"
+    ]
+   }
+  },
+  {
+   "scene_id": "s02",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_02_khan_baba",
+    "decision": "search",
+    "surface_mention": "Khan Baba",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Hombre de Mardan, Pakistán, conocido como Khan Baba y comparado con Hulk en la prensa.",
+    "resolved_entity": {
+     "canonical_name": "Arbab Khizer Hayat (Khan Baba)",
+     "entity_type": "person",
+     "identity_anchors": [
+      "Khan Baba",
+      "Arbab Khizer Hayat",
+      "Khizar Hayat",
+      "Pakistani Hulk"
+     ],
+     "qualifiers": [
+      "Pakistan",
+      "Mardan"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Arbab Khizer Hayat Khan Baba Pakistani Hulk",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Khan Baba",
+       "Arbab Khizer Hayat",
+       "Khizar Hayat",
+       "Pakistani Hulk"
+      ]
+     },
+     {
+      "query": "Khan Baba Pakistani Hulk",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Khan Baba",
+       "Arbab Khizer Hayat",
+       "Khizar Hayat",
+       "Pakistani Hulk"
+      ]
+     }
+    ],
+    "exclusions": [
+     "otros Khan Baba",
+     "políticos y religiosos con nombre parecido"
+    ],
+    "risk_flags": [
+     "persona viva",
+     "homónimos"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s02-m1",
+     "phrase": "En Mardan, al noroeste de Pakistán",
+     "enter_s": 20.0,
+     "duration_s": 5.4,
+     "narrative_intention": "ubicar",
+     "main_entity": "apoyo contextual",
+     "action": "calle de la ciudad",
+     "place": "Mardan, Pakistán",
+     "period": "",
+     "restrictions": [
+      "otra ciudad"
+     ],
+     "modalities": [
+      "image"
+     ],
+     "must_show": [
+      "Mardan"
+     ],
+     "must_exclude": [
+      "otra ciudad"
+     ],
+     "editorial_alternative": "Mapa propio de Pakistán con Mardan",
+     "need_kind": "contextual"
+    },
+    {
+     "moment_id": "s02-m2",
+     "phrase": "detener un tractor con una cuerda",
+     "enter_s": 31.2,
+     "duration_s": 5.4,
+     "narrative_intention": "mostrar la hazaña que se cuenta",
+     "main_entity": "Arbab Khizer Hayat (Khan Baba)",
+     "action": "jalar un tractor",
+     "place": "Pakistán",
+     "period": "2016-2017",
+     "restrictions": [
+      "otra persona"
+     ],
+     "modalities": [
+      "video",
+      "audio"
+     ],
+     "must_show": [
+      "Khan Baba y el tractor"
+     ],
+     "must_exclude": [
+      "otra persona"
+     ],
+     "editorial_alternative": "Un tractor en marcha, rotulado como ilustración",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s02-m3",
+     "phrase": "Te dicen Khan Baba",
+     "enter_s": 41.6,
+     "duration_s": 1.7,
+     "narrative_intention": "revelar el apodo",
+     "main_entity": "Arbab Khizer Hayat (Khan Baba)",
+     "action": "retrato",
+     "place": "Mardan",
+     "period": "",
+     "restrictions": [
+      "homónimos"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "Arbab Khizer Hayat identificado"
+     ],
+     "must_exclude": [
+      "homónimos"
+     ],
+     "editorial_alternative": "Silueta y nombre en pantalla",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "khan baba",
+     "pakistan"
+    ],
+    [
+     "arbab khizer hayat"
+    ],
+    [
+     "khizar hayat",
+     "hulk"
+    ],
+    [
+     "pakistani hulk"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "Khan Baba",
+     "video": "Khan Baba",
+     "audio": "Khan Baba"
+    },
+    "B": {
+     "image": "Arbab Khizer Hayat Khan Baba Pakistani Hulk",
+     "video": "Khan Baba Pakistani Hulk",
+     "audio": "Khan Baba Mardan"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Mardan"
+      },
+      {
+       "provider": "commons",
+       "query": "Khizar Hayat Pakistan strongman"
+      },
+      {
+       "provider": "wikipedia",
+       "query": "Arbab Khizer Hayat"
+      },
+      {
+       "provider": "openverse",
+       "query": "Pakistani Hulk"
+      }
+     ],
+     "video": [
+      {
+       "provider": "archive",
+       "query": "Pakistani Hulk"
+      },
+      {
+       "provider": "peertube",
+       "query": "Pakistani Hulk"
+      },
+      {
+       "provider": "commons",
+       "query": "Khan Baba"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Mardan"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "archive_field",
+       "query": "Pakistan"
+      },
+      {
+       "provider": "commons",
+       "query": "Mardan Pakistan"
+      },
+      {
+       "provider": "openverse",
+       "query": "tractor engine"
+      }
+     ]
+    },
+    "E": {
+     "image": "Mardan Pakistan bazaar",
+     "video": "tractor pulling",
+     "audio": "tractor engine running"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a very large heavy bearded strongman in Pakistan"
+    ],
+    "clip_negative": [
+     "a group of politicians",
+     "a religious leader",
+     "a tractor",
+     "a landscape"
+    ],
+    "clap_positive": [
+     "a tractor engine",
+     "a man speaking"
+    ],
+    "clap_negative": [
+     "music",
+     "birdsong"
+    ],
+    "audioset_expected": [
+     "Tractor",
+     "Engine"
+    ]
+   }
+  },
+  {
+   "scene_id": "s03",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_03_dicotiledonea",
+    "decision": "search",
+    "surface_mention": "Dicotiledonea",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Planta cuya semilla tiene dos cotiledones; el ejemplo de la escena es un frijol que germina.",
+    "resolved_entity": {
+     "canonical_name": "Dicotyledon seedling (Phaseolus vulgaris)",
+     "entity_type": "concept",
+     "identity_anchors": [
+      "dicotyledon",
+      "bean",
+      "cotyledon"
+     ],
+     "qualifiers": [
+      "germination"
+     ]
+    },
+    "queries": [
+     {
+      "query": "bean seedling cotyledons germination",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "dicotyledon",
+       "bean",
+       "cotyledon"
+      ]
+     },
+     {
+      "query": "bean germination time lapse",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "dicotyledon",
+       "bean",
+       "cotyledon"
+      ]
+     }
+    ],
+    "exclusions": [
+     "maíz como protagonista"
+    ],
+    "risk_flags": [
+     "falta ortográfica"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s03-m1",
+     "phrase": "A los pocos días se abre",
+     "enter_s": 46.8,
+     "duration_s": 5.4,
+     "narrative_intention": "mostrar el proceso",
+     "main_entity": "Dicotyledon seedling (Phaseolus vulgaris)",
+     "action": "germinar",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "maíz"
+     ],
+     "modalities": [
+      "video",
+      "audio"
+     ],
+     "must_show": [
+      "frijol abriéndose"
+     ],
+     "must_exclude": [
+      "maíz"
+     ],
+     "editorial_alternative": "Dibujo propio en cuatro pasos",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s03-m2",
+     "phrase": "dos hojitas gordas, iguales",
+     "enter_s": 50.0,
+     "duration_s": 4.6,
+     "narrative_intention": "señalar el detalle",
+     "main_entity": "Dicotyledon seedling (Phaseolus vulgaris)",
+     "action": "plántula quieta",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "una sola hoja"
+     ],
+     "modalities": [
+      "image"
+     ],
+     "must_show": [
+      "dos cotiledones"
+     ],
+     "must_exclude": [
+      "una sola hoja"
+     ],
+     "editorial_alternative": "Diagrama propio",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s03-m3",
+     "phrase": "El maíz solo tiene una",
+     "enter_s": 58.0,
+     "duration_s": 5.0,
+     "narrative_intention": "comparar",
+     "main_entity": "apoyo contextual",
+     "action": "plántula de maíz junto a frijol",
+     "place": "",
+     "period": "",
+     "restrictions": [],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "diferencia visible"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Diagrama propio de dos semillas",
+     "need_kind": "contextual"
+    }
+   ],
+   "match_groups": [
+    [
+     "bean",
+     "germination"
+    ],
+    [
+     "phaseolus",
+     "seedling"
+    ],
+    [
+     "cotyledon"
+    ],
+    [
+     "cotyledons"
+    ],
+    [
+     "dicotyledon"
+    ],
+    [
+     "bean",
+     "seedling"
+    ],
+    [
+     "bean",
+     "timelapse"
+    ],
+    [
+     "bean",
+     "time lapse"
+    ],
+    [
+     "beans",
+     "germinating"
+    ],
+    [
+     "sunflower",
+     "germination"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "Dicotiledonea",
+     "video": "Dicotiledonea",
+     "audio": "Dicotiledonea"
+    },
+    "B": {
+     "image": "bean seedling cotyledons germination",
+     "video": "bean germination time lapse",
+     "audio": "garden watering"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Cotyledons"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Phaseolus vulgaris seedlings"
+      },
+      {
+       "provider": "commons",
+       "query": "dicotyledon seedling cotyledons"
+      },
+      {
+       "provider": "openverse",
+       "query": "bean seedling"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons_category",
+       "query": "Videos of germination"
+      },
+      {
+       "provider": "commons",
+       "query": "germination timelapse"
+      },
+      {
+       "provider": "commons",
+       "query": "bean growing"
+      },
+      {
+       "provider": "archive",
+       "query": "seed germination"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "openverse",
+       "query": "watering plants"
+      },
+      {
+       "provider": "openverse",
+       "query": "garden ambience"
+      },
+      {
+       "provider": "commons",
+       "query": "rain garden"
+      }
+     ]
+    },
+    "E": {
+     "image": "maize seedling germination",
+     "video": "seedling growing timelapse",
+     "audio": "watering can water"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a bean seedling with two cotyledon leaves",
+     "a sprouting bean seed"
+    ],
+    "clip_negative": [
+     "a corn seedling with a single blade",
+     "a grown tree",
+     "a bowl of dry beans",
+     "a microscope slide"
+    ],
+    "clap_positive": [
+     "water pouring on plants",
+     "a quiet garden"
+    ],
+    "clap_negative": [
+     "music",
+     "people talking"
+    ],
+    "audioset_expected": [
+     "Water",
+     "Pour",
+     "Trickle, dribble"
+    ]
+   }
+  },
+  {
+   "scene_id": "s04",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_04_mr_bean",
+    "decision": "search",
+    "surface_mention": "Mr Bean",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Personaje de televisión interpretado por Rowan Atkinson, no el actor en entrevista ni la serie animada.",
+    "resolved_entity": {
+     "canonical_name": "Mr. Bean",
+     "entity_type": "franchise_object",
+     "identity_anchors": [
+      "Mr. Bean",
+      "Rowan Atkinson"
+     ],
+     "qualifiers": [
+      "live-action television"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Mr. Bean Rowan Atkinson character Mini teddy",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Mr. Bean",
+       "Rowan Atkinson"
+      ]
+     },
+     {
+      "query": "Mr. Bean Rowan Atkinson",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Mr. Bean",
+       "Rowan Atkinson"
+      ]
+     }
+    ],
+    "exclusions": [
+     "Rowan Atkinson fuera de personaje",
+     "dibujo animado"
+    ],
+    "risk_flags": [
+     "obra protegida",
+     "persona pública"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s04-m1",
+     "phrase": "Maneja un Mini de color verde limón",
+     "enter_s": 65.6,
+     "duration_s": 5.8,
+     "narrative_intention": "dar una pista",
+     "main_entity": "Mr. Bean",
+     "action": "manejar",
+     "place": "Londres",
+     "period": "años 90",
+     "restrictions": [
+      "otro coche"
+     ],
+     "modalities": [
+      "image",
+      "video",
+      "audio"
+     ],
+     "must_show": [
+      "Mini verde con cofre negro"
+     ],
+     "must_exclude": [
+      "otro coche"
+     ],
+     "editorial_alternative": "Un Mini clásico, rotulado",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s04-m2",
+     "phrase": "Es Mr Bean, el de carne y hueso",
+     "enter_s": 82.0,
+     "duration_s": 4.8,
+     "narrative_intention": "revelar",
+     "main_entity": "Mr. Bean",
+     "action": "el personaje a cuadro",
+     "place": "",
+     "period": "1990-1995",
+     "restrictions": [
+      "entrevista",
+      "animación"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "Atkinson en personaje"
+     ],
+     "must_exclude": [
+      "entrevista",
+      "animación"
+     ],
+     "editorial_alternative": "Silueta con saco y corbata de dibujo propio",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "mr bean"
+    ],
+    [
+     "mr. bean"
+    ],
+    [
+     "mister bean"
+    ]
+   ],
+   "underlying_ip": true,
+   "search": {
+    "A": {
+     "image": "Mr Bean",
+     "video": "Mr Bean",
+     "audio": "Mr Bean"
+    },
+    "B": {
+     "image": "Mr. Bean Rowan Atkinson character Mini teddy",
+     "video": "Mr. Bean Rowan Atkinson",
+     "audio": "Mini Cooper classic engine"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Mr. Bean"
+      },
+      {
+       "provider": "commons",
+       "query": "Mr. Bean Mini car"
+      },
+      {
+       "provider": "wikipedia",
+       "query": "Mr. Bean"
+      },
+      {
+       "provider": "openverse",
+       "query": "Mr Bean Mini"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons_category",
+       "query": "Mr. Bean"
+      },
+      {
+       "provider": "commons",
+       "query": "Mr. Bean"
+      },
+      {
+       "provider": "archive",
+       "query": "Mr. Bean"
+      },
+      {
+       "provider": "peertube",
+       "query": "Mr Bean"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "commons",
+       "query": "Mini engine"
+      },
+      {
+       "provider": "openverse",
+       "query": "classic car engine start"
+      },
+      {
+       "provider": "openverse",
+       "query": "small car engine"
+      }
+     ]
+    },
+    "E": {
+     "image": "classic Mini green car",
+     "video": "classic Mini car driving",
+     "audio": "old car engine start"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "Mr Bean, a man in a brown tweed jacket and red tie",
+     "a lime green classic Mini car with a black hood",
+     "a small brown knitted teddy bear"
+    ],
+    "clip_negative": [
+     "a cartoon character",
+     "a man in a suit at an interview",
+     "a crowd at an event",
+     "coffee beans"
+    ],
+    "clap_positive": [
+     "a small car engine starting"
+    ],
+    "clap_negative": [
+     "music",
+     "laughter",
+     "speech"
+    ],
+    "audioset_expected": [
+     "Car",
+     "Engine starting",
+     "Idling"
+    ]
+   }
+  },
+  {
+   "scene_id": "s05",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_05_alaska_fairbanks",
+    "decision": "search",
+    "surface_mention": "Fairbanks",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Alaska, y en concreto Fairbanks y la base Eielson en los años sesenta, cuando llegó Bob Ross.",
+    "resolved_entity": {
+     "canonical_name": "Fairbanks, Alaska",
+     "entity_type": "place",
+     "identity_anchors": [
+      "Alaska",
+      "Fairbanks",
+      "Eielson Air Force Base"
+     ],
+     "qualifiers": [
+      "1960s",
+      "1970s"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Eielson Air Force Base Fairbanks Alaska 1960s",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "period_specific",
+      "anchors": [
+       "Alaska",
+       "Fairbanks",
+       "Eielson Air Force Base"
+      ]
+     },
+     {
+      "query": "Alaska Fairbanks 1960s",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "period_specific",
+      "anchors": [
+       "Alaska",
+       "Fairbanks",
+       "Eielson Air Force Base"
+      ]
+     }
+    ],
+    "exclusions": [
+     "personas apellidadas Fairbanks",
+     "fotos actuales presentadas como de época"
+    ],
+    "risk_flags": [
+     "periodo histórico"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s05-m1",
+     "phrase": "casi tocando Rusia, está Alaska",
+     "enter_s": 88.8,
+     "duration_s": 5.0,
+     "narrative_intention": "ubicar",
+     "main_entity": "Fairbanks, Alaska",
+     "action": "mapa",
+     "place": "Alaska",
+     "period": "",
+     "restrictions": [],
+     "modalities": [
+      "image"
+     ],
+     "must_show": [
+      "Alaska respecto a Rusia y Canadá"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Mapa propio",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s05-m2",
+     "phrase": "una base de la Fuerza Aérea cerca de Fairbanks",
+     "enter_s": 98.4,
+     "duration_s": 6.6,
+     "narrative_intention": "situar la época",
+     "main_entity": "Fairbanks, Alaska",
+     "action": "base o ciudad en los sesenta",
+     "place": "Fairbanks / Eielson",
+     "period": "1963-1981",
+     "restrictions": [
+      "fotos modernas sin rotular"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "fecha identificada"
+     ],
+     "must_exclude": [
+      "fotos modernas sin rotular"
+     ],
+     "editorial_alternative": "Imagen actual con su fecha en pantalla",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s05-m3",
+     "phrase": "Solo miraba las montañas y oía el viento",
+     "enter_s": 105.6,
+     "duration_s": 3.2,
+     "narrative_intention": "dejar respirar",
+     "main_entity": "Fairbanks, Alaska",
+     "action": "montañas quietas",
+     "place": "Alaska",
+     "period": "",
+     "restrictions": [],
+     "modalities": [
+      "video",
+      "audio"
+     ],
+     "must_show": [
+      "montañas de Alaska"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Paisaje nevado, rotulado",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "alaska"
+    ],
+    [
+     "fairbanks"
+    ],
+    [
+     "eielson"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "Fairbanks",
+     "video": "Fairbanks",
+     "audio": "Fairbanks"
+    },
+    "B": {
+     "image": "Eielson Air Force Base Fairbanks Alaska 1960s",
+     "video": "Alaska Fairbanks 1960s",
+     "audio": "Alaska wind"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Eielson Air Force Base"
+      },
+      {
+       "provider": "commons_category",
+       "query": "History of Fairbanks, Alaska"
+      },
+      {
+       "provider": "loc",
+       "query": "Fairbanks Alaska"
+      },
+      {
+       "provider": "commons",
+       "query": "Fairbanks Alaska 1960s"
+      }
+     ],
+     "video": [
+      {
+       "provider": "archive_trusted",
+       "query": "Alaska"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Videos of Alaska"
+      },
+      {
+       "provider": "archive_trusted",
+       "query": "Fairbanks"
+      },
+      {
+       "provider": "commons",
+       "query": "Alaska mountains"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "archive_field",
+       "query": "Alaska"
+      },
+      {
+       "provider": "commons",
+       "query": "Denali soundscape"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Audio files of Alaska"
+      },
+      {
+       "provider": "openverse",
+       "query": "Alaska wind"
+      }
+     ]
+    },
+    "E": {
+     "image": "Alaska mountains snow landscape",
+     "video": "Alaska mountains aerial",
+     "audio": "wind snow storm"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "snowy mountains in Alaska",
+     "an old photograph of a military air base in snow",
+     "a map of Alaska",
+     "a small town in winter"
+    ],
+    "clip_negative": [
+     "a tropical beach",
+     "a portrait of a man",
+     "a modern fighter jet",
+     "a document page"
+    ],
+    "clap_positive": [
+     "wind blowing in a cold landscape",
+     "a quiet forest with birds"
+    ],
+    "clap_negative": [
+     "music",
+     "a man speaking",
+     "traffic"
+    ],
+    "audioset_expected": [
+     "Wind",
+     "Outside, rural or natural",
+     "Bird"
+    ]
+   }
+  },
+  {
+   "scene_id": "s06",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_06_kamchatka",
+    "decision": "search",
+    "surface_mention": "Kamtchatca",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Península de Kamchatka, en el extremo oriente de Rusia; volcanes activos y el Valle de los Géiseres.",
+    "resolved_entity": {
+     "canonical_name": "Kamchatka Peninsula",
+     "entity_type": "place",
+     "identity_anchors": [
+      "Kamchatka",
+      "volcano",
+      "geyser"
+     ],
+     "qualifiers": [
+      "Russia"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Kamchatka volcano Russia",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Kamchatka",
+       "volcano",
+       "geyser"
+      ]
+     },
+     {
+      "query": "Kamchatka volcano eruption",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Kamchatka",
+       "volcano",
+       "geyser"
+      ]
+     }
+    ],
+    "exclusions": [
+     "géiseres de Islandia o Yellowstone"
+    ],
+    "risk_flags": [
+     "falta ortográfica"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s06-m1",
+     "phrase": "Tiene más de cien volcanes",
+     "enter_s": 112.0,
+     "duration_s": 5.0,
+     "narrative_intention": "mostrar escala",
+     "main_entity": "Kamchatka Peninsula",
+     "action": "volcán activo",
+     "place": "Kamchatka",
+     "period": "",
+     "restrictions": [
+      "otros volcanes"
+     ],
+     "modalities": [
+      "video",
+      "image"
+     ],
+     "must_show": [
+      "volcán identificado"
+     ],
+     "must_exclude": [
+      "otros volcanes"
+     ],
+     "editorial_alternative": "Mapa propio de volcanes",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s06-m2",
+     "phrase": "el agua hirviendo sale disparada",
+     "enter_s": 118.0,
+     "duration_s": 5.0,
+     "narrative_intention": "sorprender",
+     "main_entity": "Kamchatka Peninsula",
+     "action": "géiser en erupción",
+     "place": "Valle de los Géiseres, Kamchatka",
+     "period": "",
+     "restrictions": [
+      "Islandia",
+      "Yellowstone"
+     ],
+     "modalities": [
+      "video",
+      "image",
+      "audio"
+     ],
+     "must_show": [
+      "géiser identificado"
+     ],
+     "must_exclude": [
+      "Islandia",
+      "Yellowstone"
+     ],
+     "editorial_alternative": "Géiser de otro lugar, rotulado",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "kamchatka"
+    ],
+    [
+     "klyuchevsk"
+    ],
+    [
+     "klyuchevskoy"
+    ],
+    [
+     "shiveluch"
+    ],
+    [
+     "sheveluch"
+    ],
+    [
+     "bezymianny"
+    ],
+    [
+     "karymsky"
+    ],
+    [
+     "avachinsky"
+    ],
+    [
+     "valley of geysers"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "Kamtchatca",
+     "video": "Kamtchatca",
+     "audio": "Kamtchatca"
+    },
+    "B": {
+     "image": "Kamchatka volcano Russia",
+     "video": "Kamchatka volcano eruption",
+     "audio": "Kamchatka volcano"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Valley of Geysers"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Volcanoes of Kamchatka Krai"
+      },
+      {
+       "provider": "commons",
+       "query": "Kamchatka geyser"
+      },
+      {
+       "provider": "nasa_image",
+       "query": "Kamchatka volcano"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons_category",
+       "query": "Videos of Kamchatka"
+      },
+      {
+       "provider": "nasa",
+       "query": "Kamchatka"
+      },
+      {
+       "provider": "commons",
+       "query": "Kamchatka"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Valley of Geysers"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "archive_field",
+       "query": "Kamchatka"
+      },
+      {
+       "provider": "commons",
+       "query": "geyser"
+      },
+      {
+       "provider": "openverse",
+       "query": "geyser"
+      },
+      {
+       "provider": "openverse",
+       "query": "mud pot bubbling"
+      }
+     ]
+    },
+    "E": {
+     "image": "geyser eruption",
+     "video": "geyser eruption",
+     "audio": "geyser boiling water"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a snow-capped volcano erupting ash",
+     "a steaming geyser in a green valley",
+     "a satellite view of a volcanic plume"
+    ],
+    "clip_negative": [
+     "a city street",
+     "a bear",
+     "a portrait",
+     "a tropical beach"
+    ],
+    "clap_positive": [
+     "a geyser erupting with steam",
+     "boiling mud bubbling",
+     "a volcanic explosion rumble"
+    ],
+    "clap_negative": [
+     "music",
+     "speech",
+     "traffic"
+    ],
+    "audioset_expected": [
+     "Steam",
+     "Boiling",
+     "Hiss",
+     "Eruption"
+    ]
+   }
+  },
+  {
+   "scene_id": "s07",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_07_shampoo_romero",
+    "decision": "search",
+    "surface_mention": "shampoo con romero",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Shampoo que declara romero entre sus ingredientes; no cualquier shampoo ni la planta sola.",
+    "resolved_entity": {
+     "canonical_name": "Rosemary shampoo",
+     "entity_type": "product",
+     "identity_anchors": [
+      "rosemary shampoo",
+      "Rosmarinus officinalis"
+     ],
+     "qualifiers": [
+      "ingredient on the label"
+     ]
+    },
+    "queries": [
+     {
+      "query": "rosemary shampoo bottle",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "rosemary shampoo",
+       "Rosmarinus officinalis"
+      ]
+     },
+     {
+      "query": "rosemary shampoo",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "rosemary shampoo",
+       "Rosmarinus officinalis"
+      ]
+     }
+    ],
+    "exclusions": [
+     "shampoo sin romero",
+     "aceite de romero para cocinar"
+    ],
+    "risk_flags": [
+     "producto frente a ingrediente"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s07-m1",
+     "phrase": "la foto de la etiqueta es una ramita verde",
+     "enter_s": 134.8,
+     "duration_s": 6.6,
+     "narrative_intention": "plantear la duda",
+     "main_entity": "Rosemary shampoo",
+     "action": "envase a cuadro",
+     "place": "baño",
+     "period": "",
+     "restrictions": [
+      "envase sin romero"
+     ],
+     "modalities": [
+      "image",
+      "audio"
+     ],
+     "must_show": [
+      "etiqueta con romero"
+     ],
+     "must_exclude": [
+      "envase sin romero"
+     ],
+     "editorial_alternative": "Envase inventado, dibujo propio",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s07-m2",
+     "phrase": "lee los ingredientes",
+     "enter_s": 140.4,
+     "duration_s": 4.2,
+     "narrative_intention": "dar la prueba",
+     "main_entity": "Rosemary shampoo",
+     "action": "girar el envase",
+     "place": "",
+     "period": "",
+     "restrictions": [],
+     "modalities": [
+      "video"
+     ],
+     "must_show": [
+      "lista de ingredientes"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Rosmarinus officinalis escrito en pantalla",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s07-m3",
+     "phrase": "trae la planta en la lista",
+     "enter_s": 147.6,
+     "duration_s": 5.2,
+     "narrative_intention": "contrastar",
+     "main_entity": "apoyo contextual",
+     "action": "romero fresco",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "lavanda"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "romero"
+     ],
+     "must_exclude": [
+      "lavanda"
+     ],
+     "editorial_alternative": "Romero fresco, rotulado como ingrediente",
+     "need_kind": "contextual"
+    }
+   ],
+   "match_groups": [
+    [
+     "rosemary",
+     "shampoo"
+    ],
+    [
+     "romero",
+     "shampoo"
+    ],
+    [
+     "romero",
+     "champu"
+    ],
+    [
+     "rosmarin",
+     "shampoo"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "shampoo con romero",
+     "video": "shampoo con romero",
+     "audio": "shampoo con romero"
+    },
+    "B": {
+     "image": "rosemary shampoo bottle",
+     "video": "rosemary shampoo",
+     "audio": "washing hair shower"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons",
+       "query": "shampoo rosemary"
+      },
+      {
+       "provider": "openverse",
+       "query": "rosemary shampoo"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Shampoo"
+      },
+      {
+       "provider": "openverse",
+       "query": "shampoo bar rosemary"
+      }
+     ],
+     "video": [
+      {
+       "provider": "peertube",
+       "query": "rosemary shampoo"
+      },
+      {
+       "provider": "commons",
+       "query": "shampoo"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Videos of hair washing"
+      },
+      {
+       "provider": "archive",
+       "query": "rosemary shampoo"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "openverse",
+       "query": "shower"
+      },
+      {
+       "provider": "openverse",
+       "query": "washing hair"
+      },
+      {
+       "provider": "commons",
+       "query": "shower water"
+      }
+     ]
+    },
+    "E": {
+     "image": "rosemary plant",
+     "video": "rosemary plant",
+     "audio": "shower water running"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a bottle of rosemary shampoo",
+     "a shampoo bar with rosemary sprigs"
+    ],
+    "clip_negative": [
+     "a rosemary plant in a garden",
+     "a plate of food",
+     "a hair salon",
+     "a perfume bottle"
+    ],
+    "clap_positive": [
+     "shower water running",
+     "washing hair with shampoo"
+    ],
+    "clap_negative": [
+     "music",
+     "speech"
+    ],
+    "audioset_expected": [
+     "Water",
+     "Bathtub (filling or washing)",
+     "Liquid"
+    ]
+   }
+  },
+  {
+   "scene_id": "s08",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_08_auchan",
+    "decision": "search",
+    "surface_mention": "Auchan",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Cadena francesa de supermercados e hipermercados.",
+    "resolved_entity": {
+     "canonical_name": "Auchan",
+     "entity_type": "organization",
+     "identity_anchors": [
+      "Auchan"
+     ],
+     "qualifiers": [
+      "hypermarket",
+      "France"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Auchan hypermarket store",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Auchan"
+      ]
+     },
+     {
+      "query": "Auchan hypermarket",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Auchan"
+      ]
+     }
+    ],
+    "exclusions": [
+     "otras cadenas francesas"
+    ],
+    "risk_flags": [
+     "marca registrada"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s08-m1",
+     "phrase": "Entras por leche y sales con una tele",
+     "enter_s": 152.8,
+     "duration_s": 6.2,
+     "narrative_intention": "reconocer la situación",
+     "main_entity": "apoyo contextual",
+     "action": "recorrer pasillos",
+     "place": "hipermercado en Francia",
+     "period": "",
+     "restrictions": [
+      "letrero Auchan legible antes de nombrarlo"
+     ],
+     "modalities": [
+      "image",
+      "audio"
+     ],
+     "must_show": [
+      "pasillos amplios"
+     ],
+     "must_exclude": [
+      "letrero Auchan legible antes de nombrarlo"
+     ],
+     "editorial_alternative": "Otro hipermercado, rotulado",
+     "need_kind": "contextual"
+    },
+    {
+     "moment_id": "s08-m2",
+     "phrase": "Auchan",
+     "enter_s": 167.2,
+     "duration_s": 3.4,
+     "narrative_intention": "revelar",
+     "main_entity": "Auchan",
+     "action": "letrero o fachada",
+     "place": "Francia",
+     "period": "",
+     "restrictions": [
+      "otra cadena"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "nombre legible"
+     ],
+     "must_exclude": [
+      "otra cadena"
+     ],
+     "editorial_alternative": "El nombre en tipografía propia",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s08-m3",
+     "phrase": "está en varios países",
+     "enter_s": 170.0,
+     "duration_s": 1.6,
+     "narrative_intention": "ampliar",
+     "main_entity": "Auchan",
+     "action": "tiendas en otros países",
+     "place": "",
+     "period": "",
+     "restrictions": [],
+     "modalities": [
+      "video"
+     ],
+     "must_show": [
+      "Auchan fuera de Francia"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Mapa propio",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "auchan"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "Auchan",
+     "video": "Auchan",
+     "audio": "Auchan"
+    },
+    "B": {
+     "image": "Auchan hypermarket store",
+     "video": "Auchan hypermarket",
+     "audio": "supermarket ambience"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Auchan stores in France"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Auchan"
+      },
+      {
+       "provider": "commons",
+       "query": "Auchan hypermarché"
+      },
+      {
+       "provider": "openverse",
+       "query": "Auchan"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons_category",
+       "query": "Auchan"
+      },
+      {
+       "provider": "commons",
+       "query": "Auchan"
+      },
+      {
+       "provider": "peertube",
+       "query": "Auchan"
+      },
+      {
+       "provider": "archive",
+       "query": "Auchan"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "archive_field",
+       "query": "Auchan"
+      },
+      {
+       "provider": "archive_field",
+       "query": "supermarket"
+      },
+      {
+       "provider": "openverse",
+       "query": "supermarket checkout"
+      },
+      {
+       "provider": "commons",
+       "query": "supermarket"
+      }
+     ]
+    },
+    "E": {
+     "image": "hypermarket interior France",
+     "video": "supermarket interior",
+     "audio": "supermarket checkout"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "the facade of an Auchan supermarket with a red sign",
+     "the inside of a large supermarket aisle"
+    ],
+    "clip_negative": [
+     "a church",
+     "a train station",
+     "a portrait",
+     "a landscape"
+    ],
+    "clap_positive": [
+     "a supermarket with checkout beeps and people"
+    ],
+    "clap_negative": [
+     "music",
+     "birdsong",
+     "car engine"
+    ],
+    "audioset_expected": [
+     "Cash register",
+     "Inside, public space",
+     "Inside, large room or hall",
+     "Hubbub, speech noise, speech babble"
+    ]
+   }
+  },
+  {
+   "scene_id": "s09",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_09_time_wizard",
+    "decision": "search",
+    "surface_mention": "El mago del tiempo",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Carta Time Wizard de Yu-Gi-Oh!, asociada a Joey Wheeler.",
+    "resolved_entity": {
+     "canonical_name": "Time Wizard",
+     "entity_type": "franchise_object",
+     "identity_anchors": [
+      "Time Wizard",
+      "Yu-Gi-Oh",
+      "Joey Wheeler"
+     ],
+     "qualifiers": [
+      "trading card"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Yu-Gi-Oh Time Wizard card",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Time Wizard",
+       "Yu-Gi-Oh",
+       "Joey Wheeler"
+      ]
+     },
+     {
+      "query": "Yu-Gi-Oh Time Wizard Joey Wheeler",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Time Wizard",
+       "Yu-Gi-Oh",
+       "Joey Wheeler"
+      ]
+     }
+    ],
+    "exclusions": [
+     "otros magos",
+     "relojes sin relación"
+    ],
+    "risk_flags": [
+     "obra protegida",
+     "nombre localizado"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s09-m1",
+     "phrase": "un bastón que giraba como ruleta",
+     "enter_s": 178.8,
+     "duration_s": 5.4,
+     "narrative_intention": "crear suspenso",
+     "main_entity": "apoyo contextual",
+     "action": "ruleta girando",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "la carta antes de nombrarla"
+     ],
+     "modalities": [
+      "video",
+      "audio"
+     ],
+     "must_show": [
+      "algo que gira y puede fallar"
+     ],
+     "must_exclude": [
+      "la carta antes de nombrarla"
+     ],
+     "editorial_alternative": "Ruleta de dibujo propio",
+     "need_kind": "contextual"
+    },
+    {
+     "moment_id": "s09-m2",
+     "phrase": "todo en la mesa envejecía mil años",
+     "enter_s": 182.4,
+     "duration_s": 5.8,
+     "narrative_intention": "explicar el efecto",
+     "main_entity": "Time Wizard",
+     "action": "el efecto de la carta",
+     "place": "",
+     "period": "",
+     "restrictions": [],
+     "modalities": [
+      "video"
+     ],
+     "must_show": [
+      "Time Wizard en acción"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Objeto que envejece, dibujo propio",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s09-m3",
+     "phrase": "la conocimos como El mago del tiempo",
+     "enter_s": 188.8,
+     "duration_s": 2.9,
+     "narrative_intention": "revelar el nombre",
+     "main_entity": "Time Wizard",
+     "action": "carta a cuadro",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "otros magos"
+     ],
+     "modalities": [
+      "image",
+      "image"
+     ],
+     "must_show": [
+      "Time Wizard"
+     ],
+     "must_exclude": [
+      "otros magos"
+     ],
+     "editorial_alternative": "Tarjeta con el nombre",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "time wizard"
+    ],
+    [
+     "mago del tiempo"
+    ]
+   ],
+   "underlying_ip": true,
+   "search": {
+    "A": {
+     "image": "El mago del tiempo",
+     "video": "El mago del tiempo",
+     "audio": "El mago del tiempo"
+    },
+    "B": {
+     "image": "Yu-Gi-Oh Time Wizard card",
+     "video": "Yu-Gi-Oh Time Wizard Joey Wheeler",
+     "audio": "ticking clock"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons",
+       "query": "Yu-Gi-Oh Time Wizard"
+      },
+      {
+       "provider": "openverse",
+       "query": "Time Wizard Yugioh"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Yu-Gi-Oh! Trading Card Game"
+      },
+      {
+       "provider": "wikipedia",
+       "query": "Joey Wheeler"
+      }
+     ],
+     "video": [
+      {
+       "provider": "peertube",
+       "query": "Time Wizard Yu-Gi-Oh"
+      },
+      {
+       "provider": "archive",
+       "query": "Yu-Gi-Oh"
+      },
+      {
+       "provider": "commons",
+       "query": "Yu-Gi-Oh"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Yu-Gi-Oh!"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "openverse",
+       "query": "roulette wheel"
+      },
+      {
+       "provider": "commons",
+       "query": "clock ticking"
+      },
+      {
+       "provider": "openverse",
+       "query": "clock ticking"
+      }
+     ]
+    },
+    "E": {
+     "image": "roulette wheel",
+     "video": "roulette wheel spinning",
+     "audio": "roulette wheel spinning"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a Yu-Gi-Oh Time Wizard card, a clock character with a cape and a staff"
+    ],
+    "clip_negative": [
+     "a generic wizard",
+     "an antique clock",
+     "people playing cards",
+     "a weather map"
+    ],
+    "clap_positive": [
+     "a roulette wheel spinning",
+     "a clock ticking"
+    ],
+    "clap_negative": [
+     "music",
+     "speech"
+    ],
+    "audioset_expected": [
+     "Tick-tock",
+     "Clock",
+     "Tick"
+    ]
+   }
+  },
+  {
+   "scene_id": "s10",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_10_yogurt_fresa",
+    "decision": "search",
+    "surface_mention": "yogurt de fresa",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Yogurt con fresa: envase, textura y preparación.",
+    "resolved_entity": {
+     "canonical_name": "Strawberry yogurt",
+     "entity_type": "product",
+     "identity_anchors": [
+      "strawberry yogurt"
+     ],
+     "qualifiers": [
+      "food"
+     ]
+    },
+    "queries": [
+     {
+      "query": "strawberry yogurt",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "strawberry yogurt"
+      ]
+     },
+     {
+      "query": "strawberry yogurt preparation",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "strawberry yogurt"
+      ]
+     }
+    ],
+    "exclusions": [
+     "helado de yogurt",
+     "malteada"
+    ],
+    "risk_flags": [],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s10-m1",
+     "phrase": "Le quitas la tapa, la lames",
+     "enter_s": 194.4,
+     "duration_s": 5.4,
+     "narrative_intention": "provocar antojo",
+     "main_entity": "Strawberry yogurt",
+     "action": "abrir el envase",
+     "place": "",
+     "period": "",
+     "restrictions": [],
+     "modalities": [
+      "image",
+      "audio"
+     ],
+     "must_show": [
+      "envase de yogurt de fresa"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Envase inventado, dibujo propio",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s10-m2",
+     "phrase": "rosa y espeso, con sus pedacitos de fruta",
+     "enter_s": 198.0,
+     "duration_s": 6.2,
+     "narrative_intention": "mostrar textura",
+     "main_entity": "Strawberry yogurt",
+     "action": "cuchara entrando",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "helado"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "yogurt rosa con fruta"
+     ],
+     "must_exclude": [
+      "helado"
+     ],
+     "editorial_alternative": "Yogurt natural con fresas",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s10-m3",
+     "phrase": "si lo haces en casa, con fresas de verdad",
+     "enter_s": 201.6,
+     "duration_s": 6.6,
+     "narrative_intention": "comparar",
+     "main_entity": "Strawberry yogurt",
+     "action": "mezclar fresas y yogurt",
+     "place": "cocina",
+     "period": "",
+     "restrictions": [
+      "colorante"
+     ],
+     "modalities": [
+      "video"
+     ],
+     "must_show": [
+      "fresas reales"
+     ],
+     "must_exclude": [
+      "colorante"
+     ],
+     "editorial_alternative": "Fresas picadas",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "strawberry",
+     "yogurt"
+    ],
+    [
+     "strawberry",
+     "yoghurt"
+    ],
+    [
+     "strawberries",
+     "yogurt"
+    ],
+    [
+     "strawberries",
+     "yoghurt"
+    ],
+    [
+     "fresa",
+     "yogur"
+    ],
+    [
+     "fresa",
+     "yogurt"
+    ],
+    [
+     "erdbeer",
+     "joghurt"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "yogurt de fresa",
+     "video": "yogurt de fresa",
+     "audio": "yogurt de fresa"
+    },
+    "B": {
+     "image": "strawberry yogurt",
+     "video": "strawberry yogurt preparation",
+     "audio": "spoon bowl eating"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Strawberry yogurt"
+      },
+      {
+       "provider": "commons",
+       "query": "strawberry yoghurt"
+      },
+      {
+       "provider": "openverse",
+       "query": "strawberry yogurt"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Yogurt"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons",
+       "query": "yogurt"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Videos of food preparation"
+      },
+      {
+       "provider": "peertube",
+       "query": "strawberry yogurt"
+      },
+      {
+       "provider": "archive",
+       "query": "yogurt"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "openverse",
+       "query": "spoon bowl"
+      },
+      {
+       "provider": "openverse",
+       "query": "blender"
+      },
+      {
+       "provider": "openverse",
+       "query": "opening yogurt"
+      }
+     ]
+    },
+    "E": {
+     "image": "strawberries bowl",
+     "video": "yogurt making",
+     "audio": "spoon stirring in a glass"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "strawberry yogurt in a cup",
+     "pink yogurt with strawberries"
+    ],
+    "clip_negative": [
+     "strawberry ice cream cone",
+     "a plate of meat",
+     "plain strawberries",
+     "a cake"
+    ],
+    "clap_positive": [
+     "a spoon in a bowl",
+     "peeling a foil lid",
+     "a blender"
+    ],
+    "clap_negative": [
+     "music",
+     "speech"
+    ],
+    "audioset_expected": [
+     "Dishes, pots, and pans",
+     "Cutlery, silverware",
+     "Blender"
+    ]
+   }
+  },
+  {
+   "scene_id": "s11",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_11_zima_blue",
+    "decision": "search",
+    "surface_mention": "Zima blu",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Episodio Zima Blue de la serie Love, Death & Robots; el nombre llega cortado en el guion.",
+    "resolved_entity": {
+     "canonical_name": "Zima Blue",
+     "entity_type": "artifact",
+     "identity_anchors": [
+      "Zima Blue",
+      "Love, Death & Robots"
+     ],
+     "qualifiers": [
+      "episode",
+      "2019"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Zima Blue Love Death Robots",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Zima Blue",
+       "Love, Death & Robots"
+      ]
+     },
+     {
+      "query": "Zima Blue Love Death Robots",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Zima Blue",
+       "Love, Death & Robots"
+      ]
+     }
+    ],
+    "exclusions": [
+     "bebida Zima",
+     "color azul genérico como si fuera la obra"
+    ],
+    "risk_flags": [
+     "obra protegida",
+     "título truncado"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s11-m1",
+     "phrase": "en todos hay un cuadro del mismo azul",
+     "enter_s": 217.6,
+     "duration_s": 6.2,
+     "narrative_intention": "plantear el misterio",
+     "main_entity": "Zima Blue",
+     "action": "un cuadro azul crece",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "alberca: todavía no se revela"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "cuadro azul del episodio"
+     ],
+     "must_exclude": [
+      "alberca: todavía no se revela"
+     ],
+     "editorial_alternative": "Cuadro azul de dibujo propio",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s11-m2",
+     "phrase": "Está en el fondo de una alberca",
+     "enter_s": 227.2,
+     "duration_s": 5.8,
+     "narrative_intention": "revelar",
+     "main_entity": "apoyo contextual",
+     "action": "bajar al fondo de una alberca",
+     "place": "",
+     "period": "",
+     "restrictions": [],
+     "modalities": [
+      "image",
+      "video",
+      "audio"
+     ],
+     "must_show": [
+      "alberca con azulejo"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Alberca real, rotulada como ilustración",
+     "need_kind": "contextual"
+    }
+   ],
+   "match_groups": [
+    [
+     "zima blue"
+    ]
+   ],
+   "underlying_ip": true,
+   "search": {
+    "A": {
+     "image": "Zima blu",
+     "video": "Zima blu",
+     "audio": "Zima blu"
+    },
+    "B": {
+     "image": "Zima Blue Love Death Robots",
+     "video": "Zima Blue Love Death Robots",
+     "audio": "swimming pool water"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "wikipedia",
+       "query": "Zima Blue"
+      },
+      {
+       "provider": "commons",
+       "query": "Love, Death & Robots"
+      },
+      {
+       "provider": "openverse",
+       "query": "Zima Blue"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Love, Death & Robots"
+      }
+     ],
+     "video": [
+      {
+       "provider": "peertube",
+       "query": "Zima Blue"
+      },
+      {
+       "provider": "archive",
+       "query": "Zima Blue"
+      },
+      {
+       "provider": "commons",
+       "query": "Zima Blue"
+      },
+      {
+       "provider": "commons",
+       "query": "Love Death Robots"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "openverse",
+       "query": "swimming pool underwater"
+      },
+      {
+       "provider": "openverse",
+       "query": "pool water"
+      },
+      {
+       "provider": "commons",
+       "query": "swimming pool"
+      }
+     ]
+    },
+    "E": {
+     "image": "blue swimming pool tiles",
+     "video": "swimming pool water underwater",
+     "audio": "swimming pool water"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a still from the animated film Zima Blue with a blue square",
+     "a robot artist painting a blue mural"
+    ],
+    "clip_negative": [
+     "a blue swimming pool",
+     "a bottle of drink",
+     "a blue sky",
+     "a portrait"
+    ],
+    "clap_positive": [
+     "water in a swimming pool",
+     "underwater ambience"
+    ],
+    "clap_negative": [
+     "music",
+     "speech"
+    ],
+    "audioset_expected": [
+     "Water",
+     "Splash, splatter",
+     "Stream"
+    ]
+   }
+  },
+  {
+   "scene_id": "s12",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_12_st_helens_1980",
+    "decision": "search",
+    "surface_mention": "Santa Helena",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Erupción del monte Santa Helena del 18 de mayo de 1980.",
+    "resolved_entity": {
+     "canonical_name": "Mount St. Helens eruption of May 18, 1980",
+     "entity_type": "event",
+     "identity_anchors": [
+      "Mount St. Helens",
+      "May 18, 1980"
+     ],
+     "qualifiers": [
+      "1980",
+      "eruption",
+      "Washington"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Mount St. Helens eruption May 18 1980",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "period_specific",
+      "anchors": [
+       "Mount St. Helens",
+       "May 18, 1980"
+      ]
+     },
+     {
+      "query": "Mount St. Helens eruption 1980",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "period_specific",
+      "anchors": [
+       "Mount St. Helens",
+       "May 18, 1980"
+      ]
+     }
+    ],
+    "exclusions": [
+     "fotos del volcán en otra fecha",
+     "erupciones de 2004 a 2008"
+    ],
+    "risk_flags": [
+     "periodo histórico"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s12-m1",
+     "phrase": "la cara norte de la montaña se viene abajo",
+     "enter_s": 240.0,
+     "duration_s": 6.6,
+     "narrative_intention": "impactar",
+     "main_entity": "Mount St. Helens eruption of May 18, 1980",
+     "action": "el derrumbe",
+     "place": "Washington, EE. UU.",
+     "period": "18 de mayo de 1980",
+     "restrictions": [
+      "otra fecha"
+     ],
+     "modalities": [
+      "video",
+      "audio"
+     ],
+     "must_show": [
+      "1980 comprobado"
+     ],
+     "must_exclude": [
+      "otra fecha"
+     ],
+     "editorial_alternative": "Secuencia de fotos fijas",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s12-m2",
+     "phrase": "tumba bosques enteros",
+     "enter_s": 247.6,
+     "duration_s": 4.2,
+     "narrative_intention": "medir el daño",
+     "main_entity": "Mount St. Helens eruption of May 18, 1980",
+     "action": "árboles tirados",
+     "place": "",
+     "period": "1980",
+     "restrictions": [],
+     "modalities": [
+      "image"
+     ],
+     "must_show": [
+      "bosque derribado"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Mapa propio del alcance",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s12-m3",
+     "phrase": "Es el Santa Helena, el 18 de mayo de 1980",
+     "enter_s": 254.8,
+     "duration_s": 4.0,
+     "narrative_intention": "revelar",
+     "main_entity": "Mount St. Helens eruption of May 18, 1980",
+     "action": "columna de ceniza",
+     "place": "",
+     "period": "18 de mayo de 1980",
+     "restrictions": [
+      "1981 en adelante"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "fecha identificada"
+     ],
+     "must_exclude": [
+      "1981 en adelante"
+     ],
+     "editorial_alternative": "Fecha en pantalla",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "st helens",
+     "1980"
+    ],
+    [
+     "saint helens",
+     "1980"
+    ],
+    [
+     "st helens",
+     "eruption"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "Santa Helena",
+     "video": "Santa Helena",
+     "audio": "Santa Helena"
+    },
+    "B": {
+     "image": "Mount St. Helens eruption May 18 1980",
+     "video": "Mount St. Helens eruption 1980",
+     "audio": "Mount St. Helens eruption 1980"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "1980 eruption of Mount St. Helens"
+      },
+      {
+       "provider": "commons",
+       "query": "Mount St. Helens May 18 1980"
+      },
+      {
+       "provider": "loc",
+       "query": "Mount St. Helens 1980"
+      },
+      {
+       "provider": "nasa_image",
+       "query": "Mount St. Helens 1980"
+      }
+     ],
+     "video": [
+      {
+       "provider": "archive_trusted",
+       "query": "Mount St. Helens"
+      },
+      {
+       "provider": "commons_category",
+       "query": "1980 eruption of Mount St. Helens"
+      },
+      {
+       "provider": "commons",
+       "query": "Mount St. Helens 1980"
+      },
+      {
+       "provider": "nasa",
+       "query": "Mount St. Helens"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "archive_audio",
+       "query": "Mount St. Helens 1980"
+      },
+      {
+       "provider": "commons",
+       "query": "Mount St. Helens"
+      },
+      {
+       "provider": "openverse",
+       "query": "volcano eruption"
+      },
+      {
+       "provider": "openverse",
+       "query": "earthquake rumble"
+      }
+     ]
+    },
+    "E": {
+     "image": "volcano eruption",
+     "video": "volcanic eruption ash plume",
+     "audio": "volcano rumble explosion"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a huge vertical ash eruption column from a volcano",
+     "flattened trees after a volcanic blast",
+     "an aerial photo of an erupting mountain"
+    ],
+    "clip_negative": [
+     "a green tourist landscape",
+     "a visitor center",
+     "a portrait",
+     "a map or chart"
+    ],
+    "clap_positive": [
+     "a deep volcanic rumble",
+     "an explosion"
+    ],
+    "clap_negative": [
+     "music",
+     "speech",
+     "birdsong"
+    ],
+    "audioset_expected": [
+     "Rumble",
+     "Explosion",
+     "Boom",
+     "Thunder"
+    ]
+   }
+  },
+  {
+   "scene_id": "s13",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_13_berlin_1989",
+    "decision": "search",
+    "surface_mention": "muro",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "La conferencia de prensa de Schabowski y la apertura del Muro de Berlín, el 9 de noviembre de 1989. El guion no nombra la ciudad.",
+    "resolved_entity": {
+     "canonical_name": "Fall of the Berlin Wall",
+     "entity_type": "event",
+     "identity_anchors": [
+      "Berlin Wall",
+      "November 1989"
+     ],
+     "qualifiers": [
+      "1989",
+      "Berlin"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Berlin Wall November 1989 people on wall",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "period_specific",
+      "anchors": [
+       "Berlin Wall",
+       "November 1989"
+      ]
+     },
+     {
+      "query": "fall of the Berlin Wall 1989",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "period_specific",
+      "anchors": [
+       "Berlin Wall",
+       "November 1989"
+      ]
+     }
+    ],
+    "exclusions": [
+     "East Side Gallery actual",
+     "turistas"
+    ],
+    "risk_flags": [
+     "referencia indirecta",
+     "periodo histórico"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s13-m1",
+     "phrase": "se equivoca en una conferencia de prensa",
+     "enter_s": 259.6,
+     "duration_s": 5.8,
+     "narrative_intention": "arrancar con el error",
+     "main_entity": "Fall of the Berlin Wall",
+     "action": "Schabowski habla",
+     "place": "Berlín Este",
+     "period": "9 de noviembre de 1989",
+     "restrictions": [],
+     "modalities": [
+      "image"
+     ],
+     "must_show": [
+      "Schabowski en la conferencia"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Papel con la palabra «de inmediato»",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s13-m2",
+     "phrase": "miles de personas llegan a la frontera",
+     "enter_s": 268.8,
+     "duration_s": 5.8,
+     "narrative_intention": "crecer",
+     "main_entity": "Fall of the Berlin Wall",
+     "action": "cruce fronterizo",
+     "place": "Berlín",
+     "period": "9 y 10 de noviembre de 1989",
+     "restrictions": [
+      "actualidad"
+     ],
+     "modalities": [
+      "video"
+     ],
+     "must_show": [
+      "fecha identificada"
+     ],
+     "must_exclude": [
+      "actualidad"
+     ],
+     "editorial_alternative": "Fotos fijas con fecha",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s13-m3",
+     "phrase": "La gente se sube al muro con martillos",
+     "enter_s": 274.0,
+     "duration_s": 6.2,
+     "narrative_intention": "llegar al clímax",
+     "main_entity": "Fall of the Berlin Wall",
+     "action": "gente sobre el muro",
+     "place": "Puerta de Brandeburgo",
+     "period": "noviembre de 1989",
+     "restrictions": [
+      "turistas"
+     ],
+     "modalities": [
+      "image",
+      "video",
+      "audio"
+     ],
+     "must_show": [
+      "gente sobre el muro"
+     ],
+     "must_exclude": [
+      "turistas"
+     ],
+     "editorial_alternative": "Martillo sobre concreto, rotulado",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "berlin wall",
+     "1989"
+    ],
+    [
+     "berliner mauer",
+     "1989"
+    ],
+    [
+     "mauerfall"
+    ],
+    [
+     "fall of the berlin wall"
+    ],
+    [
+     "schabowski"
+    ],
+    [
+     "grenzubergang",
+     "1989"
+    ],
+    [
+     "berlin",
+     "november",
+     "1989"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "muro",
+     "video": "muro",
+     "audio": "muro"
+    },
+    "B": {
+     "image": "Berlin Wall November 1989 people on wall",
+     "video": "fall of the Berlin Wall 1989",
+     "audio": "Berlin Wall 1989"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Fall of the Berlin Wall"
+      },
+      {
+       "provider": "commons",
+       "query": "Berlin Wall November 1989 Brandenburg Gate"
+      },
+      {
+       "provider": "commons",
+       "query": "Schabowski Pressekonferenz 1989"
+      },
+      {
+       "provider": "wikipedia",
+       "query": "Fall of the Berlin Wall"
+      }
+     ],
+     "video": [
+      {
+       "provider": "archive_trusted",
+       "query": "Berlin Wall"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Videos of the Berlin Wall"
+      },
+      {
+       "provider": "commons",
+       "query": "Berlin Wall 1989"
+      },
+      {
+       "provider": "archive",
+       "query": "Berlin Wall 1989"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "commons",
+       "query": "Berliner Mauer 1989"
+      },
+      {
+       "provider": "archive_audio",
+       "query": "Berlin Wall 1989"
+      },
+      {
+       "provider": "openverse",
+       "query": "crowd cheering night"
+      },
+      {
+       "provider": "openverse",
+       "query": "hammer chisel concrete"
+      }
+     ]
+    },
+    "E": {
+     "image": "Berlin Wall Brandenburg Gate",
+     "video": "Berlin Wall",
+     "audio": "hammer chisel stone"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a crowd of people standing on the Berlin Wall in 1989",
+     "a press conference in 1989",
+     "people crossing a border checkpoint at night"
+    ],
+    "clip_negative": [
+     "tourists taking photos of graffiti",
+     "a museum room",
+     "a modern city street",
+     "a map"
+    ],
+    "clap_positive": [
+     "a cheering crowd at night",
+     "hammering on concrete"
+    ],
+    "clap_negative": [
+     "music",
+     "birdsong"
+    ],
+    "audioset_expected": [
+     "Crowd",
+     "Cheering",
+     "Hammer"
+    ]
+   }
+  },
+  {
+   "scene_id": "s14",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_14_concorde_last_flight",
+    "decision": "search",
+    "surface_mention": "24 de octubre de 2003",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Último vuelo comercial del Concorde, BA002 a Heathrow, 24 de octubre de 2003. El guion no nombra el avión.",
+    "resolved_entity": {
+     "canonical_name": "Last commercial Concorde flight",
+     "entity_type": "event",
+     "identity_anchors": [
+      "Concorde",
+      "Heathrow",
+      "British Airways"
+     ],
+     "qualifiers": [
+      "October 24, 2003",
+      "2003"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Concorde last flight Heathrow October 2003",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "period_specific",
+      "anchors": [
+       "Concorde",
+       "Heathrow",
+       "British Airways"
+      ]
+     },
+     {
+      "query": "Concorde last flight 2003",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "period_specific",
+      "anchors": [
+       "Concorde",
+       "Heathrow",
+       "British Airways"
+      ]
+     }
+    ],
+    "exclusions": [
+     "Tupolev Tu-144",
+     "vuelo a Filton del 26 de noviembre de 2003"
+    ],
+    "risk_flags": [
+     "referencia indirecta",
+     "fechas parecidas"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s14-m1",
+     "phrase": "Volaba al doble de la velocidad del sonido",
+     "enter_s": 282.0,
+     "duration_s": 6.2,
+     "narrative_intention": "mostrar potencia",
+     "main_entity": "Last commercial Concorde flight",
+     "action": "despegue o vuelo",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "Tu-144"
+     ],
+     "modalities": [
+      "video",
+      "audio"
+     ],
+     "must_show": [
+      "Concorde identificado"
+     ],
+     "must_exclude": [
+      "Tu-144"
+     ],
+     "editorial_alternative": "Silueta de dibujo propio",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s14-m2",
+     "phrase": "aterrizó en Heathrow con cien invitados",
+     "enter_s": 294.4,
+     "duration_s": 5.4,
+     "narrative_intention": "marcar el final",
+     "main_entity": "Last commercial Concorde flight",
+     "action": "aterrizaje",
+     "place": "Heathrow, Londres",
+     "period": "24 de octubre de 2003",
+     "restrictions": [
+      "26 de noviembre de 2003"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "fecha identificada"
+     ],
+     "must_exclude": [
+      "26 de noviembre de 2003"
+     ],
+     "editorial_alternative": "Concorde en otra fecha, rotulado",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s14-m3",
+     "phrase": "ya nadie pudo volver a comprar un boleto",
+     "enter_s": 297.2,
+     "duration_s": 6.2,
+     "narrative_intention": "cerrar",
+     "main_entity": "apoyo contextual",
+     "action": "avión detenido",
+     "place": "",
+     "period": "2003",
+     "restrictions": [],
+     "modalities": [
+      "image"
+     ],
+     "must_show": [
+      "Concorde retirado"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Boleto de dibujo propio",
+     "need_kind": "contextual"
+    }
+   ],
+   "match_groups": [
+    [
+     "concorde"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "24 de octubre de 2003",
+     "video": "24 de octubre de 2003",
+     "audio": "24 de octubre de 2003"
+    },
+    "B": {
+     "image": "Concorde last flight Heathrow October 2003",
+     "video": "Concorde last flight 2003",
+     "audio": "Concorde engine takeoff"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Last flight of Concorde"
+      },
+      {
+       "provider": "commons",
+       "query": "Concorde Heathrow 24 October 2003"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Concorde G-BOAG"
+      },
+      {
+       "provider": "openverse",
+       "query": "Concorde Heathrow 2003"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons_category",
+       "query": "Videos of Concorde"
+      },
+      {
+       "provider": "commons",
+       "query": "Concorde"
+      },
+      {
+       "provider": "archive",
+       "query": "Concorde"
+      },
+      {
+       "provider": "peertube",
+       "query": "Concorde 2003"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "commons",
+       "query": "Concorde"
+      },
+      {
+       "provider": "openverse",
+       "query": "Concorde"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Audio files of aircraft"
+      },
+      {
+       "provider": "archive_audio",
+       "query": "Concorde"
+      }
+     ]
+    },
+    "E": {
+     "image": "Concorde aircraft",
+     "video": "Concorde landing takeoff",
+     "audio": "Concorde takeoff"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a Concorde supersonic airplane in flight",
+     "a Concorde landing at an airport"
+    ],
+    "clip_negative": [
+     "a normal passenger jet",
+     "a museum interior",
+     "a portrait",
+     "a military fighter jet"
+    ],
+    "clap_positive": [
+     "a loud jet engine taking off"
+    ],
+    "clap_negative": [
+     "music",
+     "speech",
+     "birdsong"
+    ],
+    "audioset_expected": [
+     "Jet engine",
+     "Aircraft",
+     "Fixed-wing aircraft, airplane"
+    ]
+   }
+  },
+  {
+   "scene_id": "s15",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_15_modem_56k",
+    "decision": "search",
+    "surface_mention": "escuchabas algo así",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "El sonido de un módem telefónico negociando la conexión; el guion no dice la palabra módem.",
+    "resolved_entity": {
+     "canonical_name": "Dial-up modem handshake",
+     "entity_type": "concept",
+     "identity_anchors": [
+      "dial-up modem",
+      "56k",
+      "telephone line"
+     ],
+     "qualifiers": [
+      "late 1990s"
+     ]
+    },
+    "queries": [
+     {
+      "query": "56k dial-up telephone modem",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "dial-up modem",
+       "56k",
+       "telephone line"
+      ]
+     },
+     {
+      "query": "dial-up modem connecting",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "dial-up modem",
+       "56k",
+       "telephone line"
+      ]
+     }
+    ],
+    "exclusions": [
+     "módem de cable",
+     "router de fibra"
+    ],
+    "risk_flags": [
+     "referencia indirecta",
+     "la evidencia principal es sonora"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s15-m1",
+     "phrase": "ocupar la línea telefónica de toda tu casa",
+     "enter_s": 310.0,
+     "duration_s": 6.2,
+     "narrative_intention": "recordar la época",
+     "main_entity": "apoyo contextual",
+     "action": "teléfono y computadora",
+     "place": "casa",
+     "period": "finales de los noventa",
+     "restrictions": [
+      "router moderno"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "teléfono fijo o computadora de época"
+     ],
+     "must_exclude": [
+      "router moderno"
+     ],
+     "editorial_alternative": "Dibujo propio de la línea ocupada",
+     "need_kind": "contextual"
+    },
+    {
+     "moment_id": "s15-m2",
+     "phrase": "escuchabas algo así",
+     "enter_s": 316.4,
+     "duration_s": 4.2,
+     "narrative_intention": "soltar el sonido",
+     "main_entity": "Dial-up modem handshake",
+     "action": "negociación de módem",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "fax",
+      "tono de marcar solo"
+     ],
+     "modalities": [
+      "audio",
+      "video"
+     ],
+     "must_show": [
+      "negociación completa"
+     ],
+     "must_exclude": [
+      "fax",
+      "tono de marcar solo"
+     ],
+     "editorial_alternative": "Sonido generado y rotulado como recreado",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s15-m3",
+     "phrase": "Eran dos máquinas poniéndose de acuerdo",
+     "enter_s": 321.6,
+     "duration_s": 5.4,
+     "narrative_intention": "mostrar el aparato",
+     "main_entity": "Dial-up modem handshake",
+     "action": "módem a cuadro",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "router"
+     ],
+     "modalities": [
+      "image"
+     ],
+     "must_show": [
+      "módem telefónico"
+     ],
+     "must_exclude": [
+      "router"
+     ],
+     "editorial_alternative": "Diagrama propio",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "modem",
+     "dial"
+    ],
+    [
+     "modem",
+     "56k"
+    ],
+    [
+     "modem",
+     "v 90"
+    ],
+    [
+     "modem",
+     "v90"
+    ],
+    [
+     "modem",
+     "v 92"
+    ],
+    [
+     "modem",
+     "handshake"
+    ],
+    [
+     "modem",
+     "robotics"
+    ],
+    [
+     "dialup"
+    ],
+    [
+     "dial up"
+    ],
+    [
+     "modem",
+     "telephone"
+    ],
+    [
+     "modem",
+     "sound"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "escuchabas algo así",
+     "video": "escuchabas algo así",
+     "audio": "escuchabas algo así"
+    },
+    "B": {
+     "image": "56k dial-up telephone modem",
+     "video": "dial-up modem connecting",
+     "audio": "dial-up modem handshake sound"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Dial-up modems"
+      },
+      {
+       "provider": "commons_category",
+       "query": "U.S. Robotics modems"
+      },
+      {
+       "provider": "commons",
+       "query": "56k modem external"
+      },
+      {
+       "provider": "openverse",
+       "query": "56k modem"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons",
+       "query": "modem dial-up"
+      },
+      {
+       "provider": "peertube",
+       "query": "dial-up modem"
+      },
+      {
+       "provider": "archive",
+       "query": "dial-up modem"
+      },
+      {
+       "provider": "archive",
+       "query": "56k modem"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "commons",
+       "query": "modem"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Modem sounds"
+      },
+      {
+       "provider": "openverse",
+       "query": "dial up modem"
+      },
+      {
+       "provider": "archive_audio",
+       "query": "dial-up modem"
+      }
+     ]
+    },
+    "E": {
+     "image": "1990s personal computer",
+     "video": "1990s computer internet",
+     "audio": "telephone dial tone"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "an external dial-up telephone modem with status lights",
+     "an internal modem card",
+     "an old computer connecting to the internet"
+    ],
+    "clip_negative": [
+     "a wifi router",
+     "a mobile phone",
+     "a portrait",
+     "a cable box"
+    ],
+    "clap_positive": [
+     "a dial-up modem handshake screeching",
+     "telephone dial tones"
+    ],
+    "clap_negative": [
+     "music",
+     "speech",
+     "birdsong"
+    ],
+    "audioset_expected": [
+     "Dial tone",
+     "Telephone dialing, DTMF",
+     "Busy signal",
+     "Static",
+     "White noise"
+    ]
+   }
+  },
+  {
+   "scene_id": "s16",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_16_iphone_2007",
+    "decision": "search",
+    "surface_mention": "Steve Jobs",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Presentación del primer iPhone por Steve Jobs en Macworld, enero de 2007.",
+    "resolved_entity": {
+     "canonical_name": "Introduction of the original iPhone",
+     "entity_type": "event",
+     "identity_anchors": [
+      "iPhone",
+      "Steve Jobs",
+      "Macworld 2007"
+     ],
+     "qualifiers": [
+      "2007",
+      "original",
+      "January 9, 2007"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Steve Jobs iPhone 2007 Macworld",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "period_specific",
+      "anchors": [
+       "iPhone",
+       "Steve Jobs",
+       "Macworld 2007"
+      ]
+     },
+     {
+      "query": "iPhone 2007 introduction original",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "period_specific",
+      "anchors": [
+       "iPhone",
+       "Steve Jobs",
+       "Macworld 2007"
+      ]
+     }
+    ],
+    "exclusions": [
+     "modelos posteriores",
+     "otras presentaciones de Jobs"
+    ],
+    "risk_flags": [
+     "persona pública",
+     "grabación protegida"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s16-m1",
+     "phrase": "Un iPod, un teléfono y un aparato para internet",
+     "enter_s": 328.8,
+     "duration_s": 6.6,
+     "narrative_intention": "arrancar con la trampa",
+     "main_entity": "Introduction of the original iPhone",
+     "action": "Jobs repite los tres",
+     "place": "San Francisco",
+     "period": "9 de enero de 2007",
+     "restrictions": [
+      "otra presentación"
+     ],
+     "modalities": [
+      "video"
+     ],
+     "must_show": [
+      "Macworld 2007"
+     ],
+     "must_exclude": [
+      "otra presentación"
+     ],
+     "editorial_alternative": "Tres iconos propios que se juntan",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s16-m2",
+     "phrase": "Steve Jobs lo levanta",
+     "enter_s": 340.4,
+     "duration_s": 4.6,
+     "narrative_intention": "revelar",
+     "main_entity": "Introduction of the original iPhone",
+     "action": "mostrar el teléfono",
+     "place": "San Francisco",
+     "period": "9 de enero de 2007",
+     "restrictions": [
+      "iPhone posterior"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "iPhone original en la mano"
+     ],
+     "must_exclude": [
+      "iPhone posterior"
+     ],
+     "editorial_alternative": "iPhone original de un museo",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s16-m3",
+     "phrase": "no sabe copiar y pegar",
+     "enter_s": 346.4,
+     "duration_s": 4.0,
+     "narrative_intention": "bajar el mito",
+     "main_entity": "Introduction of the original iPhone",
+     "action": "teléfono de cerca",
+     "place": "",
+     "period": "2007",
+     "restrictions": [
+      "modelo posterior"
+     ],
+     "modalities": [
+      "image"
+     ],
+     "must_show": [
+      "iPhone original"
+     ],
+     "must_exclude": [
+      "modelo posterior"
+     ],
+     "editorial_alternative": "Contorno propio",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s16-m4",
+     "phrase": "la gente grita",
+     "enter_s": 349.2,
+     "duration_s": 1.2,
+     "narrative_intention": "cerrar con energía",
+     "main_entity": "apoyo contextual",
+     "action": "aplauso",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "música"
+     ],
+     "modalities": [
+      "audio"
+     ],
+     "must_show": [
+      "aplauso de público"
+     ],
+     "must_exclude": [
+      "música"
+     ],
+     "editorial_alternative": "Aplauso rotulado como efecto",
+     "need_kind": "contextual"
+    }
+   ],
+   "match_groups": [
+    [
+     "iphone",
+     "2007"
+    ],
+    [
+     "iphone",
+     "1st generation"
+    ],
+    [
+     "iphone",
+     "first generation"
+    ],
+    [
+     "iphone",
+     "original"
+    ],
+    [
+     "iphone",
+     "macworld"
+    ],
+    [
+     "iphone",
+     "2g"
+    ],
+    [
+     "jobs",
+     "macworld"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "Steve Jobs",
+     "video": "Steve Jobs",
+     "audio": "Steve Jobs"
+    },
+    "B": {
+     "image": "Steve Jobs iPhone 2007 Macworld",
+     "video": "iPhone 2007 introduction original",
+     "audio": "iPhone 2007 Macworld"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Macworld Conference & Expo 2007"
+      },
+      {
+       "provider": "commons_category",
+       "query": "IPhone (1st generation)"
+      },
+      {
+       "provider": "commons",
+       "query": "Steve Jobs iPhone 2007"
+      },
+      {
+       "provider": "openverse",
+       "query": "iPhone Macworld 2007"
+      }
+     ],
+     "video": [
+      {
+       "provider": "archive",
+       "query": "iPhone 2007"
+      },
+      {
+       "provider": "commons",
+       "query": "iPhone 2007"
+      },
+      {
+       "provider": "commons_category",
+       "query": "IPhone (1st generation)"
+      },
+      {
+       "provider": "peertube",
+       "query": "original iPhone 2007"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "archive_audio",
+       "query": "iPhone 2007"
+      },
+      {
+       "provider": "openverse",
+       "query": "audience applause"
+      },
+      {
+       "provider": "commons",
+       "query": "applause"
+      }
+     ]
+    },
+    "E": {
+     "image": "original iPhone 2007",
+     "video": "smartphone 2007",
+     "audio": "audience applause cheering"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "Steve Jobs on stage presenting the first iPhone",
+     "an original 2007 iPhone with icons on a black screen"
+    ],
+    "clip_negative": [
+     "a modern smartphone with a notch",
+     "a laptop",
+     "a crowd in a street",
+     "an iPad tablet"
+    ],
+    "clap_positive": [
+     "a theater audience applauding and cheering"
+    ],
+    "clap_negative": [
+     "music",
+     "birdsong",
+     "engine"
+    ],
+    "audioset_expected": [
+     "Applause",
+     "Cheering",
+     "Crowd"
+    ]
+   }
+  },
+  {
+   "scene_id": "s17",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_17_jaguar_e_type",
+    "decision": "search",
+    "surface_mention": "Jaguar E-Type",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Automóvil Jaguar E-Type de la Serie 1, con faros cubiertos.",
+    "resolved_entity": {
+     "canonical_name": "Jaguar E-Type Series 1",
+     "entity_type": "product",
+     "identity_anchors": [
+      "Jaguar E-Type",
+      "Series 1"
+     ],
+     "qualifiers": [
+      "1961",
+      "covered headlights"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Jaguar E-Type Series 1 1961",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "period_specific",
+      "anchors": [
+       "Jaguar E-Type",
+       "Series 1"
+      ]
+     },
+     {
+      "query": "Jaguar E-Type",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "period_specific",
+      "anchors": [
+       "Jaguar E-Type",
+       "Series 1"
+      ]
+     }
+    ],
+    "exclusions": [
+     "jaguar animal",
+     "E-Type con faros abiertos",
+     "otros Jaguar"
+    ],
+    "risk_flags": [
+     "polisemia",
+     "versión"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s17-m1",
+     "phrase": "Cofre larguísimo",
+     "enter_s": 359.2,
+     "duration_s": 3.8,
+     "narrative_intention": "presumir la forma",
+     "main_entity": "Jaguar E-Type Series 1",
+     "action": "recorrer el coche",
+     "place": "",
+     "period": "1961-1967",
+     "restrictions": [
+      "Serie 2 o 3"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "Serie 1"
+     ],
+     "must_exclude": [
+      "Serie 2 o 3"
+     ],
+     "editorial_alternative": "Silueta de dibujo propio",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s17-m2",
+     "phrase": "faros tapados con vidrio",
+     "enter_s": 360.0,
+     "duration_s": 4.6,
+     "narrative_intention": "dar la clave de identidad",
+     "main_entity": "Jaguar E-Type Series 1",
+     "action": "faro de cerca",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "faros abiertos"
+     ],
+     "modalities": [
+      "image"
+     ],
+     "must_show": [
+      "cubierta de vidrio"
+     ],
+     "must_exclude": [
+      "faros abiertos"
+     ],
+     "editorial_alternative": "Diagrama propio",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s17-m3",
+     "phrase": "un motor que tose antes de rugir",
+     "enter_s": 362.0,
+     "duration_s": 5.8,
+     "narrative_intention": "hacerlo sonar",
+     "main_entity": "Jaguar E-Type Series 1",
+     "action": "arranque",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "otro motor sin rotular"
+     ],
+     "modalities": [
+      "audio",
+      "video"
+     ],
+     "must_show": [
+      "E-Type identificado"
+     ],
+     "must_exclude": [
+      "otro motor sin rotular"
+     ],
+     "editorial_alternative": "Motor clásico, rotulado",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "jaguar",
+     "e type"
+    ],
+    [
+     "jaguar",
+     "etype"
+    ],
+    [
+     "jaguar",
+     "xke"
+    ],
+    [
+     "jaguar",
+     "xk e"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "Jaguar E-Type",
+     "video": "Jaguar E-Type",
+     "audio": "Jaguar E-Type"
+    },
+    "B": {
+     "image": "Jaguar E-Type Series 1 1961",
+     "video": "Jaguar E-Type",
+     "audio": "Jaguar E-Type engine"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Jaguar E-Type Series 1"
+      },
+      {
+       "provider": "commons",
+       "query": "Jaguar E-Type 1961"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Jaguar E-Type Roadster Series 1"
+      },
+      {
+       "provider": "openverse",
+       "query": "Jaguar E-Type 1961"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons_category",
+       "query": "Videos of Jaguar automobiles"
+      },
+      {
+       "provider": "commons",
+       "query": "Jaguar E-Type"
+      },
+      {
+       "provider": "archive",
+       "query": "Jaguar E-Type"
+      },
+      {
+       "provider": "peertube",
+       "query": "Jaguar E-Type"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "openverse",
+       "query": "Jaguar E-Type"
+      },
+      {
+       "provider": "commons",
+       "query": "Jaguar engine"
+      },
+      {
+       "provider": "openverse",
+       "query": "Jaguar car engine"
+      },
+      {
+       "provider": "openverse",
+       "query": "classic car engine start"
+      }
+     ]
+    },
+    "E": {
+     "image": "classic sports car 1960s",
+     "video": "classic car driving",
+     "audio": "classic car engine start rev"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a classic Jaguar E-Type sports car with a very long hood",
+     "glass covered headlights of a Jaguar E-Type"
+    ],
+    "clip_negative": [
+     "a jaguar animal",
+     "a modern sedan car",
+     "a truck",
+     "a car engine bay"
+    ],
+    "clap_positive": [
+     "a classic car engine starting and revving"
+    ],
+    "clap_negative": [
+     "music",
+     "speech",
+     "birdsong"
+    ],
+    "audioset_expected": [
+     "Car",
+     "Engine starting",
+     "Accelerating, revving, vroom",
+     "Idling"
+    ]
+   }
+  },
+  {
+   "scene_id": "s18",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_18_lyrebird_chainsaw",
+    "decision": "search",
+    "surface_mention": "ave lira",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Ave lira soberbia, pájaro australiano que imita sonidos; la escena pide la imitación de una motosierra.",
+    "resolved_entity": {
+     "canonical_name": "Superb lyrebird mimicry",
+     "entity_type": "concept",
+     "identity_anchors": [
+      "lyrebird",
+      "Menura novaehollandiae"
+     ],
+     "qualifiers": [
+      "mimicry",
+      "captivity"
+     ]
+    },
+    "queries": [
+     {
+      "query": "superb lyrebird Menura novaehollandiae",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "lyrebird",
+       "Menura novaehollandiae"
+      ]
+     },
+     {
+      "query": "superb lyrebird mimicry",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "lyrebird",
+       "Menura novaehollandiae"
+      ]
+     }
+    ],
+    "exclusions": [
+     "motosierra real",
+     "ave del paraíso"
+    ],
+    "risk_flags": [
+     "revelación tardía",
+     "imitación frente a máquina real"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s18-m1",
+     "phrase": "¿Oyes la motosierra?",
+     "enter_s": 375.2,
+     "duration_s": 4.2,
+     "narrative_intention": "engañar al oído",
+     "main_entity": "Superb lyrebird mimicry",
+     "action": "imitación sin imagen",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "motosierra real",
+      "mostrar el pájaro"
+     ],
+     "modalities": [
+      "audio"
+     ],
+     "must_show": [
+      "ave lira imitando"
+     ],
+     "must_exclude": [
+      "motosierra real",
+      "mostrar el pájaro"
+     ],
+     "editorial_alternative": "Ave lira con otra imitación, dicho así",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s18-m2",
+     "phrase": "Es un pájaro con una cola como de arpa",
+     "enter_s": 380.4,
+     "duration_s": 6.6,
+     "narrative_intention": "revelar",
+     "main_entity": "Superb lyrebird mimicry",
+     "action": "ave a cuadro",
+     "place": "bosque",
+     "period": "",
+     "restrictions": [
+      "pavo real"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "ave lira identificada"
+     ],
+     "must_exclude": [
+      "pavo real"
+     ],
+     "editorial_alternative": "Dibujo propio",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s18-m3",
+     "phrase": "el ave lira prefiere copiar a otros pájaros",
+     "enter_s": 393.2,
+     "duration_s": 3.2,
+     "narrative_intention": "corregir el mito",
+     "main_entity": "Superb lyrebird mimicry",
+     "action": "ave cantando",
+     "place": "bosque australiano",
+     "period": "",
+     "restrictions": [],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "ave lira en libertad"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Espectrograma propio",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "lyrebird"
+    ],
+    [
+     "menura"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "ave lira",
+     "video": "ave lira",
+     "audio": "ave lira"
+    },
+    "B": {
+     "image": "superb lyrebird Menura novaehollandiae",
+     "video": "superb lyrebird mimicry",
+     "audio": "lyrebird mimicry"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Menura novaehollandiae"
+      },
+      {
+       "provider": "commons",
+       "query": "superb lyrebird display"
+      },
+      {
+       "provider": "openverse",
+       "query": "superb lyrebird"
+      },
+      {
+       "provider": "wikipedia",
+       "query": "Superb lyrebird"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons_category",
+       "query": "Videos of Menura novaehollandiae"
+      },
+      {
+       "provider": "commons",
+       "query": "lyrebird"
+      },
+      {
+       "provider": "peertube",
+       "query": "lyrebird"
+      },
+      {
+       "provider": "archive",
+       "query": "lyrebird"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "commons",
+       "query": "lyrebird"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Menura novaehollandiae"
+      },
+      {
+       "provider": "openverse",
+       "query": "lyrebird"
+      },
+      {
+       "provider": "archive_field",
+       "query": "lyrebird"
+      }
+     ]
+    },
+    "E": {
+     "image": "lyrebird",
+     "video": "Australian forest bird",
+     "audio": "lyrebird song"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a superb lyrebird with a long lyre-shaped tail",
+     "a brown ground bird in a forest"
+    ],
+    "clip_negative": [
+     "a peacock",
+     "a parrot",
+     "a chainsaw",
+     "a kangaroo"
+    ],
+    "clap_positive": [
+     "a lyrebird imitating many sounds",
+     "birdsong in a forest"
+    ],
+    "clap_negative": [
+     "a real chainsaw",
+     "music",
+     "speech"
+    ],
+    "audioset_expected": [
+     "Bird",
+     "Bird vocalization, bird call, bird song",
+     "Chirp, tweet"
+    ]
+   }
+  },
+  {
+   "scene_id": "s19",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_19_titan_arum",
+    "decision": "search",
+    "surface_mention": "flor cadáver",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Aro gigante en floración, llamado flor cadáver en los jardines botánicos.",
+    "resolved_entity": {
+     "canonical_name": "Amorphophallus titanum (titan arum)",
+     "entity_type": "concept",
+     "identity_anchors": [
+      "Amorphophallus titanum",
+      "titan arum",
+      "corpse flower"
+     ],
+     "qualifiers": [
+      "bloom"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Amorphophallus titanum bloom",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Amorphophallus titanum",
+       "titan arum",
+       "corpse flower"
+      ]
+     },
+     {
+      "query": "Amorphophallus titanum bloom time lapse",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Amorphophallus titanum",
+       "titan arum",
+       "corpse flower"
+      ]
+     }
+    ],
+    "exclusions": [
+     "Rafflesia"
+    ],
+    "risk_flags": [
+     "negación",
+     "nombre común compartido"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s19-m1",
+     "phrase": "cuando por fin abre",
+     "enter_s": 399.2,
+     "duration_s": 4.6,
+     "narrative_intention": "dar el momento",
+     "main_entity": "Amorphophallus titanum (titan arum)",
+     "action": "la planta se abre",
+     "place": "jardín botánico",
+     "period": "",
+     "restrictions": [
+      "Rafflesia"
+     ],
+     "modalities": [
+      "video",
+      "image"
+     ],
+     "must_show": [
+      "A. titanum abriéndose"
+     ],
+     "must_exclude": [
+      "Rafflesia"
+     ],
+     "editorial_alternative": "Dibujo propio en tres pasos",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s19-m2",
+     "phrase": "La gente hace fila para olerla",
+     "enter_s": 404.0,
+     "duration_s": 5.4,
+     "narrative_intention": "dar escala humana",
+     "main_entity": "Amorphophallus titanum (titan arum)",
+     "action": "público alrededor",
+     "place": "invernadero",
+     "period": "",
+     "restrictions": [],
+     "modalities": [
+      "video",
+      "audio"
+     ],
+     "must_show": [
+      "público y planta"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Invernadero con público, rotulado",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s19-m3",
+     "phrase": "Esta se para derecha",
+     "enter_s": 411.6,
+     "duration_s": 4.6,
+     "narrative_intention": "distinguir",
+     "main_entity": "Amorphophallus titanum (titan arum)",
+     "action": "planta completa",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "Rafflesia"
+     ],
+     "modalities": [
+      "image"
+     ],
+     "must_show": [
+      "espádice vertical"
+     ],
+     "must_exclude": [
+      "Rafflesia"
+     ],
+     "editorial_alternative": "Diagrama propio de las dos",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "amorphophallus titanum"
+    ],
+    [
+     "titan arum"
+    ],
+    [
+     "titanwurz"
+    ],
+    [
+     "corpse flower"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "flor cadáver",
+     "video": "flor cadáver",
+     "audio": "flor cadáver"
+    },
+    "B": {
+     "image": "Amorphophallus titanum bloom",
+     "video": "Amorphophallus titanum bloom time lapse",
+     "audio": "greenhouse crowd"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Amorphophallus titanum"
+      },
+      {
+       "provider": "commons",
+       "query": "titan arum bloom botanical garden"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Amorphophallus titanum inflorescences"
+      },
+      {
+       "provider": "openverse",
+       "query": "Amorphophallus titanum"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons_category",
+       "query": "Videos of Amorphophallus titanum"
+      },
+      {
+       "provider": "commons",
+       "query": "Amorphophallus titanum"
+      },
+      {
+       "provider": "archive",
+       "query": "corpse flower"
+      },
+      {
+       "provider": "peertube",
+       "query": "Amorphophallus titanum"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "archive_field",
+       "query": "greenhouse"
+      },
+      {
+       "provider": "archive_field",
+       "query": "botanical garden"
+      },
+      {
+       "provider": "openverse",
+       "query": "greenhouse ambience"
+      },
+      {
+       "provider": "commons",
+       "query": "flies buzzing"
+      }
+     ]
+    },
+    "E": {
+     "image": "botanical garden greenhouse",
+     "video": "botanical garden greenhouse visitors",
+     "audio": "greenhouse visitors ambience"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a giant titan arum corpse flower in bloom in a greenhouse",
+     "a tall yellow spadix with a dark red spathe"
+    ],
+    "clip_negative": [
+     "a red Rafflesia flower on the ground",
+     "a rose",
+     "a cactus",
+     "a portrait"
+    ],
+    "clap_positive": [
+     "people talking in a greenhouse",
+     "flies buzzing"
+    ],
+    "clap_negative": [
+     "music",
+     "engine"
+    ],
+    "audioset_expected": [
+     "Fly, housefly",
+     "Hubbub, speech noise, speech babble",
+     "Insect",
+     "Inside, large room or hall"
+    ]
+   }
+  },
+  {
+   "scene_id": "s20",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_20_lake_nyos_1986",
+    "decision": "search",
+    "surface_mention": "Lago Nyos",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Salida súbita de dióxido de carbono del lago Nyos, Camerún, el 21 de agosto de 1986.",
+    "resolved_entity": {
+     "canonical_name": "Lake Nyos limnic eruption",
+     "entity_type": "event",
+     "identity_anchors": [
+      "Lake Nyos",
+      "limnic eruption",
+      "carbon dioxide"
+     ],
+     "qualifiers": [
+      "1986",
+      "Cameroon"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Lake Nyos Cameroon 1986 carbon dioxide",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "period_specific",
+      "anchors": [
+       "Lake Nyos",
+       "limnic eruption",
+       "carbon dioxide"
+      ]
+     },
+     {
+      "query": "Lake Nyos Cameroon 1986 degassing",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "period_specific",
+      "anchors": [
+       "Lake Nyos",
+       "limnic eruption",
+       "carbon dioxide"
+      ]
+     }
+    ],
+    "exclusions": [
+     "erupción volcánica común",
+     "víctimas identificables"
+    ],
+    "risk_flags": [
+     "suceso con muertes",
+     "sin imágenes del momento"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s20-m1",
+     "phrase": "Fue más bien como destapar un refresco",
+     "enter_s": 422.4,
+     "duration_s": 5.8,
+     "narrative_intention": "dar la comparación",
+     "main_entity": "apoyo contextual",
+     "action": "gas que sale de un líquido",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "lava"
+     ],
+     "modalities": [
+      "audio",
+      "video"
+     ],
+     "must_show": [
+      "burbujas que suben"
+     ],
+     "must_exclude": [
+      "lava"
+     ],
+     "editorial_alternative": "Botella de dibujo propio",
+     "need_kind": "contextual"
+    },
+    {
+     "moment_id": "s20-m2",
+     "phrase": "se derramó por el cerro y bajó al valle",
+     "enter_s": 430.0,
+     "duration_s": 6.6,
+     "narrative_intention": "explicar",
+     "main_entity": "apoyo contextual",
+     "action": "recorrido del gas",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "víctimas"
+     ],
+     "modalities": [
+      "image"
+     ],
+     "must_show": [
+      "relieve del lago"
+     ],
+     "must_exclude": [
+      "víctimas"
+     ],
+     "editorial_alternative": "Diagrama propio",
+     "need_kind": "contextual"
+    },
+    {
+     "moment_id": "s20-m3",
+     "phrase": "Lago Nyos, Camerún, 1986",
+     "enter_s": 441.2,
+     "duration_s": 1.7,
+     "narrative_intention": "revelar",
+     "main_entity": "Lake Nyos limnic eruption",
+     "action": "el lago",
+     "place": "Camerún",
+     "period": "1986",
+     "restrictions": [
+      "otro lago"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "lago Nyos identificado"
+     ],
+     "must_exclude": [
+      "otro lago"
+     ],
+     "editorial_alternative": "Mapa propio",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "nyos"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "Lago Nyos",
+     "video": "Lago Nyos",
+     "audio": "Lago Nyos"
+    },
+    "B": {
+     "image": "Lake Nyos Cameroon 1986 carbon dioxide",
+     "video": "Lake Nyos Cameroon 1986 degassing",
+     "audio": "bubbling water"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Lake Nyos"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Lake Nyos disaster"
+      },
+      {
+       "provider": "commons",
+       "query": "Lake Nyos 1986"
+      },
+      {
+       "provider": "wikipedia",
+       "query": "Lake Nyos disaster"
+      }
+     ],
+     "video": [
+      {
+       "provider": "archive_trusted",
+       "query": "Lake Nyos"
+      },
+      {
+       "provider": "commons",
+       "query": "Lake Nyos"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Lake Nyos"
+      },
+      {
+       "provider": "commons",
+       "query": "limnic eruption"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "openverse",
+       "query": "carbonated water fizz"
+      },
+      {
+       "provider": "openverse",
+       "query": "water bubbling"
+      },
+      {
+       "provider": "commons",
+       "query": "carbonated drink"
+      }
+     ]
+    },
+    "E": {
+     "image": "crater lake Cameroon",
+     "video": "carbon dioxide bubbles water",
+     "audio": "opening soda can fizz"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a volcanic crater lake with brown water",
+     "a fountain of water in the middle of a lake",
+     "a diagram of gas in a lake"
+    ],
+    "clip_negative": [
+     "a city street",
+     "a portrait of a person",
+     "an erupting volcano with lava",
+     "a beach"
+    ],
+    "clap_positive": [
+     "fizzing carbonated water",
+     "bubbling water"
+    ],
+    "clap_negative": [
+     "music",
+     "speech"
+    ],
+    "audioset_expected": [
+     "Fizz",
+     "Bubbling",
+     "Pour",
+     "Liquid"
+    ]
+   }
+  },
+  {
+   "scene_id": "s21",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_21_la_ciotat",
+    "decision": "search",
+    "surface_mention": "hermanos Lumière",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Película muda de los hermanos Lumière: la llegada de un tren a la estación de La Ciotat.",
+    "resolved_entity": {
+     "canonical_name": "L'arrivée d'un train en gare de La Ciotat",
+     "entity_type": "artifact",
+     "identity_anchors": [
+      "L'arrivée d'un train",
+      "La Ciotat",
+      "Lumière"
+     ],
+     "qualifiers": [
+      "1896",
+      "silent film"
+     ]
+    },
+    "queries": [
+     {
+      "query": "L'arrivée d'un train en gare de La Ciotat Lumière",
+      "language": "fr",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "L'arrivée d'un train",
+       "La Ciotat",
+       "Lumière"
+      ]
+     },
+     {
+      "query": "L'arrivée d'un train Ciotat Lumière",
+      "language": "fr",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "L'arrivée d'un train",
+       "La Ciotat",
+       "Lumière"
+      ]
+     }
+    ],
+    "exclusions": [
+     "versiones coloreadas o sonorizadas presentadas como originales",
+     "otras llegadas de tren"
+    ],
+    "risk_flags": [
+     "versiones y restauraciones"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s21-m1",
+     "phrase": "un tren que se acerca en diagonal",
+     "enter_s": 446.0,
+     "duration_s": 5.8,
+     "narrative_intention": "mostrar la obra",
+     "main_entity": "L'arrivée d'un train en gare de La Ciotat",
+     "action": "tren entra a la estación",
+     "place": "La Ciotat, Francia",
+     "period": "1896",
+     "restrictions": [
+      "versión a color"
+     ],
+     "modalities": [
+      "video",
+      "image"
+     ],
+     "must_show": [
+      "película original en blanco y negro"
+     ],
+     "must_exclude": [
+      "versión a color"
+     ],
+     "editorial_alternative": "Dibujo propio del encuadre",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s21-m2",
+     "phrase": "La hicieron los hermanos Lumière",
+     "enter_s": 455.6,
+     "duration_s": 5.0,
+     "narrative_intention": "dar autoría",
+     "main_entity": "apoyo contextual",
+     "action": "retrato o cinematógrafo",
+     "place": "",
+     "period": "",
+     "restrictions": [],
+     "modalities": [
+      "image"
+     ],
+     "must_show": [
+      "Lumière identificados"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Nombre en pantalla",
+     "need_kind": "contextual"
+    },
+    {
+     "moment_id": "s21-m3",
+     "phrase": "con el silbato de la máquina",
+     "enter_s": 460.4,
+     "duration_s": 5.4,
+     "narrative_intention": "mostrar el añadido",
+     "main_entity": "apoyo contextual",
+     "action": "la misma toma, ahora con sonido",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "presentarlo como sonido original"
+     ],
+     "modalities": [
+      "video",
+      "audio"
+     ],
+     "must_show": [
+      "silbato rotulado como añadido"
+     ],
+     "must_exclude": [
+      "presentarlo como sonido original"
+     ],
+     "editorial_alternative": "Silencio y texto",
+     "need_kind": "contextual"
+    }
+   ],
+   "match_groups": [
+    [
+     "ciotat"
+    ],
+    [
+     "arrivee d un train"
+    ],
+    [
+     "arrival of a train"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "hermanos Lumière",
+     "video": "hermanos Lumière",
+     "audio": "hermanos Lumière"
+    },
+    "B": {
+     "image": "L'arrivée d'un train en gare de La Ciotat Lumière",
+     "video": "L'arrivée d'un train Ciotat Lumière",
+     "audio": "steam train arriving station"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "L'Arrivée d'un train en gare de La Ciotat"
+      },
+      {
+       "provider": "wikipedia",
+       "query": "L'Arrivée d'un train en gare de La Ciotat"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Gare de La Ciotat"
+      },
+      {
+       "provider": "commons",
+       "query": "Lumière cinématographe 1896"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons_category",
+       "query": "L'Arrivée d'un train en gare de La Ciotat"
+      },
+      {
+       "provider": "archive",
+       "query": "La Ciotat"
+      },
+      {
+       "provider": "commons",
+       "query": "Lumière train Ciotat"
+      },
+      {
+       "provider": "archive",
+       "query": "Arrival of a Train"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "commons",
+       "query": "steam locomotive arriving"
+      },
+      {
+       "provider": "openverse",
+       "query": "steam train arriving"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Audio files of steam locomotives"
+      }
+     ]
+    },
+    "E": {
+     "image": "Cinématographe Lumière",
+     "video": "steam train arriving station",
+     "audio": "steam locomotive whistle"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a black and white 1890s film of a steam train arriving at a station platform",
+     "an old train station platform with people in 19th century clothes"
+    ],
+    "clip_negative": [
+     "a modern high speed train",
+     "a color photograph of a harbor",
+     "a portrait",
+     "a poster with text"
+    ],
+    "clap_positive": [
+     "a steam locomotive arriving with whistle and hissing"
+    ],
+    "clap_negative": [
+     "music",
+     "speech",
+     "jet engine"
+    ],
+    "audioset_expected": [
+     "Steam",
+     "Steam whistle",
+     "Train",
+     "Rail transport"
+    ]
+   }
+  },
+  {
+   "scene_id": "s22",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_22_axolotl_xochimilco",
+    "decision": "search",
+    "surface_mention": "ajolote",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Ajolote silvestre de los canales de Xochimilco, oscuro, no el rosa de acuario.",
+    "resolved_entity": {
+     "canonical_name": "Axolotl (Ambystoma mexicanum) in Xochimilco",
+     "entity_type": "concept",
+     "identity_anchors": [
+      "Ambystoma mexicanum",
+      "axolotl",
+      "ajolote"
+     ],
+     "qualifiers": [
+      "Xochimilco",
+      "wild"
+     ]
+    },
+    "queries": [
+     {
+      "query": "ajolote Xochimilco Ambystoma mexicanum",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Ambystoma mexicanum",
+       "axolotl",
+       "ajolote"
+      ]
+     },
+     {
+      "query": "axolotl Xochimilco",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Ambystoma mexicanum",
+       "axolotl",
+       "ajolote"
+      ]
+     }
+    ],
+    "exclusions": [
+     "ajolote rosa de acuario sin rotular",
+     "otras salamandras"
+    ],
+    "risk_flags": [
+     "negación",
+     "hábitat"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s22-m1",
+     "phrase": "Respira por unas plumas",
+     "enter_s": 468.8,
+     "duration_s": 4.6,
+     "narrative_intention": "causar curiosidad",
+     "main_entity": "apoyo contextual",
+     "action": "ajolote de frente",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "otra salamandra"
+     ],
+     "modalities": [
+      "video",
+      "image"
+     ],
+     "must_show": [
+      "branquias visibles"
+     ],
+     "must_exclude": [
+      "otra salamandra"
+     ],
+     "editorial_alternative": "Dibujo propio",
+     "need_kind": "contextual"
+    },
+    {
+     "moment_id": "s22-m2",
+     "phrase": "todavía nada en los canales de Xochimilco",
+     "enter_s": 484.8,
+     "duration_s": 5.6,
+     "narrative_intention": "revelar",
+     "main_entity": "Axolotl (Ambystoma mexicanum) in Xochimilco",
+     "action": "canales y ajolote oscuro",
+     "place": "Xochimilco, Ciudad de México",
+     "period": "",
+     "restrictions": [
+      "acuario"
+     ],
+     "modalities": [
+      "video",
+      "image",
+      "audio"
+     ],
+     "must_show": [
+      "lugar identificado"
+     ],
+     "must_exclude": [
+      "acuario"
+     ],
+     "editorial_alternative": "Canal de Xochimilco sin ajolote",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "axolotl"
+    ],
+    [
+     "ajolote"
+    ],
+    [
+     "ambystoma mexicanum"
+    ],
+    [
+     "xochimilco"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "ajolote",
+     "video": "ajolote",
+     "audio": "ajolote"
+    },
+    "B": {
+     "image": "ajolote Xochimilco Ambystoma mexicanum",
+     "video": "axolotl Xochimilco",
+     "audio": "Xochimilco"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Ambystoma mexicanum"
+      },
+      {
+       "provider": "commons",
+       "query": "ajolote Xochimilco"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Canals of Xochimilco"
+      },
+      {
+       "provider": "openverse",
+       "query": "ajolote Xochimilco"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons_category",
+       "query": "Videos of Ambystoma mexicanum"
+      },
+      {
+       "provider": "commons",
+       "query": "axolotl"
+      },
+      {
+       "provider": "commons",
+       "query": "Xochimilco"
+      },
+      {
+       "provider": "archive",
+       "query": "ajolote"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "archive_field",
+       "query": "Xochimilco"
+      },
+      {
+       "provider": "commons",
+       "query": "Xochimilco"
+      },
+      {
+       "provider": "openverse",
+       "query": "Xochimilco"
+      },
+      {
+       "provider": "archive_field",
+       "query": "canal Mexico"
+      }
+     ]
+    },
+    "E": {
+     "image": "Xochimilco chinampas canal",
+     "video": "Xochimilco canal",
+     "audio": "canal water birds"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a dark wild axolotl",
+     "an axolotl with feathery gills underwater",
+     "a canal with trees and chinampas in Xochimilco"
+    ],
+    "clip_negative": [
+     "a lizard on a rock",
+     "a fish",
+     "a cartoon axolotl",
+     "a plate of food"
+    ],
+    "clap_positive": [
+     "a calm canal with birds and water"
+    ],
+    "clap_negative": [
+     "music",
+     "engine",
+     "speech"
+    ],
+    "audioset_expected": [
+     "Water",
+     "Bird",
+     "Outside, rural or natural"
+    ]
+   }
+  },
+  {
+   "scene_id": "s23",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_23_greenland_calving",
+    "decision": "search",
+    "surface_mention": "Groenlandia",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Desprendimiento de un glaciar en Groenlandia, con su sonido.",
+    "resolved_entity": {
+     "canonical_name": "Glacier calving in Greenland",
+     "entity_type": "event",
+     "identity_anchors": [
+      "Greenland",
+      "glacier calving",
+      "Ilulissat",
+      "Helheim"
+     ],
+     "qualifiers": [
+      "Greenland"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Greenland glacier calving",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Greenland",
+       "glacier calving",
+       "Ilulissat",
+       "Helheim"
+      ]
+     },
+     {
+      "query": "Greenland glacier calving",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Greenland",
+       "glacier calving",
+       "Ilulissat",
+       "Helheim"
+      ]
+     }
+    ],
+    "exclusions": [
+     "Perito Moreno",
+     "glaciares de Alaska"
+    ],
+    "risk_flags": [
+     "negación geográfica",
+     "sonido antes que imagen"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s23-m1",
+     "phrase": "Primero truena",
+     "enter_s": 490.4,
+     "duration_s": 3.8,
+     "narrative_intention": "abrir con el sonido",
+     "main_entity": "Glacier calving in Greenland",
+     "action": "crujido sin imagen",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "trueno de tormenta"
+     ],
+     "modalities": [
+      "audio"
+     ],
+     "must_show": [
+      "hielo partiéndose"
+     ],
+     "must_exclude": [
+      "trueno de tormenta"
+     ],
+     "editorial_alternative": "Crujido de otro glaciar, rotulado",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s23-m2",
+     "phrase": "una pared de hielo del tamaño de un edificio",
+     "enter_s": 492.8,
+     "duration_s": 6.6,
+     "narrative_intention": "mostrar la escala",
+     "main_entity": "Glacier calving in Greenland",
+     "action": "la pared cae",
+     "place": "",
+     "period": "",
+     "restrictions": [],
+     "modalities": [
+      "video",
+      "image"
+     ],
+     "must_show": [
+      "desprendimiento"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Dibujo propio a escala",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s23-m3",
+     "phrase": "Esta vez estamos en Groenlandia",
+     "enter_s": 506.4,
+     "duration_s": 4.8,
+     "narrative_intention": "revelar el lugar",
+     "main_entity": "Glacier calving in Greenland",
+     "action": "frente glaciar",
+     "place": "Groenlandia",
+     "period": "",
+     "restrictions": [
+      "Patagonia",
+      "Alaska"
+     ],
+     "modalities": [
+      "video",
+      "image"
+     ],
+     "must_show": [
+      "lugar identificado"
+     ],
+     "must_exclude": [
+      "Patagonia",
+      "Alaska"
+     ],
+     "editorial_alternative": "Mapa propio",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "greenland",
+     "calving"
+    ],
+    [
+     "greenland",
+     "glacier"
+    ],
+    [
+     "ilulissat"
+    ],
+    [
+     "jakobshavn"
+    ],
+    [
+     "helheim"
+    ],
+    [
+     "greenland",
+     "iceberg"
+    ],
+    [
+     "greenland",
+     "ice"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "Groenlandia",
+     "video": "Groenlandia",
+     "audio": "Groenlandia"
+    },
+    "B": {
+     "image": "Greenland glacier calving",
+     "video": "Greenland glacier calving",
+     "audio": "glacier calving Greenland"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Glacier calving"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Jakobshavn Glacier"
+      },
+      {
+       "provider": "commons",
+       "query": "Ilulissat glacier calving"
+      },
+      {
+       "provider": "nasa_image",
+       "query": "Greenland glacier calving"
+      }
+     ],
+     "video": [
+      {
+       "provider": "nasa",
+       "query": "Greenland glacier calving"
+      },
+      {
+       "provider": "commons",
+       "query": "glacier calving"
+      },
+      {
+       "provider": "commons",
+       "query": "Greenland glacier"
+      },
+      {
+       "provider": "nasa",
+       "query": "Helheim glacier"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "archive_field",
+       "query": "Greenland"
+      },
+      {
+       "provider": "archive_field",
+       "query": "glacier"
+      },
+      {
+       "provider": "openverse",
+       "query": "glacier calving"
+      },
+      {
+       "provider": "commons",
+       "query": "glacier"
+      }
+     ]
+    },
+    "E": {
+     "image": "glacier calving",
+     "video": "glacier calving",
+     "audio": "glacier ice cracking"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a wall of ice collapsing into the sea",
+     "the front of a glacier with icebergs",
+     "an aerial view of the Greenland ice sheet"
+    ],
+    "clip_negative": [
+     "a green forest",
+     "a ski resort",
+     "a portrait",
+     "a chart"
+    ],
+    "clap_positive": [
+     "ice cracking and collapsing into water",
+     "a deep rumble"
+    ],
+    "clap_negative": [
+     "music",
+     "speech",
+     "engine"
+    ],
+    "audioset_expected": [
+     "Crack",
+     "Rumble",
+     "Splash, splatter",
+     "Thunder",
+     "Ice"
+    ]
+   }
+  },
+  {
+   "scene_id": "s24",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_24_eclipse_1991_mexico",
+    "decision": "search",
+    "surface_mention": "11 de julio de 1991",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Eclipse solar total del 11 de julio de 1991, visto desde México.",
+    "resolved_entity": {
+     "canonical_name": "Total solar eclipse of July 11, 1991",
+     "entity_type": "event",
+     "identity_anchors": [
+      "solar eclipse",
+      "July 11, 1991"
+     ],
+     "qualifiers": [
+      "1991",
+      "Mexico"
+     ]
+    },
+    "queries": [
+     {
+      "query": "solar eclipse July 11 1991 Mexico",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "period_specific",
+      "anchors": [
+       "solar eclipse",
+       "July 11, 1991"
+      ]
+     },
+     {
+      "query": "solar eclipse 1991 Mexico",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "period_specific",
+      "anchors": [
+       "solar eclipse",
+       "July 11, 1991"
+      ]
+     }
+    ],
+    "exclusions": [
+     "eclipses de 2017 y 2024",
+     "vista desde Hawái sin rotular"
+    ],
+    "risk_flags": [
+     "negación de fechas",
+     "geografía"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s24-m1",
+     "phrase": "Era mediodía y se hizo de noche",
+     "enter_s": 511.2,
+     "duration_s": 5.8,
+     "narrative_intention": "meter en la escena",
+     "main_entity": "Total solar eclipse of July 11, 1991",
+     "action": "oscurecer",
+     "place": "México",
+     "period": "11 de julio de 1991",
+     "restrictions": [
+      "otro año"
+     ],
+     "modalities": [
+      "video",
+      "audio"
+     ],
+     "must_show": [
+      "1991 comprobado"
+     ],
+     "must_exclude": [
+      "otro año"
+     ],
+     "editorial_alternative": "Otro eclipse, rotulado con su año",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s24-m2",
+     "phrase": "la gente salió a las azoteas",
+     "enter_s": 516.0,
+     "duration_s": 5.4,
+     "narrative_intention": "dar gente",
+     "main_entity": "Total solar eclipse of July 11, 1991",
+     "action": "personas mirando",
+     "place": "México",
+     "period": "1991",
+     "restrictions": [],
+     "modalities": [
+      "image"
+     ],
+     "must_show": [
+      "México, 1991"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Azotea de dibujo propio",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s24-m3",
+     "phrase": "Fue el 11 de julio de 1991",
+     "enter_s": 524.8,
+     "duration_s": 5.8,
+     "narrative_intention": "revelar la fecha",
+     "main_entity": "Total solar eclipse of July 11, 1991",
+     "action": "corona solar",
+     "place": "México",
+     "period": "11 de julio de 1991",
+     "restrictions": [
+      "2017",
+      "2024"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "1991 comprobado"
+     ],
+     "must_exclude": [
+      "2017",
+      "2024"
+     ],
+     "editorial_alternative": "Fecha en pantalla",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "eclipse",
+     "1991"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "11 de julio de 1991",
+     "video": "11 de julio de 1991",
+     "audio": "11 de julio de 1991"
+    },
+    "B": {
+     "image": "solar eclipse July 11 1991 Mexico",
+     "video": "solar eclipse 1991 Mexico",
+     "audio": "eclipse 1991"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Solar eclipse of 1991 July 11"
+      },
+      {
+       "provider": "commons",
+       "query": "eclipse 1991 Mexico"
+      },
+      {
+       "provider": "nasa_image",
+       "query": "1991 solar eclipse"
+      },
+      {
+       "provider": "openverse",
+       "query": "eclipse 1991"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons_category",
+       "query": "Solar eclipse of 1991 July 11"
+      },
+      {
+       "provider": "archive",
+       "query": "eclipse 1991"
+      },
+      {
+       "provider": "nasa",
+       "query": "1991 eclipse"
+      },
+      {
+       "provider": "commons",
+       "query": "solar eclipse 1991"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "openverse",
+       "query": "solar eclipse crowd"
+      },
+      {
+       "provider": "commons",
+       "query": "eclipse"
+      },
+      {
+       "provider": "archive_field",
+       "query": "eclipse"
+      }
+     ]
+    },
+    "E": {
+     "image": "total solar eclipse",
+     "video": "total solar eclipse",
+     "audio": "solar eclipse crowd reaction"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a total solar eclipse with the corona visible",
+     "a crowd watching an eclipse with glasses"
+    ],
+    "clip_negative": [
+     "a full moon",
+     "a city at night",
+     "a partial map chart",
+     "a portrait"
+    ],
+    "clap_positive": [
+     "a crowd reacting outdoors",
+     "birds going silent outdoors"
+    ],
+    "clap_negative": [
+     "music",
+     "engine"
+    ],
+    "audioset_expected": [
+     "Crowd",
+     "Cheering",
+     "Outside, urban or manmade",
+     "Bird"
+    ]
+   }
+  },
+  {
+   "scene_id": "s25",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_25_harwell_witch",
+    "decision": "search",
+    "surface_mention": "The Witch",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Computadora Harwell Dekatron, llamada WITCH, restaurada en el National Museum of Computing.",
+    "resolved_entity": {
+     "canonical_name": "Harwell Dekatron Computer (WITCH)",
+     "entity_type": "artifact",
+     "identity_anchors": [
+      "Harwell Dekatron",
+      "WITCH"
+     ],
+     "qualifiers": [
+      "1951",
+      "National Museum of Computing"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Harwell Dekatron computer WITCH",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Harwell Dekatron",
+       "WITCH"
+      ]
+     },
+     {
+      "query": "Harwell Dekatron WITCH computer",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Harwell Dekatron",
+       "WITCH"
+      ]
+     }
+    ],
+    "exclusions": [
+     "película The Witch",
+     "brujas",
+     "Colossus"
+    ],
+    "risk_flags": [
+     "polisemia"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s25-m1",
+     "phrase": "son lucecitas que giran",
+     "enter_s": 540.8,
+     "duration_s": 4.6,
+     "narrative_intention": "hipnotizar",
+     "main_entity": "Harwell Dekatron Computer (WITCH)",
+     "action": "tubos encendidos",
+     "place": "museo",
+     "period": "",
+     "restrictions": [
+      "luces LED"
+     ],
+     "modalities": [
+      "video",
+      "image"
+     ],
+     "must_show": [
+      "dekatrones encendidos"
+     ],
+     "must_exclude": [
+      "luces LED"
+     ],
+     "editorial_alternative": "Animación propia de un contador",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s25-m2",
+     "phrase": "cada operación suena a relevadores",
+     "enter_s": 542.8,
+     "duration_s": 5.0,
+     "narrative_intention": "hacerla sonar",
+     "main_entity": "Harwell Dekatron Computer (WITCH)",
+     "action": "la máquina calcula",
+     "place": "National Museum of Computing",
+     "period": "",
+     "restrictions": [
+      "otra máquina sin rotular"
+     ],
+     "modalities": [
+      "audio",
+      "video"
+     ],
+     "must_show": [
+      "la máquina identificada"
+     ],
+     "must_exclude": [
+      "otra máquina sin rotular"
+     ],
+     "editorial_alternative": "Relevadores de otra máquina, rotulados",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s25-m3",
+     "phrase": "Le dicen la bruja. The Witch",
+     "enter_s": 555.2,
+     "duration_s": 2.5,
+     "narrative_intention": "revelar el nombre",
+     "main_entity": "Harwell Dekatron Computer (WITCH)",
+     "action": "máquina completa",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "brujas"
+     ],
+     "modalities": [
+      "image"
+     ],
+     "must_show": [
+      "Harwell Dekatron"
+     ],
+     "must_exclude": [
+      "brujas"
+     ],
+     "editorial_alternative": "Nombre en pantalla",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "harwell",
+     "computer"
+    ],
+    [
+     "harwell",
+     "dekatron"
+    ],
+    [
+     "witch",
+     "computer"
+    ],
+    [
+     "witch",
+     "dekatron"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "The Witch",
+     "video": "The Witch",
+     "audio": "The Witch"
+    },
+    "B": {
+     "image": "Harwell Dekatron computer WITCH",
+     "video": "Harwell Dekatron WITCH computer",
+     "audio": "relay clicking computer"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Harwell computer"
+      },
+      {
+       "provider": "commons",
+       "query": "Harwell Dekatron"
+      },
+      {
+       "provider": "wikipedia",
+       "query": "Harwell computer"
+      },
+      {
+       "provider": "openverse",
+       "query": "Harwell Dekatron"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons_category",
+       "query": "Harwell computer"
+      },
+      {
+       "provider": "commons",
+       "query": "Harwell Dekatron"
+      },
+      {
+       "provider": "peertube",
+       "query": "Harwell Dekatron"
+      },
+      {
+       "provider": "commons",
+       "query": "dekatron"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "commons",
+       "query": "relay computer"
+      },
+      {
+       "provider": "openverse",
+       "query": "relay clicking"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Harwell computer"
+      },
+      {
+       "provider": "openverse",
+       "query": "telephone exchange relays"
+      }
+     ]
+    },
+    "E": {
+     "image": "dekatron tube",
+     "video": "dekatron tube glowing",
+     "audio": "relay switches clicking"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "a large 1950s computer with glowing orange dekatron tubes",
+     "racks of an early computer in a museum"
+    ],
+    "clip_negative": [
+     "a movie poster",
+     "a halloween witch",
+     "a modern laptop",
+     "a portrait"
+    ],
+    "clap_positive": [
+     "relays clicking in an old machine"
+    ],
+    "clap_negative": [
+     "music",
+     "speech",
+     "birdsong"
+    ],
+    "audioset_expected": [
+     "Clicking",
+     "Mechanisms",
+     "Typewriter",
+     "Clickety-clack"
+    ]
+   }
+  },
+  {
+   "scene_id": "s26",
+   "planner": {
+    "schema_version": 1,
+    "case_id": "s2m_26_epson_lx300",
+    "decision": "search",
+    "surface_mention": "Epson LX-300",
+    "ambiguity_status": "unambiguous",
+    "interpretation": "Impresora matricial Epson LX-300, de nueve agujas, imprimiendo una factura con copias.",
+    "resolved_entity": {
+     "canonical_name": "Epson LX-300 dot matrix printer",
+     "entity_type": "product",
+     "identity_anchors": [
+      "Epson LX-300",
+      "dot matrix printer"
+     ],
+     "qualifiers": [
+      "9-pin"
+     ]
+    },
+    "queries": [
+     {
+      "query": "Epson LX-300 dot matrix printer",
+      "language": "en",
+      "media_type": "image",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Epson LX-300",
+       "dot matrix printer"
+      ]
+     },
+     {
+      "query": "Epson LX-300 dot matrix printing",
+      "language": "en",
+      "media_type": "video",
+      "purpose": "canonical_identity",
+      "anchors": [
+       "Epson LX-300",
+       "dot matrix printer"
+      ]
+     }
+    ],
+    "exclusions": [
+     "impresora láser",
+     "inyección de tinta"
+    ],
+    "risk_flags": [
+     "modelo específico"
+    ],
+    "rights_boundary_acknowledged": true
+   },
+   "moments": [
+    {
+     "moment_id": "s26-m1",
+     "phrase": "Hay oficinas donde todavía suena",
+     "enter_s": 557.6,
+     "duration_s": 5.0,
+     "narrative_intention": "abrir con el sonido",
+     "main_entity": "Epson LX-300 dot matrix printer",
+     "action": "imprimir",
+     "place": "oficina",
+     "period": "",
+     "restrictions": [
+      "láser"
+     ],
+     "modalities": [
+      "audio"
+     ],
+     "must_show": [
+      "impresora matricial"
+     ],
+     "must_exclude": [
+      "láser"
+     ],
+     "editorial_alternative": "Otra matricial, rotulada con su modelo",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s26-m2",
+     "phrase": "Una cabeza con nueve agujas golpea una cinta",
+     "enter_s": 559.6,
+     "duration_s": 6.2,
+     "narrative_intention": "mostrar el mecanismo",
+     "main_entity": "Epson LX-300 dot matrix printer",
+     "action": "cabeza en movimiento",
+     "place": "",
+     "period": "",
+     "restrictions": [],
+     "modalities": [
+      "video",
+      "image"
+     ],
+     "must_show": [
+      "cabeza de impresión"
+     ],
+     "must_exclude": [],
+     "editorial_alternative": "Dibujo propio del mecanismo",
+     "need_kind": "exact"
+    },
+    {
+     "moment_id": "s26-m3",
+     "phrase": "La Epson LX-300, sí",
+     "enter_s": 576.4,
+     "duration_s": 1.7,
+     "narrative_intention": "revelar el modelo",
+     "main_entity": "Epson LX-300 dot matrix printer",
+     "action": "impresora a cuadro",
+     "place": "",
+     "period": "",
+     "restrictions": [
+      "otro modelo"
+     ],
+     "modalities": [
+      "image",
+      "video"
+     ],
+     "must_show": [
+      "LX-300 legible"
+     ],
+     "must_exclude": [
+      "otro modelo"
+     ],
+     "editorial_alternative": "Otra matricial, rotulada",
+     "need_kind": "exact"
+    }
+   ],
+   "match_groups": [
+    [
+     "epson",
+     "lx 300"
+    ],
+    [
+     "epson",
+     "lx300"
+    ],
+    [
+     "lx 300"
+    ]
+   ],
+   "underlying_ip": false,
+   "search": {
+    "A": {
+     "image": "Epson LX-300",
+     "video": "Epson LX-300",
+     "audio": "Epson LX-300"
+    },
+    "B": {
+     "image": "Epson LX-300 dot matrix printer",
+     "video": "Epson LX-300 dot matrix printing",
+     "audio": "dot matrix printer"
+    },
+    "C": {
+     "image": [
+      {
+       "provider": "commons_category",
+       "query": "Epson dot matrix printers"
+      },
+      {
+       "provider": "commons",
+       "query": "Epson LX-300"
+      },
+      {
+       "provider": "commons_category",
+       "query": "Dot matrix printers"
+      },
+      {
+       "provider": "openverse",
+       "query": "Epson LX-300"
+      }
+     ],
+     "video": [
+      {
+       "provider": "commons_category",
+       "query": "Videos of dot matrix printers"
+      },
+      {
+       "provider": "commons",
+       "query": "dot matrix printer"
+      },
+      {
+       "provider": "archive",
+       "query": "dot matrix printer"
+      },
+      {
+       "provider": "peertube",
+       "query": "dot matrix printer"
+      }
+     ],
+     "audio": [
+      {
+       "provider": "openverse",
+       "query": "Epson LX-300"
+      },
+      {
+       "provider": "commons",
+       "query": "dot matrix printer"
+      },
+      {
+       "provider": "openverse",
+       "query": "dot matrix printer"
+      },
+      {
+       "provider": "archive_audio",
+       "query": "dot matrix printer"
+      }
+     ]
+    },
+    "E": {
+     "image": "dot matrix printer continuous paper",
+     "video": "dot matrix printer printing",
+     "audio": "dot matrix printer printing"
+    }
+   },
+   "verify": {
+    "clip_positive": [
+     "an Epson dot matrix printer with continuous paper",
+     "a print head printing on tractor feed paper"
+    ],
+    "clip_negative": [
+     "a laser printer",
+     "a 3D printer",
+     "a scanner",
+     "a portrait"
+    ],
+    "clap_positive": [
+     "a dot matrix printer printing"
+    ],
+    "clap_negative": [
+     "music",
+     "speech",
+     "birdsong"
+    ],
+    "audioset_expected": [
+     "Printer",
+     "Mechanisms",
+     "Typewriter"
+    ]
+   }
+  }
+ ]
+}

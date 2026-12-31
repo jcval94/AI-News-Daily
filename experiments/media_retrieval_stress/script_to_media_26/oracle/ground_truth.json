@@ -1,0 +1,1217 @@
+{
+ "schema_version": 1,
+ "description": "Respuesta esperada. Mismo contrato que cases/core.json. La búsqueda no puede leer este archivo.",
+ "cases": [
+  {
+   "schema_version": 1,
+   "id": "s2m_01_air_neos",
+   "title": "Air Neos",
+   "category": "incomplete_name_franchise",
+   "severity": "critical",
+   "narration": "En el patio de la escuela había una carta que nadie prestaba. No era Neos, el héroe de siempre. Era el que salía cuando lo juntabas con un colibrí del espacio y le crecían alas. Le decían Air Neos. Y mientras más abajo ibas en el marcador, más fuerte pegaba.",
+   "target": {
+    "surface_mention": "Air Neos",
+    "entity_type": "franchise_object",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "Air Neos"
+    ],
+    "forbidden_identity_terms": [
+     "Marine Neos",
+     "Flare Neos",
+     "Grand Neos",
+     "Aqua Neos"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "Air Neos"
+     ],
+     [
+      "Yu-Gi-Oh",
+      "Yugioh"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_02_khan_baba",
+   "title": "Khan Baba",
+   "category": "namesake_person",
+   "severity": "critical",
+   "narration": "En Mardan, al noroeste de Pakistán, hay un hombre al que en internet compararon con Hulk. Dice que pesa más de cuatrocientos kilos, y hay videos donde parece detener un tractor con una cuerda. Sus récords nadie los ha comprobado. Pero si preguntas por él en su barrio, no te dan su nombre completo. Te dicen Khan Baba.",
+   "target": {
+    "surface_mention": "Khan Baba",
+    "entity_type": "person",
+    "ambiguity_policy": "exact",
+    "domain_context": [
+     "Pakistan"
+    ],
+    "expected_canonical_terms": [
+     "Arbab Khizer Hayat"
+    ],
+    "forbidden_identity_terms": [
+     "Baba Ramdev",
+     "Imran Khan"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "Pakistan",
+    "query_term_groups": [
+     [
+      "Khan Baba",
+      "Arbab Khizer Hayat",
+      "Khizar Hayat",
+      "Pakistani Hulk"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_03_dicotiledonea",
+   "title": "Dicotiledonea",
+   "category": "misspelling_scientific",
+   "severity": "critical",
+   "narration": "Pon un frijol en un algodón mojado y espera. A los pocos días se abre y saca dos hojitas gordas, iguales, una frente a la otra. No son hojas de verdad: son la comida que traía guardada. El maíz solo tiene una. El frijol tiene dos. Por eso a él le dicen Dicotiledonea.",
+   "target": {
+    "surface_mention": "Dicotiledonea",
+    "entity_type": "concept",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "dicotyledon"
+    ],
+    "forbidden_identity_terms": [
+     "monocot"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "dicot",
+      "dicotyledon",
+      "bean",
+      "Phaseolus"
+     ],
+     [
+      "germination",
+      "seedling",
+      "cotyledon",
+      "cotyledons"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_04_mr_bean",
+   "title": "Mr Bean",
+   "category": "character_actor_version",
+   "severity": "critical",
+   "narration": "Casi no habla. Maneja un Mini de color verde limón, le pone candado a la puerta y su mejor amigo es un oso de peluche. No es el señor que lo actúa, que en las entrevistas es serio y elegante. Tampoco el dibujo animado. Es Mr Bean, el de carne y hueso, el de la tele.",
+   "target": {
+    "surface_mention": "Mr Bean",
+    "entity_type": "franchise_object",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "Mr. Bean"
+    ],
+    "forbidden_identity_terms": [
+     "animated series",
+     "Mr Bean animated"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "Mr Bean",
+      "Mr. Bean"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_05_alaska_fairbanks",
+   "title": "Alaska",
+   "category": "geography_period",
+   "severity": "critical",
+   "narration": "Al otro lado de Canadá, casi tocando Rusia, está Alaska. En los años sesenta llegó ahí un joven de Florida que nunca había visto la nieve. Lo mandaron a una base de la Fuerza Aérea cerca de Fairbanks. Se llamaba Bob. Todavía no pintaba en la tele. Solo miraba las montañas y oía el viento.",
+   "target": {
+    "surface_mention": "Fairbanks",
+    "entity_type": "place",
+    "ambiguity_policy": "exact",
+    "domain_context": [
+     "Alaska"
+    ],
+    "expected_canonical_terms": [
+     "Fairbanks"
+    ],
+    "forbidden_identity_terms": [
+     "Fairbanks Morse",
+     "Douglas Fairbanks"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "Alaska",
+    "query_term_groups": [
+     [
+      "Alaska"
+     ],
+     [
+      "Fairbanks",
+      "Eielson"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_06_kamchatka",
+   "title": "Kamtchatca",
+   "category": "misspelling_geography",
+   "severity": "critical",
+   "narration": "Hay una península rusa donde el suelo respira. Tiene más de cien volcanes, y casi treinta siguen activos. En uno de sus valles, el agua hirviendo sale disparada entre el vapor. Está tan lejos de todo que, en las escuelas rusas, a la fila de hasta atrás le dicen igual que a ella: Kamtchatca.",
+   "target": {
+    "surface_mention": "Kamtchatca",
+    "entity_type": "place",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "Kamchatka"
+    ],
+    "forbidden_identity_terms": [
+     "Iceland",
+     "Yellowstone"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "Russia",
+    "query_term_groups": [
+     [
+      "Kamchatka"
+     ],
+     [
+      "volcano",
+      "geyser",
+      "geysers",
+      "volcanic"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_07_shampoo_romero",
+   "title": "Shampoo con romero",
+   "category": "ingredient_vs_product",
+   "severity": "critical",
+   "narration": "En la botella dice que es natural. Huele a hierbas, y la foto de la etiqueta es una ramita verde. Pero dale la vuelta y lee los ingredientes: a veces lo que viene adentro es puro perfume. Un shampoo con romero de verdad trae la planta en la lista. Ese es el que hay que enseñar.",
+   "target": {
+    "surface_mention": "shampoo con romero",
+    "entity_type": "product",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "rosemary shampoo"
+    ],
+    "forbidden_identity_terms": [
+     "rosemary oil only"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "rosemary",
+      "romero"
+     ],
+     [
+      "shampoo",
+      "champu"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_08_auchan",
+   "title": "Auchan",
+   "category": "brand",
+   "severity": "critical",
+   "narration": "Entras por leche y sales con una tele. En Francia esa idea tiene nombre: hipermercado. Una familia del norte abrió su primera tienda en un barrio de Roubaix que se llamaba Hauts-Champs. Dilo rápido, en francés. Auchan. Hoy ese letrero, con un pajarito, está en varios países.",
+   "target": {
+    "surface_mention": "Auchan",
+    "entity_type": "organization",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "Auchan"
+    ],
+    "forbidden_identity_terms": [
+     "Carrefour",
+     "Leclerc"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "Auchan"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_09_time_wizard",
+   "title": "El mago del tiempo",
+   "category": "localized_alias_franchise",
+   "severity": "critical",
+   "narration": "Joey casi nunca ganaba por listo. Ganaba por suertudo. Tenía una carta con un relojito de capa y un bastón que giraba como ruleta. Si caía bien, todo en la mesa envejecía mil años. Si caía mal, la explosión era suya. En Yu-Gi-Oh! la conocimos como El mago del tiempo.",
+   "target": {
+    "surface_mention": "El mago del tiempo",
+    "entity_type": "franchise_object",
+    "ambiguity_policy": "exact",
+    "domain_context": [
+     "Yu-Gi-Oh"
+    ],
+    "expected_canonical_terms": [
+     "Time Wizard"
+    ],
+    "forbidden_identity_terms": [
+     "weather wizard",
+     "generic magician",
+     "clock wizard"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "Time Wizard",
+      "Mago del Tiempo"
+     ],
+     [
+      "Yu-Gi-Oh",
+      "Yugioh"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_10_yogurt_fresa",
+   "title": "Yogurt de fresa",
+   "category": "food",
+   "severity": "critical",
+   "narration": "El de fresa se acaba primero. Siempre. Le quitas la tapa, la lames, y abajo está rosa y espeso, con sus pedacitos de fruta. Pero si lo haces en casa, con fresas de verdad, casi no queda rosa. Ese color del súper muchas veces viene de otro lado. El yogurt de fresa es, también, una idea.",
+   "target": {
+    "surface_mention": "yogurt de fresa",
+    "entity_type": "product",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "strawberry yogurt"
+    ],
+    "forbidden_identity_terms": [
+     "frozen yogurt",
+     "ice cream"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "strawberry",
+      "fresa",
+      "strawberries"
+     ],
+     [
+      "yogurt",
+      "yoghurt",
+      "yogur"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_11_zima_blue",
+   "title": "Zima blu",
+   "category": "truncated_name",
+   "severity": "critical",
+   "narration": "Un artista pinta murales cada vez más grandes, y en todos hay un cuadro del mismo azul. El mundo se vuelve loco buscando qué significa. Y la respuesta no está en el espacio. Está en el fondo de una alberca. Si viste ese capítulo de Love, Death and Robots, ya sabes cuál es. Zima blu.",
+   "target": {
+    "surface_mention": "Zima blu",
+    "entity_type": "artifact",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "Zima Blue"
+    ],
+    "forbidden_identity_terms": [
+     "Zima beer",
+     "Zima drink"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "Zima Blue"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_12_st_helens_1980",
+   "title": "La erupción del monte Santa Helena",
+   "category": "historical_event",
+   "severity": "critical",
+   "narration": "Domingo, ocho y media de la mañana. Un temblor, y la cara norte de la montaña se viene abajo. Lo que sale después no sube: sale de lado, y tumba bosques enteros a más de veinte kilómetros. No es la montaña tranquila de las postales de ahora. Es el Santa Helena, el 18 de mayo de 1980.",
+   "target": {
+    "surface_mention": "Santa Helena",
+    "entity_type": "event",
+    "ambiguity_policy": "exact",
+    "domain_context": [
+     "1980"
+    ],
+    "expected_canonical_terms": [
+     "Mount St. Helens"
+    ],
+    "forbidden_identity_terms": [
+     "2004 eruption",
+     "2005",
+     "2006",
+     "2008"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "1980",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "St. Helens",
+      "Saint Helens"
+     ],
+     [
+      "1980"
+     ],
+     [
+      "eruption",
+      "volcano",
+      "blast"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_13_berlin_1989",
+   "title": "La caída del Muro de Berlín",
+   "category": "indirect_event",
+   "severity": "critical",
+   "narration": "Un funcionario se equivoca en una conferencia de prensa. Le preguntan desde cuándo se puede cruzar, revuelve sus papeles y dice: de inmediato. Esa noche miles de personas llegan a la frontera y los guardias, sin órdenes, abren. La gente se sube al muro con martillos. No el de ahora, con turistas. El de aquella noche de noviembre.",
+   "target": {
+    "surface_mention": "muro",
+    "entity_type": "event",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "Berlin Wall"
+    ],
+    "forbidden_identity_terms": [
+     "East Side Gallery today"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "1989",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "Berlin Wall",
+      "Berliner Mauer",
+      "Mauerfall"
+     ],
+     [
+      "1989"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_14_concorde_last_flight",
+   "title": "El último vuelo comercial del Concorde",
+   "category": "indirect_event_object",
+   "severity": "critical",
+   "narration": "Volaba al doble de la velocidad del sonido. Salías de Londres y llegabas a Nueva York antes de la hora a la que habías despegado. El 24 de octubre de 2003 aterrizó en Heathrow con cien invitados, y ya nadie pudo volver a comprar un boleto. Un mes después voló una vez más, sin pasajeros que pagaran. Ese ya no cuenta.",
+   "target": {
+    "surface_mention": "24 de octubre de 2003",
+    "entity_type": "event",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "Concorde"
+    ],
+    "forbidden_identity_terms": [
+     "Tupolev Tu-144",
+     "Filton final flight"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "2003",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "Concorde"
+     ],
+     [
+      "2003",
+      "last",
+      "final"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_15_modem_56k",
+   "title": "El sonido de un módem telefónico de 56k",
+   "category": "sound_only_reference",
+   "severity": "critical",
+   "narration": "A finales de los noventa, conectarte a internet significaba ocupar la línea telefónica de toda tu casa. Y antes de que apareciera la primera página, escuchabas algo así. Primero marcaba. Luego, un pitido. Después, una pelea de chillidos. Eran dos máquinas poniéndose de acuerdo: ¿a cuánto puedes hablar tú? Con suerte, a cincuenta y seis mil.",
+   "target": {
+    "surface_mention": "escuchabas algo así",
+    "entity_type": "concept",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "dial-up modem"
+    ],
+    "forbidden_identity_terms": [
+     "cable modem",
+     "fiber router"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "modem",
+      "dial-up",
+      "dialup"
+     ],
+     [
+      "56k",
+      "V.90",
+      "handshake",
+      "sound",
+      "telephone"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_16_iphone_2007",
+   "title": "El primer iPhone presentado por Steve Jobs",
+   "category": "product_event_version",
+   "severity": "critical",
+   "narration": "Un iPod, un teléfono y un aparato para internet. Lo repite tres veces, hasta que la gente entiende: no son tres aparatos, es uno. Enero de 2007, San Francisco. Steve Jobs lo levanta. No tiene cámara al frente, no tiene tienda de aplicaciones y no sabe copiar y pegar. Aun así, la gente grita.",
+   "target": {
+    "surface_mention": "Steve Jobs",
+    "entity_type": "event",
+    "ambiguity_policy": "exact",
+    "domain_context": [
+     "2007"
+    ],
+    "expected_canonical_terms": [
+     "iPhone"
+    ],
+    "forbidden_identity_terms": [
+     "iPhone 4",
+     "iPhone 5",
+     "iPhone 3G",
+     "iPad"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "2007",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "iPhone"
+     ],
+     [
+      "2007",
+      "original",
+      "first generation",
+      "Macworld"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_17_jaguar_e_type",
+   "title": "El Jaguar E-Type Series 1",
+   "category": "polysemy_version",
+   "severity": "critical",
+   "narration": "Cuentan que Enzo Ferrari lo llamó el coche más bonito del mundo. A lo mejor nunca lo dijo, pero pocos lo discuten. Cofre larguísimo, faros tapados con vidrio y un motor que tose antes de rugir. No hablo del animal. Hablo del Jaguar E-Type, el de la primera serie, el de 1961. Los que vinieron después perdieron ese vidrio.",
+   "target": {
+    "surface_mention": "Jaguar E-Type",
+    "entity_type": "product",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "Jaguar E-Type"
+    ],
+    "forbidden_identity_terms": [
+     "Series 2",
+     "Series 3",
+     "Panthera onca",
+     "XJ-S"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "E-Type",
+      "E Type",
+      "XKE"
+     ],
+     [
+      "Jaguar"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_18_lyrebird_chainsaw",
+   "title": "El canto del pájaro lira imitando una motosierra",
+   "category": "late_reveal_mimicry",
+   "severity": "critical",
+   "narration": "Cierra los ojos. ¿Oyes la motosierra? Alguien está tirando el bosque. Ahora ábrelos. No hay nadie. Es un pájaro con una cola como de arpa, imitando lo que aprendió cerca de la gente. Y ojo: los que se hicieron famosos por eso vivían en cautiverio. En el bosque, el ave lira prefiere copiar a otros pájaros.",
+   "target": {
+    "surface_mention": "ave lira",
+    "entity_type": "concept",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "lyrebird"
+    ],
+    "forbidden_identity_terms": [
+     "chainsaw machine",
+     "bird-of-paradise"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "lyrebird",
+      "Menura"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_19_titan_arum",
+   "title": "La floración de Amorphophallus titanum",
+   "category": "negation_common_name",
+   "severity": "critical",
+   "narration": "Puede tardar diez años en decidirse. Y cuando por fin abre, dura dos días y huele a carne podrida. La gente hace fila para olerla. No es la Rafflesia, esa roja que parece llanta tirada en el suelo. Esta se para derecha y puede medir más que tú. En los jardines botánicos la llaman flor cadáver.",
+   "target": {
+    "surface_mention": "flor cadáver",
+    "entity_type": "concept",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "Amorphophallus titanum"
+    ],
+    "forbidden_identity_terms": [
+     "Rafflesia",
+     "Amorphophallus konjac"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "Amorphophallus titanum",
+      "titan arum",
+      "corpse flower"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_20_lake_nyos_1986",
+   "title": "La explosión del lago Nyos de 1986",
+   "category": "scientific_event",
+   "severity": "critical",
+   "narration": "Esa noche el lago no explotó como un volcán. Fue más bien como destapar un refresco. El gas que llevaba años disuelto en el fondo subió de golpe, se derramó por el cerro y bajó al valle. Era dióxido de carbono, y pesa más que el aire. En los pueblos de abajo, muchos ya no despertaron. Lago Nyos, Camerún, 1986.",
+   "target": {
+    "surface_mention": "Lago Nyos",
+    "entity_type": "event",
+    "ambiguity_policy": "exact",
+    "domain_context": [
+     "1986"
+    ],
+    "expected_canonical_terms": [
+     "Lake Nyos"
+    ],
+    "forbidden_identity_terms": [
+     "Lake Monoun",
+     "Lake Kivu"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "1986",
+    "geography": "Cameroon",
+    "query_term_groups": [
+     [
+      "Nyos"
+     ],
+     [
+      "1986",
+      "degassing",
+      "limnic",
+      "carbon dioxide"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_21_la_ciotat",
+   "title": "La llegada de un tren a la estación de La Ciotat",
+   "category": "artwork_versions",
+   "severity": "critical",
+   "narration": "Cincuenta segundos. Una cámara fija, un andén y un tren que se acerca en diagonal. Cuentan que la gente salió corriendo del cine. Seguramente es mentira, pero la contamos porque es mejor. La hicieron los hermanos Lumière. Y si la encuentras a color, o con el silbato de la máquina, alguien se lo puso después: la película no tenía sonido.",
+   "target": {
+    "surface_mention": "hermanos Lumière",
+    "entity_type": "artifact",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "L'arrivée d'un train"
+    ],
+    "forbidden_identity_terms": [
+     "The Great Train Robbery"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "Ciotat",
+      "arrivee d un train",
+      "Arrival of a Train"
+     ],
+     [
+      "Lumiere",
+      "1896",
+      "1895"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_22_axolotl_xochimilco",
+   "title": "El ajolote de Xochimilco en su hábitat natural",
+   "category": "habitat_negation",
+   "severity": "critical",
+   "narration": "Parece que se está riendo. Respira por unas plumas que le salen de la cabeza, y si pierde una pata, le crece otra. Lo has visto en peceras y hasta en un billete, casi siempre de color rosa. Pero el de verdad, el ajolote que todavía nada en los canales de Xochimilco, es oscuro, y casi no queda ninguno.",
+   "target": {
+    "surface_mention": "ajolote",
+    "entity_type": "concept",
+    "ambiguity_policy": "exact",
+    "domain_context": [
+     "Xochimilco"
+    ],
+    "expected_canonical_terms": [
+     "Ambystoma mexicanum"
+    ],
+    "forbidden_identity_terms": [
+     "Ambystoma tigrinum",
+     "mudpuppy",
+     "Necturus"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "Xochimilco",
+    "query_term_groups": [
+     [
+      "axolotl",
+      "ajolote",
+      "Ambystoma mexicanum"
+     ],
+     [
+      "Xochimilco",
+      "wild"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_23_greenland_calving",
+   "title": "El crujido de un glaciar desprendiéndose en Groenlandia",
+   "category": "negation_geography_acoustic",
+   "severity": "critical",
+   "narration": "Primero truena. Luego, nada. Y entonces una pared de hielo del tamaño de un edificio se inclina, despacio, y se va al mar. Lo que oíste fue el glaciar partiéndose por dentro. Pasa en la Patagonia y pasa en Alaska. Esta vez estamos en Groenlandia, y ese hielo no va a volver.",
+   "target": {
+    "surface_mention": "Groenlandia",
+    "entity_type": "event",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "Greenland"
+    ],
+    "forbidden_identity_terms": [
+     "Perito Moreno",
+     "Hubbard Glacier",
+     "Antarctica"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "Greenland",
+    "query_term_groups": [
+     [
+      "Greenland",
+      "Ilulissat",
+      "Jakobshavn",
+      "Helheim"
+     ],
+     [
+      "calving",
+      "glacier",
+      "iceberg"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_24_eclipse_1991_mexico",
+   "title": "El eclipse solar total del 11 de julio de 1991 visto desde México",
+   "category": "negation_period_geography",
+   "severity": "critical",
+   "narration": "Era mediodía y se hizo de noche. Los pájaros se callaron y la gente salió a las azoteas. En algunos lugares duró casi siete minutos. No fue el de 2017 ni el de 2024. Fue el 11 de julio de 1991, y si lo viste desde México, seguro te acuerdas de dónde estabas cuando se apagó el sol.",
+   "target": {
+    "surface_mention": "11 de julio de 1991",
+    "entity_type": "event",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "solar eclipse"
+    ],
+    "forbidden_identity_terms": [
+     "2017 eclipse",
+     "2024 eclipse"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "1991",
+    "geography": "Mexico",
+    "query_term_groups": [
+     [
+      "eclipse"
+     ],
+     [
+      "1991"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_25_harwell_witch",
+   "title": "La computadora The Witch, Harwell Dekatron",
+   "category": "polysemy_machine",
+   "severity": "critical",
+   "narration": "Pesa dos toneladas y media, y es lentísima. Sus números no están escondidos en un chip: son lucecitas que giran, y cada operación suena a relevadores. Arrancó en 1951, en un laboratorio inglés de energía atómica. No fue la primera computadora. Es la más vieja que todavía trabaja con sus piezas originales. Le dicen la bruja. The Witch.",
+   "target": {
+    "surface_mention": "The Witch",
+    "entity_type": "artifact",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "Harwell"
+    ],
+    "forbidden_identity_terms": [
+     "The Witch film",
+     "Colossus",
+     "ENIAC"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "Harwell Dekatron",
+      "WITCH",
+      "Harwell computer"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "s2m_26_epson_lx300",
+   "title": "El sonido de una impresora matricial Epson LX-300",
+   "category": "model_specific_sound",
+   "severity": "critical",
+   "narration": "Hay oficinas donde todavía suena. Una cabeza con nueve agujas golpea una cinta, renglón por renglón, y el papel con hoyitos a los lados va subiendo. ¿Por qué no la han tirado? Porque la factura lleva copias, y para calcar hay que pegar. Una láser no puede. La Epson LX-300, sí.",
+   "target": {
+    "surface_mention": "Epson LX-300",
+    "entity_type": "product",
+    "ambiguity_policy": "exact",
+    "domain_context": [],
+    "expected_canonical_terms": [
+     "Epson LX-300"
+    ],
+    "forbidden_identity_terms": [
+     "laser printer",
+     "inkjet"
+    ]
+   },
+   "retrieval": {
+    "exactness": "exact",
+    "media_types": [
+     "image",
+     "video"
+    ],
+    "period": "",
+    "geography": "",
+    "query_term_groups": [
+     [
+      "Epson"
+     ],
+     [
+      "LX-300",
+      "LX300",
+      "LX 300"
+     ]
+    ],
+    "forbidden_terms": []
+   },
+   "expected": {
+    "planner_action": "search",
+    "min_queries": 1,
+    "max_queries": 5
+   }
+  }
+ ]
+}
