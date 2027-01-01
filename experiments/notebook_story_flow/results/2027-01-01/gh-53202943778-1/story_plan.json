@@ -1,0 +1,112 @@
+{
+  "central_question": "¿Por qué un asistente puede ‘hacerlo bien’ en la pantalla… y aun así causar problemas horas o días después?",
+  "provisional_thesis": "El problema no es que el agente no sepa responder; es que el estado y los límites entre pasos (lo que el sistema recuerda/guarda y lo que los humanos verifican) pueden hacer que un error corrija la frase visible, pero se conserve el riesgo para el siguiente turno o para una ejecución posterior.",
+  "evolved_thesis": "La fiabilidad visible se sostiene mientras el sistema viaja con el estado correcto. El fallo aparece cuando la corrección no viaja igual: una ‘memoria persistente’ o una verificación humana incompleta permite que el mismo contenido de riesgo reaparezca con más confianza en pasos posteriores. Y ese tipo de riesgo repetible es el que las guías de control (y su ausencia) intentan recortar.",
+  "core_ideas": [
+    "Corrección en pantalla ≠ corrección del estado persistido: el riesgo puede sobrevivir aunque el chat ‘suene bien’.",
+    "La confianza humana es un atajo: si el flujo marca como ‘ya quedó’ sin confirmar el estado relevante, el error se vuelve repetible.",
+    "Los controles no pueden ser solo generales: necesitan puntos de confirmación conectados a consecuencias reales para frenar el ciclo de “se resolvió”."
+  ],
+  "motif": "“Ya quedó.” (La señal fácil que cierra el caso… aunque el estado relevante no haya cambiado.)",
+  "pillars": [
+    "Estado y memoria persistente: lo que el agente guarda/deriva entre turnos.",
+    "Verificación humana y puntos de confirmación: qué se considera realmente ‘hecho’.",
+    "Riesgo temporal: el fallo puede no aparecer hasta horas/días después, cuando el mismo rastro reentra."
+  ],
+  "epic_candidates": [
+    {
+      "memory_id": "sutton-hoo-ghost-ship-negative-space",
+      "epicity": 8.6,
+      "relevance": 0.62,
+      "reason": "Reconstruir un objeto perdido a partir de huellas en el entorno encaja con ‘no vemos el fallo, pero sus residuos sí’ (riesgo que queda en el rastro). Menos directo que un caso de fallo por prueba breve vs vida real."
+    },
+    {
+      "memory_id": "big-dig-epoxy-creep-time-horizon",
+      "epicity": 9.5,
+      "relevance": 0.78,
+      "reason": "Prueba corta que parece exitosa y falla años después separa ‘funciona ahora’ de ‘permanece seguro’. Es muy buen espejo del ‘funciona en la pantalla’ vs impacto tardío."
+    },
+    {
+      "memory_id": "biosphere-2-oxygen-hidden-interactions",
+      "epicity": 9.0,
+      "relevance": 0.58,
+      "reason": "Acoplamientos ocultos en un sistema “cerrado” explican bien cómo un balance puede parecer estable y degradarse. Sin embargo, la relación con ‘memoria persistente’ es más indirecta que el caso de fallas temporales."
+    }
+  ],
+  "selected_memory_id": "big-dig-epoxy-creep-time-horizon",
+  "protagonist": "El sistema de anclajes del techo del túnel (y, en el nivel humano, los responsables que aceptaron los resultados de una prueba breve).",
+  "opposing_force": "La degradación progresiva del epoxi bajo carga sostenida (fluencia) que no se captura con una prueba corta, más el fallo de seguimiento/inspección continua.",
+  "conflict": "Se acepta que los anclajes ‘pasaron’ una prueba de resistencia inmediata, pero con el tiempo se acumula una deformación que termina desprendiendo anclajes y causa una caída mortal.",
+  "setup_claim_indices": [
+    1,
+    2
+  ],
+  "payoff_claim_indices": [
+    3,
+    4
+  ],
+  "unresolved_question": "Cuando corregimos una respuesta en el chat, ¿qué garantías tenemos de que el agente también movió el estado relevante (memoria/derivados) y que los humanos verificaron el resultado que importa, no solo la interfaz que parece cerrada?",
+  "bridge_to_present": "En agentes, lo que se ve “bien” (la frase, la recomendación, el resultado instantáneo) puede ocultar un problema que aparece después—cuando se reusa estado persistido o cuando la verificación humana no alcanza el punto de confirmación correcto.",
+  "analogy_limits": "El caso del epoxi es un proceso físico específico; los agentes de IA pueden cambiar entre ejecuciones, usar memoria/derivados con reglas distintas y existen múltiples historias causales posibles con los mismos “residuos”. La analogía solo apunta a la estructura ‘evaluación inmediata ≠ seguridad temporal’ y ‘estado relevante puede no estar medido en la prueba visible’, no a que mecanismos sean equivalentes.",
+  "ledger": [
+    {
+      "evidence_id": "memresidue-persistencia-riesgo",
+      "news_id": "n_18d49841b5d4e371",
+      "supported_facts": [
+        "El estudio MemResidue compara lo que un agente guarda al conservar o retirar una nota de una tarea anterior.",
+        "Con su evaluación original, en 18 modelos y 191 casos, conservar esa nota elevó la persistencia del contenido de riesgo en la siguiente generación de memoria en 12.2 puntos porcentuales en respuestas y 5.8 en ejecución.",
+        "El material del resumen indica que ‘persistencia’ no equivale directamente a daño observado."
+      ],
+      "allowed_interpretations": [
+        "Que el éxito visible en el chat no necesariamente elimina el riesgo si la memoria o resúmenes derivados conservan información peligrosa es una lectura razonable del mecanismo descrito.",
+        "La persistencia podría convertir correcciones parciales en una forma de ‘repetición con más confianza’, aunque el estudio no lo enmarca así."
+      ],
+      "hypotheses": [
+        "Una parte del problema real en agentes podría ser que corregir la respuesta no garantiza corregir lo que el agente guarda/deriva para pasos posteriores.",
+        "Si una organización sólo audita el texto final y no el contenido persistido, es más probable que el riesgo reaparezca."
+      ],
+      "uncertainties": [
+        "El resumen no describe exactamente cómo se midió la ‘persistencia’ ni los criterios de ‘contenido de riesgo’ con suficiente detalle para generalizar a todos los sistemas.",
+        "No hay evidencia en el resumen de que esas persistencias ocurran en el mismo grado en sistemas comerciales específicos, ni con datos del mundo real."
+      ],
+      "prohibited_claims": [
+        "Que el agente siempre causará daño cuando conserve información de riesgo.",
+        "Que el estudio demuestra causalidad directa en un entorno clínico/financiero real.",
+        "Que cualquier corrección humana es inútil (la evidencia solo sugiere riesgos al conservar notas)."
+      ],
+      "source_limitations": [
+        "Proviene de un resumen de arXiv (MemResidue, versión 2); el nivel de detalle del método y el contexto no está en el insumo dado."
+      ]
+    },
+    {
+      "evidence_id": "pipc-guias-confirmacion-riesgo-2",
+      "news_id": "n_a322814d0d734db0",
+      "supported_facts": [
+        "La comisión publicó una guía para agentes que realizan tareas como reservar o comprar, y actualizó su modelo de gestión de riesgos de privacidad.",
+        "La guía aclara responsabilidades y pide limitar el tratamiento a los datos necesarios.",
+        "La guía exige mantener control humano en acciones de alto riesgo.",
+        "El insumo indica que la publicación es orientación para aplicar normativa de privacidad y no prueba que proveedores ya hayan implantado esos controles."
+      ],
+      "allowed_interpretations": [
+        "Que los puntos de confirmación claros (ligados a consecuencias concretas) podrían reducir reclamaciones es una lectura editorial posible, pero no confirmada por la fuente.",
+        "Que sin control humano, la operativa puede derivar en decisiones equivocadas o en bucles de ‘resuelto’/reintento es plausible por analogía con el concepto de control humano en alto riesgo."
+      ],
+      "hypotheses": [
+        "Si un flujo de atención no tiene un ‘sensor’ humano correcto (confirmación del resultado relevante), puede ocurrir que el sistema cierre casos aunque el estado real no haya cambiado como el humano cree.",
+        "Un diseño de confirmaciones por consecuencias concretas podría funcionar mejor que consentimiento general al iniciar sesión, pero esto quedaría como hipótesis."
+      ],
+      "uncertainties": [
+        "El insumo no cuantifica cuántas reclamaciones se redujeron ni cómo se mide la efectividad de la guía.",
+        "No sabemos el grado de adopción por parte de proveedores ni resultados en un piloto específico."
+      ],
+      "prohibited_claims": [
+        "Que la guía ya mejoró un KPI concreto (tiempo de espera, abandono, tasa de resolución).",
+        "Que los problemas discutidos ocurren necesariamente en todos los agentes del mercado.",
+        "Que la regulación identifique el único mecanismo del fallo."
+      ],
+      "source_limitations": [
+        "El insumo es una cobertura/resumen de guía regulatoria; no aporta datos de experimentos ni métricas de impacto."
+      ]
+    }
+  ]
+}

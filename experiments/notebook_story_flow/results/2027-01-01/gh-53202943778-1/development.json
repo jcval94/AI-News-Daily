@@ -1,0 +1,99 @@
+{
+  "sections": [
+    {
+      "id": "step10_reconexion",
+      "text": "Y lo más inquietante es que, en ambos casos, alguien pudo mirar el resultado “ya” y sentirse razonablemente tranquilo. El túnel pasó una prueba breve. El asistente, en pantalla, corrigió la frase. Pero el problema real vive en otro lado: en el estado que se conserva y en el punto exacto donde un humano dice “ok, ahora sí”.",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Corte visual: un ‘check’ verde que aparece en pantalla y, encima, una grieta que empieza a verse en un marco temporal posterior (horas/días)."
+      ]
+    },
+    {
+      "id": "hook_problema",
+      "text": "Porque cuando un agente de IA “responde bien”, nuestra intuición es: “listo, ya está resuelto”. Pero esa intuición confunde dos cosas: lo que se corrige frente al usuario y lo que queda almacenado para el siguiente turno o para la siguiente ejecución. ¿Y si la corrección no viaja igual? ¿Y si lo único que viaja es la confianza de que “ya quedó”?",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Animación: dos capas separadas —‘texto visible’ y ‘memoria/estado interno’—; la primera cambia, la segunda no."
+      ]
+    },
+    {
+      "id": "hook_cita",
+      "text": "En privacidad y riesgos con agentes que actúan por su cuenta, el regulador no se conforma con que el sistema sea “razonable”: pide control humano en acciones de alto riesgo y limitar el tratamiento a lo necesario (PIPC Corea del Sur, guía).",
+      "evidence_ids": [
+        "pipc-guias-confirmacion-riesgo-2"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Pantalla con un documento tipo ‘guía’ y dos etiquetas: ‘control humano’ y ‘datos necesarios’."
+      ]
+    },
+    {
+      "id": "idea_A",
+      "text": "La primera idea es casi una regla de intuición: corrección en pantalla ≠ corrección del estado persistido.\n\nEn el túnel, la prueba breve fue el equivalente a mirar un “resultado instantáneo”: un anclaje adhesivo aguanta una carga durante dos minutos. Si solo miras esa ventana, parece que el pegamento “está bien”. Pero la seguridad real es una película larga: no basta con que el material aguante el golpe; importa cómo se comporta bajo carga sostenida con el tiempo.\n\nCon agentes, pasa algo parecido, solo que cambia el material. El “pegamento” no es epoxi: es el rastro interno que queda entre turnos. Hay sistemas que conservan notas, resúmenes o referencias; y si una corrección no llega a tocar esa parte persistente, el riesgo puede reaparecer cuando el agente vuelva a usar lo que ya se guardó.\n\nLo peligroso aquí no es que el asistente “mienta” a propósito. Es más doméstico: el sistema puede arreglar el texto que ves y aun así dejar intacto el contenido que lo empuja a repetir el mismo error en el siguiente paso. La interfaz se porta bien; el estado por debajo, no.\n\nY ojo: esto no convierte cualquier corrección en inútil. Solo nos obliga a preguntar algo incómodo: cuando alguien dice “ya quedó”, ¿en qué parte exacta del sistema se supone que quedó? ¿En el chat? ¿En el resumen? ¿En el objeto persistente que alimenta decisiones posteriores?\n\nEl patrón que conecta túnel y agentes es el mismo: una medición corta puede cerrar el caso… mientras el mecanismo de degradación (física o computacional) sigue operando en silencio.",
+      "evidence_ids": [],
+      "memory_claim_indices": [
+        1,
+        2
+      ],
+      "visual_queries": [
+        "Comparativo: ‘prueba 2 minutos’ vs ‘con el tiempo’ con barra de progreso que avanza mucho más allá del chequeo."
+      ]
+    },
+    {
+      "id": "dato_1",
+      "text": "MemResidue reporta que conservar una nota con “contenido de riesgo” incrementó la persistencia en la generación siguiente: +12.2 puntos porcentuales en respuestas y +5.8 en ejecución (en 18 modelos y 191 casos). Límite: el propio material aclara que persistencia no equivale a daño observado.",
+      "evidence_ids": [
+        "memresidue-persistencia-riesgo"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Gráfica simple de barras: ‘conservar nota’ vs ‘retirar nota’ con el +12.2 y +5.8."
+      ]
+    },
+    {
+      "id": "idea_B_explica",
+      "text": "La segunda idea es la que mete a los humanos en el centro: la confianza humana funciona como atajo, pero el atajo puede estar mal puesto.\n\nEn el túnel, la narrativa que solemos contar es “pasó la prueba, entonces estaba bien”. Esa es la versión amable de un punto de confirmación equivocado: se considera “hecho” lo que solo era “verificado en el instante”. En seguridad, eso es insuficiente. Si no hay inspección continua o seguimiento del comportamiento bajo condiciones reales, el caso puede cerrarse para el ojo… y seguir abierto para el riesgo.\n\nCon agentes ocurre algo similar cuando el proceso de trabajo tiene un “botón de cierre” demasiado temprano. Un humano ve una respuesta corregida, tal vez incluso ve una recomendación distinta, y por inercia asume que el sistema ya cambió el estado relevante. Pero si la corrección no actualizó el contenido persistente, la próxima conversación o ejecución puede reactivar el mismo tipo de error, ahora con más confianza porque el sistema ya “parecía corregido” antes.\n\nLa noticia regulatoria ayuda a aterrizar esto: la PIPC de Corea del Sur publicó una guía para agentes que realizan tareas (como reservar o comprar) y pide mantener control humano en acciones de alto riesgo, además de limitar el tratamiento de datos a lo necesario. Es una señal de que el control humano no puede ser decorativo: tiene que estar atado a decisiones con consecuencias.\n\nDicho en lenguaje llano: si el flujo marca “ya quedó” sin verificar lo que realmente importa —el paso que decide y el estado que se usará después— entonces el error se vuelve repetible. Y cuando algo se vuelve repetible, ya no es un accidente: es un patrón que escala con cada turno siguiente o cada reintento.\n\nEsta idea no dice que todo lo humano sea malo. Dice que el punto de confirmación tiene que coincidir con el punto donde el riesgo vive. Si no, el equipo se vuelve experto en cerrar casos… y no necesariamente en reducir daño.",
+      "evidence_ids": [
+        "pipc-guias-confirmacion-riesgo-2"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Diagrama de flujo: ‘IA propone’ → ‘humano revisa’ → ‘caso se cierra’. Resaltar que ‘cierre’ ocurre antes del ‘estado persistido actualizado’."
+      ]
+    },
+    {
+      "id": "idea_B_desafio",
+      "text": "Microprueba mental: pongamos que tú corriges en chat una recomendación. El sistema responde con la versión corregida, tú sigues, y horas después el agente vuelve a tocar el tema desde un rastro anterior.\n\nAhora imagina dos variantes. En una, el sistema borra o actualiza el estado persistente relacionado con el error. En la otra, solo cambia el texto visible y el “apunte” interno se conserva.\n\nLa pregunta incómoda es: ¿cómo lo verificarías sin inspeccionar por dentro? ¿Con qué evidencia te basta para decir “ya quedó” de verdad? Esta es la grieta donde se cuelan tanto los riesgos repetibles como las auditorías que miran la interfaz, no el mecanismo.",
+      "evidence_ids": [],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Dos columnas: variante A (estado actualizado) vs variante B (estado persistente sin actualizar). Flecha: ‘horas después’ y reaparición del mismo tipo de contenido."
+      ]
+    },
+    {
+      "id": "dato_2",
+      "text": "La guía de PIPC exige control humano en acciones de alto riesgo y trata la publicación como orientación para aplicar la normativa de privacidad; no prueba adopción ni impacto medible ya logrado. Límite: no sabemos cuántas reclamaciones bajaron ni con qué condiciones exactas.",
+      "evidence_ids": [
+        "pipc-guias-confirmacion-riesgo-2"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Tarjeta: ‘orientación’ vs ‘prueba de impacto’; un icono de lupa tachada para ‘no hay métricas’."
+      ]
+    },
+    {
+      "id": "idea_C",
+      "text": "La tercera idea es una propuesta de diseño, pero con una advertencia: los controles solo sirven si llegan al lugar donde el riesgo se replica.\n\nEn el túnel, el punto crítico fue el desfase temporal: la prueba corta fue aceptable, pero la degradación progresiva del epoxi bajo carga sostenida y el fallo en seguimiento/inspección continua convirtieron el sistema en una promesa que solo duraba lo suficiente para pasar el examen.\n\nTrasládalo a agentes. Si el sistema tiene memoria persistente o derivados de lo que aprendió de conversaciones previas, entonces “corregir” no puede ser solo reescribir la frase que aparece en pantalla. Tiene que haber una especie de mantenimiento: actualizar el estado relevante o, si no se puede, impedir que se reutilice para decisiones posteriores.\n\nAquí entra la transformación: abandonar el cierre por apariencia.\n\n“Ya quedó” es una frase tentadora porque reduce fricción. Pero en sistemas con estado, esa frase puede ser una trampa emocional: suena a cierre porque al humano le dieron un output legible. El riesgo es que el sistema conserve la parte que importa.\n\nEntonces, ¿qué tipo de control atado a consecuencias tiene más sentido? No “controles generales” tipo checklist universal. Más bien puntos de confirmación conectados a consecuencias reales: por ejemplo, que el humano confirme no solo la recomendación, sino el resultado que se ejecutará y el contexto/estado que lo habilita.\n\nPiénsalo como inspección continua, pero traducida a software. Igual que en seguridad física nadie debería confiar en un chequeo de dos minutos para una estructura que vive años, en agentes no basta con ver “la respuesta corregida”. Necesitas saber qué cambió en los registros que sobreviven al turno.\n\nY aquí va un límite importante: incluso con mejores controles, seguimos lidiando con incertidumbre; la evidencia disponible sobre agentes todavía no nos da garantías mágicas universales. MemResidue, por ejemplo, mide persistencia del contenido; y la guía regulatoria pide control humano, pero no demuestra por sí sola que ya exista una implementación consistente en el mundo real.\n\nAun así, el hilo conductor es claro: si el riesgo puede sobrevivir al “momento de verdad” y reaparecer después, entonces la corrección tiene que viajar igual que la memoria. De lo contrario, el sistema aprende de tu atención: aprende que con que tú veas una frase corregida basta para que el siguiente turno parta de la misma confusión.\n\nY eso sí es una ironía cruel: el chat puede cerrarte el caso… mientras el estado lo mantiene abierto.",
+      "evidence_ids": [
+        "memresidue-persistencia-riesgo",
+        "pipc-guias-confirmacion-riesgo-2"
+      ],
+      "memory_claim_indices": [],
+      "visual_queries": [
+        "Animación: ‘ya quedó’ aparece en verde, y debajo una etiqueta ‘estado persistente’ cambia poco; luego reaparición del mismo problema en un ‘siguiente turno’."
+      ]
+    }
+  ]
+}
