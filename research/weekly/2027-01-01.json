@@ -1,0 +1,404 @@
+{
+  "schema_version": "1.0",
+  "digest_date": "2027-01-01",
+  "window": {
+    "from": "2026-12-19",
+    "to": "2027-01-01"
+  },
+  "topics": [
+    "rag",
+    "retrieval",
+    "architecture",
+    "evaluation",
+    "serving",
+    "llm_production",
+    "memory",
+    "agents",
+    "safety",
+    "observability",
+    "tool_use",
+    "guardrails",
+    "inference"
+  ],
+  "weekly_changes": [
+    {
+      "summary": "RAG gana al separar cómo se recupera evidencia de cómo se entrega la respuesta.",
+      "why_it_matters": "Un índice relacional adicional vale una prueba controlada; en bases cambiantes también importa coordinar la frescura y la cola de generación."
+    },
+    {
+      "summary": "Recuperar un recuerdo no demuestra que aplique, y borrar un registro no demuestra olvido.",
+      "why_it_matters": "Hay que comprobar vigencia, autoría y evidencia independiente antes de usar o dar por eliminado un dato."
+    },
+    {
+      "summary": "Un verificador puede aceptar un resultado válido que incumple la intención.",
+      "why_it_matters": "Los benchmarks de agentes y los flujos transaccionales necesitan ejemplos adjudicados y métricas separadas para intención y ejecución."
+    },
+    {
+      "summary": "Para serving de agentes, el estado pertenece a una sesión, no a una petición aislada.",
+      "why_it_matters": "Los deltas reducen el trabajo repetido; el control de admisión por demanda KV futura aborda el riesgo de degradación después de una ráfaga."
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2612.40121",
+      "title": "GraphRAG Without a Graph Database: Dual-Index Triplet Retrieval on a Standard Search Engine",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-24",
+      "updated_at": null,
+      "authors": [
+        "Yeongji Noh",
+        "Mintae Kim",
+        "Youngsub Han",
+        "Byoung-Ki Jeon",
+        "Sangyeob Lee"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.40121",
+      "external_ids": {
+        "arxiv": "2612.40121",
+        "doi": null
+      },
+      "topics": [
+        "rag",
+        "retrieval",
+        "architecture",
+        "evaluation"
+      ],
+      "summary": "Indexa por separado tripletas extraídas por un LLM y texto original en un mismo motor de búsqueda híbrida, sin recorridos ni base de grafos.",
+      "what_changed": "Mantiene el contenido relacional y cambia su representación: incrustar las mismas tripletas en el texto perjudicó la búsqueda en el corpus principal.",
+      "why_it_matters": "Permite probar si las relaciones aportan valor antes de introducir una nueva dependencia de infraestructura.",
+      "evidence": [
+        "En 762 consultas sobre 26 mil documentos de soporte en coreano: +9,1 puntos de recall@10 y +4,6 puntos de exactitud media en cuatro corridas con GPT-5.1. Con igual presupuesto de tokens hubo ganancia en cuatro de cinco corpus."
+      ],
+      "limitations": [
+        "Evaluación offline; HotpotQA no mejoró de extremo a extremo. El coste de extraer y mantener las tripletas no se deduce de la latencia de búsqueda."
+      ],
+      "practical_applications": [
+        "retrieval",
+        "design",
+        "evaluation"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.47942",
+      "title": "ReTempo: Deadline-Aware RAG Serving with Shared Retrieval over Evolving Knowledge Bases",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-30",
+      "updated_at": null,
+      "authors": [
+        "Xijiang Shen",
+        "Aoli Zhu",
+        "Yanbo Tan",
+        "Xiyuan Hu",
+        "Huailiang Tan"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.47942",
+      "external_ids": {
+        "arxiv": "2612.47942",
+        "doi": null
+      },
+      "topics": [
+        "rag",
+        "retrieval",
+        "serving",
+        "llm_production",
+        "architecture"
+      ],
+      "summary": "Coordina escaneos compartidos, publicación de documentos y admisión de la generación según plazos de respuesta.",
+      "what_changed": "Muestra por qué compartir la búsqueda no basta: la cola de generación y el momento de publicar documentos determinan si la respuesta completa llega a tiempo.",
+      "why_it_matters": "Para bases en actualización continua, permite evaluar conjuntamente frescura, completitud y latencia.",
+      "evidence": [
+        "Con índice de 10 millones de vectores y LangChain equipado con la misma capacidad de retrieval compartido, reporta 1,76× de aceleración media entre tres modelos y 39,9%→56,1% de respuestas a tiempo."
+      ],
+      "limitations": [
+        "Hubo búsqueda sobre hardware físico, pero la generación se evaluó por replay de trazas. No es una medición integral en producción."
+      ],
+      "practical_applications": [
+        "retrieval",
+        "serving",
+        "deployment"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.50226",
+      "title": "When Memory Misleads: Learning Task-Conditioned Applicability for Reliable Conversational Memory",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-31",
+      "updated_at": null,
+      "authors": [
+        "Beichen Huang",
+        "Zongxi Li",
+        "Haoran Xie"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.50226",
+      "external_ids": {
+        "arxiv": "2612.50226",
+        "doi": null
+      },
+      "topics": [
+        "memory",
+        "retrieval",
+        "agents",
+        "evaluation"
+      ],
+      "summary": "TCAL agrega a capas intermedias del reranker una clasificación de aplicabilidad del recuerdo según la tarea: por ejemplo, si una preferencia aún está vigente.",
+      "what_changed": "Desacopla relevancia semántica de aplicabilidad pragmática y preserva el orden del reranker congelado.",
+      "why_it_matters": "Un recuerdo puede ser fácil de encontrar y aun así pertenecer a otra persona o haber sido retractado.",
+      "evidence": [
+        "En BenchPreS con Qwen3.5-27B el mal uso bajó de 76,5% a 2,8%; en cuatro benchmarks la mejora media frente al filtro comparado más fuerte fue 7,39 puntos en Qwen y 3,80 en Mistral-Nemo-12B."
+      ],
+      "limitations": [
+        "Son dos LLM generadores y cuatro benchmarks; la cobertura de roles nuevos y dominios reales requiere validación. El clasificador se entrenó con contrafactuales sintéticos."
+      ],
+      "practical_applications": [
+        "design",
+        "evaluation",
+        "retrieval"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.41075",
+      "title": "Decomposing the Residue of Deletion Requests in Agent Memory",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-24",
+      "updated_at": null,
+      "authors": [
+        "Zhimei Chen",
+        "Mu Chen"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.41075",
+      "external_ids": {
+        "arxiv": "2612.41075",
+        "doi": null
+      },
+      "topics": [
+        "memory",
+        "evaluation",
+        "safety",
+        "architecture"
+      ],
+      "summary": "Remnant separa copias, derivados y hechos inferibles a partir de evidencia independiente que sigue en memoria.",
+      "what_changed": "Complementa la revocación de fuentes cubierta el 11 de diciembre: cambia experimentalmente la evidencia independiente y compara contra un almacén vacío.",
+      "why_it_matters": "Verificar que desapareció un registro no prueba que el agente haya dejado de reconstruir el dato.",
+      "evidence": [
+        "Con 200 usuarios ficticios y un modelo abierto de 27B, la cascada eliminó copias y no hubo recuperación sin evidencia independiente. Con una pista deliberadamente identificadora, la recuperación de la ciudad llegó a 98,5% bajo instrucción de conjeturar."
+      ],
+      "limitations": [
+        "Una simulación y un modelo; 98,5% no estima frecuencia de fuga en producción ni define qué otra información corresponde eliminar."
+      ],
+      "practical_applications": [
+        "design",
+        "evaluation",
+        "safety"
+      ],
+      "reading_recommendation": "skim",
+      "priority": "medium",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.50941",
+      "title": "Verifying the Verifiers: A Calibrated Audit of 15 Agent Benchmarks",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-31",
+      "updated_at": null,
+      "authors": [
+        "Dingjie Song",
+        "Yaoyao Qian",
+        "Lichao Sun",
+        "Tianyu Shi",
+        "Eric Yang"
+      ],
+      "organization": "Gradient Network; Lehigh University",
+      "url": "https://arxiv.org/abs/2612.50941",
+      "external_ids": {
+        "arxiv": "2612.50941",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "evaluation",
+        "observability"
+      ],
+      "summary": "Verifier² inspecciona enunciado, tests, solución y corridas antes de que otro modelo revise los defectos de calificación señalados.",
+      "what_changed": "Calibra el auditor sobre defectos conocidos y distingue las estimaciones del juez del efecto observado al volver a calificar entregas.",
+      "why_it_matters": "Una diferencia pequeña en el ranking no justifica elegir un modelo sin comprobar cómo se adjudican los casos disputados.",
+      "evidence": [
+        "Detectó 70% de defectos conocidos frente a 51% con una instrucción de una frase. Al recalificar entregas con verificadores modificados en tres casos, cambiaron entre 0,7% y 4,4% de resultados, sin confirmar los desplazamientos estimados."
+      ],
+      "limitations": [
+        "Sólo se recalificaron tres leaderboards; un defecto señalado no es prueba de un veredicto incorrecto. La auditoría también usa modelos."
+      ],
+      "practical_applications": [
+        "agents",
+        "evaluation",
+        "observability"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.50560",
+      "title": "Valid but Not Intended: Evaluating AI Payment Agents on English, Hausa, Nigerian Pidgin and Code-Switched Instructions",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-30",
+      "updated_at": null,
+      "authors": [
+        "Mahmud Isa Yola"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.50560",
+      "external_ids": {
+        "arxiv": "2612.50560",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "evaluation",
+        "guardrails",
+        "safety"
+      ],
+      "summary": "Separa la intención, la propuesta de herramienta, la validación de reglas y el resultado en el libro contable de un banco simulado.",
+      "what_changed": "Prueba si una transacción válida es la transacción realmente solicitada, con escenarios pareados en cuatro condiciones lingüísticas.",
+      "why_it_matters": "En flujos con dinero o escrituras, permisos, saldo y límites no sustituyen una comprobación de intención ni la aclaración de ambigüedad.",
+      "evidence": [
+        "Seis modelos y 120 escenarios: 16 propuestas incorrectas en 2.880 primeras respuestas; las reglas no detuvieron ninguna. Catorce surgieron en escenarios que requerían preguntar antes de actuar."
+      ],
+      "limitations": [
+        "El banco era simulado y hubo pocos errores; no detectar diferencias lingüísticas no demuestra equivalencia ni estima tasas de incidentes reales."
+      ],
+      "practical_applications": [
+        "agents",
+        "evaluation",
+        "safety",
+        "design"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.48137",
+      "title": "AgentSession: A Session Protocol for Low-Overhead LLM Agent Serving",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-30",
+      "updated_at": null,
+      "authors": [
+        "Di Hu",
+        "Yige Xue",
+        "Shan Yang",
+        "Xinwei Zheng"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.48137",
+      "external_ids": {
+        "arxiv": "2612.48137",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "tool_use",
+        "serving",
+        "inference",
+        "architecture"
+      ],
+      "summary": "Propone sesiones con deltas canónicos, verificación de tokens y resincronización determinista en lugar de reenviar el historial por turno.",
+      "what_changed": "Aprovecha la caché de prefijos existente pero evita repetir parte del trabajo del cliente y la pasarela de renderizar y tokenizar el historial.",
+      "why_it_matters": "Da un patrón para reducir tráfico y tiempo al primer token cuando las trayectorias son largas y mayormente append-only.",
+      "evidence": [
+        "A 38k en una A100 con Qwen4-35B-A3B: tráfico cliente de 121,7 a 1,69 KB y TTFT mediano de 390,0 a 253,2 ms. Las primeras 20 tareas multiturno de BFCL v4 verificaron correctamente 252 de 252 deltas."
+      ],
+      "limitations": [
+        "Experimento acotado a configuraciones específicas y recorridos mayormente acumulativos. No acelera directamente el decode ni las herramientas."
+      ],
+      "practical_applications": [
+        "agents",
+        "design",
+        "deployment",
+        "serving"
+      ],
+      "reading_recommendation": "full_read",
+      "priority": "high",
+      "source_tier": "primary"
+    },
+    {
+      "id": "arxiv:2612.38927",
+      "title": "Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving",
+      "type": "paper",
+      "selection_basis": "new_publication",
+      "published_at": "2026-12-23",
+      "updated_at": null,
+      "authors": [
+        "Euijun Chung",
+        "Jae Hyung Ju",
+        "Junhyeok Park",
+        "Moinuddin Qureshi",
+        "Hyesoon Kim"
+      ],
+      "organization": null,
+      "url": "https://arxiv.org/abs/2612.38927",
+      "external_ids": {
+        "arxiv": "2612.38927",
+        "doi": null
+      },
+      "topics": [
+        "agents",
+        "inference",
+        "serving",
+        "observability",
+        "llm_production"
+      ],
+      "summary": "Describe un ciclo en que una ráfaga expulsa caché KV y el recálculo resultante prolonga la degradación después de que baja la carga.",
+      "what_changed": "RampMeter controla la admisión estimando cuánta caché demandarán las sesiones que ya están abiertas.",
+      "why_it_matters": "La utilización instantánea puede ocultar la fragilidad; es útil medir el tiempo de recuperación tras una ráfaga.",
+      "evidence": [
+        "En dos trazas de producción evaluadas evitó el colapso metaestable y restableció el cumplimiento de SLO para casi 90% de las llamadas."
+      ],
+      "limitations": [
+        "Dos trazas no cubren todas las cargas; probar impacto sobre espera, rechazo y equidad de admisión."
+      ],
+      "practical_applications": [
+        "serving",
+        "deployment",
+        "observability"
+      ],
+      "reading_recommendation": "skim",
+      "priority": "medium",
+      "source_tier": "primary"
+    }
+  ],
+  "practical_implications": {
+    "design": [
+      "Probar índice textual frente a doble índice de tripletas con igual presupuesto, mismo reranker y actualización versionada.",
+      "Separar lo que el agente entendió, propuso, validó y ejecutó. Pedir aclaración explícita cuando el destinatario, el monto o la acción no estén determinados."
+    ],
+    "evaluation": [
+      "Anotar con revisión humana una muestra de aciertos y fallos disputados y volver a ejecutar entregas con un verificador corregido.",
+      "Medir por separado recall, vigencia, exactitud y reconstrucción tras borrado; cubrir contradicciones, retractaciones y cambios de usuario."
+    ],
+    "deployment": [
+      "Medir bytes por turno, TTFT, resincronizaciones, expulsiones KV y recuperación del SLO tras ráfagas antes de habilitar sesiones persistentes.",
+      "En RAG cambiante, registrar la versión del índice, retraso de publicación, espera de generación y proporción de respuestas completas a tiempo."
+    ]
+  }
+}
