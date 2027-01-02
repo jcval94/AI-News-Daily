@@ -348,6 +348,18 @@ def build_production_payload(
     body_duration = estimate_seconds(body_text, words_per_second)
     specs = build_section_specs(episode_plan, selected_news, body_duration)
     if script_alignment and script_alignment.get("sections"):
+        # Writer alignment includes the spoken CTA. Split only the exact trailing
+        # suffix of synthesis; never fall back to proportional timing on mismatch.
+        if not cta_injected and cta_text:
+            rows = script_alignment["sections"]
+            last = rows[-1]
+            if not isinstance(last, dict):
+                raise ValueError("invalid final section")
+            spoken = " ".join(str(last.get("spoken_text", "")).split())
+            suffix = " " + cta_text
+            if last.get("section_key") == "synthesis" and spoken.endswith(suffix):
+                trimmed = dict(last, spoken_text=spoken[:-len(suffix)])
+                script_alignment = dict(script_alignment, sections=[*rows[:-1], trimmed])
         sections = allocate_aligned_narration(body_text, specs, script_alignment, words_per_second)
         alignment_mode = "writer_markers"
     else:

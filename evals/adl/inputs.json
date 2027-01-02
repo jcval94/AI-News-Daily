@@ -1,0 +1,219 @@
+{
+  "episode": {
+    "topic_signature": "Fiabilidad en sistemas de agentes: cuando el freno falla, la responsabilidad se esconde",
+    "narrative_lens": "coordinación, confianza y responsabilidad en interfaces físicas y digitales",
+    "novelty_angle": "En lugar de discutir si la IA “acierta” o “falla”, el episodio se enfoca en el momento exacto en que el sistema debería corregir rumbo (cancelar, verificar, auditar, avisar o escalar) y ese freno resulta insuficiente justo en condiciones raras. Cambia la pregunta: no es rendimiento del modelo, es el diseño del “rollback/repair” sociotécnico y la evidencia que viaja (o no) entre pasos, herramientas",
+    "historical_mirror": "El indicador térmico del frasco permite ver parte del pasado en el momento de decidir.",
+    "narrative_parallels": [
+      {
+        "memory_id": "vaccine-vial-monitor-attached-memory",
+        "role": "historical_mirror",
+        "placement": "narrative_turn",
+        "purpose": "Reencuadrar el problema: en vez de pedir “confía en la cadena”, mostrar que el estado relevante debe viajar pegado al objeto (o al artefacto) para que la decisión local sea verificable.",
+        "limits": "El monitor de vial registra una condición física acumulada (tiempo/calor). No modela directamente fallos de agentes ni responsabilidad legal; sirve como analogía estructural de 'estado viaja con el objeto'."
+      }
+    ],
+    "primary_memory_id": "vaccine-vial-monitor-attached-memory",
+    "opening_memory_id": null,
+    "evidence_strategy": "Usar 2 piezas de evidencia fuertes (privacidad/aviso que no es perceptible; auditoría y puntos ciegos) para construir una misma idea: si la corrección depende de señales incompletas u opacas, el sistema falla en el momento de 'freno'. Luego cerrar con una pregunta humana sobre qué parte del estado/permiso/correspondencia debe ser auditable en el mundo real. Selección: (1) Ámsterdam y las gafas: el aviso y las salvaguardas para terceros no son suficientes; (2) Auditoría de agentes: mejorar métría",
+    "central_question": "Si alguien te graba con sus lentes, ¿cómo te demuestra que borró el video?",
+    "thesis": "Una galería vacía solo muestra el presente. Para saber si la grabación salió de los lentes, hay que dejar rastro de las copias.",
+    "hook": "Sofía interrumpe la despedida de su papá para pedirle a un desconocido que se quite los lentes.",
+    "target_duration_minutes": 9,
+    "narrative_arc": {
+      "opening_belief": "Si un sistema hace una tarea automática, debería poder detenerse o corregirse cuando algo sale mal (cancelar, auditar, avisar).",
+      "central_mystery": "¿Qué pasa cuando el mecanismo de corrección existe en el papel, pero en la práctica el freno falla o el monitoreo deja un punto ciego justo donde más importa?",
+      "concrete_scene": "Sofía interrumpe la despedida de su papá para pedirle a un desconocido que se quite los lentes. Escena inventada, en el aeropuerto. Le ofrecen borrar la grabación.",
+      "first_reveal": "Descubrimos que el problema no es sólo que haya captura de datos: las salvaguardas y el aviso para terceros pueden ser insuficientes, y el daño se enfoca en quien llega tarde a enterarse.",
+      "complication": "El segundo golpe es que una auditoría mejorada (en promedio) puede seguir dejando una clase entera de errores sin detectar. O sea: el freno puede existir, pero no cubrir el caso raro.",
+      "narrative_turn": "Pasamos de pensar ‘la corrección depende de tener un freno’ a entender que la corrección depende de si el sistema transporta el estado verificable al lugar donde se decide: aviso perceptible + revisión con cobertura real + posibilidad de reparación.",
+      "second_reveal": "El giro: el estado relevante no puede quedarse en una cadena invisible (configuraciones, políticas, auditorías agregadas). Tiene que viajar con el artefacto/decisión para que la gente afectada—y la persona que repara—puedan comprobarlo.",
+      "evolved_thesis": "La fiabilidad sistémica nace menos del “modelo más capaz” y más de interfaces y auditorías que (a) hagan perceptible el aviso correcto en situaciones cotidianas, y (b) cubran explícitamente los casos raros para que el freno no sea decorativo. Sin eso, la reparación llega tarde y la responsabilidad se difumina.",
+      "recurring_motif": "La luz en los lentes y el rastro que deja una copia.",
+      "emotional_peak": "Mientras intentan verificar la copia llaman a su papá para abordar.",
+      "final_payoff": "El muchacho guarda los lentes. Sofía le susurra la despedida a su papá y el público se queda sin oírla."
+    },
+    "evidence": [
+      {
+        "evidence_id": "meta-glasses-ams-notice-repair",
+        "selected_news_index": 1,
+        "role": "anchor",
+        "argument_role": "evidence",
+        "narrative_function": "Usar el caso de Ámsterdam como evidencia concreta de que las salvaguardas pueden fallar cuando el aviso no es perceptible/replicable para terceros y la reparación se vuelve difícil.",
+        "analogy_goal": "Comparar aviso/limitación con una señal de ‘alto’ real en calle: si no se ve en el momento, no frena.",
+        "skepticism_angle": "No asumir que ‘tener un aviso’ equivale a que funcione; el sistema debe proteger a quien no participó y se entera tarde.",
+        "human_stakes": "Privacidad y reparación para terceros que no eligieron el dispositivo ni el contexto."
+      },
+      {
+        "evidence_id": "agent-audit-rare-class-blindspot",
+        "selected_news_index": 7,
+        "role": "contrast",
+        "argument_role": "counterexample",
+        "narrative_function": "Convertir el misterio en universal: incluso cuando el monitoreo mejora métricas agregadas, puede ocultar una clase entera de infracciones; por tanto, el freno puede fallar sin que nadie lo note.",
+        "analogy_goal": "Auditoría como ‘bajar el volumen de alarmas’ en vez de cubrir el incendio: si no cubres el tipo raro, no sirve.",
+        "skepticism_angle": "Cuestionar la confianza en auditorías por ‘promedio’ o por métricas que pueden tapar el punto ciego.",
+        "human_stakes": "Personas afectadas por el tipo raro de error que queda sin protección."
+      }
+    ],
+    "claim_ledger": [
+      {
+        "evidence_id": "meta-glasses-ams-notice-repair",
+        "selected_news_index": 1,
+        "supported_facts": [
+          "El Tribunal de Distrito de Ámsterdam anunció, mediante medidas provisionales cautelares, una prohibición de ofrecer las gafas de Meta en Países Bajos.",
+          "Las medidas provisionales incluyeron restricciones al tratamiento de grabaciones identificables de residentes.",
+          "El tribunal consideró insuficientes las salvaguardas para terceros.",
+          "Se trata de medidas provisionales de alcance neerlandés, no una prohibición europea ni una sentencia definitiva sobre el fondo."
+        ],
+        "allowed_interpretations": [
+          "La insuficiencia de las salvaguardas para terceros sugiere que el mecanismo de protección puede no funcionar bien en condiciones reales de uso cotidiano.",
+          "El problema central puede estar relacionado con cómo se limita o se avisa el alcance de la captura/uso de datos, y no sólo con el modelo en abstracto."
+        ],
+        "hypotheses": [
+          "Es posible que, aun con controles y avisos, terceros no perciban el aviso o no puedan ejercer reparación a tiempo, lo que vuelve insuficiente la protección en la práctica."
+        ],
+        "uncertainties": [
+          "El texto resumido no aporta tasas de percepción del aviso ni detalles operativos del sistema de grabación/aviso en escenarios cotidianos.",
+          "No establece el mecanismo exacto por el que las salvaguardas fallaron (por ejemplo, percepción, tiempos de borrado, trazabilidad, etc.)."
+        ],
+        "prohibited_claims": [
+          "No afirmar que todos los avisos o salvaguardas de Meta son ineficaces en general; sólo que el tribunal las consideró insuficientes para terceros en ese contexto.",
+          "No afirmar que el dispositivo necesariamente captura siempre más de lo permitido en todos los usos; sólo lo que se desprende de la decisión cautelar y sus restricciones."
+        ],
+        "source_limitations": [
+          "La evidencia proviene de un resumen/nota asociada a una decisión del tribunal; el detalle fino de la prueba y configuración no está incluido en el insumo provisto."
+        ]
+      },
+      {
+        "evidence_id": "agent-audit-rare-class-blindspot",
+        "selected_news_index": 7,
+        "supported_facts": [
+          "El preprint compara asignación de revisiones humanas limitadas en tres entornos con dos modelos y 10,800 decisiones etiquetadas.",
+          "Al priorizar casos mediante puntajes de alerta, se detectó una clase de infracción con menor frecuencia que con muestreo aleatorio, en la evaluación reportada.",
+          "El resultado depende de los entornos y monitores probados.",
+          "Incluso cuando una métrica agregada puede ocultar diferencias, puede persistir un punto ciego para una clase entera."
+        ],
+        "allowed_interpretations": [
+          "La auditoría basada en alertas puede sesgar la cobertura hacia casos ‘obvios’, dejando sin revisión un tipo raro.",
+          "Las métricas agregadas pueden no reflejar justicia o protección para las minorías de casos."
+        ],
+        "hypotheses": [
+          "Una fracción destinada a muestreo independiente podría reducir el punto ciego para clases raras, limitando daños en el caso raro."
+        ],
+        "uncertainties": [
+          "No se establece la frecuencia real del problema en despliegues en producción; es evidencia de evaluación controlada.",
+          "No se sabe cuánta cobertura exacta alcanzan alertas en sistemas concretos fuera de los entornos del preprint."
+        ],
+        "prohibited_claims": [
+          "No afirmar que toda auditoría con puntajes de alerta siempre empeora la detección de la clase rara; el preprint reporta resultados dependientes del entorno y evaluación específica.",
+          "No extrapolar que cualquier métrica agregada siempre oculta puntos ciegos; sólo que en ese estudio pudo hacerlo."
+        ],
+        "source_limitations": [
+          "La evidencia es de un preprint: resultados reportados, pero sin garantía de generalización a otros entornos/sistemas."
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "beat_id": "beat_opening_decision_conflict",
+        "kind": "scene",
+        "purpose": "Presentar el dilema humano: un freno que ‘existe’ (borrar/avisar/escalar) pero no queda claro si funciona para terceros afectados.",
+        "estimated_minutes": 2.2,
+        "evidence_ids": [
+          "meta-glasses-ams-notice-repair"
+        ]
+      },
+      {
+        "beat_id": "beat_what_we_think_problem_is",
+        "kind": "reflection",
+        "purpose": "Explicar la lectura fácil: si hay avisos y auditorías, la automatización debería ser confiable; la falla sería un caso aislado.",
+        "estimated_minutes": 1.5,
+        "evidence_ids": []
+      },
+      {
+        "beat_id": "beat_first_evidence_notice_not_f",
+        "kind": "evidence",
+        "purpose": "Convertir el caso de Ámsterdam en evidencia tangible: salvaguardas insuficientes para terceros; reparación tarde = freno decorativo.",
+        "estimated_minutes": 2.1,
+        "evidence_ids": [
+          "meta-glasses-ams-notice-repair"
+        ]
+      },
+      {
+        "beat_id": "beat_complication_audit_blind_sp",
+        "kind": "complication",
+        "purpose": "Mostrar que incluso una auditoría ‘mejor’ puede dejar una clase entera fuera; por tanto, el problema no es sólo un aviso mal diseñado, sino cobertura real del freno.",
+        "estimated_minutes": 2.1,
+        "evidence_ids": [
+          "agent-audit-rare-class-blindspot"
+        ]
+      },
+      {
+        "beat_id": "beat_turn_state_must_travel",
+        "kind": "turn",
+        "purpose": "Narrative turn: reencuadrar la pregunta como ‘¿viaja el estado verificable al punto de decisión?’ y conectar con el paralelo del monitor/estado que acompaña al objeto.",
+        "estimated_minutes": 2.6,
+        "evidence_ids": [
+          "meta-glasses-ams-notice-repair",
+          "agent-audit-rare-class-blindspot"
+        ]
+      },
+      {
+        "beat_id": "beat_emotional_peak_repair_cost",
+        "kind": "human_stakes",
+        "purpose": "Mientras intentan verificar la copia llaman a su papá para abordar. Un recibo imaginario permitiría distinguir qué se puede comprobar.",
+        "estimated_minutes": 1.8,
+        "evidence_ids": [
+          "meta-glasses-ams-notice-repair"
+        ]
+      }
+    ],
+    "final_synthesis": "Yo creo que la IA no se vuelve peligrosa sólo cuando “se equivoca”, sino cuando el sistema que debería corregir y reparar depende de señales que no llegan o de auditorías que dejan puntos ciegos. Si el freno no se prueba en el caso raro y no transporta estado verificable al lugar donde alguien decide, la responsabilidad se esconde y la reparación llega cuando ya no sirve.",
+    "closing_question": "Si alguien que salió en tu foto te escribe, ¿qué podrías prometerle que sí vas a borrar?"
+  },
+  "selected": [
+    {
+      "source_locator": "2026-12-25-08-33-19.txt#item-1",
+      "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden",
+      "news_id": "n_f4b473efd538f38b"
+    },
+    {
+      "source_locator": "2026-12-25-08-33-19.txt#item-2",
+      "url": "https://innovateindia.mygov.in/ai-consultation/",
+      "news_id": "n_ee09e1adc93a34c8"
+    },
+    {
+      "source_locator": "2026-12-25-08-33-19.txt#item-3",
+      "url": "https://arxiv.org/abs/2612.39523",
+      "news_id": "n_f7bf382803d3203b"
+    },
+    {
+      "source_locator": "2026-12-25-08-33-19.txt#item-4",
+      "url": "https://arxiv.org/abs/2612.40355",
+      "news_id": "n_1150521297800b3d"
+    },
+    {
+      "source_locator": "2026-12-25-08-33-19.txt#item-6",
+      "url": "https://arxiv.org/abs/2612.39769",
+      "news_id": "n_ad650620b83b07f0"
+    },
+    {
+      "source_locator": "2026-12-25-08-33-19.txt#item-7",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "news_id": "n_66873b7d9c1d02af"
+    },
+    {
+      "source_locator": "2026-12-26-08-31-03.txt#item-4",
+      "url": "https://arxiv.org/abs/2612.41276",
+      "news_id": "n_accdf26ee6e05f68"
+    },
+    {
+      "source_locator": "2026-12-26-08-31-03.txt#item-1",
+      "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
+      "news_id": "n_2bd0836dafd4209f"
+    }
+  ],
+  "memory_ids": [
+    "vaccine-vial-monitor-attached-memory"
+  ]
+}
